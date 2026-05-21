@@ -1,0 +1,221 @@
+﻿=== run_log open 2026-05-15T08:52:19.3372884+02:00
+[001] [DIAG][INIT] logsRoot=C:\Planos_Automaticos-main\docs\logs
+[002] [DIAG][INIT] jobOutputRoot=
+[003] [DIAG][INIT] runLog=C:\Planos_Automaticos-main\docs\logs\run_log_20260515_085219.txt
+[004] [DIAG][INIT] comErrors=C:\Planos_Automaticos-main\docs\logs\com_errors_20260515_085219.txt
+[005] [DIAG][INIT] sdkDocHint=docs\SDK_HTML (fuente prioritaria API Solid Edge)
+[006] [UI][GENERATE_BUTTON][VISIBLE]
+[007] [UI][METADATA][CLEAR_ON_START]
+[008] [BOOT][EXE_PATH] C:\Planos_Automaticos-main\bin\x64\Debug\Extraer_dft_dxf_flatdxf.exe
+[009] [BOOT][CURRENT_DIR] C:\Planos_Automaticos-main\bin\x64\Debug
+[010] [BOOT][STARTUP_PATH] C:\Planos_Automaticos-main\bin\x64\Debug
+[011] [BOOT][OUTPUT_ROOT] 
+[012] [UI][METADATA][DFT][STEP] Conectando y abriendo: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon Intermedio.dft
+[013] [UI][TITLEBLOCK][LOAD] Origen=documento abierto fillPartList=True
+[014] [UI][METADATA][DFT_FIELD_FOUND] field=Cliente
+[015] [UI][METADATA][DFT_FIELD_FOUND] field=Proyecto
+[016] [METADATA][PEDIDO][FROM] Custom.Pedido = 3586
+[017] [UI][METADATA][DFT_FIELD_FOUND] field=Pedido
+[018] [UI][METADATA][DFT_FIELD_FOUND] field=Plano
+[019] [UI][METADATA][DFT_FIELD_FOUND] field=Titulo
+[020] [UI][METADATA][DFT_FIELD_FOUND] field=Denominacion
+[021] [UI][METADATA][DFT_FIELD_FOUND] field=Revision
+[022] [UI][METADATA][DFT_FIELD_FOUND] field=Autor
+[023] [UI][METADATA][DFT_FIELD_EMPTY] field=Fecha
+[024] [PARTLISTDATA][MATERIAL][MISSING]
+[025] [UI][METADATA][DFT_FIELD_EMPTY] field=Material
+[026] [PARTLISTDATA][ESPESOR][DRAFT_SMALL_DIM] mm=10,00
+[027] [PARTLISTDATA][ESPESOR][FOUND_DRAFT] 10,00
+[028] [UI][METADATA][DFT_FIELD_FOUND] field=Espesor
+[029] [PESO][MISSING] Sin PartDocument/SheetMetalDocument o Models(1).
+[030] [PESO][MISSING]
+[031] [UI][METADATA][DFT_FIELD_EMPTY] field=Peso
+[032] [PARTLISTDATA][LHD][FROM_DIMENSIONS]
+[033] [PARTLISTDATA][LHD][VALUES_UNIQUE] 385,00,205,20,150,00,65,00,60,00,50,00,10,00
+[034] [PARTLISTDATA][LHD][ASSIGN] L=385 H=205 D=150
+[035] [UI][METADATA][DFT_FIELD_FOUND] field=NombreArchivo
+[036] [UI][METADATA][DFT_FIELD_FOUND] field=L
+[037] [UI][METADATA][DFT_FIELD_FOUND] field=H
+[038] [UI][METADATA][DFT_FIELD_FOUND] field=D
+[039] [UI][METADATA][DFT][OVERLAY] Custom PART_LIST aplicado si existía en DFT.
+[040] [UI][METADATA][DFT][LINK] Enriqueciendo desde: \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\Mangon Intermedio.par
+[041] [UI][METADATA][DFT_FIELD_FOUND] field=NombreArchivo
+[042] [PARTLISTDATA][MATERIAL][FOUND] Acero
+[043] [UI][METADATA][DFT_FIELD_FOUND] field=Material
+[044] [PESO][FOUND] value=6.52854396634244 source=Model.MassProperties
+[045] [UI][METADATA][DFT_FIELD_FOUND] field=Peso
+[046] [PARTLISTDATA][LHD][FROM_DIMENSIONS]
+[047] [PARTLISTDATA][LHD][VALUES_UNIQUE] 385,00,205,20,150,00,65,00,60,00,50,00,10,00
+[048] [PARTLISTDATA][LHD][ASSIGN] L=385 H=205 D=150
+[049] [UI][METADATA][DFT_FIELD_FOUND] field=L
+[050] [UI][METADATA][DFT_FIELD_FOUND] field=H
+[051] [UI][METADATA][DFT_FIELD_FOUND] field=D
+[052] [UI][METADATA][DFT_LOAD] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon Intermedio.dft
+[053] [DIM] Config desde UI: EnableAutoDimensioning=True (chkAutoDimensioning=True, RunUnitHorizontalExterior=False), AutoDimensioningMotor=LegacyV02IsolatedCopy, EnableSesdkPostDimensionIntrospection=True, PreferSweepAllDrawingDimensions=True, EnableDrawingViewDimensioningLab=False
+[054] [PROPS][UI] Título modo=Manual, plantillas diagnóstico=False
+[055] [UI][DFT] Aplicación manual iniciada para: 
+[056] [UI][DFT] DFT encontrado: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon Intermedio.dft
+[057] [UI][DFT][APPLY] Abriendo DFT: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon Intermedio.dft
+[058] [DFT][SUMMARYINFO] Iniciando escritura directa sobre DFT.
+[059] [DFT][SUMMARYINFO] Subject='9216'
+[060] [DFT][SUMMARYINFO] Title='SINFIN 01 - 7 mts'
+[061] [DFT][SUMMARYINFO] Document Number normalizado: 'Mangón Intermedio' -> 'Mangón'
+[062] [PROPS] ProjectInformation.Document Number = 'Mangón' (update:Value(Let))
+[063] [PROPS][INFO] No se pudo escribir ProjectInformation.Número de documento en documento abierto.
+[064] [DFT][SUMMARYINFO] Company='CADEBRO'
+[065] [DFT][SUMMARYINFO] ProjectName='RENOVACION 4 SINFINES'
+[066] [DFT][SUMMARYINFO] Save=True intento=1
+[067] [DFT][SUMMARYINFO] Save=True
+[068] [UI][DFT][APPLY] SummaryInfo=True
+[069] [PARTLISTDATA][SNAPSHOT] --- Valores UI → Custom.* (pieza + DFT) y fila PART_LIST ---
+[070] [PARTLISTDATA][SNAPSHOT] Plano: Mangón Intermedio
+[071] [PARTLISTDATA][SNAPSHOT] Título: SINFIN 01 - 7 mts
+[072] [PARTLISTDATA][SNAPSHOT] Denominación (lista):
+[073] [PARTLISTDATA][SNAPSHOT] Material / Espesor: Acero S275JR | S/E
+[074] [PARTLISTDATA][SNAPSHOT] L/H/D: 385 × -- × 60
+[075] [PARTLISTDATA][SNAPSHOT] Peso: 6,529 kg
+[076] [PARTLISTDATA][SNAPSHOT] Cliente / Proyecto / Pedido: CADEBRO | RENOVACION 4 SINFINES | 9216
+[077] [PARTLISTDATA][SNAPSHOT] Origen campo Pedido (propiedad Solid Edge): Custom.Pedido
+[078] [PARTLISTDATA][SNAPSHOT] Claves Custom escritas: CODIGO, Material, Espesor, L, H, D, Peso, Denominacion, NombreArchivo, Nombre, Cantidad, Numero
+[079] [PARTLISTDATA][SNAPSHOT] Tras aplicar: busque [PARTSLIST][COL_DIAG] (header + PropertyText); deben coincidir nombres con Custom.
+[080] [PARTLISTDATA][WRITE] Inicio ApplyPartListSourceProperties
+[081] [PROPS] Custom.CODIGO = 'Mangón Intermedio' (add)
+[082] [PARTLISTDATA][WRITE_DFT_PROP] Custom.CODIGO=Mangón Intermedio
+[083] [PROPS] Custom.Material = 'Acero S275JR' (add)
+[084] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Material=Acero S275JR
+[085] [PROPS] Custom.Espesor = 'S/E' (add)
+[086] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Espesor=S/E
+[087] [PROPS] Custom.L = '385' (add)
+[088] [PARTLISTDATA][WRITE_DFT_PROP] Custom.L=385
+[089] [PROPS] Custom.H = '--' (add)
+[090] [PARTLISTDATA][WRITE_DFT_PROP] Custom.H=--
+[091] [PROPS] Custom.D = '60' (add)
+[092] [PARTLISTDATA][WRITE_DFT_PROP] Custom.D=60
+[093] [PROPS] Custom.Peso = '6,529 kg' (add)
+[094] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Peso=6,529 kg
+[095] [PROPS] Custom.Denominacion = 'SINFIN 01 - 7 mts' (add)
+[096] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Denominacion=SINFIN 01 - 7 mts
+[097] [PROPS] Custom.NombreArchivo = 'Mangon Intermedio.par' (add)
+[098] [PARTLISTDATA][WRITE_DFT_PROP] Custom.NombreArchivo=Mangon Intermedio.par
+[099] [PROPS] Custom.Nombre = 'Mangon Intermedio.par' (add)
+[100] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Nombre=Mangon Intermedio.par
+[101] [PROPS] Custom.Cantidad = '1' (add)
+[102] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Cantidad=1
+[103] [PROPS] Custom.Numero = 'Mangón' (add)
+[104] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Numero=Mangón
+[105] [PROPS][MLINK] ModelLinks=1
+[106] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[107] [PARTSLIST][UPDATE][OK] post_props index=1
+[108] [PARTSLIST][COL_DIAG] list=1 col=1 show=True header='Nº' PropertyText='%{Número de artículo|G}'
+[109] [PARTSLIST][COL_DIAG] list=1 col=2 show=True header='Cantidad' PropertyText='%{Cantidad|G}'
+[110] [PARTSLIST][COL_DIAG] list=1 col=3 show=False header='CODIGO' PropertyText='%{Nombre de archivo (sin extensión)|G}'
+[111] [PARTSLIST][COL_DIAG] list=1 col=4 show=True header='Nombre archivo' PropertyText='%{Nombre de archivo|G}'
+[112] [PARTSLIST][COL_DIAG] list=1 col=5 show=True header='DENOMINACION' PropertyText='%{Título|G}'
+[113] [PARTSLIST][COL_DIAG] list=1 col=6 show=True header='MATERIAL / REFª. PROVEEDOR' PropertyText='%{Comentarios|G}'
+[114] [PARTSLIST][COL_DIAG] list=1 col=7 show=True header='Espesor' PropertyText='%{Espesor|G}'
+[115] [PARTSLIST][COL_DIAG] list=1 col=8 show=True header='L' PropertyText='%{L/CP|G}'
+[116] [PARTSLIST][COL_DIAG] list=1 col=9 show=True header='H' PropertyText='%{H/CP|G}'
+[117] [PARTSLIST][COL_DIAG] list=1 col=10 show=True header='D' PropertyText='%{D/CP|G}'
+[118] [PARTSLIST][COL_DIAG] list=1 col=11 show=True header='PESO' PropertyText='%{Masa (Cantidad)|G}'
+[119] [PARTSLIST][COL_DIAG] list=1 col=12 show=False header='Orden por tipo de componente' PropertyText='%{Orden por tipo de componente|G}'
+[120] [PARTSLIST][COL_DIAG] list=1 col=13 show=False header='Orden del conjunto' PropertyText='%{Orden del conjunto|G}'
+[121] [PARTSLIST][CELL_WRITE][value] r=1 c=3 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[122] [PARTSLIST][CELL_WRITE][Text] r=1 c=3 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[123] [PARTSLIST][CELL_WRITE][Value] r=1 c=3 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[124] [PARTSLIST][CELL_WRITE][FormulaClear] r=1 c=3 No se encuentra el miembro público 'Formula' en el tipo 'TableCell'.
+[125] [PARTSLIST][CELL_WRITE][value] r=1 c=5 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[126] [PARTSLIST][CELL_WRITE][Text] r=1 c=5 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[127] [PARTSLIST][CELL_WRITE][Value] r=1 c=5 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[128] [PARTSLIST][CELL_WRITE][FormulaClear] r=1 c=5 No se encuentra el miembro público 'Formula' en el tipo 'TableCell'.
+[129] [PARTSLIST][CELL_WRITE][value] r=1 c=6 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[130] [PARTSLIST][CELL_WRITE][Text] r=1 c=6 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[131] [PARTSLIST][CELL_WRITE][Value] r=1 c=6 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[132] [PARTSLIST][CELL_WRITE][FormulaClear] r=1 c=6 No se encuentra el miembro público 'Formula' en el tipo 'TableCell'.
+[133] [PARTSLIST][CELL_WRITE][value] r=1 c=7 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[134] [PARTSLIST][CELL_WRITE][Text] r=1 c=7 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[135] [PARTSLIST][CELL_WRITE][Value] r=1 c=7 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[136] [PARTSLIST][CELL_WRITE][FormulaClear] r=1 c=7 No se encuentra el miembro público 'Formula' en el tipo 'TableCell'.
+[137] [PARTSLIST][CELL_WRITE][value] r=1 c=8 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[138] [PARTSLIST][CELL_WRITE][Text] r=1 c=8 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[139] [PARTSLIST][CELL_WRITE][Value] r=1 c=8 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[140] [PARTSLIST][CELL_WRITE][FormulaClear] r=1 c=8 No se encuentra el miembro público 'Formula' en el tipo 'TableCell'.
+[141] [PARTSLIST][CELL_WRITE][value] r=1 c=9 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[142] [PARTSLIST][CELL_WRITE][Text] r=1 c=9 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[143] [PARTSLIST][CELL_WRITE][Value] r=1 c=9 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[144] [PARTSLIST][CELL_WRITE][FormulaClear] r=1 c=9 No se encuentra el miembro público 'Formula' en el tipo 'TableCell'.
+[145] [PARTSLIST][CELL_WRITE][value] r=1 c=10 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[146] [PARTSLIST][CELL_WRITE][Text] r=1 c=10 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[147] [PARTSLIST][CELL_WRITE][Value] r=1 c=10 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[148] [PARTSLIST][CELL_WRITE][FormulaClear] r=1 c=10 No se encuentra el miembro público 'Formula' en el tipo 'TableCell'.
+[149] [PARTSLIST][CELL_WRITE][value] r=1 c=11 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[150] [PARTSLIST][CELL_WRITE][Text] r=1 c=11 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[151] [PARTSLIST][CELL_WRITE][Value] r=1 c=11 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[152] [PARTSLIST][CELL_WRITE][FormulaClear] r=1 c=11 No se encuentra el miembro público 'Formula' en el tipo 'TableCell'.
+[153] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[154] [PARTSLIST][COL_DIAG] list=1 col=1 show=True header='Nº' PropertyText='%{Número de artículo|G}'
+[155] [PARTSLIST][COL_DIAG] list=1 col=2 show=True header='Cantidad' PropertyText='%{Cantidad|G}'
+[156] [PARTSLIST][COL_DIAG] list=1 col=3 show=False header='CODIGO' PropertyText='%{Nombre de archivo (sin extensión)|G}'
+[157] [PARTSLIST][COL_DIAG] list=1 col=4 show=True header='Nombre archivo' PropertyText='%{Nombre de archivo|G}'
+[158] [PARTSLIST][COL_DIAG] list=1 col=5 show=True header='DENOMINACION' PropertyText='%{Título|G}'
+[159] [PARTSLIST][COL_DIAG] list=1 col=6 show=True header='MATERIAL / REFª. PROVEEDOR' PropertyText='%{Comentarios|G}'
+[160] [PARTSLIST][COL_DIAG] list=1 col=7 show=True header='Espesor' PropertyText='%{Espesor|G}'
+[161] [PARTSLIST][COL_DIAG] list=1 col=8 show=True header='L' PropertyText='%{L/CP|G}'
+[162] [PARTSLIST][COL_DIAG] list=1 col=9 show=True header='H' PropertyText='%{H/CP|G}'
+[163] [PARTSLIST][COL_DIAG] list=1 col=10 show=True header='D' PropertyText='%{D/CP|G}'
+[164] [PARTSLIST][COL_DIAG] list=1 col=11 show=True header='PESO' PropertyText='%{Masa (Cantidad)|G}'
+[165] [PARTSLIST][COL_DIAG] list=1 col=12 show=False header='Orden por tipo de componente' PropertyText='%{Orden por tipo de componente|G}'
+[166] [PARTSLIST][COL_DIAG] list=1 col=13 show=False header='Orden del conjunto' PropertyText='%{Orden del conjunto|G}'
+[167] [PARTSLIST][CELL_WRITE][value] r=1 c=3 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[168] [PARTSLIST][CELL_WRITE][Text] r=1 c=3 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[169] [PARTSLIST][CELL_WRITE][Value] r=1 c=3 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[170] [PARTSLIST][CELL_WRITE][FormulaClear] r=1 c=3 No se encuentra el miembro público 'Formula' en el tipo 'TableCell'.
+[171] [PARTSLIST][CELL_WRITE][value] r=1 c=5 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[172] [PARTSLIST][CELL_WRITE][Text] r=1 c=5 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[173] [PARTSLIST][CELL_WRITE][Value] r=1 c=5 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[174] [PARTSLIST][CELL_WRITE][FormulaClear] r=1 c=5 No se encuentra el miembro público 'Formula' en el tipo 'TableCell'.
+[175] [PARTSLIST][CELL_WRITE][value] r=1 c=6 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[176] [PARTSLIST][CELL_WRITE][Text] r=1 c=6 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[177] [PARTSLIST][CELL_WRITE][Value] r=1 c=6 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[178] [PARTSLIST][CELL_WRITE][FormulaClear] r=1 c=6 No se encuentra el miembro público 'Formula' en el tipo 'TableCell'.
+[179] [PARTSLIST][CELL_WRITE][value] r=1 c=7 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[180] [PARTSLIST][CELL_WRITE][Text] r=1 c=7 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[181] [PARTSLIST][CELL_WRITE][Value] r=1 c=7 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[182] [PARTSLIST][CELL_WRITE][FormulaClear] r=1 c=7 No se encuentra el miembro público 'Formula' en el tipo 'TableCell'.
+[183] [PARTSLIST][CELL_WRITE][value] r=1 c=8 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[184] [PARTSLIST][CELL_WRITE][Text] r=1 c=8 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[185] [PARTSLIST][CELL_WRITE][Value] r=1 c=8 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[186] [PARTSLIST][CELL_WRITE][FormulaClear] r=1 c=8 No se encuentra el miembro público 'Formula' en el tipo 'TableCell'.
+[187] [PARTSLIST][CELL_WRITE][value] r=1 c=9 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[188] [PARTSLIST][CELL_WRITE][Text] r=1 c=9 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[189] [PARTSLIST][CELL_WRITE][Value] r=1 c=9 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[190] [PARTSLIST][CELL_WRITE][FormulaClear] r=1 c=9 No se encuentra el miembro público 'Formula' en el tipo 'TableCell'.
+[191] [PARTSLIST][CELL_WRITE][value] r=1 c=10 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[192] [PARTSLIST][CELL_WRITE][Text] r=1 c=10 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[193] [PARTSLIST][CELL_WRITE][Value] r=1 c=10 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[194] [PARTSLIST][CELL_WRITE][FormulaClear] r=1 c=10 No se encuentra el miembro público 'Formula' en el tipo 'TableCell'.
+[195] [PARTSLIST][CELL_WRITE][value] r=1 c=11 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[196] [PARTSLIST][CELL_WRITE][Text] r=1 c=11 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[197] [PARTSLIST][CELL_WRITE][Value] r=1 c=11 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[198] [PARTSLIST][CELL_WRITE][FormulaClear] r=1 c=11 No se encuentra el miembro público 'Formula' en el tipo 'TableCell'.
+[199] [TABLE][CELL_WRITE][value] r=1 c=6 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[200] [TABLE][CELL_WRITE][Value] r=1 c=6 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[201] [TABLE][CELL_WRITE][Text] r=1 c=6 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[202] [TABLE][CELL_WRITE][value] r=1 c=7 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[203] [TABLE][CELL_WRITE][Value] r=1 c=7 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[204] [TABLE][CELL_WRITE][Text] r=1 c=7 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[205] [TABLE][CELL_WRITE][value] r=1 c=8 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[206] [TABLE][CELL_WRITE][Value] r=1 c=8 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[207] [TABLE][CELL_WRITE][Text] r=1 c=8 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[208] [TABLE][CELL_WRITE][value] r=1 c=9 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[209] [TABLE][CELL_WRITE][Value] r=1 c=9 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[210] [TABLE][CELL_WRITE][Text] r=1 c=9 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[211] [TABLE][CELL_WRITE][value] r=1 c=10 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[212] [TABLE][CELL_WRITE][Value] r=1 c=10 No se ha encontrado el miembro. (Excepción de HRESULT: 0x80020003 (DISP_E_MEMBERNOTFOUND))
+[213] [TABLE][CELL_WRITE][Text] r=1 c=10 No se encuentra el miembro público 'Text' en el tipo 'TableCell'.
+[214] [PARTLISTDATA][TABLE_PUSH][WARN] Sin columnas coincidentes o escritura sin efecto.
+[215] [PARTLISTDATA][WRITE] Fin
+[216] [UI][DFT][APPLY] DFT guardado.
+[217] [UI][DFT][APPLY] Fin SummaryInfo=True PartList=True Revise [PARTSLIST][COL_DIAG] para ver PropertyText de cada columna.
+[218] [UI][DFT] Resultado SummaryInfo=True PartList=True DftSaved=True
+[219] [DIM] Config desde UI: EnableAutoDimensioning=True (chkAutoDimensioning=True, RunUnitHorizontalExterior=False), AutoDimensioningMotor=LegacyV02IsolatedCopy, EnableSesdkPostDimensionIntrospection=True, PreferSweepAllDrawingDimensions=True, EnableDrawingViewDimensioningLab=False
+[220] [PROPS][UI] Título modo=Manual, plantillas diagnóstico=False

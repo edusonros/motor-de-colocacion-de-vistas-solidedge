@@ -29,4 +29,19 @@ OUT_PDF/
 ~$*
 
 # Cursor / local editor
-.cursor/
+.cursor/bin/
+obj/
+logs/
+docs/logs/
+docs/SDK_HTML/
+*.rar
+*.zip
+*.7z
+*.dft
+*.pdf
+*.dxf
+*.step
+*.stp
+*.par
+*.psm
+*.asm

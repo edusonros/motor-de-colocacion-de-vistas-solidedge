@@ -1,5 +1,6 @@
 Option Strict Off
 
+Imports System.Drawing
 Imports System.Globalization
 Imports System.Runtime.InteropServices
 Imports System.IO
@@ -12,6 +13,7 @@ Imports SolidEdgeFramework
 Partial Public Class MainForm
 
     Private _laserPieces As New List(Of LaserCutPieceInfo)()
+    Private _laserHardware As New List(Of AssemblyHardwareItem)()
     Private _laserService As LaserCutSheetService = Nothing
 
     Private Sub EnsureLaserService()
@@ -34,9 +36,23 @@ Partial Public Class MainForm
 
     Private Async Function FinalizeLaserPieceListAfterScanAsync(outFolder As String, showSe As Boolean) As Task
         ApplyAsmSelectionToLaserPieces()
-        UpdateStatus("Corte láser — leyendo espesores...")
+        BindLaserGrid()
+
+        Dim capture As SynchronizationContext = SynchronizationContext.Current
+        UpdateStatus("Corte láser — espesores desde DFT (rápido)...")
         Await StaComInvoker.Run(Function()
-                                    _laserService.FillThicknessesFromDraftsAndModels(_laserPieces, showSe)
+                                    _laserService.FillThicknessesFromExistingDraftsOnly(
+                                        _laserPieces,
+                                        outFolder,
+                                        showSe,
+                                        Sub(current As Integer, total As Integer, fileName As String)
+                                            If capture IsNot Nothing Then
+                                                capture.Post(
+                                                    Sub() UpdateStatus("Corte láser — espesores DFT " & current.ToString(CultureInfo.InvariantCulture) &
+                                                                       "/" & total.ToString(CultureInfo.InvariantCulture) & ": " & fileName),
+                                                    Nothing)
+                                            End If
+                                        End Sub)
                                     Return True
                                 End Function).ConfigureAwait(True)
         BindLaserGrid()
@@ -61,6 +77,8 @@ Partial Public Class MainForm
             .Name = "colLaserType", .HeaderText = "Tipo", .ReadOnly = True, .Width = 44})
         dgvLaserPieces.Columns.Add(New DataGridViewTextBoxColumn With {
             .Name = "colLaserThickness", .HeaderText = "Espesor", .Width = 64})
+        dgvLaserPieces.Columns.Add(New DataGridViewTextBoxColumn With {
+            .Name = "colLaserMaterial", .HeaderText = "Material", .MinimumWidth = 72, .Width = 100})
         dgvLaserPieces.Columns.Add(New DataGridViewComboBoxColumn With {
             .Name = "colLaserBent", .HeaderText = "Va plegada", .Width = 88,
             .DisplayStyle = DataGridViewComboBoxDisplayStyle.DropDownButton})
@@ -94,8 +112,9 @@ Partial Public Class MainForm
             Dim bentTxt As String = "?"
             If p.IsBent.HasValue Then bentTxt = If(p.IsBent.Value, "Sí", "No")
             Dim thickTxt As String = If(p.ThicknessMm.HasValue, p.ThicknessMm.Value.ToString("0.###", CultureInfo.InvariantCulture), p.ThicknessText)
+            Dim matTxt As String = If(p.Material, "")
             Dim rowIdx = dgvLaserPieces.Rows.Add(
-                p.Include, p.FileNameNoExt, p.FilePath, p.FileType, thickTxt, bentTxt, flatTxt,
+                p.Include, p.FileNameNoExt, p.FilePath, p.FileType, thickTxt, matTxt, bentTxt, flatTxt,
                 p.Quantity.ToString(CultureInfo.InvariantCulture), p.Status, p.Notes)
             dgvLaserPieces.Rows(rowIdx).Tag = i
         Next
@@ -109,7 +128,9 @@ Partial Public Class MainForm
         Dim inc = _laserPieces.Where(Function(p) p.Include).Count()
         Dim qty = _laserPieces.Where(Function(p) p.Include).Sum(Function(p) p.Quantity)
         Dim bend = _laserPieces.Where(Function(p) p.IsSheetMetal AndAlso p.IsBent.GetValueOrDefault(False)).Count()
-        lblLaserSummary.Text = $"PAR={par} PSM={psm} | Incluidas={inc} | Cantidad acumulada={qty} | Plegadas={bend}"
+        Dim hwQty = If(_laserHardware, Enumerable.Empty(Of AssemblyHardwareItem)()).Sum(Function(h) Math.Max(1, h.Quantity))
+        Dim hwRefs = If(_laserHardware, Enumerable.Empty(Of AssemblyHardwareItem)()).Count()
+        lblLaserSummary.Text = $"PAR={par} PSM={psm} | Incluidas={inc} | Cantidad acumulada={qty} | Plegadas={bend} | Tornillería/comercial: {hwRefs} refs, {hwQty} uds."
     End Sub
 
     Private Sub SyncLaserGridToModel()
@@ -130,6 +151,7 @@ Partial Public Class MainForm
                 p.ThicknessMm = Nothing
                 p.Status = "Falta espesor"
             End If
+            p.Material = Convert.ToString(row.Cells("colLaserMaterial").Value).Trim()
             Dim bentVal = Convert.ToString(row.Cells("colLaserBent").Value)
             Select Case bentVal
                 Case "Sí" : p.IsBent = True
@@ -176,6 +198,7 @@ Partial Public Class MainForm
         SetBusy(True, "Escaneando piezas láser...", True)
         Try
             Dim outFolder = txtOutputFolder.Text.Trim()
+            UpdateStatus("Corte láser — paso 1/2: leyendo ensamblaje...")
             If Not Await EnsureAsmComponentsForLaserAsync(asmPath).ConfigureAwait(True) Then
                 MessageBox.Show(
                     "No se pudo leer el ensamblaje. Compruebe Solid Edge (diálogos de rutas/enlaces) y el log.",
@@ -185,10 +208,14 @@ Partial Public Class MainForm
                 Return
             End If
 
+            UpdateStatus("Corte láser — paso 2/2: preparando tabla...")
             _laserPieces = _laserService.BuildPieceListFromComponentItems(_asmComponents, outFolder, _flatAvailabilityByPath)
+            _laserHardware = _laserService.BuildHardwareListFromComponentItems(_asmComponents)
             Dim showSe = chkKeepSolidEdgeVisible.Checked
             Await FinalizeLaserPieceListAfterScanAsync(outFolder, showSe).ConfigureAwait(True)
-            _logger.Log("[LASER][UI] Escaneo completado: " & _laserPieces.Count.ToString(CultureInfo.InvariantCulture) & " piezas únicas")
+            ExportLaserHardwareListIfAny(outFolder, asmPath)
+            _logger.Log("[LASER][UI] Escaneo completado: " & _laserPieces.Count.ToString(CultureInfo.InvariantCulture) & " piezas únicas, " &
+                        _laserHardware.Count.ToString(CultureInfo.InvariantCulture) & " refs. tornillería/comercial")
         Catch ex As Exception
             _logger.LogException("btnLaserScan", ex)
             MessageBox.Show(ex.Message, "Corte láser", MessageBoxButtons.OK, MessageBoxIcon.Error)
@@ -201,7 +228,8 @@ Partial Public Class MainForm
     ''' <summary>Carga componentes ASM con el mismo flujo probado del motor (STA + progreso en UI).</summary>
     Private Async Function EnsureAsmComponentsForLaserAsync(asmPath As String) As Task(Of Boolean)
         If String.Equals(asmPath, _loadedAsmComponentPath, StringComparison.OrdinalIgnoreCase) AndAlso
-           _asmComponents IsNot Nothing AndAlso _asmComponents.Count > 0 Then
+           _asmComponents IsNot Nothing AndAlso _asmComponents.Count > 1 Then
+            _logger.Log("[LASER][ASM] Reutilizando lista de componentes ya cargada (" & (_asmComponents.Count - 1).ToString(CultureInfo.InvariantCulture) & " piezas)")
             Return True
         End If
 
@@ -209,25 +237,43 @@ Partial Public Class MainForm
         Dim capture As SynchronizationContext = SynchronizationContext.Current
 
         _logger.Log("[LASER][ASM] Cargando componentes (AssemblyComponentService, STA)...")
+        UpdateStatus("Corte láser — abriendo ensamblaje en Solid Edge...")
         Try
-            Dim items = Await StaComInvoker.Run(Function() AssemblyComponentService.LoadAssemblyComponentItems(
-                asmPath,
-                uniqueOnly:=True,
-                showSe,
-                _logger,
-                Sub(phase As String, current As Integer, total As Integer)
-                    If capture IsNot Nothing Then
-                        capture.Post(Sub() UpdateStatus("Corte láser — " & phase), Nothing)
-                    Else
-                        Try
-                            BeginInvoke(Sub() UpdateStatus("Corte láser — " & phase))
-                        Catch
-                        End Try
-                    End If
-                End Sub)).ConfigureAwait(True)
+            Dim items As List(Of AssemblyComponentItem) = Await StaComInvoker.Run(
+                Function() AssemblyComponentService.LoadAssemblyComponentItems(
+                    asmPath,
+                    uniqueOnly:=True,
+                    showSe,
+                    _logger,
+                    Sub(phase As String, current As Integer, total As Integer)
+                        If capture IsNot Nothing Then
+                            capture.Post(Sub() UpdateStatus("Corte láser — " & phase), Nothing)
+                        Else
+                            Try
+                                BeginInvoke(Sub() UpdateStatus("Corte láser — " & phase))
+                            Catch
+                            End Try
+                        End If
+                    End Sub)).ConfigureAwait(True)
 
-            FinishAsmComponentsLoadTask(Task.FromResult(items), asmPath)
-            Return _asmComponents IsNot Nothing AndAlso _asmComponents.Count > 0
+            Dim applyTcs As New TaskCompletionSource(Of Boolean)()
+            Dim applyAction As Action =
+                Sub()
+                    Try
+                        FinishAsmComponentsLoadTask(Task.FromResult(items), asmPath, releaseBusyOnExit:=False)
+                        applyTcs.TrySetResult(_asmComponents IsNot Nothing AndAlso _asmComponents.Count > 1)
+                    Catch ex As Exception
+                        applyTcs.TrySetException(ex)
+                    End Try
+                End Sub
+
+            If InvokeRequired Then
+                BeginInvoke(applyAction)
+            Else
+                applyAction()
+            End If
+
+            Return Await applyTcs.Task.ConfigureAwait(True)
         Catch ex As Exception
             _logger.LogException("EnsureAsmComponentsForLaserAsync", ex)
             Return False
@@ -292,15 +338,29 @@ Partial Public Class MainForm
                         _logger.LogException("OpenLaserCutDft", ex)
                     End Try
                 End If
+                Dim excelMsg As String = ""
+                If Not String.IsNullOrWhiteSpace(genResult.ExcelListPath) Then
+                    excelMsg = System.Environment.NewLine & "Listado piezas: " & genResult.ExcelListPath
+                    _logger.Log("[LASER] Listado Excel: " & genResult.ExcelListPath)
+                End If
+                If Not String.IsNullOrWhiteSpace(genResult.HardwareListPath) Then
+                    excelMsg &= System.Environment.NewLine & "Tornillería/comercial: " & genResult.HardwareListPath
+                    _logger.Log("[LASER] Tornillería/comercial: " & genResult.HardwareListPath)
+                End If
                 MessageBox.Show(
                     "Plano de corte generado." & System.Environment.NewLine & System.Environment.NewLine &
                     "DFT: " & genResult.DftPath & System.Environment.NewLine &
-                    "DXF: " & genResult.DxfPath,
+                    "DXF: " & genResult.DxfPath & excelMsg,
                     "Corte láser",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information)
             Else
-                MessageBox.Show(If(genResult.ErrorMessage, "Error desconocido"), "Corte láser", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                Dim logHint As String = ""
+                If Not String.IsNullOrWhiteSpace(genResult.LaserLogPath) Then
+                    logHint = System.Environment.NewLine & System.Environment.NewLine & "Log: " & genResult.LaserLogPath
+                End If
+                MessageBox.Show(If(genResult.ErrorMessage, "Error desconocido") & logHint,
+                                "Corte láser", MessageBoxButtons.OK, MessageBoxIcon.Error)
             End If
         Catch ex As Exception
             _logger.LogException("RunLaserCutGenerationAsync", ex)
@@ -334,6 +394,7 @@ Partial Public Class MainForm
                 If Await EnsureAsmComponentsForLaserAsync(asmPath).ConfigureAwait(True) Then
                     _laserPieces = _laserService.BuildPieceListFromComponentItems(
                         _asmComponents, txtOutputFolder.Text.Trim(), _flatAvailabilityByPath)
+                    _laserHardware = _laserService.BuildHardwareListFromComponentItems(_asmComponents)
                     Dim showSe = chkKeepSolidEdgeVisible.Checked
                     Await FinalizeLaserPieceListAfterScanAsync(txtOutputFolder.Text.Trim(), showSe).ConfigureAwait(True)
                 End If
@@ -365,7 +426,12 @@ Partial Public Class MainForm
                 created = True
             End Try
             app.Visible = showSe
-            Return _laserService.GenerateLaserCutSheet(app, pieces, outputFolder, templateDxf, showSe)
+            Dim asmPath As String = If(txtInputFile IsNot Nothing, txtInputFile.Text.Trim(), "")
+            Dim asmItems As List(Of AssemblyComponentItem) = Nothing
+            If _asmComponents IsNot Nothing AndAlso _asmComponents.Count > 1 Then
+                asmItems = _asmComponents.Where(Function(it) it IsNot Nothing AndAlso Not String.IsNullOrWhiteSpace(it.FullPath)).ToList()
+            End If
+            Return _laserService.GenerateLaserCutSheet(app, pieces, outputFolder, templateDxf, showSe, asmPath, asmItems)
         Finally
             Try
                 If app IsNot Nothing AndAlso created Then app.Quit()
@@ -380,9 +446,107 @@ Partial Public Class MainForm
         SyncLaserGridToModel()
     End Sub
 
+    Private Shared ReadOnly LaserMaterialPresets As String() = {
+        "Acero S275JR",
+        "Acero S355J2+N",
+        "Acero Inox 304",
+        "Acero Inox 306",
+        "Acero Inox 312",
+        "Acero Inox 316",
+        "Acero 400HB"
+    }
+
+    Private Sub btnLaserFillMaterial_Click(sender As Object, e As EventArgs) Handles btnLaserFillMaterial.Click
+        If dgvLaserPieces Is Nothing OrElse dgvLaserPieces.Rows.Count = 0 OrElse
+           (_laserPieces Is Nothing OrElse _laserPieces.Count = 0) Then
+            MessageBox.Show(
+                "Escanee primero el ASM para cargar la tabla de piezas.",
+                "Corte láser",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information)
+            Return
+        End If
+
+        Dim material As String = PromptLaserMaterialPreset()
+        If String.IsNullOrWhiteSpace(material) Then Return
+
+        Dim updated As Integer = 0
+        For Each row As DataGridViewRow In dgvLaserPieces.Rows
+            If row.IsNewRow OrElse row.Tag Is Nothing Then Continue For
+            Dim idx As Integer = CInt(row.Tag)
+            If idx < 0 OrElse idx >= _laserPieces.Count Then Continue For
+            row.Cells("colLaserMaterial").Value = material
+            _laserPieces(idx).Material = material
+            updated += 1
+        Next
+
+        _logger.Log("[LASER][UI][FILL_MATERIAL] material=" & material & " rows=" & updated.ToString(CultureInfo.InvariantCulture))
+        MessageBox.Show(
+            "Material """ & material & """ aplicado a " & updated.ToString(CultureInfo.InvariantCulture) & " fila(s).",
+            "Corte láser",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Information)
+    End Sub
+
+    ''' <summary>Diálogo modal para elegir un material predefinido.</summary>
+    Private Function PromptLaserMaterialPreset() As String
+        Using dlg As New Form()
+            dlg.Text = "Rellenar columna Material"
+            dlg.FormBorderStyle = FormBorderStyle.FixedDialog
+            dlg.StartPosition = FormStartPosition.CenterParent
+            dlg.MinimizeBox = False
+            dlg.MaximizeBox = False
+            dlg.ShowInTaskbar = False
+            dlg.ClientSize = New Size(360, 118)
+
+            Dim lbl As New Label With {
+                .Text = "Material para todas las filas:",
+                .AutoSize = True,
+                .Location = New Point(12, 12)
+            }
+            Dim cbo As New ComboBox With {
+                .DropDownStyle = ComboBoxStyle.DropDownList,
+                .Location = New Point(12, 36),
+                .Width = 336
+            }
+            cbo.Items.AddRange(LaserMaterialPresets)
+            If cbo.Items.Count > 0 Then cbo.SelectedIndex = 0
+
+            Dim btnOk As New Button With {
+                .Text = "Aplicar",
+                .DialogResult = DialogResult.OK,
+                .Location = New Point(192, 72),
+                .Width = 75
+            }
+            Dim btnCancel As New Button With {
+                .Text = "Cancelar",
+                .DialogResult = DialogResult.Cancel,
+                .Location = New Point(273, 72),
+                .Width = 75
+            }
+            dlg.Controls.AddRange(New Control() {lbl, cbo, btnOk, btnCancel})
+            dlg.AcceptButton = btnOk
+            dlg.CancelButton = btnCancel
+
+            If dlg.ShowDialog(Me) <> DialogResult.OK OrElse cbo.SelectedItem Is Nothing Then Return ""
+            Return Convert.ToString(cbo.SelectedItem).Trim()
+        End Using
+    End Function
+
     Private Sub btnMotorLaser_Click(sender As Object, e As EventArgs) Handles btnMotorLaser.Click
         If tabMotors IsNot Nothing AndAlso tabPageLaserCut IsNot Nothing Then
             tabMotors.SelectedTab = tabPageLaserCut
+        End If
+    End Sub
+
+    Private Sub ExportLaserHardwareListIfAny(outputFolder As String, asmPath As String)
+        If _laserHardware Is Nothing OrElse _laserHardware.Count = 0 Then Return
+        If String.IsNullOrWhiteSpace(outputFolder) Then Return
+        Dim outDir As String = Path.Combine(outputFolder.Trim(), LaserCutSheetService.LaserOutputSubfolder)
+        Dim saved = AssemblyHardwareListExport.SaveExcelCompatibleList(outDir, _laserHardware, asmPath,
+            Sub(msg) _logger.Log(msg))
+        If Not String.IsNullOrWhiteSpace(saved) Then
+            _logger.Log("[LASER][UI][HARDWARE_LIST] " & saved)
         End If
     End Sub
 

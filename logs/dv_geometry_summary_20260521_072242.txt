@@ -1,0 +1,27 @@
+﻿[DVGEOM][SUMMARY][DOC]
+DftPath=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\PLANOS AUTOMATICOS V00\DFT\25.9216.02.S01.001 Canal Artesa L=3000x #3 CON AGUJERO.dft
+CapturedAt=2026-05-21T07:22:42.1105134+02:00
+Sheets=0
+DrawingViews=0
+ModelMembers=0
+DVLines2d=0
+DVArcs2d=0
+DVCircles2d=0
+DVEllipses2d=0
+DVEllipticalArcs2d=0
+DVLineStrings2d=0
+DVPoints2d=0
+DVBSplineCurves2d=0
+GraphicMembers=0
+ComErrors=2
+
+=== Execution log ===
+07:22:35.197 [DIMTAB][LOAD_DFT][TRY] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\PLANOS AUTOMATICOS V00\DFT\25.9216.02.S01.001 Canal Artesa L=3000x #3 CON AGUJERO.dft
+07:22:36.635 [DIMTAB][LOAD_DFT][OK] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\PLANOS AUTOMATICOS V00\DFT\25.9216.02.S01.001 Canal Artesa L=3000x #3 CON AGUJERO.dft
+07:22:42.094 [DIMTAB][ENTER]
+07:22:42.110 [DVGEOM][ENTER]
+07:22:42.142 [DVGEOM][COM][ERROR] context=SafeGetProperty object=DraftDocument member=FullName message=No se puede utilizar un objeto COM que se ha separado de su RCW subyacente.
+07:22:42.142 [DVGEOM][DOC] path=
+07:22:42.159 [DVGEOM][COM][ERROR] context=SafeGetProperty object=DraftDocument member=Sheets message=No se puede utilizar un objeto COM que se ha separado de su RCW subyacente.
+07:22:42.160 [DVGEOM][SUMMARY][DOC] sheets=0 views=0 modelMembers=0 comErrors=2
+07:22:42.160 [DVGEOM][END]

@@ -1,0 +1,528 @@
+﻿=== DFT GEOMETRY LOG ===
+File=F:\1084.9034.00.24432-04-004-01-R2 CJTO SINFIN V01\PLANOS AUTOMATICOS V01\DFT\1084.9034.00.24432.S01.002.002 L2 Chapa Cuello.dft
+GeneratedUtc=2026-05-15T10:55:41.5735997Z
+SheetCount=15
+
+[SHEET] idx=1 name=2D Model
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=2 name=Hoja A4
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=3 name=Hoja A4V
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=4 name=Hoja A3
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=5 name=Hoja A3V
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=6 name=A2_HZ
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=7 name=A2_V
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=8 name=A1_HZ
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=9 name=A1_V
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=10 name=Hoja1
+  [SHEET][VIEWS] count=5
+
+  [VIEW] idx=1 name=DrawingView 4503 scaleFactor=0.5 range=(0.03495,0.179776)-(0.22485,0.263824)
+    [DVLines2d] count=121
+      [LINE] idx=1 start=? end=? length=0,0141405049697209 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=2 start=? end=? length=0,000969601295426442 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=3 start=? end=? length=0,00106827655676544 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=4 start=? end=? length=0,0010682556002566 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=5 start=? end=? length=0,000446693191346035 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=6 start=? end=? length=0,325198408269171 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=7 start=? end=? length=0,0106915866896166 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=8 start=? end=? length=0,0106915866896165 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=9 start=? end=? length=0,0141405049697207 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=10 start=? end=? length=0,000969601295426422 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=11 start=? end=? length=0,00106827655676544 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=12 start=? end=? length=0,00106825560025651 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=13 start=? end=? length=0,000446693191346196 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=14 start=? end=? length=0,14176547566024 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=15 start=? end=? length=0,00513039341303867 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=16 start=? end=? length=0,14345666166817 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=17 start=? end=? length=0,142106105181747 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=18 start=? end=? length=0,0148143174122631 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=19 start=? end=? length=0,149598189904264 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=20 start=? end=? length=0,143020691250877 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=21 start=? end=? length=0,022972709363343 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=22 start=? end=? length=0,162640365829446 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=23 start=? end=? length=0,149734955228923 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=24 start=? end=? length=0,0282127506342641 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=25 start=? end=? length=0,182352162547928 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=26 start=? end=? length=0,163507837383461 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=27 start=? end=? length=0,0310026178342423 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=28 start=? end=? length=0,207709924863091 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=29 start=? end=? length=0,184493134595007 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=30 start=? end=? length=0,208022381048897 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=31 start=? end=? length=0,208022381048896 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=32 start=? end=? length=0,0310026178342424 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=33 start=? end=? length=0,184493134595007 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=34 start=? end=? length=0,207709924863091 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=35 start=? end=? length=0,0282127506342642 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=36 start=? end=? length=0,163507837383461 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=37 start=? end=? length=0,182352162547928 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=38 start=? end=? length=0,0229727093633429 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=39 start=? end=? length=0,149734955228923 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=40 start=? end=? length=0,162640365829446 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=41 start=? end=? length=0,0148143174122631 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=42 start=? end=? length=0,143020691250877 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=43 start=? end=? length=0,149598189904264 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=44 start=? end=? length=0,00513039341303867 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=45 start=? end=? length=0,142106105181747 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=46 start=? end=? length=0,14345666166817 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=47 start=? end=? length=0,14176547566024 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=48 start=? end=? length=0,000521997703147606 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=49 start=? end=? length=0,000918954020141263 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=50 start=? end=? length=0,00162546766228629 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=51 start=? end=? length=0,00304536045717321 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=52 start=? end=? length=0,00147672832957236 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=53 start=? end=? length=0,00147672832957232 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=54 start=? end=? length=0,00304536045717322 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=55 start=? end=? length=0,00162546766228627 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=56 start=? end=? length=0,000918954020138057 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=57 start=? end=? length=0,000521997703147578 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=58 start=? end=? length=0,14176547566024 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=59 start=? end=? length=0,14176547566024 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=60 start=? end=? length=0,00044669319134615 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=61 start=? end=? length=0,00106825560025643 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=62 start=? end=? length=0,00106827655676542 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=63 start=? end=? length=0,000969601295426383 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=64 start=? end=? length=0,0141405049697207 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=65 start=? end=? length=0,000446693191346019 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=66 start=? end=? length=0,00106825560025661 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=67 start=? end=? length=0,00106827655676551 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=68 start=? end=? length=0,000969601295426461 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=69 start=? end=? length=0,0141405049697209 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=70 start=? end=? length=0,00513039341303867 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=71 start=? end=? length=0,0148143174122631 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=72 start=? end=? length=0,0229727093633429 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=73 start=? end=? length=0,0282127506342642 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=74 start=? end=? length=0,0310026178342424 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=75 start=? end=? length=0,0310026178342423 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=76 start=? end=? length=0,0282127506342641 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=77 start=? end=? length=0,022972709363343 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=78 start=? end=? length=0,0148143174122631 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=79 start=? end=? length=0,00513039341303866 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=80 start=? end=? length=0,00180467608686538 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=81 start=? end=? length=0,00180467608686538 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=82 start=? end=? length=0,00242711697133468 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=83 start=? end=? length=0,00242711697133469 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=84 start=? end=? length=0,00278548235269234 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=85 start=? end=? length=0,00297274310784206 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=86 start=? end=? length=0,00297274310784206 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=87 start=? end=? length=0,003 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=88 start=? end=? length=0,00299999999999999 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=89 start=? end=? length=0,003 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=90 start=? end=? length=0,00297274310784209 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=91 start=? end=? length=0,00297274310784208 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=92 start=? end=? length=0,00278548235269232 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=93 start=? end=? length=0,00278548235269235 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=94 start=? end=? length=0,00242711697133469 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=95 start=? end=? length=0,00242711697133463 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=96 start=? end=? length=0,00180467608686541 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=97 start=? end=? length=0,00180467608686535 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=98 start=? end=? length=0,00180467608686537 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=99 start=? end=? length=0,00180467608686537 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=100 start=? end=? length=0,00242711697133469 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=101 start=? end=? length=0,0024271169713347 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=102 start=? end=? length=0,00278548235269235 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=103 start=? end=? length=0,00278548235269235 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=104 start=? end=? length=0,00297274310784208 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=105 start=? end=? length=0,00297274310784205 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=106 start=? end=? length=0,00300000000000003 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=107 start=? end=? length=0,00299999999999999 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=108 start=? end=? length=0,00300000000000001 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=109 start=? end=? length=0,00297274310784206 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=110 start=? end=? length=0,00297274310784205 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=111 start=? end=? length=0,00278548235269233 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=112 start=? end=? length=0,00242711697133469 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=113 start=? end=? length=0,00242711697133469 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=114 start=? end=? length=0,00180467608686538 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=115 start=? end=? length=0,00180467608686537 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=116 start=? end=? length=0,00073836416478619 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=117 start=? end=? length=0,000738364164786189 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=118 start=? end=? length=0,00073836416478619 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=119 start=? end=? length=0,00073836416478619 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=120 start=? end=? length=0,00203473368703239 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=2
+      [LINE] idx=121 start=? end=? length=0,00203473368703334 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=2
+    [DVArcs2d] count=2
+      [ARC] idx=1 center=? radius=0,0219271915690549 startAngle=5,34281910098667 sweepAngle=0,0893833038931211 refIsNothing=False
+      [ARC] idx=2 center=? radius=0,0219271915689867 startAngle=4,17134216367598 sweepAngle=0,0893833038933991 refIsNothing=False
+    [DVCircles2d] count=0
+
+  [VIEW] idx=2 name=DrawingView 4475 scaleFactor=0.5 range=(0.287207,0.179776)-(0.354693,0.263824)
+    [DVLines2d] count=67
+      [LINE] idx=1 start=? end=? length=0,140619497332189 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=2 start=? end=? length=0,0106915866896165 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=3 start=? end=? length=0,0990188675210181 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=4 start=? end=? length=0,0127540373552759 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=5 start=? end=? length=0,00151655536975988 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=6 start=? end=? length=0,00157792099114957 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=7 start=? end=? length=0,0012953766447306 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=8 start=? end=? length=0,000410330927323916 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=9 start=? end=? length=0,129749026324099 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=10 start=? end=? length=0,00491033227427197 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=11 start=? end=? length=0,129647160956377 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=12 start=? end=? length=0,129554139189009 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=13 start=? end=? length=0,0143751144483977 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=14 start=? end=? length=0,129192808321913 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=15 start=? end=? length=0,128142655391983 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=16 start=? end=? length=0,0229727093633429 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=17 start=? end=? length=0,13318678884932 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=18 start=? end=? length=0,128507391108916 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=19 start=? end=? length=0,0290747349851955 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=20 start=? end=? length=0,144109520409103 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=21 start=? end=? length=0,133065138334319 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=22 start=? end=? length=0,0323920291824517 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=23 start=? end=? length=0,162111530911926 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=24 start=? end=? length=0,1445488099077 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=25 start=? end=? length=0,161722948217785 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=26 start=? end=? length=0,000965479936031424 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=27 start=? end=? length=0,0011661614009978 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=28 start=? end=? length=0,0012614532422586 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=29 start=? end=? length=0,00162837287484479 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=30 start=? end=? length=0,129749026324099 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=31 start=? end=? length=0,000410330927323832 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=32 start=? end=? length=0,00129537664473056 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=33 start=? end=? length=0,00157792099114962 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=34 start=? end=? length=0,00151655536975991 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=35 start=? end=? length=0,0106915866896165 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=36 start=? end=? length=0,0323920291824517 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=37 start=? end=? length=0,0290747349851955 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=38 start=? end=? length=0,0229727093633429 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=39 start=? end=? length=0,0143751144483977 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=40 start=? end=? length=0,00491033227427197 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=41 start=? end=? length=0,0990188675210181 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=42 start=? end=? length=0,00274025305672248 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=43 start=? end=? length=0,00274025305672248 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=44 start=? end=? length=0,00242711697133469 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=45 start=? end=? length=0,00242711697133469 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=46 start=? end=? length=0,00205414881656622 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=47 start=? end=? length=0,00158439016636323 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=48 start=? end=? length=0,00158439016636323 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=49 start=? end=? length=0,00129551748797438 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=50 start=? end=? length=0,00129551748797438 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=51 start=? end=? length=0,00158439016636325 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=52 start=? end=? length=0,00158439016636326 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=53 start=? end=? length=0,00205414881656617 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=54 start=? end=? length=0,00205414881656619 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=55 start=? end=? length=0,00242711697133468 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=56 start=? end=? length=0,00242711697133471 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=57 start=? end=? length=0,00274025305672251 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=58 start=? end=? length=0,00274025305672251 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=59 start=? end=? length=0,00296444017429576 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=60 start=? end=? length=0,003 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=61 start=? end=? length=0,003 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=62 start=? end=? length=0,003 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=63 start=? end=? length=0,00296444017429577 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=64 start=? end=? length=0,00296444017429577 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=65 start=? end=? length=0,000930974028035793 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=2
+      [LINE] idx=66 start=? end=? length=0,00109704270881788 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=2
+      [LINE] idx=67 start=? end=? length=0,00241035356325769 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=2
+    [DVArcs2d] count=2
+      [ARC] idx=1 center=? radius=0,00864034315426151 startAngle=4,47452641717182 sweepAngle=0,275272936538549 refIsNothing=False
+      [ARC] idx=2 center=? radius=0,0133221318177967 startAngle=0,123829280128529 sweepAngle=0,0558130664747831 refIsNothing=False
+    [DVCircles2d] count=0
+
+  [VIEW] idx=3 name=DrawingView 4411 scaleFactor=0.5 range=(0.03495,0.096557)-(0.22485,0.164043)
+    [DVLines2d] count=111
+      [LINE] idx=1 start=? end=? length=0,099018867521018 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=2 start=? end=? length=0,00148137396758332 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=3 start=? end=? length=0,0018579749066708 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=4 start=? end=? length=0,00164274459007182 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=5 start=? end=? length=0,000494780696029549 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=6 start=? end=? length=0,325198408269171 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=7 start=? end=? length=0,0990188675210181 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=8 start=? end=? length=0,00148137396758327 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=9 start=? end=? length=0,00185797490667079 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=10 start=? end=? length=0,00164274459007168 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=11 start=? end=? length=0,000494780696029726 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=12 start=? end=? length=0,0327957999007396 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=13 start=? end=? length=0,0326313379261505 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=14 start=? end=? length=0,0324883171460951 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=15 start=? end=? length=0,0316639102726701 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=16 start=? end=? length=0,0313890693653035 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=17 start=? end=? length=0,0313890693653036 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=18 start=? end=? length=0,0316639102726702 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=19 start=? end=? length=0,0324883171460949 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=20 start=? end=? length=0,0326313379261506 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=21 start=? end=? length=0,0327957999007396 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=22 start=? end=? length=0,116415679181163 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=23 start=? end=? length=0,0948016320546396 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=24 start=? end=? length=0,116695399027696 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=25 start=? end=? length=0,0891523792231641 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=26 start=? end=? length=0,0945135261792741 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=27 start=? end=? length=0,103173253938269 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=28 start=? end=? length=0,0892338839131364 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=29 start=? end=? length=0,129918747925882 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=30 start=? end=? length=0,103723546988031 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=31 start=? end=? length=0,162354974994996 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=32 start=? end=? length=0,131444106352205 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=33 start=? end=? length=0,131444106352205 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=34 start=? end=? length=0,162354974994996 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=35 start=? end=? length=0,10372354698803 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=36 start=? end=? length=0,129918747925882 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=37 start=? end=? length=0,0892338839131363 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=38 start=? end=? length=0,103173253938269 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=39 start=? end=? length=0,094513526179274 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=40 start=? end=? length=0,089152379223164 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=41 start=? end=? length=0,116695399027696 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=42 start=? end=? length=0,0948016320546394 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=43 start=? end=? length=0,116415679181163 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=44 start=? end=? length=0,000494780696029699 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=45 start=? end=? length=0,00164274459007159 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=46 start=? end=? length=0,00185797490667083 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=47 start=? end=? length=0,00148137396758331 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=48 start=? end=? length=0,0061064238256873 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=49 start=? end=? length=0,000494780696029507 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=50 start=? end=? length=0,00164274459007182 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=51 start=? end=? length=0,0018579749066708 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=52 start=? end=? length=0,00148137396758334 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=53 start=? end=? length=0,00610642382568738 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=54 start=? end=? length=0,0673263081286365 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=55 start=? end=? length=0,0327957999007396 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=56 start=? end=? length=0,0326313379261506 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=57 start=? end=? length=0,0324883171460949 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=58 start=? end=? length=0,0316639102726702 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=59 start=? end=? length=0,0313890693653036 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=60 start=? end=? length=0,0313890693653035 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=61 start=? end=? length=0,0316639102726701 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=62 start=? end=? length=0,0324883171460951 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=63 start=? end=? length=0,0326313379261505 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=64 start=? end=? length=0,0327957999007396 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=65 start=? end=? length=0,0673263081286365 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=66 start=? end=? length=0,0990188675210181 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=67 start=? end=? length=0,325198408269171 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=68 start=? end=? length=0,099018867521018 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=69 start=? end=? length=0,00268963889892663 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=70 start=? end=? length=0,00268963889892663 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=71 start=? end=? length=0,00249363317569328 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=72 start=? end=? length=0,00249363317569329 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=73 start=? end=? length=0,00245388685603862 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=74 start=? end=? length=0,00257924528021457 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=75 start=? end=? length=0,00257924528021457 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=76 start=? end=? length=0,00270585188773378 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=77 start=? end=? length=0,00270585188773378 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=78 start=? end=? length=0,0025792452802146 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=79 start=? end=? length=0,00257924528021456 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=80 start=? end=? length=0,00245388685603865 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=81 start=? end=? length=0,00245388685603863 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=82 start=? end=? length=0,0024936331756933 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=83 start=? end=? length=0,00249363317569327 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=84 start=? end=? length=0,00268963889892664 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=85 start=? end=? length=0,00268963889892667 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=86 start=? end=? length=0,00294396209438599 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=87 start=? end=? length=0,003 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=88 start=? end=? length=0,003 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=89 start=? end=? length=0,002943962094386 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=90 start=? end=? length=0,00268963889892661 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=91 start=? end=? length=0,00268963889892664 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=92 start=? end=? length=0,0024936331756933 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=93 start=? end=? length=0,00249363317569327 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=94 start=? end=? length=0,00245388685603865 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=95 start=? end=? length=0,00245388685603858 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=96 start=? end=? length=0,00257924528021459 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=97 start=? end=? length=0,00257924528021457 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=98 start=? end=? length=0,00270585188773378 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=99 start=? end=? length=0,00270585188773378 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=100 start=? end=? length=0,00257924528021457 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=101 start=? end=? length=0,00257924528021455 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=102 start=? end=? length=0,00245388685603862 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=103 start=? end=? length=0,00249363317569329 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=104 start=? end=? length=0,00249363317569328 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=105 start=? end=? length=0,00268963889892662 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=106 start=? end=? length=0,00268963889892662 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=107 start=? end=? length=0,00294396209438598 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=108 start=? end=? length=0,00294396209438598 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=109 start=? end=? length=0,003 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=110 start=? end=? length=0,002943962094386 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=111 start=? end=? length=0,002943962094386 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+    [DVArcs2d] count=3
+      [ARC] idx=1 center=? radius=0,00424620013764799 startAngle=4,73009014948502 sweepAngle=0,278756927158305 refIsNothing=False
+      [ARC] idx=2 center=? radius=0,056662654709985 startAngle=4,76281976600122 sweepAngle=0,0447305162219767 refIsNothing=False
+      [ARC] idx=3 center=? radius=0,0566626547099855 startAngle=4,70668871099018 sweepAngle=0,0447305162220113 refIsNothing=False
+    [DVCircles2d] count=0
+
+  [VIEW] idx=4 name=DrawingView 4312 scaleFactor=0.1 range=(0.340669,0.051788)-(0.385431,0.089512)
+    [DVLines2d] count=71
+      [LINE] idx=1 start=? end=? length=0,0808485667782467 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=2 start=? end=? length=0,0994628345661792 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=3 start=? end=? length=0,00902117225267818 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=4 start=? end=? length=0,00164828296653242 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=5 start=? end=? length=0,00187742962469771 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=6 start=? end=? length=0,00163792728308434 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=7 start=? end=? length=0,000540886264071713 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=8 start=? end=? length=0,265523388474916 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=9 start=? end=? length=0,00872964397676437 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=10 start=? end=? length=0,00872964397676425 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=11 start=? end=? length=0,0808485667782467 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=12 start=? end=? length=0,0136096886660119 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=13 start=? end=? length=0,00134733048756633 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=14 start=? end=? length=0,000761147329811589 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=15 start=? end=? length=8,83429404851744E-05 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=16 start=? end=? length=0,0472670490777327 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=17 start=? end=? length=0,0287720737786018 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=18 start=? end=? length=0,0493647254139337 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=19 start=? end=? length=0,0473806208217376 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=20 start=? end=? length=0,0315755872745464 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=21 start=? end=? length=0,0611170061253977 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=22 start=? end=? length=0,0492147040786537 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=23 start=? end=? length=0,0324883171460951 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=24 start=? end=? length=0,0800487697805391 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=25 start=? end=? length=0,0611728803788915 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=26 start=? end=? length=0,0306394596669866 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=27 start=? end=? length=0,101323620765788 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=28 start=? end=? length=0,0804757242476195 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=29 start=? end=? length=0,0275379354171445 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=30 start=? end=? length=0,121407451331185 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=31 start=? end=? length=0,102513247676362 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=32 start=? end=? length=0,207155978970418 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=33 start=? end=? length=0,121590083476454 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=34 start=? end=? length=0,0235660846794914 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=35 start=? end=? length=0,184549721368681 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=36 start=? end=? length=0,206844824147895 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=37 start=? end=? length=0,0136096886660119 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=38 start=? end=? length=0,00872964397676432 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=39 start=? end=? length=0,000540886264071686 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=40 start=? end=? length=0,00163792728308434 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=41 start=? end=? length=0,00187742962469773 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=42 start=? end=? length=0,00164828296653244 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=43 start=? end=? length=0,00902117225267816 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=44 start=? end=? length=0,150053471363756 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=45 start=? end=? length=0,0808485667782468 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=46 start=? end=? length=0,265523388474916 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=47 start=? end=? length=0,0808485667782467 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=48 start=? end=? length=0,00191390030384245 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=49 start=? end=? length=0,00191390030384243 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=50 start=? end=? length=0,00252784872952574 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=51 start=? end=? length=0,0028412559672862 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=52 start=? end=? length=0,00284125596728618 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=53 start=? end=? length=0,00299869181261844 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=54 start=? end=? length=0,00299869181261843 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=55 start=? end=? length=0,00244948974278317 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=56 start=? end=? length=0,00244948974278318 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=57 start=? end=? length=0,00244948974278313 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=58 start=? end=? length=0,00253045880397802 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=59 start=? end=? length=0,00269331418346274 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=60 start=? end=? length=0,0026933141834627 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=61 start=? end=? length=0,00280151073274314 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=62 start=? end=? length=0,00280151073274317 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=63 start=? end=? length=0,00285893113574791 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=64 start=? end=? length=0,00285893113574791 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=65 start=? end=? length=0,00288599778944138 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=66 start=? end=? length=0,00288599778944137 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=67 start=? end=? length=0,0028873838724617 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=68 start=? end=? length=0,00288738387246166 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=69 start=? end=? length=0,00288738387246167 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=70 start=? end=? length=0,182550504387321 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=2
+      [LINE] idx=71 start=? end=? length=0,00268014512877399 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=2
+    [DVArcs2d] count=0
+    [DVCircles2d] count=0
+
+  [VIEW] idx=5 name=DrawingView 3605 scaleFactor=0.1 range=(0.091583,0.024104)-(0.143817,0.072796)
+    [DVLines2d] count=77
+      [LINE] idx=1 start=? end=? length=0,172922486144281 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=2 start=? end=? length=0,0141405049697209 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=3 start=? end=? length=0,15590598062996 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=4 start=? end=? length=0,099018867521018 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=5 start=? end=? length=0,0327957999007396 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=6 start=? end=? length=0,00164841373651671 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=7 start=? end=? length=0,158841936627157 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=8 start=? end=? length=0,17333797872764 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=9 start=? end=? length=0,00072181600758025 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=10 start=? end=? length=0,15835920975627 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=11 start=? end=? length=0,15497434656051 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=12 start=? end=? length=0,00188190331976216 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=13 start=? end=? length=0,0326313379261505 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=14 start=? end=? length=0,00120128527401113 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=15 start=? end=? length=0,0324883171460951 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=16 start=? end=? length=0,00166099073859602 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=17 start=? end=? length=0,16372348410501 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=18 start=? end=? length=0,155116026863158 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=19 start=? end=? length=0,00113779290897474 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=20 start=? end=? length=0,16459673266456 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=21 start=? end=? length=0,182416737690711 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=22 start=? end=? length=0,000553495354215694 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=23 start=? end=? length=0,0316639102726701 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=24 start=? end=? length=0,00131887848812214 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=25 start=? end=? length=0,0313890693653035 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=26 start=? end=? length=0,207709924863091 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=27 start=? end=? length=0,184558467905797 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=28 start=? end=? length=0,00174193656907976 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=29 start=? end=? length=0,208022381048896 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=30 start=? end=? length=0,208022381048897 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=31 start=? end=? length=0,0106915866896166 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=32 start=? end=? length=0,0106915866896166 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=33 start=? end=? length=0,325198408269171 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=34 start=? end=? length=0,00113313379821858 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=35 start=? end=? length=0,00108920307409488 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=36 start=? end=? length=0,0313890693653036 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=37 start=? end=? length=0,184558467905797 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=38 start=? end=? length=0,207709924863091 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=39 start=? end=? length=0,00113313379821873 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=40 start=? end=? length=0,00108920307409455 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=41 start=? end=? length=0,182416737690711 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=42 start=? end=? length=0,16459673266456 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=43 start=? end=? length=0,000553495354215881 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=44 start=? end=? length=0,0316639102726702 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=45 start=? end=? length=0,00174193656907996 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=46 start=? end=? length=0,032488317146095 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=47 start=? end=? length=0,00166099073859578 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=48 start=? end=? length=0,155116026863158 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=49 start=? end=? length=0,16372348410501 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=50 start=? end=? length=0,00131887848812197 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=51 start=? end=? length=0,154974346560511 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=52 start=? end=? length=0,15835920975627 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=53 start=? end=? length=0,00188190331976213 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=54 start=? end=? length=0,0326313379261505 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=55 start=? end=? length=0,00113779290897496 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=56 start=? end=? length=0,0327957999007396 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=57 start=? end=? length=0,0016484137365168 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=58 start=? end=? length=0,17333797872764 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=59 start=? end=? length=0,158841936627157 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=60 start=? end=? length=0,00120128527401091 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=61 start=? end=? length=0,172922486144281 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=62 start=? end=? length=0,0141405049697208 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=63 start=? end=? length=0,155905980629961 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=64 start=? end=? length=0,0990188675210182 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=65 start=? end=? length=0,000721816007580234 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=66 start=? end=? length=0,173380649974201 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=6
+      [LINE] idx=67 start=? end=? length=0,158562084513713 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=6
+      [LINE] idx=68 start=? end=? length=0,155009937591366 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=6
+      [LINE] idx=69 start=? end=? length=0,164115939198494 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=6
+      [LINE] idx=70 start=? end=? length=0,183433019959904 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=6
+      [LINE] idx=71 start=? end=? length=0,207866152955994 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=6
+      [LINE] idx=72 start=? end=? length=0,207866152955994 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=6
+      [LINE] idx=73 start=? end=? length=0,183433012314091 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=6
+      [LINE] idx=74 start=? end=? length=0,164115937053933 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=6
+      [LINE] idx=75 start=? end=? length=0,155009937195101 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=6
+      [LINE] idx=76 start=? end=? length=0,158562085950562 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=6
+      [LINE] idx=77 start=? end=? length=0,173380648830598 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=6
+    [DVArcs2d] count=0
+    [DVCircles2d] count=0
+
+[SHEET] idx=11 name=4501
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=12 name=4473
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=13 name=4409
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=14 name=4310
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=15 name=3402
+  [SHEET][VIEWS] count=0

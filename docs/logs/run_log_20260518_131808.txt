@@ -1,0 +1,1452 @@
+﻿[001] Inicio de proceso.
+[002] [BOOT][EXE_PATH] C:\Planos_Automaticos-main\bin\x64\Debug\Extraer_dft_dxf_flatdxf.exe
+[003] [BOOT][CURRENT_DIR] C:\Planos_Automaticos-main\bin\x64\Debug
+[004] [BOOT][STARTUP_PATH] C:\Planos_Automaticos-main\bin\x64\Debug
+[005] [BOOT][OUTPUT_ROOT] Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V03
+[006] [BOOT][EXE_PATH] C:\Planos_Automaticos-main\bin\x64\Debug\Extraer_dft_dxf_flatdxf.exe
+[007] [BOOT][CURRENT_DIR] C:\Planos_Automaticos-main\bin\x64\Debug
+[008] [BOOT][STARTUP_PATH] C:\Planos_Automaticos-main\bin\x64\Debug
+[009] [BOOT][OUTPUT_ROOT] Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V03
+[010] [DIAG][INIT][REUSE] runLog=C:\Planos_Automaticos-main\docs\logs\run_log_20260518_131808.txt
+[011] [DIAG][INIT][REUSE] comErrors=C:\Planos_Automaticos-main\docs\logs\com_errors_20260518_131808.txt
+[012] [DIAG][INIT] jobOutputRoot=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V03
+[013] [SE][CONNECT] Reutilizar instancia activa (GetActiveObject)...
+[014] Solid Edge: instancia existente reutilizada.
+[015] [SE][VISIBLE] True
+[016] [SE][DISPLAY_ALERTS] True
+[017] Leyendo archivo origen: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Placa Soporte Motor en Canal Artesa.psm
+[018] Tipo detectado: SheetMetalFile
+[019] Opciones -> DFT=True, PDF=True, DXF_DRAFT=True, DXF_FLAT=True
+[020] Opciones -> InsertProps=True, SourceMode=FromModelLink
+[021] [TITLEBLOCK] Mode=FromModelLink
+[022] [MOTOR][CONFIG] MotorPhase=FullSequence
+[023] [ENGINE][MODE] ProductionMode=True DebugDiagnosticsMode=True DimLaboratoryMode=False AutoDimMotor=LegacyV02IsolatedCopy
+[024] [1/1] Procesando: Placa Soporte Motor en Canal Artesa.psm
+[025] [MOTOR][PHASE] FullSequence
+[026] [PROPS][WRITE][SKIP] Plano: vacío
+[027] [PROPS][WRITE][SKIP] DenominacionTitulo: vacío
+[028] [PROPS][WRITE][SKIP] NombreProyecto: vacío
+[029] [PROPS][WRITE] Material ← MechanicalModeling.Material OK
+[030] [PROPS][WRITE] Material ← Custom Custom.Material OK
+[031] [PROPS][WRITE] Material ← Custom Custom.mat OK
+[032] [PROPS][WRITE][SKIP] EmpresaCliente: vacío
+[033] [PROPS][WRITE][SKIP] NumeroDocumento: vacío
+[034] [PROPS][WRITE] Revision ← SummaryInformation.Número de revisión OK
+[035] [PROPS][WRITE] Revision ← Custom Custom.Revision OK
+[036] [PROPS][WRITE] Autor ← SummaryInformation.Author OK
+[037] [PROPS][WRITE] Autor ← Custom Custom.Autor OK
+[038] [PROPS][WRITE] Autor ← Custom Custom.autor OK
+[039] [PROPS][WRITE] Autor ← Custom Custom.aut OK
+[040] [PROPS][WRITE] Espesor ← Custom Custom.Espesor OK
+[041] [PROPS][WRITE] Pedido ← SummaryInformation.Asunto OK
+[042] [PROPS][WRITE] Pedido ← Custom Custom.Pedido OK
+[043] [PROPS][WRITE] Pedido ← Custom Custom.PEDIDO OK
+[044] [PROPS][WRITE] Pedido ← Custom Custom.Order OK
+[045] [PROPS][WRITE] FechaPlano ← Custom Custom.FechaPlano OK
+[046] [PROPS][WRITE] FechaPlano ← Custom Custom.fec OK
+[047] [PROPS][WRITE] PesoMeta ← Custom Custom.Peso OK
+[048] [PROPS][WRITE] PartMeta_L ← Custom Custom.L OK
+[049] [PROPS][WRITE] PartMeta_H ← Custom Custom.H OK
+[050] [PROPS][WRITE] PartMeta_D ← Custom Custom.D OK
+[051] [PROPS][WRITE] PartMeta_NombreArchivo ← Custom Custom.NombreArchivo OK
+[052] [PROPS][WRITE] PartMeta_Cantidad ← Custom Custom.Cantidad OK
+[053] [PROPS][WRITE] Campos escritos en modelo=22
+[054] [PROPS][WRITE] Save=True
+[055] [PROPS][MODEL] Escritura previa al draft completada. Campos=22
+[056] [DFT][FULLPATH] Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V03\DFT\Placa Soporte Motor en Canal Artesa.dft
+[057] Creando draft...
+[058] [VIEWLAYOUT][ENTER] Slot+Bbox placement (Range center)
+[059] [VIEWLAYOUT][CONFIG] EnableSlotBBoxViewLayout ejecutando motor extendido tras inserción AddByFold clásica
+[060] [VIEWLAYOUT][SHEET] width=0.42 height=0.297 orientation=landscape
+[061] [VIEWLAYOUT][SLOT][REF] Main [0.0264,0.1723]-[0.2334,0.2719]
+[062] [VIEWLAYOUT][SLOT][REF] Right [0.2454,0.1717]-[0.3965,0.2719]
+[063] [VIEWLAYOUT][SLOT][REF] Below [0.0264,0.0883]-[0.2334,0.1723]
+[064] [VIEWLAYOUT][SLOT][REF] Flat [0.0156,0.01]-[0.2198,0.0869]
+[065] [VIEWLAYOUT][SLOT][REF] Iso [0.3163,0.04]-[0.4098,0.1013]
+[066] [VIEWLAYOUT][SLOT][ACTUAL] Main [0.0264,0.1723]-[0.2334,0.2719]
+[067] [VIEWLAYOUT][SLOT][ACTUAL] Right [0.2454,0.1717]-[0.3965,0.2719]
+[068] [VIEWLAYOUT][SLOT][ACTUAL] Below [0.0264,0.0883]-[0.2334,0.1723]
+[069] [VIEWLAYOUT][SLOT][ACTUAL] Flat [0.0156,0.01]-[0.2198,0.0869]
+[070] [VIEWLAYOUT][SLOT][ACTUAL] Iso [0.3163,0.04]-[0.4098,0.1013]
+[071] [VIEWLAYOUT][FREE_AREA] vtx0 Sheet=(0.01,0.01)
+[072] [VIEWLAYOUT][FREE_AREA] vtx1 Sheet=(0.2198,0.01)
+[073] [VIEWLAYOUT][FREE_AREA] vtx2 Sheet=(0.2198,0.04)
+[074] [VIEWLAYOUT][FREE_AREA] vtx3 Sheet=(0.4098,0.04)
+[075] [VIEWLAYOUT][FREE_AREA] vtx4 Sheet=(0.4098,0.2762)
+[076] [VIEWLAYOUT][FREE_AREA] vtx5 Sheet=(0.01,0.2762)
+[077] [VIEWLAYOUT][VIEW][RANGE] Main name=DrawingView 4503 Range=(0,04,0,1193)-(0,1847,0,257) SF=0,5
+[078] [VIEWLAYOUT][VIEW][RANGE] Right name=DrawingView 4475 Range=(0,2097,0,1193)-(0,2274,0,257) SF=0,5
+[079] [VIEWLAYOUT][VIEW][RANGE] Below name=DrawingView 4411 Range=(0,04,0,0766)-(0,1847,0,0943) SF=0,5
+[080] [VIEWLAYOUT][VIEW][RANGE] Iso name=DrawingView 4312 Range=(0,32,0,078249)-(0,414477,0,14) SF=0,225
+[081] [VIEWLAYOUT][ROTATE_CHECK] Main h/w ratio=0,951624 umb=2
+[082] [VIEWLAYOUT][ROTATE_SKIP] ratio bajo umbral
+[083] [VIEWLAYOUT][SCALE][MAIN_GROUP] fits mult min=0.723311547 ceilingSf=0.361655773
+[084] [VIEWLAYOUT][SCALE][FIT] maxAllowed=0.361655773
+[085] [VIEWLAYOUT][SCALE][UNE] chosen=0.2
+[086] [VIEWLAYOUT][SCALE][ISO] ceilingSf=0.222673481
+[087] [VIEWLAYOUT][SCALE][FIT] maxAllowed=0.222673481
+[088] [VIEWLAYOUT][SCALE][UNE] chosen=0.2
+[089] [VIEWLAYOUT][CENTER][BEFORE] name=DrawingView 4503 Range=(0,0796,0,1568)-(0,1451,0,2195) cenR=(0,11235,0,18815) ori=(0,11235,0,18815) tgt=(0,1299,0,2221)
+[090] [VIEWLAYOUT][CENTER][MOVE] name=DrawingView 4503 newOrigin=(0,1299,0,2221)
+[091] [VIEWLAYOUT][CENTER][AFTER] name=DrawingView 4503 Range=(0,09715,0,19075)-(0,16265,0,25345)
+[092] [VIEWLAYOUT][CENTER][BEFORE] name=DrawingView 4475 Range=(0,2112,0,19075)-(0,2259,0,25345) cenR=(0,21855,0,2221) ori=(0,21855,0,2221) tgt=(0,32095,0,2218)
+[093] [VIEWLAYOUT][CENTER][MOVE] name=DrawingView 4475 newOrigin=(0,32095,0,2218)
+[094] [VIEWLAYOUT][CENTER][AFTER] name=DrawingView 4475 Range=(0,3136,0,19045)-(0,3283,0,25315)
+[095] [VIEWLAYOUT][CENTER][BEFORE] name=DrawingView 4411 Range=(0,09715,0,0781)-(0,16265,0,0928) cenR=(0,1299,0,08545) ori=(0,1299,0,08545) tgt=(0,1299,0,1303)
+[096] [VIEWLAYOUT][CENTER][MOVE] name=DrawingView 4411 newOrigin=(0,1299,0,1303)
+[097] [VIEWLAYOUT][CENTER][AFTER] name=DrawingView 4411 Range=(0,09715,0,12295)-(0,16265,0,13765)
+[098] [VIEWLAYOUT][CENTER][BEFORE] name=DrawingView 4312 Range=(0,324543,0,080974)-(0,409934,0,137275) cenR=(0,367238,0,109124) ori=(0,367238,0,109124) tgt=(0,36305,0,07065)
+[099] [VIEWLAYOUT][CENTER][MOVE] name=DrawingView 4312 newOrigin=(0,36305,0,07065)
+[100] [VIEWLAYOUT][CENTER][AFTER] name=DrawingView 4312 Range=(0,320355,0,0425)-(0,405745,0,0988)
+[101] [VIEWLAYOUT][VALIDATE][OK] Main within slot.
+[102] [VIEWLAYOUT][VALIDATE][OK] Right within slot.
+[103] [VIEWLAYOUT][VALIDATE][OK] Below within slot.
+[104] [VIEWLAYOUT][VALIDATE][OK] Iso within slot.
+[105] [VIEWLAYOUT][SUMMARY] format=A3 orient=landscape sheet_m=0.42x0.297 uneMain=0.2 uneIso=0.2
+[106] [VIEWLAYOUT][SUMMARY] assignedSlot Main=Main [0.0264,0.1723]-[0.2334,0.2719]
+[107] [VIEWLAYOUT][SUMMARY] assignedSlot Right=Right [0.2454,0.1717]-[0.3965,0.2719]
+[108] [VIEWLAYOUT][SUMMARY] assignedSlot Below=Below [0.0264,0.0883]-[0.2334,0.1723]
+[109] [VIEWLAYOUT][SUMMARY] assignedSlot Flat=Flat [0.0156,0.01]-[0.2198,0.0869]
+[110] [VIEWLAYOUT][SUMMARY] assignedSlot Iso=Iso [0.3163,0.04]-[0.4098,0.1013]
+[111] [VIEWLAYOUT][VIEW][RANGE] Main name=DrawingView 4503 Range=(0,09715,0,19045)-(0,16265,0,25315) SF=0,2
+[112] [VIEWLAYOUT][VIEW][RANGE] Right name=DrawingView 4475 Range=(0,3136,0,19045)-(0,3283,0,25315) SF=0,2
+[113] [VIEWLAYOUT][VIEW][RANGE] Below name=DrawingView 4411 Range=(0,09715,0,12295)-(0,16265,0,13765) SF=0,2
+[114] [VIEWLAYOUT][VIEW][RANGE] Iso name=DrawingView 4312 Range=(0,320355,0,0425)-(0,405745,0,0988) SF=0,2
+[115] [VIEWLAYOUT][SUMMARY] dentro_slot Main=True Right=True Below=True
+[116] [VIEWLAYOUT][SUMMARY] dentro_slot Iso=True
+[117] [VIEWLAYOUT][SUMMARY] fallback_a_layout_anterior=false
+[118] [VIEWLAYOUT][ENTER] DONE
+[119] [PROPS][TITLEBLOCK][WRITE] Inicio sincronización cajetín/propiedades
+[120] [PROPS][MODE] Estrategia configurada: FromModelLink
+[121] [PROPS][MODE] ModelLinks detectados para estrategia: 1
+[122] [PROPS][MODE] Estrategia efectiva: FromModelLink
+[123] [PROPS][MODE] FromModelLink: la escritura de propiedades se realiza antes de crear el DFT. En esta fase solo se refresca el draft.
+[124] [PROPS][MLINK] ModelLinks=1
+[125] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[126] [PROPS][MODE][CHECK] PlaceholderScore=3 Title='TITULO' Project='PROYECTO' Company='CLIENTE'
+[127] [PROPS][DFT_OPEN][SKIP] Plano: valor vacío, no se escribe.
+[128] [PROPS][DFT_OPEN][SKIP] DenominacionTitulo: valor vacío, no se escribe.
+[129] [PROPS][DFT_OPEN][SKIP] NombreProyecto: valor vacío, no se escribe.
+[130] [PROPS][INFO] PropertySet no disponible en este documento: MechanicalModeling
+[131] [PROPS][INFO] No se pudo escribir ProjectInformation.Material en documento abierto.
+[132] [PROPS] Custom.Material = 'Acero' (add)
+[133] [PROPS] Custom.mat = 'Acero' (add)
+[134] [PROPS][DFT_OPEN] Material='Acero' procesado.
+[135] [PROPS][DFT_OPEN][SKIP] EmpresaCliente: valor vacío, no se escribe.
+[136] [PROPS][DFT_OPEN][SKIP] NumeroDocumento: valor vacío, no se escribe.
+[137] [PROPS] SummaryInformation.Número de revisión = '2' (update:Value(Let))
+[138] [PROPS][INFO] No se pudo escribir SummaryInformation.Revision Number en documento abierto.
+[139] [PROPS] ProjectInformation.Revision = '2' (update:Value(Let))
+[140] [PROPS][INFO] No se pudo escribir ProjectInformation.Revisión en documento abierto.
+[141] [PROPS] Custom.Revision = '2' (add)
+[142] [PROPS][DFT_OPEN] Revision='2' procesado.
+[143] [PROPS][INFO] No se pudo escribir SummaryInformation.Author en documento abierto.
+[144] [PROPS] SummaryInformation.Autor = 'tecnica4' (update:Value(Let))
+[145] [PROPS] Custom.Autor = 'tecnica4' (add)
+[146] [PROPS] Custom.autor = 'tecnica4' (add)
+[147] [PROPS] Custom.aut = 'tecnica4' (add)
+[148] [PROPS][DFT_OPEN] Autor='tecnica4' procesado.
+[149] [PROPS][INFO] PropertySet no disponible en este documento: MechanicalModeling
+[150] [PROPS] Custom.Espesor = '2,00' (add)
+[151] [PROPS][DFT_OPEN] Espesor='2,00' procesado.
+[152] [PROPS][INFO] No se pudo escribir SummaryInformation.Subject en documento abierto.
+[153] [PROPS] SummaryInformation.Asunto = '3586' (update:Value(Let))
+[154] [PROPS] Custom.Pedido = '3586' (update:Value(Let))
+[155] [PROPS] Custom.PEDIDO = '3586' (update:Value(Let))
+[156] [PROPS] Custom.Order = '3586' (add)
+[157] [PROPS][DFT_OPEN] Pedido='3586' procesado.
+[158] [PROPS] Custom.FechaPlano = '2026-05-18' (add)
+[159] [PROPS] Custom.fec = '2026-05-18' (add)
+[160] [PROPS][DFT_OPEN] FechaPlano='2026-05-18' procesado.
+[161] [PROPS][INFO] PropertySet no disponible en este documento: MechanicalModeling
+[162] [PROPS][INFO] No se pudo escribir ProjectInformation.Mass en documento abierto.
+[163] [PROPS] Custom.Peso = '3,693 kg' (add)
+[164] [PROPS][DFT_OPEN] PesoMeta='3,693 kg' procesado.
+[165] [PROPS] Custom.L = '232' (add)
+[166] [PROPS][DFT_OPEN] PartMeta_L='232' procesado.
+[167] [PROPS] Custom.H = '150' (add)
+[168] [PROPS][DFT_OPEN] PartMeta_H='150' procesado.
+[169] [PROPS] Custom.D = '146' (add)
+[170] [PROPS][DFT_OPEN] PartMeta_D='146' procesado.
+[171] [PROPS] Custom.NombreArchivo = 'Mangon de Contra.par' (add)
+[172] [PROPS][DFT_OPEN] PartMeta_NombreArchivo='Mangon de Contra.par' procesado.
+[173] [PROPS] Custom.Cantidad = '1' (add)
+[174] [PROPS][DFT_OPEN] PartMeta_Cantidad='1' procesado.
+[175] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[176] [PROPS][MODE][FALLBACK] Se aplicó fallback a FromDraft en DFT actual. Campos=22
+[177] [PROPS] Sincronización pre-guardado completada. Campos escritos=22
+[178] [DIM][NORM] PreferSweepAllDrawingDimensions=True → SweepAllEntities keep_intentional_dupes=False caps>=24/18/8 bandas moderadas (~mitad densidad)
+[179] [DIM][NORM] suppress_track_spacing=True keypoint_value_dedup=True
+[180] [PARTSLIST][COORD] sheet_origin=top_left_A3_horizontal sheet_se=bottom_left_y_up
+[181] [PARTSLIST][EXISTING][FOUND] count=0
+[182] [PARTSLIST][CREATE][ENTER]
+[183] [PARTSLIST][VIEW][SELECTED] name=DrawingView 4312 type=2 area=0.00481
+[184] [PARTSLIST][ADD][TRY] method=AddEx savedSettings=PART_LIST
+[185] [PARTSLIST][ADD][OK]
+[186] [PARTSLIST][TABLESTYLE][OK] PART_LIST
+[187] [PARTSLIST][SAVEDSETTINGS][OK] PART_LIST
+[188] [PARTSLIST][ORIGIN][TRY] x=0.01 y=0.287
+[189] [PARTSLIST][UPDATE][OK]
+[190] [PARTSLIST][ORIGIN][AFTER] x=0 y=0
+[191] [PARTSLIST][ORIGIN][WARN] requested=(0.01,0.287) actual=(0,0)
+[192] [PARTSLIST][SETTINGS][CALL] GetListOfSavedSettings ByRef(Int32,count) ByRef(String(0..127)) buffer (SDK: no Nothing)
+[193] [PARTSLIST][SETTINGS][COUNT] count=8
+[194] [PARTSLIST][SETTINGS][ITEM] name=PART_LIST
+[195] [PARTSLIST][SETTINGS][ITEM] name=PART_LIST_CORTE
+[196] [PARTSLIST][SETTINGS][ITEM] name=PART_LIST_MONT
+[197] [PARTSLIST][SETTINGS][ITEM] name=ANSI
+[198] [PARTSLIST][SETTINGS][ITEM] name=ISO
+[199] [PARTSLIST][SETTINGS][ITEM] name=ISO - Hojas nuevas
+[200] [PARTSLIST][SETTINGS][ITEM] name=ANSI - Hojas nuevas
+[201] [PARTSLIST][SETTINGS][ITEM] name=Explosionada
+[202] [PARTSLIST][SETTINGS][FOUND_PART_LIST] True
+[203] [PARTSLIST][AUDIT] rows=1 cols=13 isUpToDate=True tableStyle=PART_LIST savedSettingsProp=
+[204] [PARTSLIST][EXISTING][ASSEMBLYFILE] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Placa Soporte Motor en Canal Artesa.psm
+[205] [PARTSLIST][REFCHECK][WARN] saved_settings_not_confirmed actual= expected=PART_LIST
+[206] [PARTSLIST][REFCHECK][OK] style=PART_LIST savedSettings=?
+[207] [ZONE][PARTSLIST] minX=0 minY=0 maxX=0.315 maxY=0.005
+[208] [PARTSLIST][REF][WARN] assembly_mismatch model=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Placa Soporte Motor en Canal Artesa.psm partsList=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Placa Soporte Motor en Canal Artesa.psm
+[209] [ZONE][TITLEBLOCK] minX=0.25 minY=0.245 maxX=0.415 maxY=0.292
+[210] [ZONE][REVISION] minX=0.21 minY=0.26 maxX=0.32 maxY=0.292
+[211] [ZONE][BORDER] sheetApproxW=0.42 sheetApproxH=0.297 margin=0.005 (UNE129+AvoidBorder)
+[212] [DIM][FLAGS] Config_EnableAutoDimensioning=True
+[213] [DIM][FLAGS] Config_AutoDimensioningMotor=LegacyV02IsolatedCopy
+[214] [DIM][FLAGS] Config_EnableProductionDvRefCleanEngine=False
+[215] [DIM][FLAGS] Config_EnableDrawingViewDimensioningLab=False
+[216] [DIM][FLAGS] DimensionInsertionConfig_EnableDrawingViewDimensioningLab=False
+[217] [DIM][FLAGS] Effective_runLab=False
+[218] [DIM][FLAGS] Effective_runProductionDvRefClean=False
+[219] [DIM][FLAGS] Effective_runMainDimensioning=True
+[220] [DIM][DECISION] runLab=False runProductionDvRefClean=False runMainDimensioning=True reason=normal
+[221] [DIM][PIPE] DimensioningEngine → motor LegacyV02IsolatedCopy (LegacyV02DimensionMotorBridge)
+[222] [DIM][PIPE][V02] LegacyV02DimensionMotorBridge → namespace LegacyV02Dimensioning.UniqueDvAutoDimensioningEngine
+[223] [DIM][ENTER] único motor DV*2d
+[224] [DIM][UNE] dedupe_cleanup=True dedupe_cross_view=True keep_intentional_dupes=False largest_first=True iso129=True
+[225] [DIM][DOC] name=Plano40
+[226] [DIM][SHEET] name=Hoja1
+[227] [DIM][STYLE][LIST] ANSI (ft), ANSI (in), ISO (mm), ISO (cm), ISO (m), ISO, UNE, 2,5_ISO, U2, U2,5, U1,5, U3, U3,5, U1,75, ISO-2
+[228] [DIM][STYLE] resolved=U3,5
+[229] [DIM][VIEW][FOUND] total=4
+[230] [DIM][VIEW][PROCESS] idx=1 name=DrawingView 4503 orientation=
+[231] [DIM][VIEW][PROCESS] idx=2 name=DrawingView 4475 orientation=
+[232] [DIM][VIEW][PROCESS] idx=3 name=DrawingView 4411 orientation=
+[233] [DIM][VIEW][SKIP] idx=4 name=DrawingView 4312 reason=isometric_or_non_orthogonal type=2
+[234] [DIM] Filtrado DVLines2d: totales=4, umbral longitud=0.003275m (5% ancho=0.0655m), descartadas cortas=0, otras descartadas=0, válidas=4, tolerancia eje=0.000066m, horiz=2, vert=2, paso suelto=False
+[235] [DIM] Extremos elegidos — izq: DVLine2d índice=3 L=0.05m hoja (0.1035,0.2468)-(0.1035,0.1968) | der: DVLine2d índice=1 L=0.05m hoja (0.1563,0.1968)-(0.1563,0.2468) | inf: DVLine2d índice=4 L=0.0528m hoja (0.1035,0.1968)-(0.1563,0.1968) | sup: DVLine2d índice=2 L=0.0528m hoja (0.1563,0.2468)-(0.1035,0.2468)
+[236] [DIM][GEOM][COUNT] view=1 lines=4 arcs=0 circles=4 linestrings=0 splines=0 points=0
+[237] [DIM] Filtrado DVLines2d: totales=8, umbral longitud=0.000735m (5% ancho=0.0147m), descartadas cortas=0, otras descartadas=4, válidas=4, tolerancia eje=0.000015m, horiz=2, vert=2, paso suelto=False
+[238] [DIM] Extremos elegidos — izq: DVLine2d índice=2 L=0.05m hoja (0.32,0.2468)-(0.32,0.1968) | der: DVLine2d índice=1 L=0.05m hoja (0.322,0.2468)-(0.322,0.1968) | inf: DVLine2d índice=3 L=0.002m hoja (0.322,0.1968)-(0.32,0.1968) | sup: DVLine2d índice=4 L=0.002m hoja (0.322,0.2468)-(0.32,0.2468)
+[239] [DIM][GEOM][COUNT] view=2 lines=8 arcs=0 circles=0 linestrings=0 splines=0 points=0
+[240] [DIM] Filtrado DVLines2d: totales=8, umbral longitud=0.003275m (5% ancho=0.0655m), descartadas cortas=2, otras descartadas=4, válidas=2, tolerancia eje=0.000066m, horiz=2, vert=0, paso suelto=False
+[241] [DIM] Extremos elegidos — izq: DVLine2d índice=1 L=0.0528m hoja (0.1563,0.1293)-(0.1035,0.1293) | der: DVLine2d índice=2 L=0.0528m hoja (0.1563,0.1313)-(0.1035,0.1313) | inf: DVLine2d índice=1 L=0.0528m hoja (0.1563,0.1293)-(0.1035,0.1293) | sup: DVLine2d índice=2 L=0.0528m hoja (0.1563,0.1313)-(0.1035,0.1313)
+[242] [DIM][GEOM][COUNT] view=3 lines=8 arcs=0 circles=0 linestrings=0 splines=0 points=0
+[243] [DIM][UNE][ORDER] vistas_ortogonales por area en hoja (mayor primero)
+[244] [DIM][SHEET][ACTIVE] name=Hoja1
+[245] [DIM][STYLE][COLLECTION] source=VIEW_SWEEP mode=object
+[246] [DIM][SWEEP][ORDER] view=1 total=8 strategy=inside_to_outside_by_band gap=small une_strict=True
+[247] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[248] [DIM][OFFSET][SUPPRESSED] view=1 kind=LINE band=H
+[249] [DIM][UNE][APPLY] view=1 kind=LINE band=H orderInBand=0 trackDistance=0
+[250] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[251] [DIM][OFFSET][SUPPRESSED] view=1 kind=LINE band=H
+[252] [DIM][UNE][APPLY] view=1 kind=LINE band=H orderInBand=1 trackDistance=0
+[253] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[254] [DIM][OFFSET][SUPPRESSED] view=1 kind=LINE band=H
+[255] [DIM][UNE][APPLY] view=1 kind=LINE band=H orderInBand=2 trackDistance=0
+[256] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[257] [DIM][OFFSET][SUPPRESSED] view=1 kind=LINE band=H
+[258] [DIM][UNE][APPLY] view=1 kind=LINE band=H orderInBand=3 trackDistance=0
+[259] [DIM][SWEEP][CREATE][OK] kind=CIRCLE method=AddRadius
+[260] [DIM][OFFSET][SUPPRESSED] view=1 kind=CIRCLE band=R
+[261] [DIM][UNE][APPLY] view=1 kind=CIRCLE band=R orderInBand=0 trackDistance=0
+[262] [DIM][UNE129][CROSSVIEW][SKIP] view=1 kind=CIRCLE key=R|6 (solo si EnableDuplicateDimensionCleanup)
+[263] [DIM][UNE129][CROSSVIEW][SKIP] view=1 kind=CIRCLE key=R|6 (solo si EnableDuplicateDimensionCleanup)
+[264] [DIM][UNE129][CROSSVIEW][SKIP] view=1 kind=CIRCLE key=R|6 (solo si EnableDuplicateDimensionCleanup)
+[265] [DIM][SUMMARY][VIEW] idx=1 name=DrawingView 4503 lines=4 arcs=0 circles=4 created=5
+[266] [DIM][SHEET][ACTIVE] name=Hoja1
+[267] [DIM][STYLE][COLLECTION] source=VIEW_SWEEP mode=object
+[268] [DIM][SWEEP][ORDER] view=3 total=8 strategy=inside_to_outside_by_band gap=small une_strict=True
+[269] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[270] [DIM][OFFSET][SUPPRESSED] view=3 kind=LINE band=H
+[271] [DIM][UNE][APPLY] view=3 kind=LINE band=H orderInBand=0 trackDistance=0
+[272] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[273] [DIM][OFFSET][SUPPRESSED] view=3 kind=LINE band=H
+[274] [DIM][UNE][APPLY] view=3 kind=LINE band=H orderInBand=1 trackDistance=0
+[275] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[276] [DIM][OFFSET][SUPPRESSED] view=3 kind=LINE band=H
+[277] [DIM][UNE][APPLY] view=3 kind=LINE band=H orderInBand=2 trackDistance=0
+[278] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[279] [DIM][OFFSET][SUPPRESSED] view=3 kind=LINE band=H
+[280] [DIM][UNE][APPLY] view=3 kind=LINE band=H orderInBand=3 trackDistance=0
+[281] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[282] [DIM][OFFSET][SUPPRESSED] view=3 kind=LINE band=H
+[283] [DIM][UNE][APPLY] view=3 kind=LINE band=H orderInBand=4 trackDistance=0
+[284] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[285] [DIM][OFFSET][SUPPRESSED] view=3 kind=LINE band=H
+[286] [DIM][UNE][APPLY] view=3 kind=LINE band=H orderInBand=5 trackDistance=0
+[287] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[288] [DIM][OFFSET][SUPPRESSED] view=3 kind=LINE band=H
+[289] [DIM][UNE][APPLY] view=3 kind=LINE band=H orderInBand=6 trackDistance=0
+[290] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[291] [DIM][OFFSET][SUPPRESSED] view=3 kind=LINE band=H
+[292] [DIM][UNE][APPLY] view=3 kind=LINE band=H orderInBand=7 trackDistance=0
+[293] [DIM][SUMMARY][VIEW] idx=3 name=DrawingView 4411 lines=8 arcs=0 circles=0 created=8
+[294] [DIM][SHEET][ACTIVE] name=Hoja1
+[295] [DIM][STYLE][COLLECTION] source=VIEW_SWEEP mode=object
+[296] [DIM][SWEEP][ORDER] view=2 total=8 strategy=inside_to_outside_by_band gap=small une_strict=True
+[297] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[298] [DIM][OFFSET][SUPPRESSED] view=2 kind=LINE band=H
+[299] [DIM][UNE][APPLY] view=2 kind=LINE band=H orderInBand=0 trackDistance=0
+[300] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[301] [DIM][OFFSET][SUPPRESSED] view=2 kind=LINE band=H
+[302] [DIM][UNE][APPLY] view=2 kind=LINE band=H orderInBand=1 trackDistance=0
+[303] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[304] [DIM][OFFSET][SUPPRESSED] view=2 kind=LINE band=H
+[305] [DIM][UNE][APPLY] view=2 kind=LINE band=H orderInBand=2 trackDistance=0
+[306] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[307] [DIM][OFFSET][SUPPRESSED] view=2 kind=LINE band=H
+[308] [DIM][UNE][APPLY] view=2 kind=LINE band=H orderInBand=3 trackDistance=0
+[309] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[310] [DIM][OFFSET][SUPPRESSED] view=2 kind=LINE band=H
+[311] [DIM][UNE][APPLY] view=2 kind=LINE band=H orderInBand=4 trackDistance=0
+[312] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[313] [DIM][OFFSET][SUPPRESSED] view=2 kind=LINE band=H
+[314] [DIM][UNE][APPLY] view=2 kind=LINE band=H orderInBand=5 trackDistance=0
+[315] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[316] [DIM][OFFSET][SUPPRESSED] view=2 kind=LINE band=H
+[317] [DIM][UNE][APPLY] view=2 kind=LINE band=H orderInBand=6 trackDistance=0
+[318] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[319] [DIM][OFFSET][SUPPRESSED] view=2 kind=LINE band=H
+[320] [DIM][UNE][APPLY] view=2 kind=LINE band=H orderInBand=7 trackDistance=0
+[321] [DIM][SUMMARY][VIEW] idx=2 name=DrawingView 4475 lines=8 arcs=0 circles=0 created=8
+[322] [001] [DIM] Filtrado DVLines2d: enumeradas=4, umbral longitud=0.003275m (5% ancho=0.0655m), descartadas cortas=0, otras descartadas=0, válidas=4, tolerancia eje=0.000066m, horiz=2, vert=2, paso suelto=False
+[323] [002] [DIM] Extremos elegidos — izq: DVLine2d índice=3 L=0.05m hoja (0.1035,0.2468)-(0.1035,0.1968) | der: DVLine2d índice=1 L=0.05m hoja (0.1563,0.1968)-(0.1563,0.2468) | inf: DVLine2d índice=4 L=0.0528m hoja (0.1035,0.1968)-(0.1563,0.1968) | sup: DVLine2d índice=2 L=0.0528m hoja (0.1563,0.2468)-(0.1035,0.2468)
+[324] [003] [DIM][GEOM][COUNT] view=1 lines=4 arcs=0 circles=4 linestrings=0 splines=0 points=0
+[325] [004] [DIM][HOLE][COLLECT] view=1 interior=4 total_circles=4
+[326] [005] [DIM][FRAME] baseView.Range=(0.09715,0.19045)-(0.16265,0.25315)
+[327] [006] [DIM][FRAME] origin=(0.09715,0.19045)
+[328] [007] [DIM][FRAME] center=(0.1299,0.2218) size=(0.0655,0.0627)
+[329] [008] [DIM][HOLE][VIEW] idx=1 name=DrawingView 4503 interior_circles=4
+[330] [009] [DIM][COORD] HOLE_CENTER_TO_SIDE ScaleFactor=0.20000000000000001 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.097149999999999986,0.19045000000000001)-(0.16265000000000002,0.25314999999999999)
+[331] [010] [DIM][COORD] HOLE_CENTER_TO_SIDE frame.Range=(0.097149999999999986,0.19045000000000001)-(0.16265000000000002,0.25314999999999999)
+[332] [011] [DIM][COORD][SHEET] HOLE_CENTER_TO_SIDE P1=(0.10539999999999999,0.20179999999999998) P2=(0.10349999999999998,0.20179999999999998)
+[333] [012] [DIM][COORD][VIEW] HOLE_CENTER_TO_SIDE SheetToView P1=(-0.12249999999999997,-0.10000000000000009) P2=(-0.13200000000000003,-0.10000000000000009)
+[334] [013] [DIM][COORD][ROUNDTRIP] HOLE_CENTER_TO_SIDE_P1 sheet=(0.10539999999999999,0.20179999999999998) -> view=(-0.12249999999999997,-0.10000000000000009) -> sheet=(0.10539999999999999,0.20179999999999998) err=(0,0)
+[335] [014] [DIM][COORD][ROUNDTRIP] HOLE_CENTER_TO_SIDE_P2 sheet=(0.10349999999999998,0.20179999999999998) -> view=(-0.13200000000000003,-0.10000000000000009) -> sheet=(0.10349999999999998,0.20179999999999998) err=(0,0)
+[336] [015] [DIM] [HORIZONTAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[337] [016] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[338] [017] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1.9 actual_mm=100.45
+[339] [018] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1.9 actual_mm=225
+[340] [019] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1.9 actual_mm=100.45
+[341] [020] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1.9 actual_mm=9.5
+[342] [021] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1.9 actual_mm=100.45
+[343] [022] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1.9 actual_mm=225
+[344] [023] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1.9 actual_mm=100.45
+[345] [024] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1.9 actual_mm=9.5
+[346] [025] [DIM][ERR] Cota horizontal: API devolvió Nothing sin excepción.
+[347] [026] [DIM][COORD] HOLE_CENTER_TO_SIDE ScaleFactor=0.20000000000000001 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.097149999999999986,0.19045000000000001)-(0.16265000000000002,0.25314999999999999)
+[348] [027] [DIM][COORD] HOLE_CENTER_TO_SIDE frame.Range=(0.097149999999999986,0.19045000000000001)-(0.16265000000000002,0.25314999999999999)
+[349] [028] [DIM][COORD][SHEET] HOLE_CENTER_TO_SIDE P1=(0.10539999999999999,0.20179999999999998) P2=(0.10539999999999999,0.1968)
+[350] [029] [DIM][COORD][VIEW] HOLE_CENTER_TO_SIDE SheetToView P1=(-0.12249999999999997,-0.10000000000000009) P2=(-0.12249999999999997,-0.12499999999999997)
+[351] [030] [DIM][COORD][ROUNDTRIP] HOLE_CENTER_TO_SIDE_P1 sheet=(0.10539999999999999,0.20179999999999998) -> view=(-0.12249999999999997,-0.10000000000000009) -> sheet=(0.10539999999999999,0.20179999999999998) err=(0,0)
+[352] [031] [DIM][COORD][ROUNDTRIP] HOLE_CENTER_TO_SIDE_P2 sheet=(0.10539999999999999,0.1968) -> view=(-0.12249999999999997,-0.12499999999999997) -> sheet=(0.10539999999999999,0.1968) err=(0,0)
+[353] [032] [DIM] [VERTICAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[354] [033] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[355] [034] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5 actual_mm=255.725
+[356] [035] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5 actual_mm=254.5
+[357] [036] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5 actual_mm=255.725
+[358] [037] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5 actual_mm=25
+[359] [038] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5 actual_mm=255.725
+[360] [039] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5 actual_mm=254.5
+[361] [040] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5 actual_mm=255.725
+[362] [041] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5 actual_mm=25
+[363] [042] [DIM][ERR] Cota vertical: API devolvió Nothing sin excepción.
+[364] [043] [DIM][COORD] HOLE_CENTER_TO_CENTER ScaleFactor=0.20000000000000001 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.097149999999999986,0.19045000000000001)-(0.16265000000000002,0.25314999999999999)
+[365] [044] [DIM][COORD] HOLE_CENTER_TO_CENTER frame.Range=(0.097149999999999986,0.19045000000000001)-(0.16265000000000002,0.25314999999999999)
+[366] [045] [DIM][COORD][SHEET] HOLE_CENTER_TO_CENTER P1=(0.10539999999999999,0.20179999999999998) P2=(0.15439999999999998,0.20179999999999998)
+[367] [046] [DIM][COORD][VIEW] HOLE_CENTER_TO_CENTER SheetToView P1=(-0.12249999999999997,-0.10000000000000009) P2=(0.12249999999999997,-0.10000000000000009)
+[368] [047] [DIM][COORD][ROUNDTRIP] HOLE_CENTER_TO_CENTER_P1 sheet=(0.10539999999999999,0.20179999999999998) -> view=(-0.12249999999999997,-0.10000000000000009) -> sheet=(0.10539999999999999,0.20179999999999998) err=(0,0)
+[369] [048] [DIM][COORD][ROUNDTRIP] HOLE_CENTER_TO_CENTER_P2 sheet=(0.15439999999999998,0.20179999999999998) -> view=(0.12249999999999997,-0.10000000000000009) -> sheet=(0.15439999999999998,0.20179999999999998) err=(0,0)
+[370] [049] [DIM] [HORIZONTAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[371] [050] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[372] [051] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=49 actual_mm=245
+[373] [052] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=49 actual_mm=245
+[374] [053] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=49 actual_mm=245
+[375] [054] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=49 actual_mm=245
+[376] [055] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=49 actual_mm=245
+[377] [056] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=49 actual_mm=245
+[378] [057] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=49 actual_mm=245
+[379] [058] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=49 actual_mm=245
+[380] [059] [DIM][ERR] Cota horizontal: API devolvió Nothing sin excepción.
+[381] [060] [DIM][COORD] HOLE_CENTER_TO_CENTER ScaleFactor=0.20000000000000001 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.097149999999999986,0.19045000000000001)-(0.16265000000000002,0.25314999999999999)
+[382] [061] [DIM][COORD] HOLE_CENTER_TO_CENTER frame.Range=(0.097149999999999986,0.19045000000000001)-(0.16265000000000002,0.25314999999999999)
+[383] [062] [DIM][COORD][SHEET] HOLE_CENTER_TO_CENTER P1=(0.10539999999999998,0.23780000000000001) P2=(0.15439999999999998,0.23780000000000001)
+[384] [063] [DIM][COORD][VIEW] HOLE_CENTER_TO_CENTER SheetToView P1=(-0.12250000000000004,0.080000000000000071) P2=(0.12249999999999997,0.080000000000000071)
+[385] [064] [DIM][COORD][ROUNDTRIP] HOLE_CENTER_TO_CENTER_P1 sheet=(0.10539999999999998,0.23780000000000001) -> view=(-0.12250000000000004,0.080000000000000071) -> sheet=(0.10539999999999998,0.23780000000000001) err=(0,0)
+[386] [065] [DIM][COORD][ROUNDTRIP] HOLE_CENTER_TO_CENTER_P2 sheet=(0.15439999999999998,0.23780000000000001) -> view=(0.12249999999999997,0.080000000000000071) -> sheet=(0.15439999999999998,0.23780000000000001) err=(0,0)
+[387] [066] [DIM] [HORIZONTAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[388] [067] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[389] [068] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=49 actual_mm=245
+[390] [069] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=49 actual_mm=245
+[391] [070] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=49 actual_mm=245
+[392] [071] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=49 actual_mm=245
+[393] [072] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=49 actual_mm=245
+[394] [073] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=49 actual_mm=245
+[395] [074] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=49 actual_mm=245
+[396] [075] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=49 actual_mm=245
+[397] [076] [DIM][ERR] Cota horizontal: API devolvió Nothing sin excepción.
+[398] [077] [DIM][COORD] HOLE_CENTER_TO_CENTER ScaleFactor=0.20000000000000001 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.097149999999999986,0.19045000000000001)-(0.16265000000000002,0.25314999999999999)
+[399] [078] [DIM][COORD] HOLE_CENTER_TO_CENTER frame.Range=(0.097149999999999986,0.19045000000000001)-(0.16265000000000002,0.25314999999999999)
+[400] [079] [DIM][COORD][SHEET] HOLE_CENTER_TO_CENTER P1=(0.10539999999999999,0.20179999999999998) P2=(0.10539999999999998,0.23780000000000001)
+[401] [080] [DIM][COORD][VIEW] HOLE_CENTER_TO_CENTER SheetToView P1=(-0.12249999999999997,-0.10000000000000009) P2=(-0.12250000000000004,0.080000000000000071)
+[402] [081] [DIM][COORD][ROUNDTRIP] HOLE_CENTER_TO_CENTER_P1 sheet=(0.10539999999999999,0.20179999999999998) -> view=(-0.12249999999999997,-0.10000000000000009) -> sheet=(0.10539999999999999,0.20179999999999998) err=(0,0)
+[403] [082] [DIM][COORD][ROUNDTRIP] HOLE_CENTER_TO_CENTER_P2 sheet=(0.10539999999999998,0.23780000000000001) -> view=(-0.12250000000000004,0.080000000000000071) -> sheet=(0.10539999999999998,0.23780000000000001) err=(0,0)
+[404] [083] [DIM] [VERTICAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[405] [084] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[406] [085] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=36 actual_mm=180
+[407] [086] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=36 actual_mm=180
+[408] [087] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=36 actual_mm=180
+[409] [088] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=36 actual_mm=180
+[410] [089] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=36 actual_mm=180
+[411] [090] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=36 actual_mm=180
+[412] [091] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=36 actual_mm=180
+[413] [092] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=36 actual_mm=180
+[414] [093] [DIM][ERR] Cota vertical: API devolvió Nothing sin excepción.
+[415] [094] [DIM][COORD] HOLE_CENTER_TO_CENTER ScaleFactor=0.20000000000000001 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.097149999999999986,0.19045000000000001)-(0.16265000000000002,0.25314999999999999)
+[416] [095] [DIM][COORD] HOLE_CENTER_TO_CENTER frame.Range=(0.097149999999999986,0.19045000000000001)-(0.16265000000000002,0.25314999999999999)
+[417] [096] [DIM][COORD][SHEET] HOLE_CENTER_TO_CENTER P1=(0.15439999999999998,0.20179999999999998) P2=(0.15439999999999998,0.23780000000000001)
+[418] [097] [DIM][COORD][VIEW] HOLE_CENTER_TO_CENTER SheetToView P1=(0.12249999999999997,-0.10000000000000009) P2=(0.12249999999999997,0.080000000000000071)
+[419] [098] [DIM][COORD][ROUNDTRIP] HOLE_CENTER_TO_CENTER_P1 sheet=(0.15439999999999998,0.20179999999999998) -> view=(0.12249999999999997,-0.10000000000000009) -> sheet=(0.15439999999999998,0.20179999999999998) err=(0,0)
+[420] [099] [DIM][COORD][ROUNDTRIP] HOLE_CENTER_TO_CENTER_P2 sheet=(0.15439999999999998,0.23780000000000001) -> view=(0.12249999999999997,0.080000000000000071) -> sheet=(0.15439999999999998,0.23780000000000001) err=(0,0)
+[421] [100] [DIM] [VERTICAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[422] [101] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[423] [102] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=36 actual_mm=180
+[424] [103] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=36 actual_mm=180
+[425] [104] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=36 actual_mm=180
+[426] [105] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=36 actual_mm=180
+[427] [106] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=36 actual_mm=180
+[428] [107] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=36 actual_mm=180
+[429] [108] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=36 actual_mm=180
+[430] [109] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=36 actual_mm=180
+[431] [110] [DIM][ERR] Cota vertical: API devolvió Nothing sin excepción.
+[432] [111] [DIM] Filtrado DVLines2d: enumeradas=8, umbral longitud=0.003275m (5% ancho=0.0655m), descartadas cortas=6, otras descartadas=0, válidas=2, tolerancia eje=0.000066m, horiz=2, vert=0, paso suelto=False
+[433] [112] [DIM] Extremos elegidos — izq: DVLine2d índice=1 L=0.0528m hoja (0.1563,0.1293)-(0.1035,0.1293) | der: DVLine2d índice=2 L=0.0528m hoja (0.1563,0.1313)-(0.1035,0.1313) | inf: DVLine2d índice=1 L=0.0528m hoja (0.1563,0.1293)-(0.1035,0.1293) | sup: DVLine2d índice=2 L=0.0528m hoja (0.1563,0.1313)-(0.1035,0.1313)
+[434] [113] [DIM][GEOM][COUNT] view=2 lines=8 arcs=0 circles=0 linestrings=0 splines=0 points=0
+[435] [114] [DIM] Filtrado DVLines2d: enumeradas=8, umbral longitud=0.000735m (5% ancho=0.0147m), descartadas cortas=0, otras descartadas=4, válidas=4, tolerancia eje=0.000015m, horiz=2, vert=2, paso suelto=False
+[436] [115] [DIM] Extremos elegidos — izq: DVLine2d índice=2 L=0.05m hoja (0.32,0.2468)-(0.32,0.1968) | der: DVLine2d índice=1 L=0.05m hoja (0.322,0.2468)-(0.322,0.1968) | inf: DVLine2d índice=3 L=0.002m hoja (0.322,0.1968)-(0.32,0.1968) | sup: DVLine2d índice=4 L=0.002m hoja (0.322,0.2468)-(0.32,0.2468)
+[437] [116] [DIM][GEOM][COUNT] view=3 lines=8 arcs=0 circles=0 linestrings=0 splines=0 points=0
+[438] [DIM][DEDUP][VIEW][DELETE] idx=19 view=2 orient=V mm=10 sig=DV2|V|LEFT|200
+[439] [DIM][DEDUP][VIEW][DELETE] idx=17 view=2 orient=V mm=10 sig=DV2|V|LEFT|200
+[440] [DIM][DEDUP][VIEW][DELETE] idx=16 view=2 orient=V mm=10 sig=DV2|V|LEFT|200
+[441] [DIM][DEDUP][VIEW][DELETE] idx=14 view=2 orient=V mm=250 sig=DV2|V|LEFT|5000
+[442] [DIM][DEDUP][VIEW][DELETE] idx=10 view=3 orient=H mm=10 sig=DV3|H|BOTTOM|200
+[443] [DIM][DEDUP][VIEW][DELETE] idx=9 view=3 orient=V mm=10 sig=DV3|V|RIGHT|200
+[444] [DIM][DEDUP][VIEW][DELETE] idx=8 view=3 orient=V mm=10 sig=DV3|V|LEFT|200
+[445] [DIM][DEDUP][VIEW][DELETE] idx=6 view=3 orient=H mm=264 sig=DV3|H|TOP|5280
+[446] [DIM][DEDUP][VIEW][SUMMARY] removed=8 unique=13
+[447] [DIM][DEDUP] post_sweep removed=8
+[448] [DIM][UNE129][ENTER] OrdenarCotasExistentesUNE129 only_arrange=True keep_duplicates=False views_ctx=3
+[449] [DIM][UNE129][DUPLICATE][INFO] value=250 keep=True reason=intentional_manual_keypoint_workflow count=3
+[450] [DIM][UNE129][DUPLICATE][INFO] value=264 keep=True reason=intentional_manual_keypoint_workflow count=3
+[451] [DIM][UNE129][DUPLICATE][INFO] value=10 keep=True reason=intentional_manual_keypoint_workflow count=6
+[452] [DIM][UNE129][SUMMARY] initial=13 final=13 moved=1 kept=12 overlapsAvoided=4 zoneNudges=1 duplicatesDetected=12 duplicatesDeleted=0 corruptDeleted=0
+[453] [DIM][UNE129][EXIT]
+[454] [DIM][SUMMARY][DOC] viewsTotal=3 viewsProcessed=3 viewsSkipped=0 dvLines=20 dvCircles=4 dvArcs=0 dvLineStrings=0 dvSplines=0 dvPoints=0 linearCreated=20 radialCreated=1 totalCreated=21 discarded=3 errors=0 ms=5240
+[455] [DIM] Motor único DV*2d finalizado.
+[456] [SESDK_PROBE][START] Introspección post-acotado (geometría DV + cotas). Ayuda de referencia: F:\sesdk_extraido\sesdk.chm
+[SESDK_PROBE][SHEET] name=Hoja1
+[SESDK_PROBE][VIEWS] count=4
+[SESDK_PROBE][VIEW] index=1 name=DrawingView 4503
+[SESDK_PROBE][PROPS] DrawingView TypeName=DrawingView
+  ScaleFactor=0.2
+  DrawingViewType=Drawing View Type - Principle View
+  CropLeft=0.03275
+  CropRight=0.03275
+  CropTop=0.03135
+  CropBottom=0.03135
+  Crop=False
+  Caption=
+  Suffix=
+  Description=
+  DisplayCaption=False
+  DisplaySuffix=False
+  DisplayScale=False
+  DisplayAnnotation=False
+  Annotation=<null>
+  Sheet=<COM:Sheet>
+  DisplayWindow=False
+  ModelLink=<COM:ModelLink>
+  IsUpToDate=True
+  TextFont=Utsaah
+  TextFontStyle=Text Font Normal
+  TextHeight=0.0035
+  TextRatio=1
+  TextColor=8421376
+  StyleName=U
+  Application=<COM:Application>
+  Index=1
+  Parent=<COM:Sheet>
+  Type=1298446368
+  Visible=True
+  ZOrder=2
+  Document=<COM:DraftDocument>
+  CoordinateSystems2d=<COM:CoordinateSystems2d>
+  ModelMembers=<COM:ModelMembers>
+  GraphicMembers=<COM:GraphicMembers>
+  ShowEdgesHiddenByOtherParts=True
+  ProcessPartIntersections=False
+  DVLines2d=<COM:DVLines2d>
+  DVArcs2d=<COM:DVArcs2d>
+  DVBSplineCurves2d=<COM:DVBSplineCurves2d>
+  DVCircles2d=<COM:DVCircles2d>
+  DVEllipses2d=<COM:DVEllipses2d>
+  DVLineStrings2d=<COM:DVLineStrings2d>
+  DVEllipticalArcs2d=<COM:DVEllipticalArcs2d>
+  DVPoints2d=<COM:DVPoints2d>
+  Configuration=
+  ViewType=0
+  MatchConfiguration=False
+  ScaleDimensionsAndAnnotations=False
+  Shading=False
+  ShadingQuality= 
+  ShadingAllowAssemblyOverrides=True
+  ShadingAllowPartFaceColors=True
+  ShadingShowVisibleEdges=True
+  ShadingGrayscale=False
+  ShadingFlat=False
+  ShadingTextures=True
+  ShadingReflections=True
+  IsSnapShot=False
+  SnapShotQuality=DrawingView SnapShot/Draft Quality Constants - NOT A SNAPSHOT/DRAFT QUALITY VIEW
+  VHL_ToleranceOverrideQuality=DrawingView VHL Tolerance Constants - Using Solid Edge Default VHL Tolerance
+  IsBroken=False
+  Snapshot=False
+  TangencyTolerance=0
+  ThreadAxisTolerance=0
+  BsplineSimplification=DrawingView Bspline Simplification Constants - Only Simplify Non-Planar Bsplines
+  IntersectionProcessing=DrawingView Intersection Processing Constants - No Intersection Processing
+  Defaults_ShowSectionHatch=True
+  Defaults_DeriveSectionHatchStyleNameFromPart=True
+  Defaults_SectionHatchStyleName=Normal
+  Defaults_VisibleEdgeStyleName=Visible
+  Defaults_ShowHiddenEdges=True
+[SESDK_PROBE][METHODS] DrawingView CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVLine2d][view 1] count=4
+[SESDK_PROBE][PROPS] DVLine2d.Item(1) TypeName=DVLine2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Line
+  Document=<COM:DraftDocument>
+  Length=0.25
+  Angle=1.5707963267949
+  KeyPointCount=3
+  SegmentedStyleCount=1
+  BendAngle=0
+  BendRadius=1.97626258336499E-323
+  ModelWelds=<COM:ModelWelds>
+  BendQuantity=0
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVLine2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVArc2d][view 1] count=0
+[SESDK_PROBE][DVCircle2d][view 1] count=4
+[SESDK_PROBE][PROPS] DVCircle2d.Item(1) TypeName=DVCircle2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Circle
+  Document=<COM:DraftDocument>
+  Radius=0.0065
+  Diameter=0.013
+  Circumference=0.0408407044966673
+  Area=0.000132732289614169
+  KeyPointCount=6
+  SegmentedStyleCount=1
+  ModelWelds=<COM:ModelWelds>
+  BendAngle=1.87608554413521E-12
+  BendRadius=5.4323092248711E-312
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVCircle2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVLineString2d][view 1] count=0
+[SESDK_PROBE][DVBSplineCurve2d][view 1] count=0
+[SESDK_PROBE][VIEW] index=2 name=DrawingView 4475
+[SESDK_PROBE][PROPS] DrawingView TypeName=DrawingView
+  ScaleFactor=0.2
+  DrawingViewType=Drawing View Type - Principle View
+  CropLeft=0.00734999999999997
+  CropRight=0.00735000000000002
+  CropTop=0.03135
+  CropBottom=0.03135
+  Crop=False
+  Caption=
+  Suffix=
+  Description=
+  DisplayCaption=False
+  DisplaySuffix=False
+  DisplayScale=False
+  DisplayAnnotation=False
+  Annotation=<null>
+  Sheet=<COM:Sheet>
+  DisplayWindow=False
+  ModelLink=<COM:ModelLink>
+  IsUpToDate=True
+  TextFont=Utsaah
+  TextFontStyle=Text Font Normal
+  TextHeight=0.0035
+  TextRatio=1
+  TextColor=8421376
+  StyleName=U
+  Application=<COM:Application>
+  Index=2
+  Parent=<COM:Sheet>
+  Type=1298446368
+  Visible=True
+  ZOrder=3
+  Document=<COM:DraftDocument>
+  CoordinateSystems2d=<COM:CoordinateSystems2d>
+  ModelMembers=<COM:ModelMembers>
+  GraphicMembers=<COM:GraphicMembers>
+  ShowEdgesHiddenByOtherParts=True
+  ProcessPartIntersections=False
+  DVLines2d=<COM:DVLines2d>
+  DVArcs2d=<COM:DVArcs2d>
+  DVBSplineCurves2d=<COM:DVBSplineCurves2d>
+  DVCircles2d=<COM:DVCircles2d>
+  DVEllipses2d=<COM:DVEllipses2d>
+  DVLineStrings2d=<COM:DVLineStrings2d>
+  DVEllipticalArcs2d=<COM:DVEllipticalArcs2d>
+  DVPoints2d=<COM:DVPoints2d>
+  Configuration=
+  ViewType=0
+  MatchConfiguration=False
+  ScaleDimensionsAndAnnotations=False
+  Shading=False
+  ShadingQuality= 
+  ShadingAllowAssemblyOverrides=True
+  ShadingAllowPartFaceColors=True
+  ShadingShowVisibleEdges=True
+  ShadingGrayscale=False
+  ShadingFlat=False
+  ShadingTextures=True
+  ShadingReflections=True
+  IsSnapShot=False
+  SnapShotQuality=DrawingView SnapShot/Draft Quality Constants - NOT A SNAPSHOT/DRAFT QUALITY VIEW
+  VHL_ToleranceOverrideQuality=DrawingView VHL Tolerance Constants - Using Solid Edge Default VHL Tolerance
+  IsBroken=False
+  Snapshot=False
+  TangencyTolerance=0
+  ThreadAxisTolerance=0
+  BsplineSimplification=DrawingView Bspline Simplification Constants - Only Simplify Non-Planar Bsplines
+  IntersectionProcessing=DrawingView Intersection Processing Constants - No Intersection Processing
+  Defaults_ShowSectionHatch=True
+  Defaults_DeriveSectionHatchStyleNameFromPart=True
+  Defaults_SectionHatchStyleName=Normal
+  Defaults_VisibleEdgeStyleName=Visible
+  Defaults_ShowHiddenEdges=True
+[SESDK_PROBE][METHODS] DrawingView CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVLine2d][view 2] count=8
+[SESDK_PROBE][PROPS] DVLine2d.Item(1) TypeName=DVLine2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Line
+  Document=<COM:DraftDocument>
+  Length=0.25
+  Angle=-1.5707963267949
+  KeyPointCount=3
+  SegmentedStyleCount=1
+  BendAngle=0
+  BendRadius=1.97626258336499E-323
+  ModelWelds=<COM:ModelWelds>
+  BendQuantity=0
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVLine2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVArc2d][view 2] count=0
+[SESDK_PROBE][DVCircle2d][view 2] count=0
+[SESDK_PROBE][DVLineString2d][view 2] count=0
+[SESDK_PROBE][DVBSplineCurve2d][view 2] count=0
+[SESDK_PROBE][VIEW] index=3 name=DrawingView 4411
+[SESDK_PROBE][PROPS] DrawingView TypeName=DrawingView
+  ScaleFactor=0.2
+  DrawingViewType=Drawing View Type - Principle View
+  CropLeft=0.03275
+  CropRight=0.03275
+  CropTop=0.00735
+  CropBottom=0.00735
+  Crop=False
+  Caption=
+  Suffix=
+  Description=
+  DisplayCaption=False
+  DisplaySuffix=False
+  DisplayScale=False
+  DisplayAnnotation=False
+  Annotation=<null>
+  Sheet=<COM:Sheet>
+  DisplayWindow=False
+  ModelLink=<COM:ModelLink>
+  IsUpToDate=True
+  TextFont=Utsaah
+  TextFontStyle=Text Font Normal
+  TextHeight=0.0035
+  TextRatio=1
+  TextColor=8421376
+  StyleName=U
+  Application=<COM:Application>
+  Index=3
+  Parent=<COM:Sheet>
+  Type=1298446368
+  Visible=True
+  ZOrder=4
+  Document=<COM:DraftDocument>
+  CoordinateSystems2d=<COM:CoordinateSystems2d>
+  ModelMembers=<COM:ModelMembers>
+  GraphicMembers=<COM:GraphicMembers>
+  ShowEdgesHiddenByOtherParts=True
+  ProcessPartIntersections=False
+  DVLines2d=<COM:DVLines2d>
+  DVArcs2d=<COM:DVArcs2d>
+  DVBSplineCurves2d=<COM:DVBSplineCurves2d>
+  DVCircles2d=<COM:DVCircles2d>
+  DVEllipses2d=<COM:DVEllipses2d>
+  DVLineStrings2d=<COM:DVLineStrings2d>
+  DVEllipticalArcs2d=<COM:DVEllipticalArcs2d>
+  DVPoints2d=<COM:DVPoints2d>
+  Configuration=
+  ViewType=0
+  MatchConfiguration=False
+  ScaleDimensionsAndAnnotations=False
+  Shading=False
+  ShadingQuality= 
+  ShadingAllowAssemblyOverrides=True
+  ShadingAllowPartFaceColors=True
+  ShadingShowVisibleEdges=True
+  ShadingGrayscale=False
+  ShadingFlat=False
+  ShadingTextures=True
+  ShadingReflections=True
+  IsSnapShot=False
+  SnapShotQuality=DrawingView SnapShot/Draft Quality Constants - NOT A SNAPSHOT/DRAFT QUALITY VIEW
+  VHL_ToleranceOverrideQuality=DrawingView VHL Tolerance Constants - Using Solid Edge Default VHL Tolerance
+  IsBroken=False
+  Snapshot=False
+  TangencyTolerance=0
+  ThreadAxisTolerance=0
+  BsplineSimplification=DrawingView Bspline Simplification Constants - Only Simplify Non-Planar Bsplines
+  IntersectionProcessing=DrawingView Intersection Processing Constants - No Intersection Processing
+  Defaults_ShowSectionHatch=True
+  Defaults_DeriveSectionHatchStyleNameFromPart=True
+  Defaults_SectionHatchStyleName=Normal
+  Defaults_VisibleEdgeStyleName=Visible
+  Defaults_ShowHiddenEdges=True
+[SESDK_PROBE][METHODS] DrawingView CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVLine2d][view 3] count=8
+[SESDK_PROBE][PROPS] DVLine2d.Item(1) TypeName=DVLine2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Line
+  Document=<COM:DraftDocument>
+  Length=0.264
+  Angle=3.14159265358979
+  KeyPointCount=3
+  SegmentedStyleCount=1
+  BendAngle=0
+  BendRadius=1.97626258336499E-323
+  ModelWelds=<COM:ModelWelds>
+  BendQuantity=0
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVLine2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVArc2d][view 3] count=0
+[SESDK_PROBE][DVCircle2d][view 3] count=0
+[SESDK_PROBE][DVLineString2d][view 3] count=0
+[SESDK_PROBE][DVBSplineCurve2d][view 3] count=0
+[SESDK_PROBE][VIEW] index=4 name=DrawingView 4312
+[SESDK_PROBE][PROPS] DrawingView TypeName=DrawingView
+  ScaleFactor=0.2
+  DrawingViewType=Drawing View Type - Isometric View
+  CropLeft=0.0426952885529886
+  CropRight=0.0426952885529886
+  CropTop=0.0281504587107703
+  CropBottom=0.0281504587107703
+  Crop=False
+  Caption=
+  Suffix=
+  Description=
+  DisplayCaption=False
+  DisplaySuffix=False
+  DisplayScale=False
+  DisplayAnnotation=False
+  Annotation=<null>
+  Sheet=<COM:Sheet>
+  DisplayWindow=False
+  ModelLink=<COM:ModelLink>
+  IsUpToDate=True
+  TextFont=Utsaah
+  TextFontStyle=Text Font Normal
+  TextHeight=0.0035
+  TextRatio=1
+  TextColor=8421376
+  StyleName=U
+  Application=<COM:Application>
+  Index=4
+  Parent=<COM:Sheet>
+  Type=1298446368
+  Visible=True
+  ZOrder=5
+  Document=<COM:DraftDocument>
+  CoordinateSystems2d=<COM:CoordinateSystems2d>
+  ModelMembers=<COM:ModelMembers>
+  GraphicMembers=<COM:GraphicMembers>
+  ShowEdgesHiddenByOtherParts=False
+  ProcessPartIntersections=False
+  DVLines2d=<COM:DVLines2d>
+  DVArcs2d=<COM:DVArcs2d>
+  DVBSplineCurves2d=<COM:DVBSplineCurves2d>
+  DVCircles2d=<COM:DVCircles2d>
+  DVEllipses2d=<COM:DVEllipses2d>
+  DVLineStrings2d=<COM:DVLineStrings2d>
+  DVEllipticalArcs2d=<COM:DVEllipticalArcs2d>
+  DVPoints2d=<COM:DVPoints2d>
+  Configuration=
+  ViewType=0
+  MatchConfiguration=False
+  ScaleDimensionsAndAnnotations=False
+  Shading=False
+  ShadingQuality= 
+  ShadingAllowAssemblyOverrides=True
+  ShadingAllowPartFaceColors=True
+  ShadingShowVisibleEdges=True
+  ShadingGrayscale=False
+  ShadingFlat=False
+  ShadingTextures=True
+  ShadingReflections=True
+  IsSnapShot=False
+  SnapShotQuality=DrawingView SnapShot/Draft Quality Constants - NOT A SNAPSHOT/DRAFT QUALITY VIEW
+  VHL_ToleranceOverrideQuality=DrawingView VHL Tolerance Constants - Using Solid Edge Default VHL Tolerance
+  IsBroken=False
+  Snapshot=False
+  TangencyTolerance=0
+  ThreadAxisTolerance=0
+  BsplineSimplification=DrawingView Bspline Simplification Constants - Only Simplify Non-Planar Bsplines
+  IntersectionProcessing=DrawingView Intersection Processing Constants - No Intersection Processing
+  Defaults_ShowSectionHatch=True
+  Defaults_DeriveSectionHatchStyleNameFromPart=True
+  Defaults_SectionHatchStyleName=Normal
+  Defaults_VisibleEdgeStyleName=Visible
+  Defaults_ShowHiddenEdges=False
+[SESDK_PROBE][METHODS] DrawingView CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVLine2d][view 4] count=9
+[SESDK_PROBE][PROPS] DVLine2d.Item(1) TypeName=DVLine2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Line
+  Document=<COM:DraftDocument>
+  Length=0.204124145231932
+  Angle=0.523598775598299
+  KeyPointCount=3
+  SegmentedStyleCount=1
+  BendAngle=0
+  BendRadius=1.97626258336499E-323
+  ModelWelds=<COM:ModelWelds>
+  BendQuantity=0
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVLine2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVArc2d][view 4] count=0
+[SESDK_PROBE][DVCircle2d][view 4] count=0
+[SESDK_PROBE][DVLineString2d][view 4] count=0
+[SESDK_PROBE][DVBSplineCurve2d][view 4] count=0
+[SESDK_PROBE][DIMENSIONS] count=13
+[SESDK_PROBE][DIM] index=1
+[SESDK_PROBE][PROPS] Dimension TypeName=Dimension
+  Value=0.25
+  Style=<COM:DimStyle>
+  DimensionType=Linear Dimension
+  Constraint=False
+  Leader=False
+  Jogged=False
+  TerminatorPosition=False
+  OffsetLeader=False
+  BreakPosition=Break Position Center
+  BreakDistance=0.5
+  MeasurementAxis=False
+  MeasurementAxisDirection=False
+  ProjectionLineDirection=True
+  ProjectionArc=<null>
+  OriginLineDirection=<null>
+  MeasureLineDirection=<null>
+  AngleClockwise=<null>
+  TrackDistance=0.00700000021606684
+  LeaderDistance=0.010499999858439
+  PrefixString=<null>
+  SuffixString=<null>
+  SubfixString=<null>
+  SuperfixString=<null>
+  OverrideString=<null>
+  PrimaryUpperTolerance=<null>
+  PrimaryLowerTolerance=<null>
+  PrimaryToleranceSymbol=<null>
+  SecondaryUpperTolerance=<null>
+  SecondaryLowerTolerance=<null>
+  SecondaryToleranceSymbol=<null>
+  DisplayType=Dimension Nominal
+  TrackAngle=-99
+  TextScale=1
+  AngleCompliment=<null>
+  DisplayHalf=<null>
+  DisplayByName=False
+  Inspection=False
+  Plane=<null>
+  Axis=<null>
+  PrefixInside=False
+  StatusOfDimension=Dimension Driven
+  GroupMemberType=Dimension Not A Group Member
+  Application=<COM:Application>
+  Index=1
+  Parent=<COM:Sheet>
+  Type=488188096
+  ZOrder=7
+  Document=<COM:DraftDocument>
+  KeyPointCount=7
+  AttributeSets=<COM:AttributeSets>
+  SecondValue=0
+  OverrideChamferAngleString=<null>
+  ChamferDimensionMode=Not a Chamfer Dimension
+  VariableTableName=V4546
+  MeasurementAxisEx=Corresponds to By Two Points
+  ProjectionLineAngle1=0
+  ProjectionLineAngle2=0
+  Formula=
+  DisplayName=V4546
+  SystemName=V4546
+  Expose=0
+  ExposeName=
+  SubfixString2=<null>
+  SubfixAlignment= 
+  Layer=Predeterminado
+  AbsoluteTrackDistance=0.00700000021606684
+  PMIPlane=<null>
+  PMITrackDistance=0
+  UseStandardLimitAndFitTolerance=False
+  HoleClassString=<null>
+  ShaftClassString=<null>
+  InhibitZeroToleranceDisplay=False
+[SESDK_PROBE][METHODS] Dimension CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DIM] index=2
+[SESDK_PROBE][PROPS] Dimension TypeName=Dimension
+  Value=0.264
+  Style=<COM:DimStyle>
+  DimensionType=Linear Dimension
+  Constraint=False
+  Leader=False
+  Jogged=False
+  TerminatorPosition=False
+  OffsetLeader=False
+  BreakPosition=Break Position Center
+  BreakDistance=0.5
+  MeasurementAxis=False
+  MeasurementAxisDirection=False
+  ProjectionLineDirection=True
+  ProjectionArc=<null>
+  OriginLineDirection=<null>
+  MeasureLineDirection=<null>
+  AngleClockwise=<null>
+  TrackDistance=0.00700000021606684
+  LeaderDistance=0.010499999858439
+  PrefixString=<null>
+  SuffixString=<null>
+  SubfixString=<null>
+  SuperfixString=<null>
+  OverrideString=<null>
+  PrimaryUpperTolerance=<null>
+  PrimaryLowerTolerance=<null>
+  PrimaryToleranceSymbol=<null>
+  SecondaryUpperTolerance=<null>
+  SecondaryLowerTolerance=<null>
+  SecondaryToleranceSymbol=<null>
+  DisplayType=Dimension Nominal
+  TrackAngle=-99
+  TextScale=1
+  AngleCompliment=<null>
+  DisplayHalf=<null>
+  DisplayByName=False
+  Inspection=False
+  Plane=<null>
+  Axis=<null>
+  PrefixInside=False
+  StatusOfDimension=Dimension Driven
+  GroupMemberType=Dimension Not A Group Member
+  Application=<COM:Application>
+  Index=2
+  Parent=<COM:Sheet>
+  Type=488188096
+  ZOrder=8
+  Document=<COM:DraftDocument>
+  KeyPointCount=7
+  AttributeSets=<COM:AttributeSets>
+  SecondValue=0
+  OverrideChamferAngleString=<null>
+  ChamferDimensionMode=Not a Chamfer Dimension
+  VariableTableName=V4548
+  MeasurementAxisEx=Corresponds to By Two Points
+  ProjectionLineAngle1=1.5707963267949
+  ProjectionLineAngle2=1.5707963267949
+  Formula=
+  DisplayName=V4548
+  SystemName=V4548
+  Expose=0
+  ExposeName=
+  SubfixString2=<null>
+  SubfixAlignment= 
+  Layer=Predeterminado
+  AbsoluteTrackDistance=0.00700000021606684
+  PMIPlane=<null>
+  PMITrackDistance=0
+  UseStandardLimitAndFitTolerance=False
+  HoleClassString=<null>
+  ShaftClassString=<null>
+  InhibitZeroToleranceDisplay=False
+[SESDK_PROBE][METHODS] Dimension CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DIM] index=3
+[SESDK_PROBE][PROPS] Dimension TypeName=Dimension
+  Value=0.25
+  Style=<COM:DimStyle>
+  DimensionType=Linear Dimension
+  Constraint=False
+  Leader=False
+  Jogged=False
+  TerminatorPosition=False
+  OffsetLeader=False
+  BreakPosition=Break Position Center
+  BreakDistance=0.5
+  MeasurementAxis=False
+  MeasurementAxisDirection=False
+  ProjectionLineDirection=True
+  ProjectionArc=<null>
+  OriginLineDirection=<null>
+  MeasureLineDirection=<null>
+  AngleClockwise=<null>
+  TrackDistance=0.00700000021606684
+  LeaderDistance=0.010499999858439
+  PrefixString=<null>
+  SuffixString=<null>
+  SubfixString=<null>
+  SuperfixString=<null>
+  OverrideString=<null>
+  PrimaryUpperTolerance=<null>
+  PrimaryLowerTolerance=<null>
+  PrimaryToleranceSymbol=<null>
+  SecondaryUpperTolerance=<null>
+  SecondaryLowerTolerance=<null>
+  SecondaryToleranceSymbol=<null>
+  DisplayType=Dimension Nominal
+  TrackAngle=-99
+  TextScale=1
+  AngleCompliment=<null>
+  DisplayHalf=<null>
+  DisplayByName=False
+  Inspection=False
+  Plane=<null>
+  Axis=<null>
+  PrefixInside=False
+  StatusOfDimension=Dimension Driven
+  GroupMemberType=Dimension Not A Group Member
+  Application=<COM:Application>
+  Index=3
+  Parent=<COM:Sheet>
+  Type=488188096
+  ZOrder=9
+  Document=<COM:DraftDocument>
+  KeyPointCount=7
+  AttributeSets=<COM:AttributeSets>
+  SecondValue=0
+  OverrideChamferAngleString=<null>
+  ChamferDimensionMode=Not a Chamfer Dimension
+  VariableTableName=V4550
+  MeasurementAxisEx=Corresponds to By Two Points
+  ProjectionLineAngle1=3.14159265358979
+  ProjectionLineAngle2=3.14159265358979
+  Formula=
+  DisplayName=V4550
+  SystemName=V4550
+  Expose=0
+  ExposeName=
+  SubfixString2=<null>
+  SubfixAlignment= 
+  Layer=Predeterminado
+  AbsoluteTrackDistance=0.00700000021606684
+  PMIPlane=<null>
+  PMITrackDistance=0
+  UseStandardLimitAndFitTolerance=False
+  HoleClassString=<null>
+  ShaftClassString=<null>
+  InhibitZeroToleranceDisplay=False
+[SESDK_PROBE][METHODS] Dimension CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DIM] index=4 typename=Dimension
+[SESDK_PROBE][DIM] index=5 typename=Dimension
+[SESDK_PROBE][DIM] index=6 typename=Dimension
+[SESDK_PROBE][DIM] index=7 typename=Dimension
+[SESDK_PROBE][DIM] index=8 typename=Dimension
+[SESDK_PROBE][DIM] index=9 typename=Dimension
+[SESDK_PROBE][DIM] index=10 typename=Dimension
+[SESDK_PROBE][DIM] index=11 typename=Dimension
+[SESDK_PROBE][DIM] index=12 typename=Dimension
+[SESDK_PROBE][END]
+[457] [DIM] Fin acotado
+[458] [DV_METHODLAB][RUN] enabled=False
+[459] [DV_DIMLAB][RUN] enabled=False
+[460] [DROP2D][RUN] enabled=False
+[461] [DROP_SHEETS][RUN] enabled=False
+[462] [SUMMARY][DOC] file=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Placa Soporte Motor en Canal Artesa.psm
+[463] [SUMMARY][VIEWS] count=4 layout=OK
+[464] [SUMMARY][PARTSLIST] created=True rows=1 cols=13
+[465] [SUMMARY][DIMS] created=0 connected=0 visible=0 failed=0
+[466] [SUMMARY][STYLE] U3,5
+[467] [SUMMARY][OUTPUT] dft=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V03\DFT\Placa Soporte Motor en Canal Artesa.dft
+[468] [SUMMARY][RESULT] OK
+[469] [ENGINE][PARTLIST] Actualizando PART_LIST desde configuración del job (no depende de Insertar propiedades en cajetín).
+[470] [PARTLISTDATA][WRITE] Inicio ApplyPartListSourceProperties
+[471] [PARTLISTDATA][WRITE] Ruta PropertyText → documento de pieza (columnas %{…|G} / %{…/CP|G}).
+[472] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=4 template=False
+[473] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[474] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[475] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[476] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[477] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[478] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[479] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[480] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[481] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[482] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[483] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=4 template=False
+[484] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[485] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[486] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[487] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[488] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[489] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[490] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[491] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[492] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[493] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[494] [PARTLISTDATA][PARTSLISTS] Count=1 scope=working-sheet
+[495] [PARTLISTDATA][PARTSLIST] index=1 parentSheet='PartsList 4517'
+[496] [PROPS][INFO] No se pudo escribir SummaryInformation.Número de artículo en documento abierto.
+[497] [PROPS][INFO] No se pudo escribir ProjectInformation.Número de artículo en documento abierto.
+[498] [PROPS][INFO] No se pudo escribir MechanicalModeling.Número de artículo en documento abierto.
+[499] [PROPS] Custom.Número de artículo = '1' (add)
+[500] [PARTLISTDATA][PROP_TEXT_WRITE] col=1 header='Nº' field='Número de artículo' custom=False ok=True value='1'
+[501] [PROPS][INFO] No se pudo escribir SummaryInformation.Cantidad en documento abierto.
+[502] [PROPS][INFO] No se pudo escribir ProjectInformation.Cantidad en documento abierto.
+[503] [PROPS][INFO] No se pudo escribir MechanicalModeling.Cantidad en documento abierto.
+[504] [PROPS] Custom.Cantidad = '1' (add)
+[505] [PARTLISTDATA][PROP_TEXT_WRITE] col=2 header='Cantidad' field='Cantidad' custom=False ok=True value='1'
+[506] [PROPS][INFO] No se pudo escribir SummaryInformation.Nombre de archivo (sin extensión) en documento abierto.
+[507] [PROPS][INFO] No se pudo escribir ProjectInformation.Nombre de archivo (sin extensión) en documento abierto.
+[508] [PROPS][INFO] No se pudo escribir MechanicalModeling.Nombre de archivo (sin extensión) en documento abierto.
+[509] [PROPS] Custom.Nombre de archivo (sin extensión) = 'Mangon de Contra' (add)
+[510] [PARTLISTDATA][PROP_TEXT_WRITE] col=3 header='CODIGO' field='Nombre de archivo (sin extensión)' custom=False ok=True value='Mangon de Contra'
+[511] [PROPS][INFO] No se pudo escribir SummaryInformation.Nombre de archivo en documento abierto.
+[512] [PROPS][INFO] No se pudo escribir ProjectInformation.Nombre de archivo en documento abierto.
+[513] [PROPS][INFO] No se pudo escribir MechanicalModeling.Nombre de archivo en documento abierto.
+[514] [PROPS] Custom.Nombre de archivo = 'Mangon de Contra.par' (add)
+[515] [PARTLISTDATA][PROP_TEXT_WRITE] col=4 header='Nombre archivo' field='Nombre de archivo' custom=False ok=True value='Mangon de Contra.par'
+[516] [PROPS][INFO] No se pudo escribir SummaryInformation.Comments en documento abierto.
+[517] [PROPS] SummaryInformation.Comentarios = 'Acero' (update:Value(Let))
+[518] [PARTLISTDATA][PROP_TEXT_WRITE] col=6 header='MATERIAL / REFª. PROVEEDOR' field='Comentarios' custom=False ok=True value='Acero'
+[519] [PROPS] Custom.Espesor = '2,00' (add)
+[520] [PARTLISTDATA][PROP_TEXT_WRITE] col=7 header='Espesor' field='Espesor' custom=False ok=True value='2,00'
+[521] [PROPS] Custom.L = '232' (add)
+[522] [PARTLISTDATA][PROP_TEXT_WRITE] col=8 header='L' field='L' custom=True ok=True value='232'
+[523] [PROPS] Custom.H = '150' (add)
+[524] [PARTLISTDATA][PROP_TEXT_WRITE] col=9 header='H' field='H' custom=True ok=True value='150'
+[525] [PROPS] Custom.D = '146' (add)
+[526] [PARTLISTDATA][PROP_TEXT_WRITE] col=10 header='D' field='D' custom=True ok=True value='146'
+[527] [PROPS][INFO] No se pudo escribir SummaryInformation.Masa (Cantidad) en documento abierto.
+[528] [PROPS][INFO] No se pudo escribir ProjectInformation.Masa (Cantidad) en documento abierto.
+[529] [PROPS][INFO] No se pudo escribir MechanicalModeling.Masa (Cantidad) en documento abierto.
+[530] [PROPS] Custom.Masa (Cantidad) = '3.693' (add)
+[531] [PARTLISTDATA][PROP_TEXT_WRITE] col=11 header='PESO' field='Masa (Cantidad)' custom=False ok=True value='3.693'
+[532] [PARTLISTDATA][PROP_TEXT_WRITE] total=10
+[533] [PROPS] Custom.Material = 'Acero' (add)
+[534] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Material=Acero
+[535] [PROPS] Custom.Material = 'Acero' (add)
+[536] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Material=Acero
+[537] [PROPS] Custom.Espesor = '2,00' (add)
+[538] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Espesor=2,00
+[539] [PROPS] Custom.Espesor = '2,00' (add)
+[540] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Espesor=2,00
+[541] [PROPS] Custom.L = '232' (add)
+[542] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.L=232
+[543] [PROPS] Custom.L = '232' (add)
+[544] [PARTLISTDATA][WRITE_DFT_PROP] Custom.L=232
+[545] [PROPS] Custom.H = '150' (add)
+[546] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.H=150
+[547] [PROPS] Custom.H = '150' (add)
+[548] [PARTLISTDATA][WRITE_DFT_PROP] Custom.H=150
+[549] [PROPS] Custom.D = '146' (add)
+[550] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.D=146
+[551] [PROPS] Custom.D = '146' (add)
+[552] [PARTLISTDATA][WRITE_DFT_PROP] Custom.D=146
+[553] [PROPS] Custom.Peso = '3,693 kg' (add)
+[554] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Peso=3,693 kg
+[555] [PROPS] Custom.Peso = '3,693 kg' (add)
+[556] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Peso=3,693 kg
+[557] [PROPS] Custom.NombreArchivo = 'Mangon de Contra.par' (add)
+[558] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.NombreArchivo=Mangon de Contra.par
+[559] [PROPS] Custom.NombreArchivo = 'Mangon de Contra.par' (add)
+[560] [PARTLISTDATA][WRITE_DFT_PROP] Custom.NombreArchivo=Mangon de Contra.par
+[561] [PROPS] Custom.Nombre = 'Mangon de Contra.par' (add)
+[562] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Nombre=Mangon de Contra.par
+[563] [PROPS] Custom.Nombre = 'Mangon de Contra.par' (add)
+[564] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Nombre=Mangon de Contra.par
+[565] [PROPS] Custom.Cantidad = '1' (add)
+[566] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Cantidad=1
+[567] [PROPS] Custom.Cantidad = '1' (add)
+[568] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Cantidad=1
+[569] [PROPS] Custom.Numero = '1' (add)
+[570] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Numero=1
+[571] [PROPS] Custom.Numero = '1' (add)
+[572] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Numero=1
+[573] [PARTLISTDATA][WRITE_MODEL_MM][SKIP] MechanicalModeling.Material (evitar stock abreviado en PART_LIST; usar Custom + celdas)
+[574] [PROPS][INFO] No se pudo escribir MechanicalModeling.Sheet Metal Gauge en documento abierto.
+[575] [PROPS][INFO] No se pudo escribir MechanicalModeling.Mass en documento abierto.
+[576] [PROPS][MLINK] ModelLinks=1
+[577] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[578] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=4 template=False
+[579] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[580] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[581] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[582] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[583] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[584] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[585] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[586] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[587] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[588] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[589] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=4 template=False
+[590] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[591] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[592] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[593] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[594] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[595] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[596] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[597] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[598] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[599] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[600] [PARTLISTDATA][PARTSLISTS] Count=1 scope=working-sheet
+[601] [PARTLISTDATA][PARTSLIST] index=1 parentSheet='PartsList 4517'
+[602] [PARTSLIST][UPDATE][OK] post_props index=1
+[603] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[604] [PARTLISTDATA][SHEET][PARTSLIST_PARENT][WARN] No se encuentra el miembro público 'Activate' en el tipo 'PartsList'.
+[605] [PARTSLIST][COL_DIAG] list=1 col=1 show=True header='Nº' PropertyText='%{Número de artículo|G}'
+[606] [PARTSLIST][COL_DIAG] list=1 col=2 show=True header='Cantidad' PropertyText='%{Cantidad|G}'
+[607] [PARTSLIST][COL_DIAG] list=1 col=3 show=False header='CODIGO' PropertyText='%{Nombre de archivo (sin extensión)|G}'
+[608] [PARTSLIST][COL_DIAG] list=1 col=4 show=True header='Nombre archivo' PropertyText='%{Nombre de archivo|G}'
+[609] [PARTSLIST][COL_DIAG] list=1 col=5 show=True header='DENOMINACION' PropertyText='%{Título|G}'
+[610] [PARTSLIST][COL_DIAG] list=1 col=6 show=True header='MATERIAL / REFª. PROVEEDOR' PropertyText='%{Comentarios|G}'
+[611] [PARTSLIST][COL_DIAG] list=1 col=7 show=True header='Espesor' PropertyText='%{Espesor|G}'
+[612] [PARTSLIST][COL_DIAG] list=1 col=8 show=True header='L' PropertyText='%{L/CP|G}'
+[613] [PARTSLIST][COL_DIAG] list=1 col=9 show=True header='H' PropertyText='%{H/CP|G}'
+[614] [PARTSLIST][COL_DIAG] list=1 col=10 show=True header='D' PropertyText='%{D/CP|G}'
+[615] [PARTSLIST][COL_DIAG] list=1 col=11 show=True header='PESO' PropertyText='%{Masa (Cantidad)|G}'
+[616] [PARTSLIST][COL_DIAG] list=1 col=12 show=False header='Orden por tipo de componente' PropertyText='%{Orden por tipo de componente|G}'
+[617] [PARTSLIST][COL_DIAG] list=1 col=13 show=False header='Orden del conjunto' PropertyText='%{Orden del conjunto|G}'
+[618] [PARTLISTDATA][CELLS] list=1 rows=1 hdrRows=1 dataRow=1 candidates=1
+[619] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=6 value='Acero' IsOverridden=True
+[620] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=7 value='2,00' IsOverridden=True
+[621] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=8 value='232' IsOverridden=True
+[622] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=9 value='150' IsOverridden=True
+[623] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=10 value='146' IsOverridden=True
+[624] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=11 value='3,693 kg' IsOverridden=True
+[625] [PARTLISTDATA][CELLS_PUSH] list=1 fila=1 Material, Espesor, L, H, D, Peso visibleEsp=False visibleLHD=FalseFalseFalse
+[626] [PARTSLIST][CELL_READBACK] list=1 hdrRows=1 rows=1 r1c3='Placa Soporte Motor en Canal Artesa'; r1c5='Placa'; r1c6='Acero'; r1c11='0,000 kg'
+[627] [PARTLISTDATA][CONVERT_TABLE] Enlaces/override no muestran Espesor o L/H/D; convirtiendo a tabla y escribiendo celdas.
+[628] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=4 template=False
+[629] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[630] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[631] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[632] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[633] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[634] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[635] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[636] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[637] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[638] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[639] [PARTLISTDATA][SHEET][PARTSLIST_PARENT][WARN] No se encuentra el miembro público 'Activate' en el tipo 'Table'.
+[640] [TABLE][CELL_WRITE][OK] r=1 c=6 value='Acero' IsOverridden=False
+[641] [TABLE][CELL_WRITE][OK] r=1 c=7 value='2,00' IsOverridden=False
+[642] [TABLE][CELL_WRITE][OK] r=1 c=8 value='232' IsOverridden=False
+[643] [TABLE][CELL_WRITE][OK] r=1 c=9 value='150' IsOverridden=False
+[644] [TABLE][CELL_WRITE][OK] r=1 c=10 value='146' IsOverridden=False
+[645] [TABLE][CELL_WRITE][OK] r=1 c=11 value='3,693 kg' IsOverridden=False
+[646] [PARTLISTDATA][ConvertToTable] fila=1 Material, Espesor, L, H, D, Peso
+[647] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=4 template=False
+[648] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[649] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[650] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[651] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[652] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[653] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[654] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[655] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[656] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[657] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[658] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=4 template=False
+[659] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[660] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[661] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[662] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[663] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[664] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[665] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[666] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[667] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[668] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[669] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=4 template=False
+[670] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[671] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[672] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[673] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[674] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[675] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[676] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[677] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[678] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[679] [PARTLISTDATA][TABLE_INVENTORY] Tables=1 DraftTables=0
+[680] [PARTLISTDATA][TABLE_INVENTORY] #1 sheet='' cols=11 rows=1
+[681] [PARTLISTDATA][TABLE_FALLBACK] Tabla candidata sheet='' score=9 (pestaña «Datos» de Propiedades de tabla)
+[682] [TABLE][COL_DIAG] col=1 header='Nº' PropertyText=''
+[683] [TABLE][COL_DIAG] col=2 header='Cantidad' PropertyText=''
+[684] [TABLE][COL_DIAG] col=3 header='CODIGO' PropertyText=''
+[685] [TABLE][COL_DIAG] col=4 header='Nombre archivo' PropertyText=''
+[686] [TABLE][COL_DIAG] col=5 header='DENOMINACION' PropertyText=''
+[687] [TABLE][COL_DIAG] col=6 header='MATERIAL / REFª. PROVEEDOR' PropertyText=''
+[688] [TABLE][COL_DIAG] col=7 header='Espesor' PropertyText=''
+[689] [TABLE][COL_DIAG] col=8 header='L' PropertyText=''
+[690] [TABLE][COL_DIAG] col=9 header='H' PropertyText=''
+[691] [TABLE][COL_DIAG] col=10 header='D' PropertyText=''
+[692] [TABLE][COL_DIAG] col=11 header='PESO' PropertyText=''
+[693] [TABLE][CELL_WRITE][OK] r=1 c=6 value='Acero' IsOverridden=False
+[694] [TABLE][CELL_WRITE][OK] r=1 c=7 value='2,00' IsOverridden=False
+[695] [TABLE][CELL_WRITE][OK] r=1 c=8 value='232' IsOverridden=False
+[696] [TABLE][CELL_WRITE][OK] r=1 c=9 value='150' IsOverridden=False
+[697] [TABLE][CELL_WRITE][OK] r=1 c=10 value='146' IsOverridden=False
+[698] [TABLE][CELL_WRITE][OK] r=1 c=11 value='3,693 kg' IsOverridden=False
+[699] [PARTLISTDATA][TABLE_FALLBACK] fila=1 Material, Espesor, L, H, D, Peso
+[700] [PARTLISTDATA][TABLE_FALLBACK][UPDATE][OK]
+[701] [PARTLISTDATA][WRITE] Fin
+[702] Guardando DFT...
+[703] [DFT][AUDIT][OK] C:\Planos_Automaticos-main\docs\logs\audit_Placa_Soporte_Motor_en_Canal_Artesa_20260518_131808.txt
+[704] [DIAG][AUDIT][OK] C:\Planos_Automaticos-main\docs\logs\audit_Placa_Soporte_Motor_en_Canal_Artesa_20260518_131808.txt
+[705] [GEOM][OK] C:\Planos_Automaticos-main\docs\logs\geometry_Placa_Soporte_Motor_en_Canal_Artesa_20260518_131808.txt
+[706] [DIAG][GEOM][OK] C:\Planos_Automaticos-main\docs\logs\geometry_Placa_Soporte_Motor_en_Canal_Artesa_20260518_131808.txt
+[707] [PROPS][MODE] ApplyPropertiesToSavedDraft -> FromModelLink
+[708] [PROPS][MLINK] ModelLinks=1
+[709] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[710] [PARTLISTDATA][DFT_RESOLVE][SCAN] Buscando 'Placa Soporte Motor en Canal Artesa.dft' entre 2 documento(s) abiertos:
+[711] [PARTLISTDATA][DFT_RESOLVE][SCAN] #1 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\CJTO SINFIN CADEBRO 12 MTS.asm'
+[712] [PARTLISTDATA][DFT_RESOLVE][SCAN] #2 match=True PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V03\DFT\Placa Soporte Motor en Canal Artesa.dft'
+[713] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=4 template=False
+[714] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[715] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[716] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[717] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[718] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[719] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[720] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[721] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[722] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[723] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[724] [PARTLISTDATA][DFT_RESOLVE][SCAN] Buscando 'Placa Soporte Motor en Canal Artesa.dft' entre 2 documento(s) abiertos:
+[725] [PARTLISTDATA][DFT_RESOLVE][SCAN] #1 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\CJTO SINFIN CADEBRO 12 MTS.asm'
+[726] [PARTLISTDATA][DFT_RESOLVE][SCAN] #2 match=True PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V03\DFT\Placa Soporte Motor en Canal Artesa.dft'
+[727] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=4 template=False
+[728] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[729] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[730] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[731] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[732] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[733] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[734] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[735] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[736] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[737] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[738] [PARTLISTDATA][SHEET_SCAN] --- Pestañas del DFT (la PART_LIST no está en plantillas A4/A3) ---
+[739] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=4 template=False
+[740] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[741] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[742] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[743] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[744] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[745] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[746] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[747] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[748] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[749] [PARTLISTDATA][PARTSLISTS][WARN] Sin listas de piezas en el DFT (Count=0). FullName=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V03\DFT\Placa Soporte Motor en Canal Artesa.dft
+[750] [PARTLISTDATA][PARTSLISTS][HINT] La PART_LIST suele estar en «Hoja 1» (no en plantillas A4/A3/A2). Active esa pestaña en SE y reintente.
+[751] [PARTSLIST][UPDATE][SKIP] No hay PartsLists; la PART_LIST del plano no se refrescará por API.
+[752] [PARTLISTDATA][TABLE_INVENTORY] Tables=1 DraftTables=0
+[753] [PARTLISTDATA][TABLE_INVENTORY] #1 sheet='' cols=11 rows=1
+[754] Propiedades guardadas en DFT final: Placa Soporte Motor en Canal Artesa.dft
+[755] DFT: Placa Soporte Motor en Canal Artesa.dft
+[756] [DFT][SUMMARYINFO] Iniciando escritura directa sobre DFT.
+[757] [DFT][SUMMARYINFO] Subject='3586'
+[758] [DFT][SUMMARYINFO][SKIP] Title: valor vacío (no se fuerza borrado).
+[759] [DFT][SUMMARYINFO] Save=True intento=1
+[760] [DFT][SUMMARYINFO] Save=True
+[761] Exportando PDF...
+[762] PDF: Placa Soporte Motor en Canal Artesa.pdf
+[763] Exportando DXF desde DFT...
+[764] DXF(Draft): Placa Soporte Motor en Canal Artesa.dxf
+[765] Documento DFT cerrado para: Placa Soporte Motor en Canal Artesa.psm
+[766] [FLAT] Analizando pieza de chapa: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Placa Soporte Motor en Canal Artesa.psm
+[767] [FLAT] Es documento SheetMetal: True
+[768] [FLAT] Tiene flat existente: False
+[769] [FLAT][WARN] El fichero .psm NO tiene la chapa desarrollada: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Placa Soporte Motor en Canal Artesa.psm. Tendrías que desarrollarla.
+[770] [FLAT] Exportación omitida por falta de desarrollo
+[771] [WARN] Flat no generado: Placa Soporte Motor en Canal Artesa.psm
+[772] Reporte de errores de chapa: ERRORES_CHAPA_DESARROLLADA.txt
+[773] RESUMEN -> Procesados=1, OK=1, Error=0, DFT=1, PDF=1, DXF=1, FLAT=0, Omitidos=0[774] [SUMMARY][DIAG] runLog=C:\Planos_Automaticos-main\docs\logs\run_log_20260518_131808.txt
+[775] [SUMMARY][DIAG] comErrors=C:\Planos_Automaticos-main\docs\logs\com_errors_20260518_131808.txt
+[776] [SUMMARY][DIAG] audit=C:\Planos_Automaticos-main\docs\logs\audit_Placa_Soporte_Motor_en_Canal_Artesa_20260518_131808.txt
+[777] [SUMMARY][DIAG] geometry=C:\Planos_Automaticos-main\docs\logs\geometry_Placa_Soporte_Motor_en_Canal_Artesa_20260518_131808.txt
+[778] Solid Edge permanece abierto (instancia preexistente).
+[779] Proceso finalizado OK. Procesados=1, Errores=0
+[780] [DFT][AUDIT] Inicio: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V03\DFT\Placa Soporte Motor en Canal Artesa.dft
+[781] [DFT][AUDIT] Conectado a Solid Edge.
+[782] [DFT][AUDIT][OK] docs\logs (obligatorio): C:\Planos_Automaticos-main\docs\logs\audit_Placa_Soporte_Motor_en_Canal_Artesa_20260518_132246.txt
+[783] [GEOM][OK] C:\Planos_Automaticos-main\docs\logs\geometry_Placa_Soporte_Motor_en_Canal_Artesa_20260518_132246.txt
+[784] [DFT][GEOM][OK] docs\logs (obligatorio): C:\Planos_Automaticos-main\docs\logs\geometry_Placa_Soporte_Motor_en_Canal_Artesa_20260518_132246.txt
+[785] [DFT][AUDIT][OK] Copia histórica DFT_INSPECT: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V03\DFT_INSPECT\Placa Soporte Motor en Canal Artesa_AUDIT.txt
+[786] [DIM] Config desde UI: EnableAutoDimensioning=True (chkAutoDimensioning=True, RunUnitHorizontalExterior=False), AutoDimensioningMotor=LegacyV02IsolatedCopy, EnableSesdkPostDimensionIntrospection=True, PreferSweepAllDrawingDimensions=True, EnableDrawingViewDimensioningLab=False
+[787] [PROPS][UI] Título modo=Manual, plantillas diagnóstico=False

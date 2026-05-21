@@ -73,8 +73,8 @@ Friend NotInheritable Class LegacyV02IsolatedDrawingViewAutoDimensioningMotor
 End Class
 
 ''' <summary>
-''' Enganche para un segundo motor (solo lógica COM/cotas propia). No invoca <see cref="UniqueDvAutoDimensioningEngine"/>.
-''' Amplía esta clase con tu pipeline; el valor <see cref="AutoDimensioningMotorKind.AlternatePlugIn"/> ya está cableado en UI y factoría.
+''' Motor alternativo V3: acotacion por intencion de fabricacion.
+''' No invoca <see cref="UniqueDvAutoDimensioningEngine"/> ni el barrido masivo del pipeline principal.
 ''' </summary>
 Friend NotInheritable Class AlternatePlugInDrawingViewAutoDimensioningMotor
     Implements IDrawingViewAutoDimensioningMotor
@@ -91,29 +91,7 @@ Friend NotInheritable Class AlternatePlugInDrawingViewAutoDimensioningMotor
         appLogger As Logger,
         norm As DimensioningNormConfig,
         protectedZones As IList(Of ProtectedZone2D)) Implements IDrawingViewAutoDimensioningMotor.Run
-        appLogger?.Log("[DIM][ALT_PLUGIN] Motor alternativo (sin UniqueDv): enganche listo; sustituir por tu acotación COM.")
-        If draft Is Nothing Then
-            appLogger?.Log("[DIM][ALT_PLUGIN][SKIP] DraftDocument Nothing.")
-            Return
-        End If
-        Try
-            Dim viewCount As Integer = 0
-            Dim sh As Sheet = Nothing
-            Try
-                sh = draft.ActiveSheet
-            Catch
-                sh = Nothing
-            End Try
-            If sh IsNot Nothing Then
-                Try
-                    viewCount = sh.DrawingViews.Count
-                Catch
-                    viewCount = -1
-                End Try
-            End If
-            appLogger?.Log("[DIM][ALT_PLUGIN] hoja_activa_vistas=" & viewCount.ToString(CultureInfo.InvariantCulture))
-        Catch ex As Exception
-            appLogger?.Log("[DIM][ALT_PLUGIN][ERR] " & ex.Message)
-        End Try
+        appLogger?.Log("[DIM][ALT_PLUGIN] Ejecutando motor V3 por intencion (sin UniqueDv principal).")
+        IntentDimensioningV3Engine.Run(draft, log, appLogger, norm, protectedZones)
     End Sub
 End Class

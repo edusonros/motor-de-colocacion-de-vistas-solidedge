@@ -3310,7 +3310,14 @@ Public Module CojonudoBestFit_Bueno
         End If
 
         Dim isPsm As Boolean = fullPath.EndsWith(".psm", StringComparison.OrdinalIgnoreCase)
-        If isPsm AndAlso preferSheetMetalFlat Then EnsureFlatPatternReady(app, fullPath)
+        If isPsm Then
+            If preferSheetMetalFlat Then
+                EnsureFlatPatternReady(app, fullPath)
+            Else
+                ' PSM sin flat: abrir modelo para que las vistas «diseñadas» tengan geometría válida.
+                EnsureFlatPatternReady(app, fullPath)
+            End If
+        End If
 
         Dim link As ModelLink = Nothing
         Try
@@ -3428,7 +3435,7 @@ Public Module CojonudoBestFit_Bueno
         Return TryInsertLaserDesignedMainView(app, dvs, link, modelPath, templatePath, scale, insertX, insertY, isSheetMetal:=False, log)
     End Function
 
-    ''' <summary>Inserta vista principal 1:1 (mayor área / LayoutByFold, igual que motor DFT).</summary>
+    ''' <summary>Inserta vista principal 1:1: prueba ortogonales en la hoja y conserva la de mayor Range (igual criterio que DFT).</summary>
     Private Function TryInsertLaserDesignedMainView(app As SolidEdgeFramework.Application,
                                                     dvs As DrawingViews,
                                                     link As ModelLink,
@@ -3439,70 +3446,121 @@ Public Module CojonudoBestFit_Bueno
                                                     insertY As Double,
                                                     isSheetMetal As Boolean,
                                                     log As Action(Of String)) As DrawingView
-        Dim layout As LaserPrincipalViewChoice
-        Try
-            layout = ResolveLaserPrincipalViewLayout(app, modelPath, templatePath)
-        Catch ex As Exception
-            LogEx("ResolveLaserPrincipalViewLayout", ex)
-            layout = New LaserPrincipalViewChoice With {.BaseOri = CInt(ViewOrientationConstants.igFrontView), .BaseOriName = "Front"}
-        End Try
+        Dim dv As DrawingView = TryInsertLaserMainViewByLargestRange(
+            app, dvs, link, modelPath, scale, insertX, insertY, isSheetMetal, usePartViewFallback:=False, log)
+        If dv IsNot Nothing Then Return dv
+        If isSheetMetal Then
+            log?.Invoke("[LASER][VIEW][FALLBACK] PSM principal: reintento con AddPartView")
+            Return TryInsertLaserMainViewByLargestRange(
+                app, dvs, link, modelPath, scale, insertX, insertY, isSheetMetal:=False, usePartViewFallback:=True, log)
+        End If
+        Return Nothing
+    End Function
 
-        log?.Invoke("[LASER][VIEW][MAIN] file=" & IO.Path.GetFileName(modelPath) &
-                    " base=" & layout.BaseOriName &
-                    " ori=" & layout.BaseOri.ToString(Globalization.CultureInfo.InvariantCulture) &
-                    " rot90=" & layout.ApplyRotMinus90.ToString())
+    Private Const LASER_MAIN_VIEW_ASPECT_ROTATE As Double = 2.5
 
-        Dim oris As New List(Of Integer) From {layout.BaseOri}
-        For Each fallbackOri In New Integer() {
+    Private Function TryInsertLaserMainViewByLargestRange(app As SolidEdgeFramework.Application,
+                                                            dvs As DrawingViews,
+                                                            link As ModelLink,
+                                                            modelPath As String,
+                                                            scale As Double,
+                                                            insertX As Double,
+                                                            insertY As Double,
+                                                            isSheetMetal As Boolean,
+                                                            usePartViewFallback As Boolean,
+                                                            log As Action(Of String)) As DrawingView
+        If dvs Is Nothing OrElse link Is Nothing Then Return Nothing
+
+        Dim probeOris As Integer() = {
             CInt(ViewOrientationConstants.igFrontView),
             CInt(ViewOrientationConstants.igTopView),
-            CInt(ViewOrientationConstants.igRightView)}
-            If Not oris.Contains(fallbackOri) Then oris.Add(fallbackOri)
-        Next
+            CInt(ViewOrientationConstants.igRightView),
+            CInt(ViewOrientationConstants.igLeftView)
+        }
 
-        Dim kindTag As String = If(isSheetMetal, "PSM", "PAR")
-        For Each ori In oris
+        Dim bestView As DrawingView = Nothing
+        Dim bestArea As Double = -1.0R
+        Dim bestOri As Integer = probeOris(0)
+        Dim bestW As Double = 0.0R
+        Dim bestH As Double = 0.0R
+        Dim kindTag As String = If(isSheetMetal AndAlso Not usePartViewFallback, "PSM", "PAR")
+
+        For Each ori In probeOris
             Dim dv As DrawingView = Nothing
-            Dim useLayoutRotation As Boolean = (ori = layout.BaseOri) AndAlso layout.ApplyRotMinus90
             Try
-                If isSheetMetal Then
+                If isSheetMetal AndAlso Not usePartViewFallback Then
                     dv = dvs.AddSheetMetalView(
                         link, ori, scale, insertX, insertY,
                         SheetMetalDrawingViewTypeConstants.seSheetMetalDesignedView)
                 Else
                     dv = dvs.AddPartView(link, ori, scale, insertX, insertY, PartDrawingViewTypeConstants.sePartDesignedView)
                 End If
-                If dv Is Nothing Then
-                    log?.Invoke("[LASER][VIEW][FAIL] " & kindTag & " principal null ori=" & ori.ToString(Globalization.CultureInfo.InvariantCulture))
+                If dv Is Nothing Then Continue For
+
+                ForceViewOrientationStandard(dv, ori, "LaserProbe")
+                SafeUpdateView(dv, "LaserProbe.Update")
+                DoIdleSafe(app, "LaserProbe idle")
+
+                Dim xmin As Double, ymin As Double, xmax As Double, ymax As Double
+                If Not TryGetViewRange(dv, xmin, ymin, xmax, ymax) Then
+                    Try : dv.Delete() : Catch : End Try
                     Continue For
                 End If
-                ForceViewOrientationStandard(dv, ori, "Laser" & kindTag)
-                If useLayoutRotation Then
-                    SafeSetRotationAngle(dv, -RIGHT_ROT_RAD)
-                    log?.Invoke("[LASER][VIEW][ROTATE] " & kindTag & " -90° (LayoutByFold)")
+
+                Dim w As Double = Math.Max(0.0R, Math.Abs(xmax - xmin))
+                Dim h As Double = Math.Max(0.0R, Math.Abs(ymax - ymin))
+                Dim area As Double = w * h
+                If area < 0.000001R Then
+                    Try : dv.Delete() : Catch : End Try
+                    Continue For
                 End If
-                SafeUpdateView(dv, "Laser" & kindTag & ".Update")
-                DoIdleSafe(app, "Laser" & kindTag & " idle")
-                Dim xmin As Double, ymin As Double, xmax As Double, ymax As Double
-                If TryGetViewRange(dv, xmin, ymin, xmax, ymax) Then
-                    Dim w As Double = Math.Max(0.0R, xmax - xmin)
-                    Dim h As Double = Math.Max(0.0R, ymax - ymin)
-                    If w >= 0.000001R AndAlso h >= 0.000001R Then
-                        log?.Invoke("[LASER][VIEW][INSERT] " & kindTag & " principal ori=" & ori.ToString(Globalization.CultureInfo.InvariantCulture) &
-                                    If(useLayoutRotation, " rot=-90", ""))
-                        Return dv
+
+                log?.Invoke("[LASER][VIEW][PROBE] " & kindTag & " ori=" & OriToConstantName(ori) &
+                            " rangeW=" & w.ToString("0.0000", Globalization.CultureInfo.InvariantCulture) &
+                            " rangeH=" & h.ToString("0.0000", Globalization.CultureInfo.InvariantCulture) &
+                            " area=" & area.ToString("0.0000", Globalization.CultureInfo.InvariantCulture))
+
+                If area > bestArea Then
+                    If bestView IsNot Nothing Then
+                        Try : bestView.Delete() : Catch : End Try
                     End If
+                    bestView = dv
+                    bestArea = area
+                    bestOri = ori
+                    bestW = w
+                    bestH = h
+                Else
+                    Try : dv.Delete() : Catch : End Try
                 End If
-                log?.Invoke("[LASER][VIEW][FAIL] " & kindTag & " principal zero range ori=" & ori.ToString(Globalization.CultureInfo.InvariantCulture))
-                Try : dv.Delete() : Catch : End Try
             Catch ex As Exception
-                LogEx("TryInsertLaserDesignedMainView " & kindTag, ex)
-                log?.Invoke("[LASER][VIEW][FAIL] " & kindTag & " principal ori=" & ori.ToString(Globalization.CultureInfo.InvariantCulture) & " " & ex.Message)
+                LogEx("TryInsertLaserMainViewByLargestRange probe " & ori.ToString(), ex)
+                Try
+                    If dv IsNot Nothing Then dv.Delete()
+                Catch
+                End Try
             End Try
         Next
 
-        log?.Invoke("[LASER][VIEW][FAIL] " & kindTag & " principal all orientations failed path=" & IO.Path.GetFileName(modelPath))
-        Return Nothing
+        If bestView Is Nothing Then
+            log?.Invoke("[LASER][VIEW][FAIL] " & kindTag & " principal sin range en ninguna ortogonal path=" & IO.Path.GetFileName(modelPath))
+            Return Nothing
+        End If
+
+        If bestW > 0.000001R AndAlso bestH >= LASER_MAIN_VIEW_ASPECT_ROTATE * bestW Then
+            Try
+                SafeSetRotationAngle(bestView, -RIGHT_ROT_RAD)
+                SafeUpdateView(bestView, "LaserMain.Rotated")
+                DoIdleSafe(app, "LaserMain after rot")
+                log?.Invoke("[LASER][VIEW][ROTATE] " & kindTag & " -90° (H/W>=" & LASER_MAIN_VIEW_ASPECT_ROTATE.ToString("0.#", Globalization.CultureInfo.InvariantCulture) & ")")
+            Catch ex As Exception
+                LogEx("TryInsertLaserMainViewByLargestRange rotate", ex)
+            End Try
+        End If
+
+        log?.Invoke("[LASER][VIEW][INSERT] " & kindTag & " principal WIN ori=" & OriToConstantName(bestOri) &
+                    " area=" & bestArea.ToString("0.0000", Globalization.CultureInfo.InvariantCulture) &
+                    If(usePartViewFallback, " via=AddPartView", ""))
+        Return bestView
     End Function
 
 End Module

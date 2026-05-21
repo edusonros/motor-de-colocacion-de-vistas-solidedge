@@ -1,0 +1,30 @@
+﻿[COM][ERROR]
+context=SafeGetProperty
+object=DraftDocument
+member=FullName
+hresult=
+message=No se puede utilizar un objeto COM que se ha separado de su RCW subyacente.
+stackTrace=
+   en System.RuntimeType.InvokeDispMethod(String name, BindingFlags invokeAttr, Object target, Object[] args, Boolean[] byrefModifiers, Int32 culture, String[] namedParameters)
+   en System.RuntimeType.InvokeMember(String name, BindingFlags bindingFlags, Binder binder, Object target, Object[] providedArgs, ParameterModifier[] modifiers, CultureInfo culture, String[] namedParams)
+   en Microsoft.VisualBasic.CompilerServices.VBBinder.InvokeMember(String name, BindingFlags invokeAttr, Type objType, IReflect objIReflect, Object target, Object[] args, String[] namedParameters)
+   en Microsoft.VisualBasic.CompilerServices.LateBinding.LateGet(Object o, Type objType, String name, Object[] args, String[] paramnames, Boolean[] CopyBack)
+   en Microsoft.VisualBasic.CompilerServices.NewLateBinding.LateGet(Object Instance, Type Type, String MemberName, Object[] Arguments, String[] ArgumentNames, Type[] TypeArguments, Boolean[] CopyBack)
+   en Microsoft.VisualBasic.CompilerServices.Versioned.CallByName(Object Instance, String MethodName, CallType UseCallType, Object[] Arguments)
+   en Extraer_dft_dxf_flatdxf.DimensioningLab.DVGeometryExtractor.SafeGetProperty(Object obj, String propertyName, String objectName, Boolean logFailure) en C:\Planos_Automaticos-main\Services\Dimensioning\DimensioningLab\DVGeometryExtractor.vb:línea 507
+---
+[COM][ERROR]
+context=SafeGetProperty
+object=DraftDocument
+member=Sheets
+hresult=
+message=No se puede utilizar un objeto COM que se ha separado de su RCW subyacente.
+stackTrace=
+   en System.RuntimeType.InvokeDispMethod(String name, BindingFlags invokeAttr, Object target, Object[] args, Boolean[] byrefModifiers, Int32 culture, String[] namedParameters)
+   en System.RuntimeType.InvokeMember(String name, BindingFlags bindingFlags, Binder binder, Object target, Object[] providedArgs, ParameterModifier[] modifiers, CultureInfo culture, String[] namedParams)
+   en Microsoft.VisualBasic.CompilerServices.VBBinder.InvokeMember(String name, BindingFlags invokeAttr, Type objType, IReflect objIReflect, Object target, Object[] args, String[] namedParameters)
+   en Microsoft.VisualBasic.CompilerServices.LateBinding.LateGet(Object o, Type objType, String name, Object[] args, String[] paramnames, Boolean[] CopyBack)
+   en Microsoft.VisualBasic.CompilerServices.NewLateBinding.LateGet(Object Instance, Type Type, String MemberName, Object[] Arguments, String[] ArgumentNames, Type[] TypeArguments, Boolean[] CopyBack)
+   en Microsoft.VisualBasic.CompilerServices.Versioned.CallByName(Object Instance, String MethodName, CallType UseCallType, Object[] Arguments)
+   en Extraer_dft_dxf_flatdxf.DimensioningLab.DVGeometryExtractor.SafeGetProperty(Object obj, String propertyName, String objectName, Boolean logFailure) en C:\Planos_Automaticos-main\Services\Dimensioning\DimensioningLab\DVGeometryExtractor.vb:línea 507
+---

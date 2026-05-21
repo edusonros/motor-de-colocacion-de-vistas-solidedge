@@ -36,6 +36,10 @@ Friend NotInheritable Class UniqueDvAutoDimensioningEngine
             log?.LogLine("[DIM][SUMMARY][DOC] views=0 processed=0 skipped=0 created=0 errors=0")
             Return
         End If
+        Dim scaledViews As Integer = ApplyScaleDimensionsAndAnnotationsToViews(views, log)
+        If scaledViews > 0 Then
+            log?.LogLine("[DIM][V2][SCALE_DIMS_ANN] views=" & scaledViews.ToString(CultureInfo.InvariantCulture))
+        End If
 
         Dim crossKeys As HashSet(Of String) = Nothing
         If norm.EnableDuplicateDimensionCleanup AndAlso norm.UneDedupeNominalAcrossOrthogonalViews AndAlso
@@ -142,6 +146,33 @@ Friend NotInheritable Class UniqueDvAutoDimensioningEngine
 
         baseLogger?.Log("[DIM] Motor único DV*2d finalizado.")
     End Sub
+
+    Private Shared Function ApplyScaleDimensionsAndAnnotationsToViews(views As IList(Of DrawingView), log As DimensionLogger) As Integer
+        If views Is Nothing Then Return 0
+        Dim applied As Integer = 0
+        For i As Integer = 0 To views.Count - 1
+            Dim dv As DrawingView = views(i)
+            If dv Is Nothing Then Continue For
+            Try
+                Dim oldValue As Boolean = False
+                Dim hadOld As Boolean = False
+                Try
+                    oldValue = Convert.ToBoolean(CallByName(dv, "ScaleDimensionsAndAnnotations", CallType.Get), CultureInfo.InvariantCulture)
+                    hadOld = True
+                Catch
+                End Try
+                CallByName(dv, "ScaleDimensionsAndAnnotations", CallType.Let, True)
+                applied += 1
+                log?.LogLine("[DIM][V2][SCALE_DIMS_ANN][OK] view_idx=" & (i + 1).ToString(CultureInfo.InvariantCulture) &
+                             " old=" & If(hadOld, oldValue.ToString(CultureInfo.InvariantCulture), "n/a") &
+                             " new=True")
+            Catch ex As Exception
+                log?.LogLine("[DIM][V2][SCALE_DIMS_ANN][WARN] view_idx=" & (i + 1).ToString(CultureInfo.InvariantCulture) &
+                             " msg=" & ex.Message)
+            End Try
+        Next
+        Return applied
+    End Function
 
     Private Shared Function ReadStyleName(styleObj As Object) As String
         If styleObj Is Nothing Then Return ""

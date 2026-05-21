@@ -1,0 +1,94 @@
+﻿=== DFT GEOMETRY LOG ===
+File=F:\1084.9034.00.24432-04-004-01-R2 CJTO SINFIN V01\PLANOS AUTOMATICOS V23\DFT\543.8358.S21.01.dft
+GeneratedUtc=2026-05-15T10:39:38.0847207Z
+SheetCount=14
+
+[SHEET] idx=1 name=2D Model
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=2 name=Hoja A4
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=3 name=Hoja A4V
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=4 name=Hoja A3
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=5 name=Hoja A3V
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=6 name=A2_HZ
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=7 name=A2_V
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=8 name=A1_HZ
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=9 name=A1_V
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=10 name=Hoja1
+  [SHEET][VIEWS] count=4
+
+  [VIEW] idx=1 name=DrawingView 4503 scaleFactor=0.5 range=(0.07855,0.188915)-(0.18125,0.254685)
+    [DVLines2d] count=3
+      [LINE] idx=1 start=? end=? length=0,106138535354022 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=2 start=? end=? length=0,18 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=3 start=? end=? length=0,106138535354013 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+    [DVArcs2d] count=3
+      [ARC] idx=1 center=? radius=0,157999999999996 startAngle=2,17684007716703 sweepAngle=0,0349296838542132 refIsNothing=False
+      [ARC] idx=2 center=? radius=0,157999999999996 startAngle=0,985148148109704 sweepAngle=0,0203955716868425 refIsNothing=False
+      [ARC] idx=3 center=? radius=0,1095 startAngle=2,47238520813206 sweepAngle=1,8177118748416 refIsNothing=False
+    [DVCircles2d] count=0
+
+  [VIEW] idx=2 name=DrawingView 4475 scaleFactor=0.5 range=(0.3136,0.188915)-(0.3283,0.254685)
+    [DVLines2d] count=7
+      [LINE] idx=1 start=? end=? length=0,106138535354022 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=2 start=? end=? length=0,004 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=3 start=? end=? length=0,106138535354022 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=4 start=? end=? length=0,004 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=5 start=? end=? length=0,00400000000000013 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=6 start=? end=? length=0,00400000000000011 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=7 start=? end=? length=0,00400000000000011 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=2
+    [DVArcs2d] count=0
+    [DVCircles2d] count=0
+
+  [VIEW] idx=3 name=DrawingView 4411 scaleFactor=0.5 range=(0.07855,0.12295)-(0.18125,0.13765)
+    [DVLines2d] count=6
+      [LINE] idx=1 start=? end=? length=0,004 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=2 start=? end=? length=0,18 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=3 start=? end=? length=0,004 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=4 start=? end=? length=0,18 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=5 start=? end=? length=0,00400000000000013 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=6 start=? end=? length=0,00400000000000011 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+    [DVArcs2d] count=0
+    [DVCircles2d] count=0
+
+  [VIEW] idx=4 name=DrawingView 4312 scaleFactor=0.2 range=(0.343689,0.048122)-(0.382411,0.093178)
+    [DVLines2d] count=9
+      [LINE] idx=1 start=? end=? length=0,0866617512212354 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=2 start=? end=? length=0,00326598632371091 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=3 start=? end=? length=0,146969384566991 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=4 start=? end=? length=0,00326598632371091 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=5 start=? end=? length=0,146969384566991 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=6 start=? end=? length=0,0866617512212286 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=7 start=? end=? length=0,00326598632371092 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=8 start=? end=? length=0,0866617512212286 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+      [LINE] idx=9 start=? end=? length=0,00326598632371098 keyPoints=3 refIsNothing=False modelMemberIsNothing=False edgeType=1
+    [DVArcs2d] count=0
+    [DVCircles2d] count=0
+
+[SHEET] idx=11 name=4501
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=12 name=4473
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=13 name=4409
+  [SHEET][VIEWS] count=0
+
+[SHEET] idx=14 name=4310
+  [SHEET][VIEWS] count=0

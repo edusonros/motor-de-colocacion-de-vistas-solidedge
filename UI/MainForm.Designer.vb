@@ -39,6 +39,7 @@ Partial Class MainForm
         Me.flowLaserButtons = New FlowLayoutPanel()
         Me.btnLaserScan = New Button()
         Me.btnLaserGenerate = New Button()
+        Me.btnLaserFillMaterial = New Button()
         Me.lblLaserSummary = New Label()
         Me.dgvLaserPieces = New DataGridView()
         Me.tblMetadataTabHost = New TableLayoutPanel()
@@ -444,9 +445,13 @@ Partial Class MainForm
         Me.btnLaserScan.Margin = New Padding(0, 6, 8, 0)
         Me.btnLaserGenerate.Text = "Generar DFT/DXF corte"
         Me.btnLaserGenerate.AutoSize = True
-        Me.btnLaserGenerate.Margin = New Padding(0, 6, 0, 0)
+        Me.btnLaserGenerate.Margin = New Padding(0, 6, 8, 0)
+        Me.btnLaserFillMaterial.Text = "Rellenar material"
+        Me.btnLaserFillMaterial.AutoSize = True
+        Me.btnLaserFillMaterial.Margin = New Padding(0, 6, 0, 0)
         Me.flowLaserButtons.Controls.Add(Me.btnLaserScan)
         Me.flowLaserButtons.Controls.Add(Me.btnLaserGenerate)
+        Me.flowLaserButtons.Controls.Add(Me.btnLaserFillMaterial)
         Me.lblLaserSummary.Dock = DockStyle.Fill
         Me.lblLaserSummary.Text = "Escanee un ASM para cargar la tabla."
         Me.lblLaserSummary.AutoEllipsis = True
@@ -772,14 +777,14 @@ Partial Class MainForm
         Me.pnlAutoDimensionMotorChoice.Margin = New Padding(0, 2, 0, 0)
         Me.lblAutoDimensionMotor.AutoSize = True
         Me.lblAutoDimensionMotor.Margin = New Padding(0, 0, 0, 2)
-        Me.lblAutoDimensionMotor.Text = "Motor DV (solo uno activo):"
+        Me.lblAutoDimensionMotor.Text = "Motor de acotación (solo uno activo):"
         Me.radAutoDimMotorMain.AutoSize = True
-        Me.radAutoDimMotorMain.Text = "Principal (UniqueDv + UNE/ISO 129)"
+        Me.radAutoDimMotorMain.Text = "V2 actual (motor existente)"
         Me.radAutoDimMotorMain.Checked = True
         Me.radAutoDimMotorLegacyV02.AutoSize = True
         Me.radAutoDimMotorLegacyV02.Text = "Copia V02 aislada (LegacyV02Dimensioning)"
         Me.radAutoDimMotorAlternatePlugIn.AutoSize = True
-        Me.radAutoDimMotorAlternatePlugIn.Text = "Plugin alternativo (enganche propio, sin motor principal)"
+        Me.radAutoDimMotorAlternatePlugIn.Text = "V3 nuevo (por intención)"
         Me.pnlAutoDimensionMotorChoice.Controls.Add(Me.lblAutoDimensionMotor)
         Me.pnlAutoDimensionMotorChoice.Controls.Add(Me.radAutoDimMotorMain)
         Me.pnlAutoDimensionMotorChoice.Controls.Add(Me.radAutoDimMotorLegacyV02)
@@ -981,6 +986,7 @@ Partial Class MainForm
     Friend WithEvents flowLaserButtons As FlowLayoutPanel
     Friend WithEvents btnLaserScan As Button
     Friend WithEvents btnLaserGenerate As Button
+    Friend WithEvents btnLaserFillMaterial As Button
     Friend WithEvents lblLaserSummary As Label
     Friend WithEvents dgvLaserPieces As DataGridView
     Friend WithEvents btnMotorLaser As Button

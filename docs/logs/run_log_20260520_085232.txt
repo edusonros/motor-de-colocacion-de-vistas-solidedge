@@ -1,0 +1,1020 @@
+﻿=== run_log open 2026-05-20T08:52:32.5648972+02:00
+[001] [DIAG][INIT] logsRoot=C:\Planos_Automaticos-main\docs\logs
+[002] [DIAG][INIT] jobOutputRoot=
+[003] [DIAG][INIT] runLog=C:\Planos_Automaticos-main\docs\logs\run_log_20260520_085232.txt
+[004] [DIAG][INIT] comErrors=C:\Planos_Automaticos-main\docs\logs\com_errors_20260520_085232.txt
+[005] [DIAG][INIT] sdkDocHint=docs\SDK_HTML (fuente prioritaria API Solid Edge)
+[006] [UI][GENERATE_BUTTON][VISIBLE]
+[007] [UI][METADATA][CLEAR_ON_START]
+[008] [BOOT][EXE_PATH] C:\Planos_Automaticos-main\bin\x64\Debug\Extraer_dft_dxf_flatdxf.exe
+[009] [BOOT][CURRENT_DIR] C:\Planos_Automaticos-main\bin\x64\Debug
+[010] [BOOT][STARTUP_PATH] C:\Planos_Automaticos-main\bin\x64\Debug
+[011] [BOOT][OUTPUT_ROOT] 
+[012] [DIM][DFT_BUTTON][START] file=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\PLANOS AUTOMATICOS V00\DFT\25.9216.02.S01.001 Canal Artesa L=3000x #3 CON AGUJERO.dft
+[013] [DIM][DFT_BUTTON] motor=AlternatePlugIn
+[014] [ENGINE][MODE] ProductionMode=True DebugDiagnosticsMode=True DimLaboratoryMode=False AutoDimMotor=AlternatePlugIn
+[015] [DIM][ALT_PLUGIN] Ejecutando motor V3 por intencion (sin UniqueDv principal).
+[016] [DIM][V3][ENTER] motor=intent_dimensioning_v3
+[017] [DIM][SHEET][ACTIVE] name=Hoja1
+[018] [DIM][STYLE][RESOLVE] requested=U3,5 found=True
+[019] [DIM][STYLE][LIST] ANSI (ft), ANSI (in), ISO (mm), ISO (cm), ISO (m), ISO, UNE, 2,5_ISO, U2, U2,5, U1,5, U3, U3,5, U1,75, ISO-2
+[020] [DIM][STYLE][COLLECTION] source=INTENT_V3 mode=object
+[021] [DIM][VIEW][FOUND] total=5
+[022] [DIM][VIEW][PROCESS] idx=1 name=DrawingView 4503 orientation=
+[023] [DIM][VIEW][SKIP] idx=2 name=DrawingView 4312 reason=isometric_or_non_orthogonal type=2
+[024] [DIM][VIEW][PROCESS] idx=3 name=DrawingView 4581 orientation=
+[025] [DIM][VIEW][PROCESS] idx=4 name=DrawingView 4958 orientation=
+[026] [DIM][VIEW][PROCESS] idx=5 name=DrawingView 5035 orientation=
+[027] [DIM] Filtrado DVLines2d: enumeradas=32, umbral longitud=0.015635m (5% ancho=0.3127m), descartadas cortas=16, otras descartadas=0, válidas=16, tolerancia eje=0.000313m, horiz=12, vert=4, paso suelto=False
+[028] [DIM] Extremos elegidos — izq: DVLine2d índice=15 L=0.0264m hoja (0.0222,0.2357)-(0.0222,0.2093) | der: DVLine2d índice=16 L=0.0264m hoja (0.3222,0.2357)-(0.3222,0.2093) | inf: DVLine2d índice=26 L=0.3m hoja (0.0222,0.2043)-(0.3222,0.2043) | sup: DVLine2d índice=6 L=0.3m hoja (0.0222,0.2407)-(0.3222,0.2407)
+[029] [DIM][GEOM][COUNT] view=1 lines=32 arcs=0 circles=20 linestrings=0 splines=0 points=0
+[030] [DIM] Filtrado DVLines2d: enumeradas=20, umbral longitud=0.002015m (5% ancho=0.0403m), descartadas cortas=8, otras descartadas=0, válidas=12, tolerancia eje=0.00004m, horiz=8, vert=4, paso suelto=False
+[031] [DIM] Extremos elegidos — izq: DVLine2d índice=2 L=0.0035m hoja (0.3787,0.24)-(0.3787,0.2365) | der: DVLine2d índice=8 L=0.0035m hoja (0.379,0.24)-(0.379,0.2365) | inf: DVLine2d índice=12 L=0.0022m hoja (0.3783,0.2043)-(0.376,0.2043) | sup: DVLine2d índice=7 L=0.0022m hoja (0.376,0.2407)-(0.3783,0.2407)
+[032] [DIM][GEOM][COUNT] view=2 lines=20 arcs=10 circles=0 linestrings=0 splines=0 points=0
+[033] [DIM] Filtrado DVLines2d: enumeradas=41, umbral longitud=0.015635m (5% ancho=0.3127m), descartadas cortas=33, otras descartadas=2, válidas=6, tolerancia eje=0.000313m, horiz=6, vert=0, paso suelto=False
+[034] [DIM] Extremos elegidos — izq: DVLine2d índice=17 L=0.025m hoja (0.0232,0.137)-(0.0482,0.137) | der: DVLine2d índice=14 L=0.274m hoja (0.0482,0.137)-(0.3222,0.137) | inf: DVLine2d índice=13 L=0.3m hoja (0.0222,0.1229)-(0.3222,0.1229) | sup: DVLine2d índice=14 L=0.274m hoja (0.0482,0.137)-(0.3222,0.137)
+[035] [DIM][GEOM][COUNT] view=3 lines=41 arcs=0 circles=0 linestrings=0 splines=0 points=0
+[036] [DIM] Filtrado DVLines2d: enumeradas=45, umbral longitud=0.008135m (5% ancho=0.1627m), descartadas cortas=22, otras descartadas=5, válidas=18, tolerancia eje=0.000163m, horiz=14, vert=4, paso suelto=False
+[037] [DIM] Extremos elegidos — izq: DVLine2d índice=14 L=0.021m hoja (0.0481,0.0481)-(0.0481,0.069) | der: DVLine2d índice=16 L=0.021m hoja (0.1981,0.0481)-(0.1981,0.069) | inf: DVLine2d índice=38 L=0.15m hoja (0.0481,0.0376)-(0.1981,0.0376) | sup: DVLine2d índice=22 L=0.15m hoja (0.0481,0.0795)-(0.1981,0.0795)
+[038] [DIM][GEOM][COUNT] view=4 lines=45 arcs=0 circles=20 linestrings=0 splines=0 points=0
+[039] [DIM][FRAME] baseView.Range=(0.015846,0.197986)-(0.328546,0.247086)
+[040] [DIM][FRAME] origin=(0.015846,0.197986)
+[041] [DIM][FRAME] center=(0.172196,0.222536) size=(0.3127,0.0491)
+[042] [DIM][FRAME] baseView.Range=(0.345077,0.197986)-(0.385377,0.247086)
+[043] [DIM][FRAME] origin=(0.345077,0.197986)
+[044] [DIM][FRAME] center=(0.365227,0.222536) size=(0.0403,0.0491)
+[045] [DIM][FRAME] baseView.Range=(0.015846,0.116527)-(0.328546,0.156827)
+[046] [DIM][FRAME] origin=(0.015846,0.116527)
+[047] [DIM][FRAME] center=(0.172196,0.136677) size=(0.3127,0.0403)
+[048] [DIM][FRAME] baseView.Range=(0.041784,0.03121)-(0.204484,0.085865)
+[049] [DIM][FRAME] origin=(0.041784,0.03121)
+[050] [DIM][FRAME] center=(0.123134,0.058538) size=(0.1627,0.054655)
+[051] [DIM][V3][PLAN][TOTAL] axis=H mm=300
+[052] [DIM][V3][PLAN][TOTAL] axis=V mm=36.4
+[053] [DIM][V3][PLAN][LINE] view=1 mm=300
+[054] [DIM][V3][PLAN][LINE] view=1 mm=26.4
+[055] [DIM][V3][PLAN][LINE] view=3 mm=274
+[056] [DIM][V3][PLAN][LINE] view=4 mm=150
+[057] [DIM][V3][PLAN][LINE] view=4 mm=137
+[058] [DIM][V3][PLAN][LINE] view=4 mm=20.97
+[059] [DIM][V3][PLAN][LINE] view=2 mm=13.35
+[060] [DIM][V3][HOLE][COLLECT] view=1 holes=20
+[061] [DIM][V3][PLAN][HOLE_DIA] view=1 dia_mm=11 count=20
+[062] [DIM][V3][PLAN][RADIUS] view=2 r_mm=135
+[063] [DIM][V3][PLAN][RADIUS] view=2 r_mm=8
+[064] [DIM][V3][HOLE][COLLECT] view=4 holes=20
+[065] [DIM][V3][PLAN][HOLE_DIA] view=4 dia_mm=11 count=20
+[066] [DIM][V3][PLAN] total=67
+[067] [DIM][V3][CREATE][TRY] label=v3_total_h kind=OverallHorizontal
+[068] [DIM][COORD] INTENT_V3_OverallHorizontal ScaleFactor=0.10000000000000001 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.015846481409043406,0.19798604620009319)-(0.32854648140904341,0.24708604620009322)
+[069] [DIM][COORD] INTENT_V3_OverallHorizontal frame.Range=(0.015846481409043406,0.19798604620009319)-(0.32854648140904341,0.24708604620009322)
+[070] [DIM][COORD][SHEET] INTENT_V3_OverallHorizontal P1=(0.0221964814090434,0.23573604620009322) P2=(0.32219648140904344,0.23573604620009322)
+[071] [DIM][COORD][VIEW] INTENT_V3_OverallHorizontal SheetToView P1=(-1.5000000000000002,0.13200000000000017) P2=(1.5000000000000002,0.13200000000000017)
+[072] [DIM][COORD][ROUNDTRIP] INTENT_V3_OverallHorizontal_P1 sheet=(0.0221964814090434,0.23573604620009322) -> view=(-1.5000000000000002,0.13200000000000017) -> sheet=(0.0221964814090434,0.23573604620009322) err=(0,0)
+[073] [DIM][COORD][ROUNDTRIP] INTENT_V3_OverallHorizontal_P2 sheet=(0.32219648140904344,0.23573604620009322) -> view=(1.5000000000000002,0.13200000000000017) -> sheet=(0.32219648140904344,0.23573604620009322) err=(0,0)
+[074] [DIM] [HORIZONTAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[075] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[076] [DIM] [HORIZONTAL][COM] OK AddDistanceBetweenObjects(sheet)(kp1=False,kp2=False)
+[077] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallHorizontal Range sheet=(-1.5,0.13375000005401647)-(1.5,0.24133604297637939)
+[078] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallHorizontal GetTextOffsets=(0,0)
+[079] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallHorizontal TrackDistance=0.10373604297637939
+[080] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallHorizontal MeasurementAxisEx legible=2
+[081] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallHorizontal KeyPointCount=7 K0=(-1.5,0.13375000005401694) kpt=16384 K1=(-1.5,0.13200000000000023) kpt=16384 K2=(1.5,0.13375000005401647) kpt=16384 K3=(1.5,0.13199999999999976) kpt=16384 K4=(-1.4964999998919666,0.23573604297637962) kpt=16384 K5=(1.4964999998919666,0.23573604297637915) kpt=16384 K6=(8.6736173798840355E-19,0.23897354297637941) kpt=16384
+[082] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallHorizontal delta_mid(desired_picks vs Range_bbox)=0.1788 m
+[083] [DIM][FRAME] [DIM][CROP] baseView.Range before=(0.015846,0.197986)-(0.328546,0.247086) dim.Range=(-1.5,0.13375)-(1.5,0.241336)
+[084] [DIM][FRAME] [DIM][CROP] combinedRange=(-1.5,0.13375)-(1.5,0.247086) padding=(0.003)
+[085] [DIM][FRAME] [DIM][CROP] before CropLeft=0.15635 CropRight=0.15635 CropTop=0.02455 CropBottom=0.02455
+[086] [DIM][FRAME] [DIM][CROP] after CropLeft=0.15635 CropRight=1.503 CropTop=0.250086 CropBottom=0.02455
+[087] [DIM][FRAME] [DIM][CROP] updated=True
+[088] [DIM][FRAME] [DIM][CLR] horizontal clearance=0.004419 vertical clearance=0.009
+[089] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[090] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[091] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[092] [DIM][V3][CREATE][OK] label=v3_total_h
+[093] [DIM][VALIDATE][V3] name=v3_total_h visible=False connected=True value=3 delta=2.7 materialized=True ok=False
+[094] [DIM][V3][CREATE][TRY] label=v3_total_v kind=OverallVertical
+[095] [DIM][COORD] INTENT_V3_OverallVertical ScaleFactor=0.10000000000000001 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.015846481409043406,0.19798604620009319)-(1.6751964814090439,0.47262209240018643)
+[096] [DIM][COORD] INTENT_V3_OverallVertical frame.Range=(0.015846481409043406,0.19798604620009319)-(0.32854648140904341,0.24708604620009322)
+[097] [DIM][COORD][SHEET] INTENT_V3_OverallVertical P1=(0.32219648140904344,0.20433604620009319) P2=(0.32219648140904344,0.24073604620009323)
+[098] [DIM][COORD][VIEW] INTENT_V3_OverallVertical SheetToView P1=(1.5000000000000002,-0.18200000000000022) P2=(1.5000000000000002,0.18200000000000022)
+[099] [DIM][COORD][ROUNDTRIP] INTENT_V3_OverallVertical_P1 sheet=(0.32219648140904344,0.20433604620009319) -> view=(1.5000000000000002,-0.18200000000000022) -> sheet=(0.32219648140904344,0.20433604620009319) err=(0,0)
+[100] [DIM][COORD][ROUNDTRIP] INTENT_V3_OverallVertical_P2 sheet=(0.32219648140904344,0.24073604620009323) -> view=(1.5000000000000002,0.18200000000000022) -> sheet=(0.32219648140904344,0.24073604620009323) err=(0,0)
+[101] [DIM] [VERTICAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[102] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[103] [DIM] [VERTICAL][COM] OK AddDistanceBetweenObjects(sheet)(kp1=False,kp2=False)
+[104] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallVertical Range sheet=(0.31659648361206061,-0.18200000000000002)-(0.32277981696339952,0.23320342994150906)
+[105] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallVertical GetTextOffsets=(0,0)
+[106] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallVertical TrackDistance=1.1778035163879395
+[107] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallVertical MeasurementAxisEx legible=2
+[108] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallVertical KeyPointCount=7 K0=(1.5,-0.18200000000000022) kpt=16384 K1=(1.5,-0.18200000000000022) kpt=16384 K2=(1.5,0.18199999999999977) kpt=16384 K3=(1.5,0.18199999999999977) kpt=16384 K4=(0.32219648361206055,-0.1784999998919666) kpt=16384 K5=(0.3221964836120606,0.17849999989196649) kpt=16384 K6=(0.3189589836120606,0.22786973428933516) kpt=16384
+[109] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallVertical delta_mid(desired_picks vs Range_bbox)=0.197 m
+[110] [DIM][FRAME] [DIM][CROP] baseView.Range before=(0.015846,0.197986)-(1.675196,0.472622) dim.Range=(0.316596,-0.182)-(0.32278,0.233203)
+[111] [DIM][FRAME] [DIM][CROP] combinedRange=(0.015846,-0.182)-(1.675196,0.472622) padding=(0.0036)
+[112] [DIM][FRAME] [DIM][CROP] before CropLeft=0.15635 CropRight=1.503 CropTop=0.250086 CropBottom=0.02455
+[113] [DIM][FRAME] [DIM][CROP] after CropLeft=0.15635 CropRight=1.678796 CropTop=0.476222 CropBottom=0.02455
+[114] [DIM][FRAME] [DIM][CROP] updated=True
+[115] [DIM][FRAME] [DIM][CLR] horizontal clearance=0.004419 vertical clearance=0.009
+[116] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[117] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[118] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[119] [DIM][V3][CREATE][OK] label=v3_total_v
+[120] [DIM][VALIDATE][V3] name=v3_total_v visible=False connected=True value=0.364 delta=0.3276 materialized=True ok=False
+[121] [DIM][V3][CREATE][TRY] label=v3_hole_dia_11 kind=HoleDiameter
+[122] [DIM][CREATE][OK] kind=REF_CIRC_DIA method=AddCircularDiameter
+[123] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[124] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[125] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[126] [DIM][V3][CREATE][OK] label=v3_hole_dia_11
+[127] [DIM][VALIDATE][V3] name=v3_hole_dia_11 visible=True connected=True value=0.011 delta=0 materialized=True ok=True
+[128] [DIM][V3][CREATE][TRY] label=v3_hole_dia_11 kind=HoleDiameter
+[129] [DIM][CREATE][OK] kind=REF_CIRC_DIA method=AddCircularDiameter
+[130] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[131] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[132] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[133] [DIM][V3][CREATE][OK] label=v3_hole_dia_11
+[134] [DIM][VALIDATE][V3] name=v3_hole_dia_11 visible=True connected=True value=0.011 delta=0 materialized=True ok=True
+[135] [DIM][V3][CREATE][TRY] label=v3_line_267 kind=LineLength
+[136] [DIM][CREATE][OK] kind=REF_LINE method=AddLength
+[137] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[138] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[139] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[140] [DIM][V3][CREATE][OK] label=v3_line_267
+[141] [DIM][VALIDATE][V3] name=v3_line_267 visible=True connected=True value=0.1335 delta=0.12015 materialized=True ok=False
+[142] [DIM][V3][CREATE][TRY] label=v3_line_3000 kind=LineLength
+[143] [DIM][CREATE][OK] kind=REF_LINE method=AddLength
+[144] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[145] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[146] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[147] [DIM][V3][CREATE][OK] label=v3_line_3000
+[148] [DIM][VALIDATE][V3] name=v3_line_3000 visible=True connected=True value=3 delta=2.85 materialized=True ok=False
+[149] [DIM][V3][CREATE][TRY] label=v3_line_5480 kind=LineLength
+[150] [DIM][CREATE][OK] kind=REF_LINE method=AddLength
+[151] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[152] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[153] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[154] [DIM][V3][CREATE][OK] label=v3_line_5480
+[155] [DIM][VALIDATE][V3] name=v3_line_5480 visible=True connected=True value=2.74 delta=2.466 materialized=True ok=False
+[156] [DIM][V3][CREATE][TRY] label=v3_line_6000 kind=LineLength
+[157] [DIM][CREATE][OK] kind=REF_LINE method=AddLength
+[158] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[159] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[160] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[161] [DIM][V3][CREATE][OK] label=v3_line_6000
+[162] [DIM][VALIDATE][V3] name=v3_line_6000 visible=True connected=True value=3 delta=2.7 materialized=True ok=False
+[163] [DIM][V3][CREATE][TRY] label=v3_line_2740 kind=LineLength
+[164] [DIM][CREATE][OK] kind=REF_LINE method=AddLength
+[165] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[166] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[167] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[168] [DIM][V3][CREATE][OK] label=v3_line_2740
+[169] [DIM][VALIDATE][V3] name=v3_line_2740 visible=True connected=True value=2.74 delta=2.603 materialized=True ok=False
+[170] [DIM][V3][CREATE][TRY] label=v3_line_528 kind=LineLength
+[171] [DIM][CREATE][OK] kind=REF_LINE method=AddLength
+[172] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[173] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[174] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[175] [DIM][V3][CREATE][OK] label=v3_line_528
+[176] [DIM][VALIDATE][V3] name=v3_line_528 visible=True connected=True value=0.264 delta=0.2376 materialized=True ok=False
+[177] [DIM][V3][CREATE][TRY] label=v3_line_419 kind=LineLength
+[178] [DIM][CREATE][OK] kind=REF_LINE method=AddLength
+[179] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[180] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[181] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[182] [DIM][V3][CREATE][OK] label=v3_line_419
+[183] [DIM][VALIDATE][V3] name=v3_line_419 visible=True connected=True value=0.4194 delta=0.39843 materialized=True ok=False
+[184] [DIM][V3][CREATE][TRY] label=v3_center_left kind=HoleToLeft
+[185] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[186] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[187] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[188] [DIM][V3][CREATE][OK] label=v3_center_left
+[189] [DIM][VALIDATE][V3] name=v3_center_left visible=True connected=False value=0.2916 delta=0 materialized=True ok=False
+[190] [DIM][V3][CREATE][TRY] label=v3_center_left kind=HoleToLeft
+[191] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[192] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[193] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[194] [DIM][V3][CREATE][OK] label=v3_center_left
+[195] [DIM][VALIDATE][V3] name=v3_center_left visible=True connected=False value=0.1458 delta=0 materialized=True ok=False
+[196] [DIM][V3][CREATE][TRY] label=v3_center_bottom kind=HoleToBottom
+[197] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[198] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[199] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[200] [DIM][V3][CREATE][OK] label=v3_center_bottom
+[201] [DIM][VALIDATE][V3] name=v3_center_bottom visible=True connected=False value=0.0025 delta=0 materialized=True ok=False
+[202] [DIM][V3][CREATE][TRY] label=v3_center_bottom kind=HoleToBottom
+[203] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[204] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[205] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[206] [DIM][V3][CREATE][OK] label=v3_center_bottom
+[207] [DIM][VALIDATE][V3] name=v3_center_bottom visible=True connected=False value=0.00247 delta=0 materialized=True ok=False
+[208] [DIM][V3][CREATE][TRY] label=v3_center_spacing_h kind=HoleSpacingHorizontal
+[209] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[210] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[211] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[212] [DIM][V3][CREATE][OK] label=v3_center_spacing_h
+[213] [DIM][VALIDATE][V3] name=v3_center_spacing_h visible=True connected=False value=0.04 delta=0 materialized=True ok=False
+[214] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|800
+[215] [DIM][V3][CREATE][TRY] label=v3_center_spacing_h kind=HoleSpacingHorizontal
+[216] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[217] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[218] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[219] [DIM][V3][CREATE][OK] label=v3_center_spacing_h
+[220] [DIM][VALIDATE][V3] name=v3_center_spacing_h visible=True connected=False value=0.02 delta=0 materialized=True ok=False
+[221] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|400
+[222] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|800
+[223] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|800
+[224] [DIM][V3][CREATE][TRY] label=v3_center_spacing_v kind=HoleSpacingVertical
+[225] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[226] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[227] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[228] [DIM][V3][CREATE][OK] label=v3_center_spacing_v
+[229] [DIM][VALIDATE][V3] name=v3_center_spacing_v visible=True connected=False value=0.0314 delta=0 materialized=True ok=False
+[230] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|1|center_spacing_v|628
+[231] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|1|center_spacing_v|628
+[232] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|1|center_spacing_v|628
+[233] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|400
+[234] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|400
+[235] [DIM][V3][CREATE][TRY] label=v3_center_spacing_v kind=HoleSpacingVertical
+[236] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[237] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[238] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[239] [DIM][V3][CREATE][OK] label=v3_center_spacing_v
+[240] [DIM][VALIDATE][V3] name=v3_center_spacing_v visible=True connected=False value=0.03701 delta=0 materialized=True ok=False
+[241] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|740
+[242] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|740
+[243] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|740
+[244] [DIM][V3][CREATE][TRY] label=v3_center_spacing_h kind=HoleSpacingHorizontal
+[245] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[246] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[247] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[248] [DIM][V3][CREATE][OK] label=v3_center_spacing_h
+[249] [DIM][VALIDATE][V3] name=v3_center_spacing_h visible=True connected=False value=0.0108 delta=0 materialized=True ok=False
+[250] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|216
+[251] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|1|center_spacing_v|628
+[252] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|1|center_spacing_v|628
+[253] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|1|center_spacing_v|628
+[254] [DIM][V3][CREATE][TRY] label=v3_center_spacing_h kind=HoleSpacingHorizontal
+[255] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[256] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[257] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[258] [DIM][V3][CREATE][OK] label=v3_center_spacing_h
+[259] [DIM][VALIDATE][V3] name=v3_center_spacing_h visible=True connected=False value=0.0054 delta=0 materialized=True ok=False
+[260] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|108
+[261] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|740
+[262] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|740
+[263] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|740
+[264] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|800
+[265] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|800
+[266] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|400
+[267] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|400
+[268] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|800
+[269] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|800
+[270] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|400
+[271] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|400
+[272] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|216
+[273] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|216
+[274] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|108
+[275] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|108
+[276] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|800
+[277] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|800
+[278] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|400
+[279] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|400
+[280] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|800
+[281] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|800
+[282] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|400
+[283] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|400
+[284] [DIM][V3][CREATE][TRY] label=v3_center_spacing_h kind=HoleSpacingHorizontal
+[285] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[286] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[287] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[288] [DIM][V3][CREATE][OK] label=v3_center_spacing_h
+[289] [DIM][VALIDATE][V3] name=v3_center_spacing_h visible=True connected=False value=0.0068 delta=0 materialized=True ok=False
+[290] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|136
+[291] [DIM][V3][CREATE][TRY] label=v3_center_spacing_h kind=HoleSpacingHorizontal
+[292] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[293] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[294] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[295] [DIM][V3][CREATE][OK] label=v3_center_spacing_h
+[296] [DIM][VALIDATE][V3] name=v3_center_spacing_h visible=True connected=False value=0.0034 delta=0 materialized=True ok=False
+[297] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|68
+[298] [DIM][V3][CREATE][TRY] label=v3_radius_135 kind=Radius
+[299] [DIM][CREATE][OK] kind=REF_RAD method=AddRadius
+[300] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[301] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[302] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[303] [DIM][V3][CREATE][OK] label=v3_radius_135
+[304] [DIM][VALIDATE][V3] name=v3_radius_135 visible=True connected=True value=0.135 delta=0 materialized=True ok=True
+[305] [DIM][V3][CREATE][TRY] label=v3_radius_8 kind=Radius
+[306] [DIM][CREATE][OK] kind=REF_RAD method=AddRadius
+[307] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[308] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[309] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[310] [DIM][V3][CREATE][OK] label=v3_radius_8
+[311] [DIM][VALIDATE][V3] name=v3_radius_8 visible=True connected=True value=0.0075 delta=0 materialized=True ok=True
+[312] [DIM][DEDUP][VIEW][DELETE] idx=4 view=4 orient=H mm=3000 sig=DV4|H|TOP|60000
+[313] [DIM][DEDUP][VIEW][DELETE] idx=2 view=2 orient=V mm=364 sig=DV2|V|RIGHT|7280
+[314] [DIM][DEDUP][VIEW][SUMMARY] removed=2 unique=26
+[315] [DIM][V3][DEDUP] removed=2
+[316] [DIM][UNE129][ENTER] OrdenarCotasExistentesUNE129 only_arrange=True keep_duplicates=False views_ctx=4
+[317] [DIM][UNE129][DELETE][ONLY_IF_CORRUPT] snapshot_idx=2
+[318] [DIM][UNE129][DUPLICATE][INFO] value=11 keep=True reason=intentional_manual_keypoint_workflow count=3
+[319] [DIM][UNE129][DUPLICATE][INFO] value=3000 keep=True reason=intentional_manual_keypoint_workflow count=2
+[320] [DIM][UNE129][DUPLICATE][INFO] value=2740 keep=True reason=intentional_manual_keypoint_workflow count=2
+[321] [DIM][UNE129][DUPLICATE][INFO] value=2 keep=True reason=intentional_manual_keypoint_workflow count=2
+[322] [DIM][UNE129][SUMMARY] initial=26 final=25 moved=16 kept=9 overlapsAvoided=105 zoneNudges=4 duplicatesDetected=9 duplicatesDeleted=0 corruptDeleted=1
+[323] [DIM][UNE129][EXIT]
+[324] [DIM][V3][SUMMARY] views=4 planned=67 created=25 failed=0
+[325] [DIM] Motor V3 por intencion finalizado.
+[326] [SESDK_PROBE][START] Introspección post-acotado (geometría DV + cotas). Ayuda de referencia: F:\sesdk_extraido\sesdk.chm
+[SESDK_PROBE][SHEET] name=Hoja1
+[SESDK_PROBE][VIEWS] count=5
+[SESDK_PROBE][VIEW] index=1 name=DrawingView 4503
+[SESDK_PROBE][PROPS] DrawingView TypeName=DrawingView
+  ScaleFactor=0.1
+  DrawingViewType=Drawing View Type - Principle View
+  CropLeft=0.15635
+  CropRight=1.67879648140904
+  CropTop=0.476222092400186
+  CropBottom=0.02455
+  Crop=True
+  Caption=
+  Suffix=
+  Description=
+  DisplayCaption=False
+  DisplaySuffix=False
+  DisplayScale=False
+  DisplayAnnotation=False
+  Annotation=<null>
+  Sheet=<COM:Sheet>
+  DisplayWindow=False
+  ModelLink=<COM:ModelLink>
+  IsUpToDate=True
+  TextFont=Utsaah
+  TextFontStyle=Text Font Normal
+  TextHeight=0.0035
+  TextRatio=1
+  TextColor=8421376
+  StyleName=U
+  Application=<COM:Application>
+  Index=1
+  Parent=<COM:Sheet>
+  Type=1298446368
+  Visible=True
+  ZOrder=2
+  Document=<COM:DraftDocument>
+  CoordinateSystems2d=<COM:CoordinateSystems2d>
+  ModelMembers=<COM:ModelMembers>
+  GraphicMembers=<COM:GraphicMembers>
+  ShowEdgesHiddenByOtherParts=True
+  ProcessPartIntersections=False
+  DVLines2d=<COM:DVLines2d>
+  DVArcs2d=<COM:DVArcs2d>
+  DVBSplineCurves2d=<COM:DVBSplineCurves2d>
+  DVCircles2d=<COM:DVCircles2d>
+  DVEllipses2d=<COM:DVEllipses2d>
+  DVLineStrings2d=<COM:DVLineStrings2d>
+  DVEllipticalArcs2d=<COM:DVEllipticalArcs2d>
+  DVPoints2d=<COM:DVPoints2d>
+  Configuration=
+  ViewType=0
+  MatchConfiguration=False
+  ScaleDimensionsAndAnnotations=False
+  Shading=False
+  ShadingQuality= 
+  ShadingAllowAssemblyOverrides=True
+  ShadingAllowPartFaceColors=True
+  ShadingShowVisibleEdges=True
+  ShadingGrayscale=False
+  ShadingFlat=False
+  ShadingTextures=True
+  ShadingReflections=True
+  IsSnapShot=False
+  SnapShotQuality=DrawingView SnapShot/Draft Quality Constants - NOT A SNAPSHOT/DRAFT QUALITY VIEW
+  VHL_ToleranceOverrideQuality=DrawingView VHL Tolerance Constants - Using Solid Edge Default VHL Tolerance
+  IsBroken=False
+  Snapshot=False
+  TangencyTolerance=0
+  ThreadAxisTolerance=0
+  BsplineSimplification=DrawingView Bspline Simplification Constants - Only Simplify Non-Planar Bsplines
+  IntersectionProcessing=DrawingView Intersection Processing Constants - No Intersection Processing
+  Defaults_ShowSectionHatch=True
+  Defaults_DeriveSectionHatchStyleNameFromPart=True
+  Defaults_SectionHatchStyleName=Normal
+  Defaults_VisibleEdgeStyleName=Visible
+  Defaults_ShowHiddenEdges=True
+[SESDK_PROBE][METHODS] DrawingView CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVLine2d][view 1] count=32
+[SESDK_PROBE][PROPS] DVLine2d.Item(1) TypeName=DVLine2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Line
+  Document=<COM:DraftDocument>
+  Length=3
+  Angle=-1.57281595155231E-16
+  KeyPointCount=3
+  SegmentedStyleCount=1
+  BendAngle=0
+  BendRadius=1.97626258336499E-323
+  ModelWelds=<COM:ModelWelds>
+  BendQuantity=0
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVLine2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVArc2d][view 1] count=0
+[SESDK_PROBE][DVCircle2d][view 1] count=20
+[SESDK_PROBE][PROPS] DVCircle2d.Item(1) TypeName=DVCircle2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Circle
+  Document=<COM:DraftDocument>
+  Radius=0.0055
+  Diameter=0.011
+  Circumference=0.0345575191894877
+  Area=9.50331777710912E-05
+  KeyPointCount=6
+  SegmentedStyleCount=1
+  ModelWelds=<COM:ModelWelds>
+  BendAngle=1.87655806804631E-12
+  BendRadius=5.45352918278075E-312
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVCircle2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVLineString2d][view 1] count=0
+[SESDK_PROBE][DVBSplineCurve2d][view 1] count=0
+[SESDK_PROBE][VIEW] index=2 name=DrawingView 4312
+[SESDK_PROBE][PROPS] DrawingView TypeName=DrawingView
+  ScaleFactor=0.025
+  DrawingViewType=Drawing View Type - Isometric View
+  CropLeft=0.0360838401488943
+  CropRight=0.0360838401488944
+  CropTop=0.0262752774540405
+  CropBottom=0.024801487521931
+  Crop=False
+  Caption=
+  Suffix=
+  Description=
+  DisplayCaption=False
+  DisplaySuffix=False
+  DisplayScale=False
+  DisplayAnnotation=False
+  Annotation=<null>
+  Sheet=<COM:Sheet>
+  DisplayWindow=False
+  ModelLink=<COM:ModelLink>
+  IsUpToDate=True
+  TextFont=Utsaah
+  TextFontStyle=Text Font Normal
+  TextHeight=0.0035
+  TextRatio=1
+  TextColor=8421376
+  StyleName=U
+  Application=<COM:Application>
+  Index=2
+  Parent=<COM:Sheet>
+  Type=1298446368
+  Visible=True
+  ZOrder=3
+  Document=<COM:DraftDocument>
+  CoordinateSystems2d=<COM:CoordinateSystems2d>
+  ModelMembers=<COM:ModelMembers>
+  GraphicMembers=<COM:GraphicMembers>
+  ShowEdgesHiddenByOtherParts=False
+  ProcessPartIntersections=False
+  DVLines2d=<COM:DVLines2d>
+  DVArcs2d=<COM:DVArcs2d>
+  DVBSplineCurves2d=<COM:DVBSplineCurves2d>
+  DVCircles2d=<COM:DVCircles2d>
+  DVEllipses2d=<COM:DVEllipses2d>
+  DVLineStrings2d=<COM:DVLineStrings2d>
+  DVEllipticalArcs2d=<COM:DVEllipticalArcs2d>
+  DVPoints2d=<COM:DVPoints2d>
+  Configuration=
+  ViewType=0
+  MatchConfiguration=False
+  ScaleDimensionsAndAnnotations=False
+  Shading=False
+  ShadingQuality= 
+  ShadingAllowAssemblyOverrides=True
+  ShadingAllowPartFaceColors=True
+  ShadingShowVisibleEdges=True
+  ShadingGrayscale=False
+  ShadingFlat=False
+  ShadingTextures=True
+  ShadingReflections=True
+  IsSnapShot=False
+  SnapShotQuality=DrawingView SnapShot/Draft Quality Constants - NOT A SNAPSHOT/DRAFT QUALITY VIEW
+  VHL_ToleranceOverrideQuality=DrawingView VHL Tolerance Constants - Using Solid Edge Default VHL Tolerance
+  IsBroken=False
+  Snapshot=False
+  TangencyTolerance=0
+  ThreadAxisTolerance=0
+  BsplineSimplification=DrawingView Bspline Simplification Constants - Only Simplify Non-Planar Bsplines
+  IntersectionProcessing=DrawingView Intersection Processing Constants - No Intersection Processing
+  Defaults_ShowSectionHatch=True
+  Defaults_DeriveSectionHatchStyleNameFromPart=True
+  Defaults_SectionHatchStyleName=Normal
+  Defaults_VisibleEdgeStyleName=Visible
+  Defaults_ShowHiddenEdges=False
+[SESDK_PROBE][METHODS] DrawingView CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVLine2d][view 2] count=40
+[SESDK_PROBE][PROPS] DVLine2d.Item(1) TypeName=DVLine2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Line
+  Document=<COM:DraftDocument>
+  Length=0.0183711730708739
+  Angle=1.5707963267949
+  KeyPointCount=3
+  SegmentedStyleCount=1
+  BendAngle=0
+  BendRadius=1.97626258336499E-323
+  ModelWelds=<COM:ModelWelds>
+  BendQuantity=0
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVLine2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVArc2d][view 2] count=0
+[SESDK_PROBE][DVCircle2d][view 2] count=0
+[SESDK_PROBE][DVLineString2d][view 2] count=0
+[SESDK_PROBE][DVBSplineCurve2d][view 2] count=0
+[SESDK_PROBE][VIEW] index=3 name=DrawingView 4581
+[SESDK_PROBE][PROPS] DrawingView TypeName=DrawingView
+  ScaleFactor=0.1
+  DrawingViewType=Drawing View Type - Principle View
+  CropLeft=0.0201500000000002
+  CropRight=0.0201500000000002
+  CropTop=0.02455
+  CropBottom=0.0245499999999999
+  Crop=False
+  Caption=
+  Suffix=
+  Description=
+  DisplayCaption=False
+  DisplaySuffix=False
+  DisplayScale=False
+  DisplayAnnotation=False
+  Annotation=<null>
+  Sheet=<COM:Sheet>
+  DisplayWindow=False
+  ModelLink=<COM:ModelLink>
+  IsUpToDate=True
+  TextFont=Utsaah
+  TextFontStyle=Text Font Normal
+  TextHeight=0.0035
+  TextRatio=1
+  TextColor=8421376
+  StyleName=U
+  Application=<COM:Application>
+  Index=3
+  Parent=<COM:Sheet>
+  Type=1298446368
+  Visible=True
+  ZOrder=6
+  Document=<COM:DraftDocument>
+  CoordinateSystems2d=<COM:CoordinateSystems2d>
+  ModelMembers=<COM:ModelMembers>
+  GraphicMembers=<COM:GraphicMembers>
+  ShowEdgesHiddenByOtherParts=True
+  ProcessPartIntersections=False
+  DVLines2d=<COM:DVLines2d>
+  DVArcs2d=<COM:DVArcs2d>
+  DVBSplineCurves2d=<COM:DVBSplineCurves2d>
+  DVCircles2d=<COM:DVCircles2d>
+  DVEllipses2d=<COM:DVEllipses2d>
+  DVLineStrings2d=<COM:DVLineStrings2d>
+  DVEllipticalArcs2d=<COM:DVEllipticalArcs2d>
+  DVPoints2d=<COM:DVPoints2d>
+  Configuration=
+  ViewType=0
+  MatchConfiguration=False
+  ScaleDimensionsAndAnnotations=False
+  Shading=False
+  ShadingQuality= 
+  ShadingAllowAssemblyOverrides=True
+  ShadingAllowPartFaceColors=True
+  ShadingShowVisibleEdges=True
+  ShadingGrayscale=False
+  ShadingFlat=False
+  ShadingTextures=True
+  ShadingReflections=True
+  IsSnapShot=False
+  SnapShotQuality=DrawingView SnapShot/Draft Quality Constants - NOT A SNAPSHOT/DRAFT QUALITY VIEW
+  VHL_ToleranceOverrideQuality=DrawingView VHL Tolerance Constants - Using Solid Edge Default VHL Tolerance
+  IsBroken=False
+  Snapshot=False
+  TangencyTolerance=0
+  ThreadAxisTolerance=0
+  BsplineSimplification=DrawingView Bspline Simplification Constants - Only Simplify Non-Planar Bsplines
+  IntersectionProcessing=DrawingView Intersection Processing Constants - No Intersection Processing
+  Defaults_ShowSectionHatch=True
+  Defaults_DeriveSectionHatchStyleNameFromPart=True
+  Defaults_SectionHatchStyleName=Normal
+  Defaults_VisibleEdgeStyleName=Visible
+  Defaults_ShowHiddenEdges=True
+[SESDK_PROBE][METHODS] DrawingView CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVLine2d][view 3] count=20
+[SESDK_PROBE][PROPS] DVLine2d.Item(1) TypeName=DVLine2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Line
+  Document=<COM:DraftDocument>
+  Length=0.0225
+  Angle=0
+  KeyPointCount=3
+  SegmentedStyleCount=1
+  BendAngle=0
+  BendRadius=1.97626258336499E-323
+  ModelWelds=<COM:ModelWelds>
+  BendQuantity=0
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVLine2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVArc2d][view 3] count=10
+[SESDK_PROBE][PROPS] DVArc2d.Item(1) TypeName=DVArc2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Arc
+  Document=<COM:DraftDocument>
+  Radius=0.135
+  StartAngle=1.5707963267949
+  SweepAngle=3.14159265358979
+  Orientation=Objects drawn Counter Clockwise
+  KeyPointCount=8
+  SegmentedStyleCount=1
+  ModelWelds=<COM:ModelWelds>
+  BendAngle=0
+  BendRadius=1.97626258336499E-323
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVArc2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVCircle2d][view 3] count=0
+[SESDK_PROBE][DVLineString2d][view 3] count=0
+[SESDK_PROBE][DVBSplineCurve2d][view 3] count=0
+[SESDK_PROBE][VIEW] index=4 name=DrawingView 4958
+[SESDK_PROBE][PROPS] DrawingView TypeName=DrawingView
+  ScaleFactor=0.1
+  DrawingViewType=Drawing View Type - Principle View
+  CropLeft=0.15635
+  CropRight=0.15635
+  CropTop=0.0201500000000001
+  CropBottom=0.0201500000000001
+  Crop=False
+  Caption=
+  Suffix=
+  Description=
+  DisplayCaption=False
+  DisplaySuffix=False
+  DisplayScale=False
+  DisplayAnnotation=False
+  Annotation=<null>
+  Sheet=<COM:Sheet>
+  DisplayWindow=False
+  ModelLink=<COM:ModelLink>
+  IsUpToDate=True
+  TextFont=Utsaah
+  TextFontStyle=Text Font Normal
+  TextHeight=0.0035
+  TextRatio=1
+  TextColor=8421376
+  StyleName=U
+  Application=<COM:Application>
+  Index=4
+  Parent=<COM:Sheet>
+  Type=1298446368
+  Visible=True
+  ZOrder=7
+  Document=<COM:DraftDocument>
+  CoordinateSystems2d=<COM:CoordinateSystems2d>
+  ModelMembers=<COM:ModelMembers>
+  GraphicMembers=<COM:GraphicMembers>
+  ShowEdgesHiddenByOtherParts=True
+  ProcessPartIntersections=False
+  DVLines2d=<COM:DVLines2d>
+  DVArcs2d=<COM:DVArcs2d>
+  DVBSplineCurves2d=<COM:DVBSplineCurves2d>
+  DVCircles2d=<COM:DVCircles2d>
+  DVEllipses2d=<COM:DVEllipses2d>
+  DVLineStrings2d=<COM:DVLineStrings2d>
+  DVEllipticalArcs2d=<COM:DVEllipticalArcs2d>
+  DVPoints2d=<COM:DVPoints2d>
+  Configuration=
+  ViewType=0
+  MatchConfiguration=False
+  ScaleDimensionsAndAnnotations=False
+  Shading=False
+  ShadingQuality= 
+  ShadingAllowAssemblyOverrides=True
+  ShadingAllowPartFaceColors=True
+  ShadingShowVisibleEdges=True
+  ShadingGrayscale=False
+  ShadingFlat=False
+  ShadingTextures=True
+  ShadingReflections=True
+  IsSnapShot=False
+  SnapShotQuality=DrawingView SnapShot/Draft Quality Constants - NOT A SNAPSHOT/DRAFT QUALITY VIEW
+  VHL_ToleranceOverrideQuality=DrawingView VHL Tolerance Constants - Using Solid Edge Default VHL Tolerance
+  IsBroken=False
+  Snapshot=False
+  TangencyTolerance=0
+  ThreadAxisTolerance=0
+  BsplineSimplification=DrawingView Bspline Simplification Constants - Only Simplify Non-Planar Bsplines
+  IntersectionProcessing=DrawingView Intersection Processing Constants - No Intersection Processing
+  Defaults_ShowSectionHatch=True
+  Defaults_DeriveSectionHatchStyleNameFromPart=True
+  Defaults_SectionHatchStyleName=Normal
+  Defaults_VisibleEdgeStyleName=Visible
+  Defaults_ShowHiddenEdges=True
+[SESDK_PROBE][METHODS] DrawingView CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVLine2d][view 4] count=41
+[SESDK_PROBE][PROPS] DVLine2d.Item(1) TypeName=DVLine2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Line
+  Document=<COM:DraftDocument>
+  Length=0.1335
+  Angle=1.5707963267949
+  KeyPointCount=3
+  SegmentedStyleCount=2
+  BendAngle=0
+  BendRadius=1.97626258336499E-323
+  ModelWelds=<COM:ModelWelds>
+  BendQuantity=0
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVLine2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVArc2d][view 4] count=0
+[SESDK_PROBE][DVCircle2d][view 4] count=0
+[SESDK_PROBE][DVLineString2d][view 4] count=0
+[SESDK_PROBE][DVBSplineCurve2d][view 4] count=0
+[SESDK_PROBE][DIMENSIONS] count=25
+[SESDK_PROBE][DIM] index=1
+[SESDK_PROBE][PROPS] Dimension TypeName=Dimension
+  Value=0.035
+  Style=<COM:DimStyle>
+  DimensionType=Linear Dimension
+  Constraint=False
+  Leader=False
+  Jogged=False
+  TerminatorPosition=False
+  OffsetLeader=False
+  BreakPosition=Break Position Center
+  BreakDistance=0.5
+  MeasurementAxis=False
+  MeasurementAxisDirection=False
+  ProjectionLineDirection=True
+  ProjectionArc=<null>
+  OriginLineDirection=<null>
+  MeasureLineDirection=<null>
+  AngleClockwise=<null>
+  TrackDistance=0.00700000021606684
+  LeaderDistance=0.010499999858439
+  PrefixString=<null>
+  SuffixString=<null>
+  SubfixString=<null>
+  SuperfixString=<null>
+  OverrideString=<null>
+  PrimaryUpperTolerance=<null>
+  PrimaryLowerTolerance=<null>
+  PrimaryToleranceSymbol=<null>
+  SecondaryUpperTolerance=<null>
+  SecondaryLowerTolerance=<null>
+  SecondaryToleranceSymbol=<null>
+  DisplayType=Dimension Nominal
+  TrackAngle=-99
+  TextScale=1
+  AngleCompliment=<null>
+  DisplayHalf=<null>
+  DisplayByName=False
+  Inspection=False
+  Plane=<null>
+  Axis=<null>
+  PrefixInside=False
+  StatusOfDimension=Dimension Driven
+  GroupMemberType=Dimension Not A Group Member
+  Application=<COM:Application>
+  Index=1
+  Parent=<COM:Sheet>
+  Type=488188096
+  ZOrder=4
+  Document=<COM:DraftDocument>
+  KeyPointCount=7
+  AttributeSets=<COM:AttributeSets>
+  SecondValue=0
+  OverrideChamferAngleString=<null>
+  ChamferDimensionMode=Not a Chamfer Dimension
+  VariableTableName=V4775
+  MeasurementAxisEx=Corresponds to By Two Points
+  ProjectionLineAngle1=3.14159265358979
+  ProjectionLineAngle2=3.14159265358979
+  Formula=
+  DisplayName=V4775
+  SystemName=V4775
+  Expose=0
+  ExposeName=
+  SubfixString2=<null>
+  SubfixAlignment= 
+  Layer=Predeterminado
+  AbsoluteTrackDistance=0.00700000021606684
+  PMIPlane=<null>
+  PMITrackDistance=0
+  UseStandardLimitAndFitTolerance=False
+  HoleClassString=<null>
+  ShaftClassString=<null>
+  InhibitZeroToleranceDisplay=False
+[SESDK_PROBE][METHODS] Dimension CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DIM] index=2
+[SESDK_PROBE][PROPS] Dimension TypeName=Dimension
+  Value=0.276000000000003
+  Style=<COM:DimStyle>
+  DimensionType=Linear Dimension
+  Constraint=False
+  Leader=False
+  Jogged=False
+  TerminatorPosition=False
+  OffsetLeader=False
+  BreakPosition=Break Position Center
+  BreakDistance=0.5
+  MeasurementAxis=False
+  MeasurementAxisDirection=False
+  ProjectionLineDirection=False
+  ProjectionArc=<null>
+  OriginLineDirection=<null>
+  MeasureLineDirection=<null>
+  AngleClockwise=<null>
+  TrackDistance=0.0109981587156653
+  LeaderDistance=0.00524999992921948
+  PrefixString=<null>
+  SuffixString=<null>
+  SubfixString=<null>
+  SuperfixString=<null>
+  OverrideString=<null>
+  PrimaryUpperTolerance=<null>
+  PrimaryLowerTolerance=<null>
+  PrimaryToleranceSymbol=<null>
+  SecondaryUpperTolerance=<null>
+  SecondaryLowerTolerance=<null>
+  SecondaryToleranceSymbol=<null>
+  DisplayType=Dimension Nominal
+  TrackAngle=-99
+  TextScale=1
+  AngleCompliment=<null>
+  DisplayHalf=<null>
+  DisplayByName=False
+  Inspection=False
+  Plane=<null>
+  Axis=<null>
+  PrefixInside=False
+  StatusOfDimension=Dimension Driven
+  GroupMemberType=Dimension Not A Group Member
+  Application=<COM:Application>
+  Index=2
+  Parent=<COM:Sheet>
+  Type=488188096
+  ZOrder=9
+  Document=<COM:DraftDocument>
+  KeyPointCount=7
+  AttributeSets=<COM:AttributeSets>
+  SecondValue=0
+  OverrideChamferAngleString=<null>
+  ChamferDimensionMode=Not a Chamfer Dimension
+  VariableTableName=V5377
+  MeasurementAxisEx=Corresponds to Horizontal/Vertical
+  ProjectionLineAngle1=1.5707963267949
+  ProjectionLineAngle2=1.5707963267949
+  Formula=
+  DisplayName=V5377
+  SystemName=V5377
+  Expose=0
+  ExposeName=
+  SubfixString2=<null>
+  SubfixAlignment= 
+  Layer=Predeterminado
+  AbsoluteTrackDistance=0.0109981587156653
+  PMIPlane=<null>
+  PMITrackDistance=0
+  UseStandardLimitAndFitTolerance=False
+  HoleClassString=<null>
+  ShaftClassString=<null>
+  InhibitZeroToleranceDisplay=False
+[SESDK_PROBE][METHODS] Dimension CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DIM] index=3
+[SESDK_PROBE][PROPS] Dimension TypeName=Dimension
+  Value=0.0110000000000001
+  Style=<COM:DimStyle>
+  DimensionType=Circular Diameter Dimension
+  Constraint=False
+  Leader=False
+  Jogged=False
+  TerminatorPosition=False
+  OffsetLeader=True
+  BreakPosition=Break Position Center
+  BreakDistance=0.5
+  MeasurementAxis=False
+  MeasurementAxisDirection=False
+  ProjectionLineDirection=<null>
+  ProjectionArc=<null>
+  OriginLineDirection=<null>
+  MeasureLineDirection=<null>
+  AngleClockwise=<null>
+  TrackDistance=0.00600000005215406
+  LeaderDistance=0.010499999858439
+  PrefixString=<null>
+  SuffixString=<null>
+  SubfixString=<null>
+  SuperfixString=<null>
+  OverrideString=<null>
+  PrimaryUpperTolerance=<null>
+  PrimaryLowerTolerance=<null>
+  PrimaryToleranceSymbol=<null>
+  SecondaryUpperTolerance=<null>
+  SecondaryLowerTolerance=<null>
+  SecondaryToleranceSymbol=<null>
+  DisplayType=Dimension Nominal
+  TrackAngle=0.5
+  TextScale=1
+  AngleCompliment=<null>
+  DisplayHalf=<null>
+  DisplayByName=False
+  Inspection=False
+  Plane=<null>
+  Axis=<null>
+  PrefixInside=False
+  StatusOfDimension=Dimension Driven
+  GroupMemberType=Dimension Not A Group Member
+  Application=<COM:Application>
+  Index=3
+  Parent=<COM:Sheet>
+  Type=488188096
+  ZOrder=10
+  Document=<COM:DraftDocument>
+  KeyPointCount=7
+  AttributeSets=<COM:AttributeSets>
+  SecondValue=0
+  OverrideChamferAngleString=<null>
+  ChamferDimensionMode=Not a Chamfer Dimension
+  VariableTableName=V5541
+  MeasurementAxisEx=Corresponds to By Two Points
+  ProjectionLineAngle1=2.07079632679489
+  ProjectionLineAngle2=2.07079632679489
+  Formula=
+  DisplayName=V5541
+  SystemName=V5541
+  Expose=0
+  ExposeName=
+  SubfixString2=<null>
+  SubfixAlignment= 
+  Layer=Predeterminado
+  AbsoluteTrackDistance=0.00600000005215406
+  PMIPlane=<null>
+  PMITrackDistance=0
+  UseStandardLimitAndFitTolerance=False
+  HoleClassString=<null>
+  ShaftClassString=<null>
+  InhibitZeroToleranceDisplay=False
+[SESDK_PROBE][METHODS] Dimension CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DIM] index=4 typename=Dimension
+[SESDK_PROBE][DIM] index=5 typename=Dimension
+[SESDK_PROBE][DIM] index=6 typename=Dimension
+[SESDK_PROBE][DIM] index=7 typename=Dimension
+[SESDK_PROBE][DIM] index=8 typename=Dimension
+[SESDK_PROBE][DIM] index=9 typename=Dimension
+[SESDK_PROBE][DIM] index=10 typename=Dimension
+[SESDK_PROBE][DIM] index=11 typename=Dimension
+[SESDK_PROBE][DIM] index=12 typename=Dimension
+[SESDK_PROBE][END]
+[327] [DIM] Fin acotado
+[328] [DIM][DFT_BUTTON][SAVE] OK file=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\PLANOS AUTOMATICOS V00\DFT\25.9216.02.S01.001 Canal Artesa L=3000x #3 CON AGUJERO.dft
+[329] [DIM][DFT_BUTTON][END]
+[330] [UI][SOLIDEDGE][FOREGROUND] ok created=False
+[331] [DIM] Config desde UI: EnableAutoDimensioning=True (chkAutoDimensioning=True, RunUnitHorizontalExterior=False), AutoDimensioningMotor=AlternatePlugIn, EnableSesdkPostDimensionIntrospection=True, PreferSweepAllDrawingDimensions=True, EnableDrawingViewDimensioningLab=False
+[332] [PROPS][UI] Título modo=Manual, plantillas diagnóstico=False

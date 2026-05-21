@@ -1,0 +1,1680 @@
+﻿[001] Inicio de proceso.
+[002] [BOOT][EXE_PATH] C:\Planos_Automaticos-main\bin\x64\Debug\Extraer_dft_dxf_flatdxf.exe
+[003] [BOOT][CURRENT_DIR] C:\Planos_Automaticos-main\bin\x64\Debug
+[004] [BOOT][STARTUP_PATH] C:\Planos_Automaticos-main\bin\x64\Debug
+[005] [BOOT][OUTPUT_ROOT] Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\PLANOS AUTOMATICOS V00
+[006] [BOOT][EXE_PATH] C:\Planos_Automaticos-main\bin\x64\Debug\Extraer_dft_dxf_flatdxf.exe
+[007] [BOOT][CURRENT_DIR] C:\Planos_Automaticos-main\bin\x64\Debug
+[008] [BOOT][STARTUP_PATH] C:\Planos_Automaticos-main\bin\x64\Debug
+[009] [BOOT][OUTPUT_ROOT] Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\PLANOS AUTOMATICOS V00
+[010] [DIAG][INIT][REUSE] runLog=C:\Planos_Automaticos-main\docs\logs\run_log_20260520_091510.txt
+[011] [DIAG][INIT][REUSE] comErrors=C:\Planos_Automaticos-main\docs\logs\com_errors_20260520_091510.txt
+[012] [DIAG][INIT] jobOutputRoot=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\PLANOS AUTOMATICOS V00
+[013] [SE][CONNECT] Reutilizar instancia activa (GetActiveObject)...
+[014] Solid Edge: instancia existente reutilizada.
+[015] [SE][VISIBLE] False
+[016] [SE][DISPLAY_ALERTS] True
+[017] Leyendo archivo origen: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\25.9216.02.S01.002 Canal Artesa L=3000x #3.psm
+[018] Tipo detectado: SheetMetalFile
+[019] Opciones -> DFT=True, PDF=True, DXF_DRAFT=True, DXF_FLAT=True
+[020] Opciones -> InsertProps=True, SourceMode=FromModelLink
+[021] [TITLEBLOCK] Mode=FromModelLink
+[022] [MOTOR][CONFIG] MotorPhase=FullSequence
+[023] [ENGINE][MODE] ProductionMode=True DebugDiagnosticsMode=True DimLaboratoryMode=False AutoDimMotor=AlternatePlugIn
+[024] [1/1] Procesando: 25.9216.02.S01.002 Canal Artesa L=3000x #3.psm
+[025] [MOTOR][PHASE] FullSequence
+[026] [PROPS][WRITE] Plano ← Custom Custom.Plano OK
+[027] [PROPS][WRITE] Plano ← Custom Custom.plan OK
+[028] [PROPS][WRITE] DenominacionTitulo ← SummaryInformation.Title OK
+[029] [PROPS][WRITE] DenominacionTitulo ← Custom Custom.Denominacion OK
+[030] [PROPS][WRITE] DenominacionTitulo ← Custom Custom.Titulo OK
+[031] [PROPS][WRITE] DenominacionTitulo ← Custom Custom.nom OK
+[032] [PROPS][WRITE] NombreProyecto ← ProjectInformation.Project Name OK
+[033] [PROPS][WRITE] NombreProyecto ← Custom Custom.Proyecto OK
+[034] [PROPS][WRITE] NombreProyecto ← Custom Custom.proy OK
+[035] [PROPS][WRITE] Material ← MechanicalModeling.Material OK
+[036] [PROPS][WRITE] Material ← Custom Custom.Material OK
+[037] [PROPS][WRITE] Material ← Custom Custom.mat OK
+[038] [PROPS][WRITE] EmpresaCliente ← DocumentSummaryInformation.Company OK
+[039] [PROPS][WRITE] EmpresaCliente ← Custom Custom.Cliente OK
+[040] [PROPS][WRITE] NumeroDocumento ← ProjectInformation.Document Number OK
+[041] [PROPS][WRITE] NumeroDocumento ← Custom Custom.Numero de plano OK
+[042] [PROPS][WRITE] NumeroDocumento ← Custom Custom.CODIGO OK
+[043] [PROPS][WRITE] Revision ← SummaryInformation.Número de revisión OK
+[044] [PROPS][WRITE] Revision ← Custom Custom.Revision OK
+[045] [PROPS][WRITE] Autor ← SummaryInformation.Author OK
+[046] [PROPS][WRITE] Autor ← Custom Custom.Autor OK
+[047] [PROPS][WRITE] Autor ← Custom Custom.autor OK
+[048] [PROPS][WRITE] Autor ← Custom Custom.aut OK
+[049] [PROPS][WRITE] Espesor ← Custom Custom.Espesor OK
+[050] [PROPS][WRITE][SKIP] Pedido: vacío
+[051] [PROPS][WRITE] FechaPlano ← Custom Custom.FechaPlano OK
+[052] [PROPS][WRITE] FechaPlano ← Custom Custom.fec OK
+[053] [PROPS][WRITE] PesoMeta ← Custom Custom.Peso OK
+[054] [PROPS][WRITE] PartMeta_L ← Custom Custom.L OK
+[055] [PROPS][WRITE] PartMeta_H ← Custom Custom.H OK
+[056] [PROPS][WRITE] PartMeta_D ← Custom Custom.D OK
+[057] [PROPS][WRITE] PartMeta_NombreArchivo ← Custom Custom.NombreArchivo OK
+[058] [PROPS][WRITE] PartMeta_Cantidad ← Custom Custom.Cantidad OK
+[059] [PROPS][WRITE] Campos escritos en modelo=32
+[060] [PROPS][WRITE] Save=True
+[061] [SE][FOREGROUND] Foco devuelto a la aplicación.
+[062] [PROPS][MODEL] Escritura previa al draft completada. Campos=32
+[063] [DFT][FULLPATH] Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\PLANOS AUTOMATICOS V00\DFT\25.9216.02.S01.002 Canal Artesa L=3000x #3.dft
+[064] Creando draft...
+[065] [VIEWLAYOUT][ENTER] Slot+Bbox placement (Range center)
+[066] [VIEWLAYOUT][CONFIG] EnableSlotBBoxViewLayout ejecutando motor extendido tras inserción AddByFold clásica
+[067] [VIEWLAYOUT][SHEET] width=0.42 height=0.297 orientation=landscape
+[068] [VIEWLAYOUT][SLOT][REF] Main [0.0264,0.1723]-[0.2334,0.2719]
+[069] [VIEWLAYOUT][SLOT][REF] Right [0.2454,0.1717]-[0.3965,0.2719]
+[070] [VIEWLAYOUT][SLOT][REF] Below [0.0264,0.0883]-[0.2334,0.1723]
+[071] [VIEWLAYOUT][SLOT][REF] Flat [0.0156,0.01]-[0.2198,0.0869]
+[072] [VIEWLAYOUT][SLOT][REF] Iso [0.3163,0.04]-[0.4098,0.1013]
+[073] [VIEWLAYOUT][SLOT][ACTUAL] Main [0.0264,0.1723]-[0.2334,0.2719]
+[074] [VIEWLAYOUT][SLOT][ACTUAL] Right [0.2454,0.1717]-[0.3965,0.2719]
+[075] [VIEWLAYOUT][SLOT][ACTUAL] Below [0.0264,0.0883]-[0.2334,0.1723]
+[076] [VIEWLAYOUT][SLOT][ACTUAL] Flat [0.0156,0.01]-[0.2198,0.0869]
+[077] [VIEWLAYOUT][SLOT][ACTUAL] Iso [0.3163,0.04]-[0.4098,0.1013]
+[078] [VIEWLAYOUT][FREE_AREA] vtx0 Sheet=(0.01,0.01)
+[079] [VIEWLAYOUT][FREE_AREA] vtx1 Sheet=(0.2198,0.01)
+[080] [VIEWLAYOUT][FREE_AREA] vtx2 Sheet=(0.2198,0.04)
+[081] [VIEWLAYOUT][FREE_AREA] vtx3 Sheet=(0.4098,0.04)
+[082] [VIEWLAYOUT][FREE_AREA] vtx4 Sheet=(0.4098,0.2762)
+[083] [VIEWLAYOUT][FREE_AREA] vtx5 Sheet=(0.01,0.2762)
+[084] [VIEWLAYOUT][VIEW][RANGE] Main name=DrawingView 4503 Range=(0,04,0,0943)-(0,0709,0,257) SF=0,05
+[085] [VIEWLAYOUT][VIEW][RANGE] Right name=DrawingView 4475 Range=(0,0959,0,0943)-(0,1224,0,257) SF=0,05
+[086] [VIEWLAYOUT][VIEW][RANGE] Below name=DrawingView 4411 Range=(0,04,0,0428)-(0,0709,0,0693) SF=0,05
+[087] [VIEWLAYOUT][VIEW][RANGE] Iso name=DrawingView 4312 Range=(0,32,0,092761)-(0,386221,0,14) SF=0,0225
+[088] [VIEWLAYOUT][VIEW][RANGE] Flat name=DrawingView 3605 Range=(0,035,0,045345)-(0,1977,0,1) SF=0,05
+[089] [VIEWLAYOUT][ROTATE_CHECK] Main h/w ratio=5,265372 umb=2
+[090] [VIEWLAYOUT][ROTATE_APPLY] block -90deg success=True
+[091] [VIEWLAYOUT][SCALE][MAIN_GROUP] fits mult min=0.928703135 ceilingSf=0.0464351567
+[092] [VIEWLAYOUT][SCALE][FIT] maxAllowed=0.0464351567
+[093] [VIEWLAYOUT][SCALE][UNE] chosen=0.04
+[094] [VIEWLAYOUT][SCALE][ISO] ceilingSf=0.0291972188
+[095] [VIEWLAYOUT][SCALE][FIT] maxAllowed=0.0291972188
+[096] [VIEWLAYOUT][SCALE][UNE] chosen=0.025
+[097] [VIEWLAYOUT][SCALE][FLAT] ceilingSf=0.0236324524
+[098] [VIEWLAYOUT][SCALE][FIT] maxAllowed=0.0236324524
+[099] [VIEWLAYOUT][SCALE][UNE] chosen=0.02
+[100] [VIEWLAYOUT][CENTER][BEFORE] name=DrawingView 4503 Range=(-0,0109,0,16202)-(0,1218,0,18928) cenR=(0,05545,0,17565) ori=(0,05545,0,17565) tgt=(0,1299,0,2221)
+[101] [VIEWLAYOUT][CENTER][MOVE] name=DrawingView 4503 newOrigin=(0,1299,0,2221)
+[102] [VIEWLAYOUT][CENTER][AFTER] name=DrawingView 4503 Range=(0,06355,0,20847)-(0,19625,0,23573)
+[103] [VIEWLAYOUT][CENTER][BEFORE] name=DrawingView 4475 Range=(0,0428,0,16378)-(0,1755,0,18752) cenR=(0,10915,0,17565) ori=(0,10915,0,17565) tgt=(0,32095,0,2218)
+[104] [VIEWLAYOUT][CENTER][MOVE] name=DrawingView 4475 newOrigin=(0,32095,0,2218)
+[105] [VIEWLAYOUT][CENTER][AFTER] name=DrawingView 4475 Range=(0,2546,0,20993)-(0,3873,0,23367)
+[106] [VIEWLAYOUT][CENTER][BEFORE] name=DrawingView 4411 Range=(0,04358,0,04242)-(0,06732,0,06968) cenR=(0,05545,0,05605) ori=(0,05545,0,05605) tgt=(0,1299,0,1303)
+[107] [VIEWLAYOUT][CENTER][MOVE] name=DrawingView 4411 newOrigin=(0,1299,0,1303)
+[108] [VIEWLAYOUT][CENTER][AFTER] name=DrawingView 4411 Range=(0,11803,0,11667)-(0,14177,0,14393)
+[109] [VIEWLAYOUT][CENTER][BEFORE] name=DrawingView 4312 Range=(0,317027,0,090842)-(0,389194,0,141919) cenR=(0,35311,0,11638) ori=(0,35311,0,115644) tgt=(0,36305,0,07065)
+[110] [VIEWLAYOUT][CENTER][MOVE] name=DrawingView 4312 newOrigin=(0,36305,0,069913)
+[111] [VIEWLAYOUT][CENTER][AFTER] name=DrawingView 4312 Range=(0,326966,0,045112)-(0,399134,0,096188)
+[112] [VIEWLAYOUT][CENTER][BEFORE] name=DrawingView 3605 Range=(0,101609,0,036322)-(0,131091,0,109022) cenR=(0,11635,0,072672) ori=(0,11635,0,072672) tgt=(0,1177,0,04845)
+[113] [VIEWLAYOUT][CENTER][MOVE] name=DrawingView 3605 newOrigin=(0,1177,0,04845)
+[114] [VIEWLAYOUT][CENTER][AFTER] name=DrawingView 3605 Range=(0,102959,0,0121)-(0,132441,0,0848)
+[115] [VIEWLAYOUT][VALIDATE][OK] Main within slot.
+[116] [VIEWLAYOUT][VALIDATE][OK] Right within slot.
+[117] [VIEWLAYOUT][VALIDATE][OK] Below within slot.
+[118] [VIEWLAYOUT][VALIDATE][OK] Iso within slot.
+[119] [VIEWLAYOUT][VALIDATE][OK] Flat within slot.
+[120] [VIEWLAYOUT][SUMMARY] format=A3 orient=landscape sheet_m=0.42x0.297 uneMain=0.04 uneIso=0.025
+[121] [VIEWLAYOUT][SUMMARY] uneFlat=0.02
+[122] [VIEWLAYOUT][SUMMARY] assignedSlot Main=Main [0.0264,0.1723]-[0.2334,0.2719]
+[123] [VIEWLAYOUT][SUMMARY] assignedSlot Right=Right [0.2454,0.1717]-[0.3965,0.2719]
+[124] [VIEWLAYOUT][SUMMARY] assignedSlot Below=Below [0.0264,0.0883]-[0.2334,0.1723]
+[125] [VIEWLAYOUT][SUMMARY] assignedSlot Flat=Flat [0.0156,0.01]-[0.2198,0.0869]
+[126] [VIEWLAYOUT][SUMMARY] assignedSlot Iso=Iso [0.3163,0.04]-[0.4098,0.1013]
+[127] [VIEWLAYOUT][VIEW][RANGE] Main name=DrawingView 4503 Range=(0,06355,0,20847)-(0,19625,0,23573) SF=0,04
+[128] [VIEWLAYOUT][VIEW][RANGE] Right name=DrawingView 4475 Range=(0,2546,0,20993)-(0,3873,0,23367) SF=0,04
+[129] [VIEWLAYOUT][VIEW][RANGE] Below name=DrawingView 4411 Range=(0,11803,0,11667)-(0,14177,0,14393) SF=0,04
+[130] [VIEWLAYOUT][VIEW][RANGE] Iso name=DrawingView 4312 Range=(0,326966,0,045112)-(0,399134,0,096188) SF=0,025
+[131] [VIEWLAYOUT][VIEW][RANGE] Flat name=DrawingView 3605 Range=(0,102959,0,0121)-(0,132441,0,0848) SF=0,02
+[132] [VIEWLAYOUT][SUMMARY] dentro_slot Main=True Right=True Below=True
+[133] [VIEWLAYOUT][SUMMARY] dentro_slot Iso=True
+[134] [VIEWLAYOUT][SUMMARY] dentro_slot Flat=True
+[135] [VIEWLAYOUT][SUMMARY] fallback_a_layout_anterior=false
+[136] [VIEWLAYOUT][ENTER] DONE
+[137] [SE][FOREGROUND] Foco devuelto a la aplicación.
+[138] [PROPS][TITLEBLOCK][WRITE] Inicio sincronización cajetín/propiedades
+[139] [PROPS][MODE] Estrategia configurada: FromModelLink
+[140] [PROPS][MODE] ModelLinks detectados para estrategia: 1
+[141] [PROPS][MODE] Estrategia efectiva: FromModelLink
+[142] [PROPS][MODE] FromModelLink: la escritura de propiedades se realiza antes de crear el DFT. En esta fase solo se refresca el draft.
+[143] [PROPS][MLINK] ModelLinks=1
+[144] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[145] [PROPS][MODE][CHECK] PlaceholderScore=3 Title='TITULO' Project='PROYECTO' Company='CLIENTE'
+[146] [PROPS] Custom.Plano = '*pIEZA*' (add)
+[147] [PROPS] Custom.plan = '*pIEZA*' (add)
+[148] [PROPS][DFT_OPEN] Plano='*pIEZA*' procesado.
+[149] [PROPS][INFO] No se pudo escribir SummaryInformation.Title en documento abierto.
+[150] [PROPS][INFO] No se pudo escribir SummaryInformation.Document Title en documento abierto.
+[151] [PROPS] SummaryInformation.Título = 'SINFIN 02 - 12 mts' (update:Value(Let))
+[152] [PROPS][INFO] No se pudo escribir SummaryInformation.Titulo en documento abierto.
+[153] [PROPS] Custom.Denominacion = 'SINFIN 02 - 12 mts' (add)
+[154] [PROPS] Custom.Titulo = 'SINFIN 02 - 12 mts' (add)
+[155] [PROPS] Custom.nom = 'SINFIN 02 - 12 mts' (add)
+[156] [PROPS][DFT_OPEN] DenominacionTitulo='SINFIN 02 - 12 mts' procesado.
+[157] [PROPS] ProjectInformation.Project Name = 'RENOVACIÓN SINFIES' (update:Value(Let))
+[158] [PROPS][INFO] No se pudo escribir ProjectInformation.Nombre de proyecto en documento abierto.
+[159] [PROPS] Custom.Proyecto = 'RENOVACIÓN SINFIES' (add)
+[160] [PROPS] Custom.proy = 'RENOVACIÓN SINFIES' (add)
+[161] [PROPS][DFT_OPEN] NombreProyecto='RENOVACIÓN SINFIES' procesado.
+[162] [PROPS][INFO] PropertySet no disponible en este documento: MechanicalModeling
+[163] [PROPS][INFO] No se pudo escribir ProjectInformation.Material en documento abierto.
+[164] [PROPS] Custom.Material = 'Acero' (add)
+[165] [PROPS] Custom.mat = 'Acero' (add)
+[166] [PROPS][DFT_OPEN] Material='Acero' procesado.
+[167] [PROPS][INFO] No se pudo escribir DocumentSummaryInformation.Company en documento abierto.
+[168] [PROPS] DocumentSummaryInformation.Empresa = 'CADEBRO' (update:Value(Let))
+[169] [PROPS] Custom.Cliente = 'CADEBRO' (add)
+[170] [PROPS][DFT_OPEN] EmpresaCliente='CADEBRO' procesado.
+[171] [PROPS] ProjectInformation.Document Number = '*pIEZA*' (update:Value(Let))
+[172] [PROPS][INFO] No se pudo escribir ProjectInformation.Número de documento en documento abierto.
+[173] [PROPS] Custom.Numero de plano = '*pIEZA*' (add)
+[174] [PROPS] Custom.CODIGO = '*pIEZA*' (add)
+[175] [PROPS][DFT_OPEN] NumeroDocumento='*pIEZA*' procesado.
+[176] [PROPS] SummaryInformation.Número de revisión = '2' (update:Value(Let))
+[177] [PROPS][INFO] No se pudo escribir SummaryInformation.Revision Number en documento abierto.
+[178] [PROPS] ProjectInformation.Revision = '2' (update:Value(Let))
+[179] [PROPS][INFO] No se pudo escribir ProjectInformation.Revisión en documento abierto.
+[180] [PROPS] Custom.Revision = '2' (add)
+[181] [PROPS][DFT_OPEN] Revision='2' procesado.
+[182] [PROPS][INFO] No se pudo escribir SummaryInformation.Author en documento abierto.
+[183] [PROPS] SummaryInformation.Autor = 'E.Sonsona' (update:Value(Let))
+[184] [PROPS] Custom.Autor = 'E.Sonsona' (add)
+[185] [PROPS] Custom.autor = 'E.Sonsona' (add)
+[186] [PROPS] Custom.aut = 'E.Sonsona' (add)
+[187] [PROPS][DFT_OPEN] Autor='E.Sonsona' procesado.
+[188] [PROPS][INFO] PropertySet no disponible en este documento: MechanicalModeling
+[189] [PROPS] Custom.Espesor = '3,00 mm' (add)
+[190] [PROPS][DFT_OPEN] Espesor='3,00 mm' procesado.
+[191] [PROPS][DFT_OPEN][SKIP] Pedido: valor vacío, no se escribe.
+[192] [PROPS] Custom.FechaPlano = '2026-05-20' (add)
+[193] [PROPS] Custom.fec = '2026-05-20' (add)
+[194] [PROPS][DFT_OPEN] FechaPlano='2026-05-20' procesado.
+[195] [PROPS][INFO] PropertySet no disponible en este documento: MechanicalModeling
+[196] [PROPS][INFO] No se pudo escribir ProjectInformation.Mass en documento abierto.
+[197] [PROPS] Custom.Peso = '59,105 kg' (add)
+[198] [PROPS][DFT_OPEN] PesoMeta='59,105 kg' procesado.
+[199] [PROPS] Custom.L = '3000' (add)
+[200] [PROPS][DFT_OPEN] PartMeta_L='3000' procesado.
+[201] [PROPS] Custom.H = '364' (add)
+[202] [PROPS][DFT_OPEN] PartMeta_H='364' procesado.
+[203] [PROPS] Custom.D = '276' (add)
+[204] [PROPS][DFT_OPEN] PartMeta_D='276' procesado.
+[205] [PROPS] Custom.NombreArchivo = '25.9216.02.S01.002 Canal Artesa L=3000x #3.psm' (add)
+[206] [PROPS][DFT_OPEN] PartMeta_NombreArchivo='25.9216.02.S01.002 Canal Artesa L=3000x #3.psm' procesado.
+[207] [PROPS] Custom.Cantidad = '1' (add)
+[208] [PROPS][DFT_OPEN] PartMeta_Cantidad='1' procesado.
+[209] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[210] [PROPS][MODE][FALLBACK] Se aplicó fallback a FromDraft en DFT actual. Campos=32
+[211] [PROPS] Sincronización pre-guardado completada. Campos escritos=32
+[212] [DIM][NORM] PreferSweepAllDrawingDimensions=True → SweepAllEntities keep_intentional_dupes=False caps>=24/18/8 bandas moderadas (~mitad densidad)
+[213] [DIM][NORM] suppress_track_spacing=True keypoint_value_dedup=True
+[214] [PARTSLIST][COORD] sheet_origin=top_left_A3_horizontal sheet_se=bottom_left_y_up
+[215] [PARTSLIST][EXISTING][FOUND] count=0
+[216] [PARTSLIST][CREATE][ENTER]
+[217] [PARTSLIST][VIEW][SELECTED] name=DrawingView 4312 type=2 area=0.00369
+[218] [PARTSLIST][ADD][TRY] method=AddEx savedSettings=PART_LIST
+[219] [PARTSLIST][ADD][OK]
+[220] [PARTSLIST][TABLESTYLE][OK] PART_LIST
+[221] [PARTSLIST][SAVEDSETTINGS][OK] PART_LIST
+[222] [PARTSLIST][ORIGIN][TRY] x=0.01 y=0.287
+[223] [PARTSLIST][UPDATE][OK]
+[224] [PARTSLIST][ORIGIN][AFTER] x=0 y=0
+[225] [PARTSLIST][ORIGIN][WARN] requested=(0.01,0.287) actual=(0,0)
+[226] [PARTSLIST][SETTINGS][CALL] GetListOfSavedSettings ByRef(Int32,count) ByRef(String(0..127)) buffer (SDK: no Nothing)
+[227] [PARTSLIST][SETTINGS][COUNT] count=8
+[228] [PARTSLIST][SETTINGS][ITEM] name=PART_LIST
+[229] [PARTSLIST][SETTINGS][ITEM] name=PART_LIST_CORTE
+[230] [PARTSLIST][SETTINGS][ITEM] name=PART_LIST_MONT
+[231] [PARTSLIST][SETTINGS][ITEM] name=ANSI
+[232] [PARTSLIST][SETTINGS][ITEM] name=ISO
+[233] [PARTSLIST][SETTINGS][ITEM] name=ISO - Hojas nuevas
+[234] [PARTSLIST][SETTINGS][ITEM] name=ANSI - Hojas nuevas
+[235] [PARTSLIST][SETTINGS][ITEM] name=Explosionada
+[236] [PARTSLIST][SETTINGS][FOUND_PART_LIST] True
+[237] [PARTSLIST][AUDIT] rows=1 cols=13 isUpToDate=True tableStyle=PART_LIST savedSettingsProp=
+[238] [PARTSLIST][EXISTING][ASSEMBLYFILE] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\25.9216.02.S01.002 Canal Artesa L=3000x #3.psm
+[239] [PARTSLIST][REFCHECK][WARN] saved_settings_not_confirmed actual= expected=PART_LIST
+[240] [PARTSLIST][REFCHECK][OK] style=PART_LIST savedSettings=?
+[241] [ZONE][PARTSLIST] minX=0 minY=0 maxX=0.315 maxY=0.005
+[242] [PARTSLIST][REF][WARN] assembly_mismatch model=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\25.9216.02.S01.002 Canal Artesa L=3000x #3.psm partsList=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\25.9216.02.S01.002 Canal Artesa L=3000x #3.psm
+[243] [ZONE][TITLEBLOCK] minX=0.25 minY=0.245 maxX=0.415 maxY=0.292
+[244] [ZONE][REVISION] minX=0.21 minY=0.26 maxX=0.32 maxY=0.292
+[245] [ZONE][BORDER] sheetApproxW=0.42 sheetApproxH=0.297 margin=0.005 (UNE129+AvoidBorder)
+[246] [DIM][FLAGS] Config_EnableAutoDimensioning=True
+[247] [DIM][FLAGS] Config_AutoDimensioningMotor=AlternatePlugIn
+[248] [DIM][FLAGS] Config_EnableProductionDvRefCleanEngine=False
+[249] [DIM][FLAGS] Config_EnableDrawingViewDimensioningLab=False
+[250] [DIM][FLAGS] DimensionInsertionConfig_EnableDrawingViewDimensioningLab=False
+[251] [DIM][FLAGS] Effective_runLab=False
+[252] [DIM][FLAGS] Effective_runProductionDvRefClean=False
+[253] [DIM][FLAGS] Effective_runMainDimensioning=True
+[254] [DIM][DECISION] runLab=False runProductionDvRefClean=False runMainDimensioning=True reason=normal
+[255] [DIM][PIPE] DimensioningEngine → motor AlternatePlugIn (V3 por intencion, sin UniqueDv principal)
+[256] [DIM][ALT_PLUGIN] Ejecutando motor V3 por intencion (sin UniqueDv principal).
+[257] [DIM][V3][ENTER] motor=intent_dimensioning_v3
+[258] [DIM][SHEET][ACTIVE] name=Hoja1
+[259] [DIM][STYLE][RESOLVE] requested=U3,5 found=True
+[260] [DIM][STYLE][LIST] ANSI (ft), ANSI (in), ISO (mm), ISO (cm), ISO (m), ISO, UNE, 2,5_ISO, U2, U2,5, U1,5, U3, U3,5, U1,75, ISO-2
+[261] [DIM][STYLE][COLLECTION] source=INTENT_V3 mode=object
+[262] [DIM][VIEW][FOUND] total=5
+[263] [DIM][VIEW][PROCESS] idx=1 name=DrawingView 4503 orientation=
+[264] [DIM][VIEW][PROCESS] idx=2 name=DrawingView 4475 orientation=
+[265] [DIM][VIEW][PROCESS] idx=3 name=DrawingView 4411 orientation=
+[266] [DIM][VIEW][SKIP] idx=4 name=DrawingView 4312 reason=isometric_or_non_orthogonal type=2
+[267] [DIM][VIEW][PROCESS] idx=5 name=DrawingView 3605 orientation=
+[268] [DIM] Filtrado DVLines2d: enumeradas=26, umbral longitud=0.006635m (5% ancho=0.1327m), descartadas cortas=12, otras descartadas=0, válidas=14, tolerancia eje=0.000133m, horiz=12, vert=2, paso suelto=False
+[269] [DIM] Extremos elegidos — izq: DVLine2d índice=15 L=0.0106m hoja (0.0699,0.2274)-(0.0699,0.2168) | der: DVLine2d índice=16 L=0.0106m hoja (0.1899,0.2274)-(0.1899,0.2168) | inf: DVLine2d índice=26 L=0.12m hoja (0.0699,0.2148)-(0.1899,0.2148) | sup: DVLine2d índice=6 L=0.12m hoja (0.0699,0.2294)-(0.1899,0.2294)
+[270] [DIM][GEOM][COUNT] view=1 lines=26 arcs=0 circles=22 linestrings=0 splines=0 points=0
+[271] [DIM] Filtrado DVLines2d: enumeradas=37, umbral longitud=0.006635m (5% ancho=0.1327m), descartadas cortas=30, otras descartadas=2, válidas=5, tolerancia eje=0.000133m, horiz=5, vert=0, paso suelto=False
+[272] [DIM] Extremos elegidos — izq: DVLine2d índice=5 L=0.12m hoja (0.261,0.2164)-(0.381,0.2164) | der: DVLine2d índice=13 L=0.12m hoja (0.261,0.2163)-(0.381,0.2163) | inf: DVLine2d índice=13 L=0.12m hoja (0.261,0.2163)-(0.381,0.2163) | sup: DVLine2d índice=6 L=0.12m hoja (0.261,0.2219)-(0.381,0.2219)
+[273] [DIM][GEOM][COUNT] view=2 lines=37 arcs=0 circles=0 linestrings=0 splines=0 points=0
+[274] [DIM] Filtrado DVLines2d: enumeradas=18, umbral longitud=0.001187m (5% ancho=0.02374m), descartadas cortas=10, otras descartadas=0, válidas=8, tolerancia eje=0.000024m, horiz=4, vert=4, paso suelto=False
+[275] [DIM] Extremos elegidos — izq: DVLine2d índice=11 L=0.0014m hoja (0.1244,0.1247)-(0.1244,0.1233) | der: DVLine2d índice=2 L=0.0014m hoja (0.1245,0.1247)-(0.1245,0.1233) | inf: DVLine2d índice=3 L=0.0053m hoja (0.13,0.1249)-(0.1247,0.1249) | sup: DVLine2d índice=4 L=0.0053m hoja (0.1247,0.1357)-(0.13,0.1357)
+[276] [DIM][GEOM][COUNT] view=3 lines=18 arcs=10 circles=0 linestrings=0 splines=0 points=0
+[277] [DIM] Filtrado DVLines2d: enumeradas=39, umbral longitud=0.001474m (5% ancho=0.029482m), descartadas cortas=16, otras descartadas=5, válidas=18, tolerancia eje=0.000029m, horiz=6, vert=12, paso suelto=False
+[278] [DIM] Extremos elegidos — izq: DVLine2d índice=29 L=0.06m hoja (0.1093,0.0785)-(0.1093,0.0185) | der: DVLine2d índice=7 L=0.06m hoja (0.1261,0.0785)-(0.1261,0.0185) | inf: DVLine2d índice=12 L=0.0027m hoja (0.1246,0.0185)-(0.1219,0.0185) | sup: DVLine2d índice=14 L=0.0027m hoja (0.1246,0.0785)-(0.1219,0.0785)
+[279] [DIM][GEOM][COUNT] view=4 lines=39 arcs=0 circles=22 linestrings=0 splines=0 points=0
+[280] [DIM][FRAME] baseView.Range=(0.06355,0.20847)-(0.19625,0.23573)
+[281] [DIM][FRAME] origin=(0.06355,0.20847)
+[282] [DIM][FRAME] center=(0.1299,0.2221) size=(0.1327,0.02726)
+[283] [DIM][FRAME] baseView.Range=(0.2546,0.20993)-(0.3873,0.23367)
+[284] [DIM][FRAME] origin=(0.2546,0.20993)
+[285] [DIM][FRAME] center=(0.32095,0.2218) size=(0.1327,0.02374)
+[286] [DIM][FRAME] baseView.Range=(0.11803,0.11667)-(0.14177,0.14393)
+[287] [DIM][FRAME] origin=(0.11803,0.11667)
+[288] [DIM][FRAME] center=(0.1299,0.1303) size=(0.02374,0.02726)
+[289] [DIM][FRAME] baseView.Range=(0.102959,0.0121)-(0.132441,0.0848)
+[290] [DIM][FRAME] origin=(0.102959,0.0121)
+[291] [DIM][FRAME] center=(0.1177,0.04845) size=(0.029482,0.0727)
+[292] [DIM][V3][PLAN][TOTAL] axis=H mm=120
+[293] [DIM][V3][PLAN][TOTAL] axis=V mm=14.56
+[294] [DIM][V3][HOLE][COLLECT] view=1 holes=22
+[295] [DIM][V3][PLAN][HOLE_DIA] view=1 dia_mm=11 count=22
+[296] [DIM][V3][PLAN][CUT_DEPTH] view=1 mm=2
+[297] [DIM][V3][PLAN][CUT_DEPTH] view=2 mm=5.4
+[298] [DIM][V3][PLAN][RADIUS] view=3 r_mm=135
+[299] [DIM][V3][PLAN][RADIUS] view=3 r_mm=8
+[300] [DIM][V3][HOLE][COLLECT] view=4 holes=22
+[301] [DIM][V3][PLAN][HOLE_DIA] view=4 dia_mm=11 count=22
+[302] [DIM][V3][PLAN] total=67
+[303] [DIM][V3][CREATE][TRY] label=v3_total_h kind=OverallHorizontal
+[304] [DIM][COORD] INTENT_V3_OverallHorizontal ScaleFactor=0.040000000000000008 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.063549999999999982,0.20846999999999996)-(0.19624999999999998,0.23572999999999997)
+[305] [DIM][COORD] INTENT_V3_OverallHorizontal frame.Range=(0.063549999999999982,0.20846999999999996)-(0.19624999999999998,0.23572999999999997)
+[306] [DIM][COORD][SHEET] INTENT_V3_OverallHorizontal P1=(0.069899999999999976,0.22737999999999997) P2=(0.18990000000000001,0.22737999999999997)
+[307] [DIM][COORD][VIEW] INTENT_V3_OverallHorizontal SheetToView P1=(-1.5,0.13200000000000014) P2=(1.5000000000000004,0.13200000000000014)
+[308] [DIM][COORD][ROUNDTRIP] INTENT_V3_OverallHorizontal_P1 sheet=(0.069899999999999976,0.22737999999999997) -> view=(-1.5,0.13200000000000014) -> sheet=(0.069899999999999976,0.22737999999999997) err=(0,0)
+[309] [DIM][COORD][ROUNDTRIP] INTENT_V3_OverallHorizontal_P2 sheet=(0.18990000000000001,0.22737999999999997) -> view=(1.5000000000000004,0.13200000000000014) -> sheet=(0.18990000000000001,0.22737999999999997) err=(0,0)
+[310] [DIM] [HORIZONTAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[311] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[312] [DIM] [HORIZONTAL][COM] OK AddDistanceBetweenObjects(sheet)(kp1=False,kp2=False)
+[313] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallHorizontal Range sheet=(-1.5,0.13375000005401647)-(1.5,0.23298000077009201)
+[314] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallHorizontal GetTextOffsets=(0,0)
+[315] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallHorizontal TrackDistance=0.09538000077009201
+[316] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallHorizontal MeasurementAxisEx legible=2
+[317] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallHorizontal KeyPointCount=7 K0=(-1.5,0.13375000005401694) kpt=16384 K1=(-1.5,0.13200000000000023) kpt=16384 K2=(1.5,0.13375000005401647) kpt=16384 K3=(1.5,0.13199999999999976) kpt=16384 K4=(-1.4964999998919666,0.22738000077009224) kpt=16384 K5=(1.4964999998919666,0.22738000077009177) kpt=16384 K6=(8.6736173798840355E-19,0.23061750077009202) kpt=16384
+[318] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallHorizontal delta_mid(desired_picks vs Range_bbox)=0.1372 m
+[319] [DIM][FRAME] [DIM][CROP] baseView.Range before=(0.06355,0.20847)-(0.19625,0.23573) dim.Range=(-1.5,0.13375)-(1.5,0.23298)
+[320] [DIM][FRAME] [DIM][CROP] combinedRange=(-1.5,0.13375)-(1.5,0.23573) padding=(0.003)
+[321] [DIM][FRAME] [DIM][CROP] before CropLeft=0.06635 CropRight=0.06635 CropTop=0.01363 CropBottom=0.01363
+[322] [DIM][FRAME] [DIM][CROP] after CropLeft=0.06635 CropRight=1.503 CropTop=0.23873 CropBottom=0.01363
+[323] [DIM][FRAME] [DIM][CROP] updated=True
+[324] [DIM][FRAME] [DIM][CLR] horizontal clearance=0.004 vertical clearance=0.005308
+[325] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[326] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[327] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[328] [DIM][V3][CREATE][OK] label=v3_total_h
+[329] [DIM][V3][PLACE][BEST_EFFORT] label=v3_total_h side=Top penalty=1100
+[330] [DIM][VALIDATE][V3] name=v3_total_h visible=False connected=True value=3 delta=2.88 materialized=True ok=False
+[331] [DIM][V3][CREATE][TRY] label=v3_total_v kind=OverallVertical
+[332] [DIM][COORD] INTENT_V3_OverallVertical ScaleFactor=0.040000000000000008 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.063549999999999982,0.20846999999999996)-(1.6328999999999998,0.46082999999999996)
+[333] [DIM][COORD] INTENT_V3_OverallVertical frame.Range=(0.063549999999999982,0.20846999999999996)-(0.19624999999999998,0.23572999999999997)
+[334] [DIM][COORD][SHEET] INTENT_V3_OverallVertical P1=(0.18990000000000001,0.21481999999999996) P2=(0.18990000000000001,0.22937999999999997)
+[335] [DIM][COORD][VIEW] INTENT_V3_OverallVertical SheetToView P1=(1.5000000000000004,-0.18200000000000019) P2=(1.5000000000000004,0.18200000000000019)
+[336] [DIM][COORD][ROUNDTRIP] INTENT_V3_OverallVertical_P1 sheet=(0.18990000000000001,0.21481999999999996) -> view=(1.5000000000000004,-0.18200000000000019) -> sheet=(0.18990000000000001,0.21481999999999996) err=(0,0)
+[337] [DIM][COORD][ROUNDTRIP] INTENT_V3_OverallVertical_P2 sheet=(0.18990000000000001,0.22937999999999997) -> view=(1.5000000000000004,0.18200000000000019) -> sheet=(0.18990000000000001,0.22937999999999997) err=(0,0)
+[338] [DIM] [VERTICAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[339] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[340] [DIM] [VERTICAL][COM] OK AddDistanceBetweenObjects(sheet)(kp1=False,kp2=False)
+[341] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallVertical Range sheet=(0.18430004062652594,-0.182)-(0.19048337397786483,0.23276739216265471)
+[342] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallVertical GetTextOffsets=(0,0)
+[343] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallVertical TrackDistance=1.3100999593734741
+[344] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallVertical MeasurementAxisEx legible=2
+[345] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallVertical KeyPointCount=7 K0=(1.5,-0.18200000000000022) kpt=16384 K1=(1.5,-0.18200000000000022) kpt=16384 K2=(1.5,0.18199999999999977) kpt=16384 K3=(1.5,0.18199999999999977) kpt=16384 K4=(0.18990004062652588,-0.17849999989196658) kpt=16384 K5=(0.18990004062652593,0.17849999989196658) kpt=16384 K6=(0.18666254062652593,0.22743369651048079) kpt=16384
+[346] [DIM][COORD][DIM_CREATED] INTENT_V3_OverallVertical delta_mid(desired_picks vs Range_bbox)=0.1967 m
+[347] [DIM][FRAME] [DIM][CROP] baseView.Range before=(0.06355,0.20847)-(1.6329,0.46083) dim.Range=(0.1843,-0.182)-(0.190483,0.232767)
+[348] [DIM][FRAME] [DIM][CROP] combinedRange=(0.06355,-0.182)-(1.6329,0.46083) padding=(0.003)
+[349] [DIM][FRAME] [DIM][CROP] before CropLeft=0.06635 CropRight=1.503 CropTop=0.23873 CropBottom=0.01363
+[350] [DIM][FRAME] [DIM][CROP] after CropLeft=0.06635 CropRight=1.6359 CropTop=0.46383 CropBottom=0.01363
+[351] [DIM][FRAME] [DIM][CROP] updated=True
+[352] [DIM][FRAME] [DIM][CLR] horizontal clearance=0.004 vertical clearance=0.005308
+[353] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[354] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[355] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[356] [DIM][V3][CREATE][OK] label=v3_total_v
+[357] [DIM][V3][PLACE][BEST_EFFORT] label=v3_total_v side=Right penalty=500
+[358] [DIM][VALIDATE][V3] name=v3_total_v visible=False connected=True value=0.364 delta=0.34944 materialized=True ok=False
+[359] [DIM][V3][CREATE][TRY] label=v3_hole_dia_11 kind=HoleDiameter
+[360] [DIM][CREATE][OK] kind=REF_CIRC_DIA method=AddCircularDiameter
+[361] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[362] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[363] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[364] [DIM][V3][CREATE][OK] label=v3_hole_dia_11
+[365] [DIM][VALIDATE][V3] name=v3_hole_dia_11 visible=True connected=True value=0.011 delta=0 materialized=True ok=True
+[366] [DIM][V3][CREATE][TRY] label=v3_hole_dia_11 kind=HoleDiameter
+[367] [DIM][CREATE][OK] kind=REF_CIRC_DIA method=AddCircularDiameter
+[368] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[369] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[370] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[371] [DIM][V3][CREATE][OK] label=v3_hole_dia_11
+[372] [DIM][VALIDATE][V3] name=v3_hole_dia_11 visible=True connected=True value=0.011 delta=0 materialized=True ok=True
+[373] [DIM][V3][CREATE][TRY] label=v3_center_left kind=HoleToLeft
+[374] [DIM][COORD] INTENT_V3_HoleToLeft ScaleFactor=0.040000000000000008 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.063549999999999982,0.20846999999999996)-(1.7657999999999996,0.68592999999999993)
+[375] [DIM][COORD] INTENT_V3_HoleToLeft frame.Range=(0.063549999999999982,0.20846999999999996)-(0.19624999999999998,0.23572999999999997)
+[376] [DIM][COORD][SHEET] INTENT_V3_HoleToLeft P1=(0.069899999999999976,0.2158199999999999) P2=(0.18654000000000032,0.2158199999999999)
+[377] [DIM][COORD][VIEW] INTENT_V3_HoleToLeft SheetToView P1=(-1.5,-0.15700000000000155) P2=(1.4160000000000079,-0.15700000000000155)
+[378] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleToLeft_P1 sheet=(0.069899999999999976,0.2158199999999999) -> view=(-1.5,-0.15700000000000155) -> sheet=(0.069899999999999976,0.2158199999999999) err=(0,0)
+[379] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleToLeft_P2 sheet=(0.18654000000000032,0.2158199999999999) -> view=(1.4160000000000079,-0.15700000000000155) -> sheet=(0.18654000000000032,0.2158199999999999) err=(0,0)
+[380] [DIM] [HORIZONTAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[381] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[382] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=116.64 actual_mm=2920.223
+[383] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=116.64 actual_mm=2920.223
+[384] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=116.64 actual_mm=2916
+[385] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=116.64 actual_mm=2916
+[386] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=116.64 actual_mm=2920.223
+[387] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=116.64 actual_mm=2920.223
+[388] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=116.64 actual_mm=2916
+[389] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=116.64 actual_mm=2916
+[390] [DIM][ERR] Cota horizontal: API devolvió Nothing sin excepción.
+[391] [DIM][V3][CREATE][TRY] label=v3_center_left kind=HoleToLeft
+[392] [DIM][COORD] INTENT_V3_HoleToLeft ScaleFactor=0.020000000000000004 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.10295898268902683,0.012099999999999993)-(0.13244101731097316,0.084799999999999986)
+[393] [DIM][COORD] INTENT_V3_HoleToLeft frame.Range=(0.10295898268902683,0.012099999999999993)-(0.13244101731097316,0.084799999999999986)
+[394] [DIM][COORD][SHEET] INTENT_V3_HoleToLeft P1=(0.10930898268902683,0.018770000000000037) P2=(0.12510252175175884,0.018770000000000037)
+[395] [DIM][COORD][VIEW] INTENT_V3_HoleToLeft SheetToView P1=(-0.41955086554865817,-1.4839999999999982) P2=(0.37012608758794219,-1.4839999999999982)
+[396] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleToLeft_P1 sheet=(0.10930898268902683,0.018770000000000037) -> view=(-0.41955086554865817,-1.4839999999999982) -> sheet=(0.10930898268902683,0.018770000000000037) err=(0,0)
+[397] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleToLeft_P2 sheet=(0.12510252175175884,0.018770000000000037) -> view=(0.37012608758794219,-1.4839999999999982) -> sheet=(0.12510252175175884,0.018770000000000037) err=(0,0)
+[398] [DIM] [HORIZONTAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[399] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[400] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=15.794 actual_mm=1681.025
+[401] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=15.794 actual_mm=1681.025
+[402] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=15.794 actual_mm=2984
+[403] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=15.794 actual_mm=789.677
+[404] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=15.794 actual_mm=1681.025
+[405] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=15.794 actual_mm=1681.025
+[406] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=15.794 actual_mm=2984
+[407] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=15.794 actual_mm=789.677
+[408] [DIM][ERR] Cota horizontal: API devolvió Nothing sin excepción.
+[409] [DIM][V3][CREATE][TRY] label=v3_center_bottom kind=HoleToBottom
+[410] [DIM][COORD] INTENT_V3_HoleToBottom ScaleFactor=0.040000000000000008 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.063549999999999982,0.20846999999999996)-(1.7657999999999996,0.68592999999999993)
+[411] [DIM][COORD] INTENT_V3_HoleToBottom frame.Range=(0.063549999999999982,0.20846999999999996)-(0.19624999999999998,0.23572999999999997)
+[412] [DIM][COORD][SHEET] INTENT_V3_HoleToBottom P1=(0.18654000000000032,0.21481999999999996) P2=(0.18654000000000032,0.2158199999999999)
+[413] [DIM][COORD][VIEW] INTENT_V3_HoleToBottom SheetToView P1=(1.4160000000000079,-0.18200000000000019) P2=(1.4160000000000079,-0.15700000000000155)
+[414] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleToBottom_P1 sheet=(0.18654000000000032,0.21481999999999996) -> view=(1.4160000000000079,-0.18200000000000019) -> sheet=(0.18654000000000032,0.21481999999999996) err=(0,0)
+[415] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleToBottom_P2 sheet=(0.18654000000000032,0.2158199999999999) -> view=(1.4160000000000079,-0.15700000000000155) -> sheet=(0.18654000000000032,0.2158199999999999) err=(0,0)
+[416] [DIM] [VERTICAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[417] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[418] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1 actual_mm=1416.221
+[419] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1 actual_mm=1416.221
+[420] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1 actual_mm=84
+[421] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1 actual_mm=25
+[422] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1 actual_mm=1416.221
+[423] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1 actual_mm=1416.221
+[424] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1 actual_mm=84
+[425] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1 actual_mm=25
+[426] [DIM][ERR] Cota vertical: API devolvió Nothing sin excepción.
+[427] [DIM][V3][CREATE][TRY] label=v3_cut_depth_40 kind=CutDepthVertical
+[428] [DIM][COORD] INTENT_V3_CutDepthVertical ScaleFactor=0.040000000000000008 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.063549999999999982,0.20846999999999996)-(1.7657999999999996,0.68592999999999993)
+[429] [DIM][COORD] INTENT_V3_CutDepthVertical frame.Range=(0.063549999999999982,0.20846999999999996)-(0.19624999999999998,0.23572999999999997)
+[430] [DIM][COORD][SHEET] INTENT_V3_CutDepthVertical P1=(0.12989999999999999,0.22937999999999997) P2=(0.12989999999999999,0.22737999999999997)
+[431] [DIM][COORD][VIEW] INTENT_V3_CutDepthVertical SheetToView P1=(0,0.18200000000000019) P2=(0,0.13200000000000014)
+[432] [DIM][COORD][ROUNDTRIP] INTENT_V3_CutDepthVertical_P1 sheet=(0.12989999999999999,0.22937999999999997) -> view=(0,0.18200000000000019) -> sheet=(0.12989999999999999,0.22937999999999997) err=(0,0)
+[433] [DIM][COORD][ROUNDTRIP] INTENT_V3_CutDepthVertical_P2 sheet=(0.12989999999999999,0.22737999999999997) -> view=(0,0.13200000000000014) -> sheet=(0.12989999999999999,0.22737999999999997) err=(0,0)
+[434] [DIM] [VERTICAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[435] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[436] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2 actual_mm=50
+[437] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2 actual_mm=1500
+[438] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2 actual_mm=1500
+[439] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2 actual_mm=50
+[440] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2 actual_mm=50
+[441] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2 actual_mm=1500
+[442] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2 actual_mm=1500
+[443] [DIM][ERR] [VERTICAL][COM] EX AddDistanceBetweenObjectsEX(sheet)(kp1=False,kp2=False): COMException: Excepción de HRESULT: 0x80040B30 | HRESULT=0x80040B30
+[444] [DIM][ERR] Error insertando cota: AddDistanceBetweenObjects / EX (vertical), Object+Object | objeto=Dimensions | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80040B30 | Excepción de HRESULT: 0x80040B30
+[445] [DIM][V3][CREATE][TRY] label=v3_cut_depth_108 kind=CutDepthVertical
+[446] [DIM][COORD] INTENT_V3_CutDepthVertical ScaleFactor=0.040000000000000008 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.25459999999999999,0.20992999999999998)-(0.38730000000000003,0.23367000000000002)
+[447] [DIM][COORD] INTENT_V3_CutDepthVertical frame.Range=(0.25459999999999999,0.20992999999999998)-(0.38730000000000003,0.23367000000000002)
+[448] [DIM][COORD][SHEET] INTENT_V3_CutDepthVertical P1=(0.32095000000000001,0.22192000000000001) P2=(0.32095000000000001,0.22732000000000002)
+[449] [DIM][COORD][VIEW] INTENT_V3_CutDepthVertical SheetToView P1=(0,0.0030000000000002243) P2=(0,0.13800000000000059)
+[450] [DIM][COORD][ROUNDTRIP] INTENT_V3_CutDepthVertical_P1 sheet=(0.32095000000000001,0.22192000000000001) -> view=(0,0.0030000000000002243) -> sheet=(0.32095000000000001,0.22192000000000001) err=(0,0)
+[451] [DIM][COORD][ROUNDTRIP] INTENT_V3_CutDepthVertical_P2 sheet=(0.32095000000000001,0.22732000000000002) -> view=(0,0.13800000000000059) -> sheet=(0.32095000000000001,0.22732000000000002) err=(0,0)
+[452] [DIM] [VERTICAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[453] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[454] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5.4 actual_mm=135
+[455] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5.4 actual_mm=1500
+[456] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5.4 actual_mm=1500
+[457] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5.4 actual_mm=135
+[458] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5.4 actual_mm=135
+[459] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5.4 actual_mm=1500
+[460] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5.4 actual_mm=1500
+[461] [DIM][ERR] [VERTICAL][COM] EX AddDistanceBetweenObjectsEX(sheet)(kp1=False,kp2=False): COMException: Excepción de HRESULT: 0x80040B30 | HRESULT=0x80040B30
+[462] [DIM][ERR] Error insertando cota: AddDistanceBetweenObjects / EX (vertical), Object+Object | objeto=Dimensions | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80040B30 | Excepción de HRESULT: 0x80040B30
+[463] [DIM][V3][CREATE][TRY] label=v3_center_spacing_h kind=HoleSpacingHorizontal
+[464] [DIM][COORD] INTENT_V3_HoleSpacingHorizontal ScaleFactor=0.040000000000000008 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.063549999999999982,0.20846999999999996)-(1.7657999999999996,0.68592999999999993)
+[465] [DIM][COORD] INTENT_V3_HoleSpacingHorizontal frame.Range=(0.063549999999999982,0.20846999999999996)-(0.19624999999999998,0.23572999999999997)
+[466] [DIM][COORD][SHEET] INTENT_V3_HoleSpacingHorizontal P1=(0.070540000000000019,0.21582000000000204) P2=(0.081900000000000042,0.21582000000000001)
+[467] [DIM][COORD][VIEW] INTENT_V3_HoleSpacingHorizontal SheetToView P1=(-1.4839999999999989,-0.15699999999994813) P2=(-1.1999999999999984,-0.15699999999999878)
+[468] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingHorizontal_P1 sheet=(0.070540000000000019,0.21582000000000204) -> view=(-1.4839999999999989,-0.15699999999994813) -> sheet=(0.070540000000000019,0.21582000000000204) err=(0,0)
+[469] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingHorizontal_P2 sheet=(0.081900000000000042,0.21582000000000001) -> view=(-1.1999999999999984,-0.15699999999999878) -> sheet=(0.081900000000000042,0.21582000000000001) err=(0,0)
+[470] [DIM] [HORIZONTAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[471] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[472] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=11.36 actual_mm=284
+[473] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=11.36 actual_mm=284
+[474] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=11.36 actual_mm=284
+[475] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=11.36 actual_mm=284
+[476] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=11.36 actual_mm=284
+[477] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=11.36 actual_mm=284
+[478] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=11.36 actual_mm=284
+[479] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=11.36 actual_mm=284
+[480] [DIM][ERR] Cota horizontal: API devolvió Nothing sin excepción.
+[481] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|227
+[482] [DIM][V3][CREATE][TRY] label=v3_center_spacing_h kind=HoleSpacingHorizontal
+[483] [DIM][COORD] INTENT_V3_HoleSpacingHorizontal ScaleFactor=0.020000000000000004 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.10295898268902683,0.012099999999999993)-(0.13244101731097316,0.084799999999999986)
+[484] [DIM][COORD] INTENT_V3_HoleSpacingHorizontal frame.Range=(0.10295898268902683,0.012099999999999993)-(0.13244101731097316,0.084799999999999986)
+[485] [DIM][COORD][SHEET] INTENT_V3_HoleSpacingHorizontal P1=(0.11029747824824221,0.028129999999999825) P2=(0.12510252175175776,0.028129999999999825)
+[486] [DIM][COORD][VIEW] INTENT_V3_HoleSpacingHorizontal SheetToView P1=(-0.37012608758788945,-1.0160000000000089) P2=(0.37012608758788806,-1.0160000000000089)
+[487] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingHorizontal_P1 sheet=(0.11029747824824221,0.028129999999999825) -> view=(-0.37012608758788945,-1.0160000000000089) -> sheet=(0.11029747824824221,0.028129999999999825) err=(0,0)
+[488] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingHorizontal_P2 sheet=(0.12510252175175776,0.028129999999999825) -> view=(0.37012608758788806,-1.0160000000000089) -> sheet=(0.12510252175175776,0.028129999999999825) err=(0,0)
+[489] [DIM] [HORIZONTAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[490] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[491] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=14.805 actual_mm=740.252
+[492] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=14.805 actual_mm=740.252
+[493] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=14.805 actual_mm=740.252
+[494] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=14.805 actual_mm=740.252
+[495] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=14.805 actual_mm=740.252
+[496] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=14.805 actual_mm=740.252
+[497] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=14.805 actual_mm=740.252
+[498] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=14.805 actual_mm=740.252
+[499] [DIM][ERR] Cota horizontal: API devolvió Nothing sin excepción.
+[500] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|296
+[501] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|296
+[502] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|296
+[503] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|296
+[504] [DIM][V3][CREATE][TRY] label=v3_center_spacing_h kind=HoleSpacingHorizontal
+[505] [DIM][COORD] INTENT_V3_HoleSpacingHorizontal ScaleFactor=0.040000000000000008 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.063549999999999982,0.20846999999999996)-(1.7657999999999996,0.68592999999999993)
+[506] [DIM][COORD] INTENT_V3_HoleSpacingHorizontal frame.Range=(0.063549999999999982,0.20846999999999996)-(0.19624999999999998,0.23572999999999997)
+[507] [DIM][COORD][SHEET] INTENT_V3_HoleSpacingHorizontal P1=(0.081900000000000042,0.21582000000000001) P2=(0.097900000000000043,0.21581999999999998)
+[508] [DIM][COORD][VIEW] INTENT_V3_HoleSpacingHorizontal SheetToView P1=(-1.1999999999999984,-0.15699999999999878) P2=(-0.79999999999999849,-0.15699999999999947)
+[509] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingHorizontal_P1 sheet=(0.081900000000000042,0.21582000000000001) -> view=(-1.1999999999999984,-0.15699999999999878) -> sheet=(0.081900000000000042,0.21582000000000001) err=(0,0)
+[510] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingHorizontal_P2 sheet=(0.097900000000000043,0.21581999999999998) -> view=(-0.79999999999999849,-0.15699999999999947) -> sheet=(0.097900000000000043,0.21581999999999998) err=(0,0)
+[511] [DIM] [HORIZONTAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[512] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[513] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=16 actual_mm=400
+[514] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=16 actual_mm=400
+[515] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=16 actual_mm=400
+[516] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=16 actual_mm=400
+[517] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=16 actual_mm=400
+[518] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=16 actual_mm=400
+[519] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=16 actual_mm=400
+[520] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=16 actual_mm=400
+[521] [DIM][ERR] Cota horizontal: API devolvió Nothing sin excepción.
+[522] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|320
+[523] [DIM][V3][CREATE][TRY] label=v3_center_spacing_v kind=HoleSpacingVertical
+[524] [DIM][COORD] INTENT_V3_HoleSpacingVertical ScaleFactor=0.040000000000000008 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.063549999999999982,0.20846999999999996)-(1.7657999999999996,0.68592999999999993)
+[525] [DIM][COORD] INTENT_V3_HoleSpacingVertical frame.Range=(0.063549999999999982,0.20846999999999996)-(0.19624999999999998,0.23572999999999997)
+[526] [DIM][COORD][SHEET] INTENT_V3_HoleSpacingVertical P1=(0.070540000000000019,0.21582000000000204) P2=(0.070540000000000019,0.22837999999999994)
+[527] [DIM][COORD][VIEW] INTENT_V3_HoleSpacingVertical SheetToView P1=(-1.4839999999999989,-0.15699999999994813) P2=(-1.4839999999999989,0.15699999999999947)
+[528] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingVertical_P1 sheet=(0.070540000000000019,0.21582000000000204) -> view=(-1.4839999999999989,-0.15699999999994813) -> sheet=(0.070540000000000019,0.21582000000000204) err=(0,0)
+[529] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingVertical_P2 sheet=(0.070540000000000019,0.22837999999999994) -> view=(-1.4839999999999989,0.15699999999999947) -> sheet=(0.070540000000000019,0.22837999999999994) err=(0,0)
+[530] [DIM] [VERTICAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[531] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[532] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=12.56 actual_mm=314
+[533] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=12.56 actual_mm=314
+[534] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=12.56 actual_mm=314
+[535] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=12.56 actual_mm=314
+[536] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=12.56 actual_mm=314
+[537] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=12.56 actual_mm=314
+[538] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=12.56 actual_mm=314
+[539] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=12.56 actual_mm=314
+[540] [DIM][ERR] Cota vertical: API devolvió Nothing sin excepción.
+[541] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|1|center_spacing_v|251
+[542] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|1|center_spacing_v|251
+[543] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|1|center_spacing_v|251
+[544] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|1|center_spacing_v|251
+[545] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|296
+[546] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|296
+[547] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|4|center_spacing_h|296
+[548] [DIM][V3][CREATE][TRY] label=v3_center_spacing_v kind=HoleSpacingVertical
+[549] [DIM][COORD] INTENT_V3_HoleSpacingVertical ScaleFactor=0.020000000000000004 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.10295898268902683,0.012099999999999993)-(0.13244101731097316,0.084799999999999986)
+[550] [DIM][COORD] INTENT_V3_HoleSpacingVertical frame.Range=(0.10295898268902683,0.012099999999999993)-(0.13244101731097316,0.084799999999999986)
+[551] [DIM][COORD][SHEET] INTENT_V3_HoleSpacingVertical P1=(0.11029747824824328,0.018770000000000054) P2=(0.1102974782482422,0.020129999999999836)
+[552] [DIM][COORD][VIEW] INTENT_V3_HoleSpacingVertical SheetToView P1=(-0.37012608758783599,-1.4839999999999973) P2=(-0.37012608758789012,-1.4160000000000084)
+[553] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingVertical_P1 sheet=(0.11029747824824328,0.018770000000000054) -> view=(-0.37012608758783599,-1.4839999999999973) -> sheet=(0.11029747824824328,0.018770000000000054) err=(0,0)
+[554] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingVertical_P2 sheet=(0.1102974782482422,0.020129999999999836) -> view=(-0.37012608758789012,-1.4160000000000084) -> sheet=(0.1102974782482422,0.020129999999999836) err=(0,0)
+[555] [DIM] [VERTICAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[556] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[557] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1.36 actual_mm=68
+[558] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1.36 actual_mm=68
+[559] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1.36 actual_mm=68
+[560] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1.36 actual_mm=68
+[561] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1.36 actual_mm=68
+[562] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1.36 actual_mm=68
+[563] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1.36 actual_mm=68
+[564] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=1.36 actual_mm=68
+[565] [DIM][ERR] Cota vertical: API devolvió Nothing sin excepción.
+[566] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|27
+[567] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|320
+[568] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|320
+[569] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|1|center_spacing_v|251
+[570] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|1|center_spacing_v|251
+[571] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|1|center_spacing_v|251
+[572] [DIM][V3][CREATE][TRY] label=v3_center_spacing_v kind=HoleSpacingVertical
+[573] [DIM][COORD] INTENT_V3_HoleSpacingVertical ScaleFactor=0.020000000000000004 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.10295898268902683,0.012099999999999993)-(0.13244101731097316,0.084799999999999986)
+[574] [DIM][COORD] INTENT_V3_HoleSpacingVertical frame.Range=(0.10295898268902683,0.012099999999999993)-(0.13244101731097316,0.084799999999999986)
+[575] [DIM][COORD][SHEET] INTENT_V3_HoleSpacingVertical P1=(0.1102974782482422,0.020129999999999836) P2=(0.11029747824824221,0.028129999999999825)
+[576] [DIM][COORD][VIEW] INTENT_V3_HoleSpacingVertical SheetToView P1=(-0.37012608758789012,-1.4160000000000084) P2=(-0.37012608758788945,-1.0160000000000089)
+[577] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingVertical_P1 sheet=(0.1102974782482422,0.020129999999999836) -> view=(-0.37012608758789012,-1.4160000000000084) -> sheet=(0.1102974782482422,0.020129999999999836) err=(0,0)
+[578] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingVertical_P2 sheet=(0.11029747824824221,0.028129999999999825) -> view=(-0.37012608758788945,-1.0160000000000089) -> sheet=(0.11029747824824221,0.028129999999999825) err=(0,0)
+[579] [DIM] [VERTICAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[580] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[581] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=8 actual_mm=400
+[582] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=8 actual_mm=400
+[583] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=8 actual_mm=400
+[584] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=8 actual_mm=400
+[585] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=8 actual_mm=400
+[586] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=8 actual_mm=400
+[587] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=8 actual_mm=400
+[588] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=8 actual_mm=400
+[589] [DIM][ERR] Cota vertical: API devolvió Nothing sin excepción.
+[590] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|160
+[591] [DIM][V3][CREATE][TRY] label=v3_center_spacing_h kind=HoleSpacingHorizontal
+[592] [DIM][COORD] INTENT_V3_HoleSpacingHorizontal ScaleFactor=0.040000000000000008 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.063549999999999982,0.20846999999999996)-(1.7657999999999996,0.68592999999999993)
+[593] [DIM][COORD] INTENT_V3_HoleSpacingHorizontal frame.Range=(0.063549999999999982,0.20846999999999996)-(0.19624999999999998,0.23572999999999997)
+[594] [DIM][COORD][SHEET] INTENT_V3_HoleSpacingHorizontal P1=(0.11390000000000004,0.21581999999999998) P2=(0.11822000000000003,0.21581999999999998)
+[595] [DIM][COORD][VIEW] INTENT_V3_HoleSpacingHorizontal SheetToView P1=(-0.39999999999999852,-0.15699999999999947) P2=(-0.29199999999999882,-0.15699999999999947)
+[596] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingHorizontal_P1 sheet=(0.11390000000000004,0.21581999999999998) -> view=(-0.39999999999999852,-0.15699999999999947) -> sheet=(0.11390000000000004,0.21581999999999998) err=(0,0)
+[597] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingHorizontal_P2 sheet=(0.11822000000000003,0.21581999999999998) -> view=(-0.29199999999999882,-0.15699999999999947) -> sheet=(0.11822000000000003,0.21581999999999998) err=(0,0)
+[598] [DIM] [HORIZONTAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[599] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[600] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=4.32 actual_mm=108
+[601] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=4.32 actual_mm=108
+[602] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=4.32 actual_mm=108
+[603] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=4.32 actual_mm=108
+[604] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=4.32 actual_mm=108
+[605] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=4.32 actual_mm=108
+[606] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=4.32 actual_mm=108
+[607] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=4.32 actual_mm=108
+[608] [DIM][ERR] Cota horizontal: API devolvió Nothing sin excepción.
+[609] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|86
+[610] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|160
+[611] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|160
+[612] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|320
+[613] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|320
+[614] [DIM][V3][CREATE][TRY] label=v3_center_spacing_v kind=HoleSpacingVertical
+[615] [DIM][COORD] INTENT_V3_HoleSpacingVertical ScaleFactor=0.020000000000000004 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.10295898268902683,0.012099999999999993)-(0.13244101731097316,0.084799999999999986)
+[616] [DIM][COORD] INTENT_V3_HoleSpacingVertical frame.Range=(0.10295898268902683,0.012099999999999993)-(0.13244101731097316,0.084799999999999986)
+[617] [DIM][COORD][SHEET] INTENT_V3_HoleSpacingVertical P1=(0.11029747824824222,0.036129999999999836) P2=(0.11029747824824224,0.038289999999999991)
+[618] [DIM][COORD][VIEW] INTENT_V3_HoleSpacingVertical SheetToView P1=(-0.37012608758788873,-0.61600000000000843) P2=(-0.37012608758788806,-0.50800000000000067)
+[619] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingVertical_P1 sheet=(0.11029747824824222,0.036129999999999836) -> view=(-0.37012608758788873,-0.61600000000000843) -> sheet=(0.11029747824824222,0.036129999999999836) err=(0,0)
+[620] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingVertical_P2 sheet=(0.11029747824824224,0.038289999999999991) -> view=(-0.37012608758788806,-0.50800000000000067) -> sheet=(0.11029747824824224,0.038289999999999991) err=(0,0)
+[621] [DIM] [VERTICAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[622] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[623] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2.16 actual_mm=108
+[624] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2.16 actual_mm=108
+[625] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2.16 actual_mm=108
+[626] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2.16 actual_mm=108
+[627] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2.16 actual_mm=108
+[628] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2.16 actual_mm=108
+[629] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2.16 actual_mm=108
+[630] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2.16 actual_mm=108
+[631] [DIM][ERR] Cota vertical: API devolvió Nothing sin excepción.
+[632] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|43
+[633] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|320
+[634] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|320
+[635] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|160
+[636] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|160
+[637] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|86
+[638] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|86
+[639] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|160
+[640] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|160
+[641] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|320
+[642] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|320
+[643] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|43
+[644] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|43
+[645] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|320
+[646] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|320
+[647] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|160
+[648] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|160
+[649] [DIM][V3][CREATE][TRY] label=v3_center_spacing_h kind=HoleSpacingHorizontal
+[650] [DIM][COORD] INTENT_V3_HoleSpacingHorizontal ScaleFactor=0.040000000000000008 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.063549999999999982,0.20846999999999996)-(1.7657999999999996,0.68592999999999993)
+[651] [DIM][COORD] INTENT_V3_HoleSpacingHorizontal frame.Range=(0.063549999999999982,0.20846999999999996)-(0.19624999999999998,0.23572999999999997)
+[652] [DIM][COORD][SHEET] INTENT_V3_HoleSpacingHorizontal P1=(0.18654000000000032,0.2158199999999999) P2=(0.1892599999999999,0.21582000000000207)
+[653] [DIM][COORD][VIEW] INTENT_V3_HoleSpacingHorizontal SheetToView P1=(1.4160000000000079,-0.15700000000000155) P2=(1.4839999999999975,-0.15699999999994743)
+[654] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingHorizontal_P1 sheet=(0.18654000000000032,0.2158199999999999) -> view=(1.4160000000000079,-0.15700000000000155) -> sheet=(0.18654000000000032,0.2158199999999999) err=(0,0)
+[655] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingHorizontal_P2 sheet=(0.1892599999999999,0.21582000000000207) -> view=(1.4839999999999975,-0.15699999999994743) -> sheet=(0.1892599999999999,0.21582000000000207) err=(0,0)
+[656] [DIM] [HORIZONTAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[657] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[658] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2.72 actual_mm=68
+[659] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2.72 actual_mm=68
+[660] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2.72 actual_mm=68
+[661] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2.72 actual_mm=68
+[662] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2.72 actual_mm=68
+[663] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2.72 actual_mm=68
+[664] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2.72 actual_mm=68
+[665] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=2.72 actual_mm=68
+[666] [DIM][ERR] Cota horizontal: API devolvió Nothing sin excepción.
+[667] [DIM][V3][SKIP] label=v3_center_spacing_h reason=plan_duplicate sig=AUX|1|center_spacing_h|54
+[668] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|160
+[669] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|160
+[670] [DIM][V3][CREATE][TRY] label=v3_center_spacing_v kind=HoleSpacingVertical
+[671] [DIM][COORD] INTENT_V3_HoleSpacingVertical ScaleFactor=0.020000000000000004 OriginSheet=(0,0) Center=(0,0) dv.Range=(0.10295898268902683,0.012099999999999993)-(0.13244101731097316,0.084799999999999986)
+[672] [DIM][COORD] INTENT_V3_HoleSpacingVertical frame.Range=(0.10295898268902683,0.012099999999999993)-(0.13244101731097316,0.084799999999999986)
+[673] [DIM][COORD][SHEET] INTENT_V3_HoleSpacingVertical P1=(0.11029747824824225,0.072449999999999987) P2=(0.11029747824824326,0.078129999999999991)
+[674] [DIM][COORD][VIEW] INTENT_V3_HoleSpacingVertical SheetToView P1=(-0.37012608758788734,1.1999999999999988) P2=(-0.37012608758783672,1.4839999999999989)
+[675] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingVertical_P1 sheet=(0.11029747824824225,0.072449999999999987) -> view=(-0.37012608758788734,1.1999999999999988) -> sheet=(0.11029747824824225,0.072449999999999987) err=(0,0)
+[676] [DIM][COORD][ROUNDTRIP] INTENT_V3_HoleSpacingVertical_P2 sheet=(0.11029747824824326,0.078129999999999991) -> view=(-0.37012608758783672,1.4839999999999989) -> sheet=(0.11029747824824326,0.078129999999999991) err=(0,0)
+[677] [DIM] [VERTICAL][COM] Probar AddDistanceBetweenObjects con Object1=__ComObject Object2=__ComObject
+[678] [DIM][API] AddDistance* proximidad en HOJA (coordenadas absolutas de pliego).
+[679] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5.68 actual_mm=284
+[680] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5.68 actual_mm=284
+[681] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5.68 actual_mm=284
+[682] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5.68 actual_mm=284
+[683] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5.68 actual_mm=284
+[684] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5.68 actual_mm=284
+[685] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5.68 actual_mm=284
+[686] [DIM][WARN] [DIM][HOLE][REJECT] reason=value_mismatch expected_mm=5.68 actual_mm=284
+[687] [DIM][ERR] Cota vertical: API devolvió Nothing sin excepción.
+[688] [DIM][V3][SKIP] label=v3_center_spacing_v reason=plan_duplicate sig=AUX|4|center_spacing_v|114
+[689] [DIM][V3][CREATE][TRY] label=v3_radius_135 kind=Radius
+[690] [DIM][CREATE][OK] kind=REF_RAD method=AddRadius
+[691] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[692] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[693] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[694] [DIM][V3][CREATE][OK] label=v3_radius_135
+[695] [DIM][VALIDATE][V3] name=v3_radius_135 visible=True connected=True value=0.135 delta=0 materialized=True ok=True
+[696] [DIM][V3][CREATE][TRY] label=v3_radius_8 kind=Radius
+[697] [DIM][CREATE][OK] kind=REF_RAD method=AddRadius
+[698] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.Style=styleObject(late_binding) | ex=System.Runtime.InteropServices.COMException | HRESULT=0x80020005 | Los tipos no coinciden. (Excepción de HRESULT: 0x80020005 (DISP_E_TYPEMISMATCH))
+[699] [DIM][ERR] Error insertando cota: ApplyDimensionStyle | objeto=Dimension.StyleName=string | ex=System.MissingMemberException | No se encuentra el miembro público 'StyleName' en el tipo 'Dimension'.
+[700] [DIM][STYLE][APPLY] dim=com_object style=? ok=False
+[701] [DIM][V3][CREATE][OK] label=v3_radius_8
+[702] [DIM][VALIDATE][V3] name=v3_radius_8 visible=True connected=True value=0.0075 delta=0 materialized=True ok=True
+[703] [DIM][V3][UNE129][SKIP] V3 usa colocacion compacta propia; no se aplica postproceso que empuja TrackDistance hacia fuera.
+[704] [DIM][V3][SUMMARY] views=4 planned=67 created=6 failed=15
+[705] [DIM] Motor V3 por intencion finalizado.
+[706] [SESDK_PROBE][START] Introspección post-acotado (geometría DV + cotas). Ayuda de referencia: F:\sesdk_extraido\sesdk.chm
+[SESDK_PROBE][SHEET] name=Hoja1
+[SESDK_PROBE][VIEWS] count=5
+[SESDK_PROBE][VIEW] index=1 name=DrawingView 4503
+[SESDK_PROBE][PROPS] DrawingView TypeName=DrawingView
+  ScaleFactor=0.04
+  DrawingViewType=Drawing View Type - Principle View
+  CropLeft=0.06635
+  CropRight=1.6359
+  CropTop=0.46383
+  CropBottom=0.01363
+  Crop=True
+  Caption=
+  Suffix=
+  Description=
+  DisplayCaption=False
+  DisplaySuffix=False
+  DisplayScale=False
+  DisplayAnnotation=False
+  Annotation=<null>
+  Sheet=<COM:Sheet>
+  DisplayWindow=False
+  ModelLink=<COM:ModelLink>
+  IsUpToDate=True
+  TextFont=Utsaah
+  TextFontStyle=Text Font Normal
+  TextHeight=0.0035
+  TextRatio=1
+  TextColor=8421376
+  StyleName=U
+  Application=<COM:Application>
+  Index=1
+  Parent=<COM:Sheet>
+  Type=1298446368
+  Visible=True
+  ZOrder=2
+  Document=<COM:DraftDocument>
+  CoordinateSystems2d=<COM:CoordinateSystems2d>
+  ModelMembers=<COM:ModelMembers>
+  GraphicMembers=<COM:GraphicMembers>
+  ShowEdgesHiddenByOtherParts=True
+  ProcessPartIntersections=False
+  DVLines2d=<COM:DVLines2d>
+  DVArcs2d=<COM:DVArcs2d>
+  DVBSplineCurves2d=<COM:DVBSplineCurves2d>
+  DVCircles2d=<COM:DVCircles2d>
+  DVEllipses2d=<COM:DVEllipses2d>
+  DVLineStrings2d=<COM:DVLineStrings2d>
+  DVEllipticalArcs2d=<COM:DVEllipticalArcs2d>
+  DVPoints2d=<COM:DVPoints2d>
+  Configuration=
+  ViewType=0
+  MatchConfiguration=False
+  ScaleDimensionsAndAnnotations=False
+  Shading=False
+  ShadingQuality= 
+  ShadingAllowAssemblyOverrides=True
+  ShadingAllowPartFaceColors=True
+  ShadingShowVisibleEdges=True
+  ShadingGrayscale=False
+  ShadingFlat=False
+  ShadingTextures=True
+  ShadingReflections=True
+  IsSnapShot=False
+  SnapShotQuality=DrawingView SnapShot/Draft Quality Constants - NOT A SNAPSHOT/DRAFT QUALITY VIEW
+  VHL_ToleranceOverrideQuality=DrawingView VHL Tolerance Constants - Using Solid Edge Default VHL Tolerance
+  IsBroken=False
+  Snapshot=False
+  TangencyTolerance=0
+  ThreadAxisTolerance=0
+  BsplineSimplification=DrawingView Bspline Simplification Constants - Only Simplify Non-Planar Bsplines
+  IntersectionProcessing=DrawingView Intersection Processing Constants - No Intersection Processing
+  Defaults_ShowSectionHatch=True
+  Defaults_DeriveSectionHatchStyleNameFromPart=True
+  Defaults_SectionHatchStyleName=Normal
+  Defaults_VisibleEdgeStyleName=Visible
+  Defaults_ShowHiddenEdges=True
+[SESDK_PROBE][METHODS] DrawingView CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVLine2d][view 1] count=26
+[SESDK_PROBE][PROPS] DVLine2d.Item(1) TypeName=DVLine2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Line
+  Document=<COM:DraftDocument>
+  Length=3
+  Angle=-1.57281595155231E-16
+  KeyPointCount=3
+  SegmentedStyleCount=1
+  BendAngle=0
+  BendRadius=1.97626258336499E-323
+  ModelWelds=<COM:ModelWelds>
+  BendQuantity=0
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVLine2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVArc2d][view 1] count=0
+[SESDK_PROBE][DVCircle2d][view 1] count=22
+[SESDK_PROBE][PROPS] DVCircle2d.Item(1) TypeName=DVCircle2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Circle
+  Document=<COM:DraftDocument>
+  Radius=0.0055
+  Diameter=0.011
+  Circumference=0.0345575191894877
+  Area=9.50331777710912E-05
+  KeyPointCount=6
+  SegmentedStyleCount=1
+  ModelWelds=<COM:ModelWelds>
+  BendAngle=1.87655806804631E-12
+  BendRadius=5.4323092248711E-312
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVCircle2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVLineString2d][view 1] count=0
+[SESDK_PROBE][DVBSplineCurve2d][view 1] count=0
+[SESDK_PROBE][VIEW] index=2 name=DrawingView 4475
+[SESDK_PROBE][PROPS] DrawingView TypeName=DrawingView
+  ScaleFactor=0.04
+  DrawingViewType=Drawing View Type - Principle View
+  CropLeft=0.06635
+  CropRight=0.06635
+  CropTop=0.01187
+  CropBottom=0.01187
+  Crop=False
+  Caption=
+  Suffix=
+  Description=
+  DisplayCaption=False
+  DisplaySuffix=False
+  DisplayScale=False
+  DisplayAnnotation=False
+  Annotation=<null>
+  Sheet=<COM:Sheet>
+  DisplayWindow=False
+  ModelLink=<COM:ModelLink>
+  IsUpToDate=True
+  TextFont=Utsaah
+  TextFontStyle=Text Font Normal
+  TextHeight=0.0035
+  TextRatio=1
+  TextColor=8421376
+  StyleName=U
+  Application=<COM:Application>
+  Index=2
+  Parent=<COM:Sheet>
+  Type=1298446368
+  Visible=True
+  ZOrder=3
+  Document=<COM:DraftDocument>
+  CoordinateSystems2d=<COM:CoordinateSystems2d>
+  ModelMembers=<COM:ModelMembers>
+  GraphicMembers=<COM:GraphicMembers>
+  ShowEdgesHiddenByOtherParts=True
+  ProcessPartIntersections=False
+  DVLines2d=<COM:DVLines2d>
+  DVArcs2d=<COM:DVArcs2d>
+  DVBSplineCurves2d=<COM:DVBSplineCurves2d>
+  DVCircles2d=<COM:DVCircles2d>
+  DVEllipses2d=<COM:DVEllipses2d>
+  DVLineStrings2d=<COM:DVLineStrings2d>
+  DVEllipticalArcs2d=<COM:DVEllipticalArcs2d>
+  DVPoints2d=<COM:DVPoints2d>
+  Configuration=
+  ViewType=0
+  MatchConfiguration=False
+  ScaleDimensionsAndAnnotations=False
+  Shading=False
+  ShadingQuality= 
+  ShadingAllowAssemblyOverrides=True
+  ShadingAllowPartFaceColors=True
+  ShadingShowVisibleEdges=True
+  ShadingGrayscale=False
+  ShadingFlat=False
+  ShadingTextures=True
+  ShadingReflections=True
+  IsSnapShot=False
+  SnapShotQuality=DrawingView SnapShot/Draft Quality Constants - NOT A SNAPSHOT/DRAFT QUALITY VIEW
+  VHL_ToleranceOverrideQuality=DrawingView VHL Tolerance Constants - Using Solid Edge Default VHL Tolerance
+  IsBroken=False
+  Snapshot=False
+  TangencyTolerance=0
+  ThreadAxisTolerance=0
+  BsplineSimplification=DrawingView Bspline Simplification Constants - Only Simplify Non-Planar Bsplines
+  IntersectionProcessing=DrawingView Intersection Processing Constants - No Intersection Processing
+  Defaults_ShowSectionHatch=True
+  Defaults_DeriveSectionHatchStyleNameFromPart=True
+  Defaults_SectionHatchStyleName=Normal
+  Defaults_VisibleEdgeStyleName=Visible
+  Defaults_ShowHiddenEdges=True
+[SESDK_PROBE][METHODS] DrawingView CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVLine2d][view 2] count=37
+[SESDK_PROBE][PROPS] DVLine2d.Item(1) TypeName=DVLine2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Line
+  Document=<COM:DraftDocument>
+  Length=0.1335
+  Angle=1.5707963267949
+  KeyPointCount=3
+  SegmentedStyleCount=2
+  BendAngle=0
+  BendRadius=1.97626258336499E-323
+  ModelWelds=<COM:ModelWelds>
+  BendQuantity=0
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVLine2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVArc2d][view 2] count=0
+[SESDK_PROBE][DVCircle2d][view 2] count=0
+[SESDK_PROBE][DVLineString2d][view 2] count=0
+[SESDK_PROBE][DVBSplineCurve2d][view 2] count=0
+[SESDK_PROBE][VIEW] index=3 name=DrawingView 4411
+[SESDK_PROBE][PROPS] DrawingView TypeName=DrawingView
+  ScaleFactor=0.04
+  DrawingViewType=Drawing View Type - Principle View
+  CropLeft=0.01187
+  CropRight=0.01187
+  CropTop=0.01363
+  CropBottom=0.01363
+  Crop=False
+  Caption=
+  Suffix=
+  Description=
+  DisplayCaption=False
+  DisplaySuffix=False
+  DisplayScale=False
+  DisplayAnnotation=False
+  Annotation=<null>
+  Sheet=<COM:Sheet>
+  DisplayWindow=False
+  ModelLink=<COM:ModelLink>
+  IsUpToDate=True
+  TextFont=Utsaah
+  TextFontStyle=Text Font Normal
+  TextHeight=0.0035
+  TextRatio=1
+  TextColor=8421376
+  StyleName=U
+  Application=<COM:Application>
+  Index=3
+  Parent=<COM:Sheet>
+  Type=1298446368
+  Visible=True
+  ZOrder=4
+  Document=<COM:DraftDocument>
+  CoordinateSystems2d=<COM:CoordinateSystems2d>
+  ModelMembers=<COM:ModelMembers>
+  GraphicMembers=<COM:GraphicMembers>
+  ShowEdgesHiddenByOtherParts=True
+  ProcessPartIntersections=False
+  DVLines2d=<COM:DVLines2d>
+  DVArcs2d=<COM:DVArcs2d>
+  DVBSplineCurves2d=<COM:DVBSplineCurves2d>
+  DVCircles2d=<COM:DVCircles2d>
+  DVEllipses2d=<COM:DVEllipses2d>
+  DVLineStrings2d=<COM:DVLineStrings2d>
+  DVEllipticalArcs2d=<COM:DVEllipticalArcs2d>
+  DVPoints2d=<COM:DVPoints2d>
+  Configuration=
+  ViewType=0
+  MatchConfiguration=False
+  ScaleDimensionsAndAnnotations=False
+  Shading=False
+  ShadingQuality= 
+  ShadingAllowAssemblyOverrides=True
+  ShadingAllowPartFaceColors=True
+  ShadingShowVisibleEdges=True
+  ShadingGrayscale=False
+  ShadingFlat=False
+  ShadingTextures=True
+  ShadingReflections=True
+  IsSnapShot=False
+  SnapShotQuality=DrawingView SnapShot/Draft Quality Constants - NOT A SNAPSHOT/DRAFT QUALITY VIEW
+  VHL_ToleranceOverrideQuality=DrawingView VHL Tolerance Constants - Using Solid Edge Default VHL Tolerance
+  IsBroken=False
+  Snapshot=False
+  TangencyTolerance=0
+  ThreadAxisTolerance=0
+  BsplineSimplification=DrawingView Bspline Simplification Constants - Only Simplify Non-Planar Bsplines
+  IntersectionProcessing=DrawingView Intersection Processing Constants - No Intersection Processing
+  Defaults_ShowSectionHatch=True
+  Defaults_DeriveSectionHatchStyleNameFromPart=True
+  Defaults_SectionHatchStyleName=Normal
+  Defaults_VisibleEdgeStyleName=Visible
+  Defaults_ShowHiddenEdges=True
+[SESDK_PROBE][METHODS] DrawingView CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVLine2d][view 3] count=18
+[SESDK_PROBE][PROPS] DVLine2d.Item(1) TypeName=DVLine2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Line
+  Document=<COM:DraftDocument>
+  Length=0.0225
+  Angle=0
+  KeyPointCount=3
+  SegmentedStyleCount=1
+  BendAngle=0
+  BendRadius=1.97626258336499E-323
+  ModelWelds=<COM:ModelWelds>
+  BendQuantity=0
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVLine2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVArc2d][view 3] count=10
+[SESDK_PROBE][PROPS] DVArc2d.Item(1) TypeName=DVArc2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Arc
+  Document=<COM:DraftDocument>
+  Radius=0.0045
+  StartAngle=3.14159265358979
+  SweepAngle=1.5707963267949
+  Orientation=Objects drawn Counter Clockwise
+  KeyPointCount=8
+  SegmentedStyleCount=1
+  ModelWelds=<COM:ModelWelds>
+  BendAngle=0
+  BendRadius=1.97626258336499E-323
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVArc2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVCircle2d][view 3] count=0
+[SESDK_PROBE][DVLineString2d][view 3] count=0
+[SESDK_PROBE][DVBSplineCurve2d][view 3] count=0
+[SESDK_PROBE][VIEW] index=4 name=DrawingView 4312
+[SESDK_PROBE][PROPS] DrawingView TypeName=DrawingView
+  ScaleFactor=0.025
+  DrawingViewType=Drawing View Type - Isometric View
+  CropLeft=0.0360838401488944
+  CropRight=0.0360838401488943
+  CropTop=0.0262752774540405
+  CropBottom=0.024801487521931
+  Crop=False
+  Caption=
+  Suffix=
+  Description=
+  DisplayCaption=False
+  DisplaySuffix=False
+  DisplayScale=False
+  DisplayAnnotation=False
+  Annotation=<null>
+  Sheet=<COM:Sheet>
+  DisplayWindow=False
+  ModelLink=<COM:ModelLink>
+  IsUpToDate=True
+  TextFont=Utsaah
+  TextFontStyle=Text Font Normal
+  TextHeight=0.0035
+  TextRatio=1
+  TextColor=8421376
+  StyleName=U
+  Application=<COM:Application>
+  Index=4
+  Parent=<COM:Sheet>
+  Type=1298446368
+  Visible=True
+  ZOrder=5
+  Document=<COM:DraftDocument>
+  CoordinateSystems2d=<COM:CoordinateSystems2d>
+  ModelMembers=<COM:ModelMembers>
+  GraphicMembers=<COM:GraphicMembers>
+  ShowEdgesHiddenByOtherParts=False
+  ProcessPartIntersections=False
+  DVLines2d=<COM:DVLines2d>
+  DVArcs2d=<COM:DVArcs2d>
+  DVBSplineCurves2d=<COM:DVBSplineCurves2d>
+  DVCircles2d=<COM:DVCircles2d>
+  DVEllipses2d=<COM:DVEllipses2d>
+  DVLineStrings2d=<COM:DVLineStrings2d>
+  DVEllipticalArcs2d=<COM:DVEllipticalArcs2d>
+  DVPoints2d=<COM:DVPoints2d>
+  Configuration=
+  ViewType=0
+  MatchConfiguration=False
+  ScaleDimensionsAndAnnotations=False
+  Shading=False
+  ShadingQuality= 
+  ShadingAllowAssemblyOverrides=True
+  ShadingAllowPartFaceColors=True
+  ShadingShowVisibleEdges=True
+  ShadingGrayscale=False
+  ShadingFlat=False
+  ShadingTextures=True
+  ShadingReflections=True
+  IsSnapShot=False
+  SnapShotQuality=DrawingView SnapShot/Draft Quality Constants - NOT A SNAPSHOT/DRAFT QUALITY VIEW
+  VHL_ToleranceOverrideQuality=DrawingView VHL Tolerance Constants - Using Solid Edge Default VHL Tolerance
+  IsBroken=False
+  Snapshot=False
+  TangencyTolerance=0
+  ThreadAxisTolerance=0
+  BsplineSimplification=DrawingView Bspline Simplification Constants - Only Simplify Non-Planar Bsplines
+  IntersectionProcessing=DrawingView Intersection Processing Constants - No Intersection Processing
+  Defaults_ShowSectionHatch=True
+  Defaults_DeriveSectionHatchStyleNameFromPart=True
+  Defaults_SectionHatchStyleName=Normal
+  Defaults_VisibleEdgeStyleName=Visible
+  Defaults_ShowHiddenEdges=False
+[SESDK_PROBE][METHODS] DrawingView CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVLine2d][view 4] count=35
+[SESDK_PROBE][PROPS] DVLine2d.Item(1) TypeName=DVLine2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Line
+  Document=<COM:DraftDocument>
+  Length=0.0183711730708738
+  Angle=1.5707963267949
+  KeyPointCount=3
+  SegmentedStyleCount=1
+  BendAngle=0
+  BendRadius=1.97626258336499E-323
+  ModelWelds=<COM:ModelWelds>
+  BendQuantity=0
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVLine2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVArc2d][view 4] count=0
+[SESDK_PROBE][DVCircle2d][view 4] count=0
+[SESDK_PROBE][DVLineString2d][view 4] count=0
+[SESDK_PROBE][DVBSplineCurve2d][view 4] count=0
+[SESDK_PROBE][DIMENSIONS] count=6
+[SESDK_PROBE][DIM] index=1
+[SESDK_PROBE][PROPS] Dimension TypeName=Dimension
+  Value=3
+  Style=<COM:DimStyle>
+  DimensionType=Linear Dimension
+  Constraint=False
+  Leader=False
+  Jogged=False
+  TerminatorPosition=False
+  OffsetLeader=True
+  BreakPosition=Break Position Center
+  BreakDistance=0.5
+  MeasurementAxis=False
+  MeasurementAxisDirection=True
+  ProjectionLineDirection=False
+  ProjectionArc=<null>
+  OriginLineDirection=<null>
+  MeasureLineDirection=<null>
+  AngleClockwise=<null>
+  TrackDistance=0.642879962921143
+  LeaderDistance=0.010499999858439
+  PrefixString=<null>
+  SuffixString=<null>
+  SubfixString=<null>
+  SuperfixString=<null>
+  OverrideString=<null>
+  PrimaryUpperTolerance=<null>
+  PrimaryLowerTolerance=<null>
+  PrimaryToleranceSymbol=<null>
+  SecondaryUpperTolerance=<null>
+  SecondaryLowerTolerance=<null>
+  SecondaryToleranceSymbol=<null>
+  DisplayType=Dimension Nominal
+  TrackAngle=-99
+  TextScale=1
+  AngleCompliment=<null>
+  DisplayHalf=<null>
+  DisplayByName=False
+  Inspection=False
+  Plane=<null>
+  Axis=<COM:DVLine2d>
+  PrefixInside=False
+  StatusOfDimension=Dimension Driven
+  GroupMemberType=Dimension Not A Group Member
+  Application=<COM:Application>
+  Index=1
+  Parent=<COM:Sheet>
+  Type=488188096
+  ZOrder=8
+  Document=<COM:DraftDocument>
+  KeyPointCount=7
+  AttributeSets=<COM:AttributeSets>
+  SecondValue=0
+  OverrideChamferAngleString=<null>
+  ChamferDimensionMode=Not a Chamfer Dimension
+  VariableTableName=V4745
+  MeasurementAxisEx=Corresponds to By Two Points
+  ProjectionLineAngle1=1.5707963267949
+  ProjectionLineAngle2=1.5707963267949
+  Formula=
+  DisplayName=V4745
+  SystemName=V4745
+  Expose=0
+  ExposeName=
+  SubfixString2=<null>
+  SubfixAlignment= 
+  Layer=Predeterminado
+  AbsoluteTrackDistance=0.642879962921143
+  PMIPlane=<null>
+  PMITrackDistance=0
+  UseStandardLimitAndFitTolerance=False
+  HoleClassString=<null>
+  ShaftClassString=<null>
+  InhibitZeroToleranceDisplay=False
+[SESDK_PROBE][METHODS] Dimension CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DIM] index=2
+[SESDK_PROBE][PROPS] Dimension TypeName=Dimension
+  Value=0.364
+  Style=<COM:DimStyle>
+  DimensionType=Linear Dimension
+  Constraint=False
+  Leader=False
+  Jogged=False
+  TerminatorPosition=False
+  OffsetLeader=True
+  BreakPosition=Break Position Right
+  BreakDistance=0.0401000007987022
+  MeasurementAxis=False
+  MeasurementAxisDirection=True
+  ProjectionLineDirection=False
+  ProjectionArc=<null>
+  OriginLineDirection=<null>
+  MeasureLineDirection=<null>
+  AngleClockwise=<null>
+  TrackDistance=-7.8002495765686
+  LeaderDistance=0.010499999858439
+  PrefixString=<null>
+  SuffixString=<null>
+  SubfixString=<null>
+  SuperfixString=<null>
+  OverrideString=<null>
+  PrimaryUpperTolerance=<null>
+  PrimaryLowerTolerance=<null>
+  PrimaryToleranceSymbol=<null>
+  SecondaryUpperTolerance=<null>
+  SecondaryLowerTolerance=<null>
+  SecondaryToleranceSymbol=<null>
+  DisplayType=Dimension Nominal
+  TrackAngle=-99
+  TextScale=1
+  AngleCompliment=<null>
+  DisplayHalf=<null>
+  DisplayByName=False
+  Inspection=False
+  Plane=<null>
+  Axis=<COM:DVLine2d>
+  PrefixInside=False
+  StatusOfDimension=Dimension Driven
+  GroupMemberType=Dimension Not A Group Member
+  Application=<COM:Application>
+  Index=2
+  Parent=<COM:Sheet>
+  Type=488188096
+  ZOrder=9
+  Document=<COM:DraftDocument>
+  KeyPointCount=7
+  AttributeSets=<COM:AttributeSets>
+  SecondValue=0
+  OverrideChamferAngleString=<null>
+  ChamferDimensionMode=Not a Chamfer Dimension
+  VariableTableName=V4746
+  MeasurementAxisEx=Corresponds to By Two Points
+  ProjectionLineAngle1=0
+  ProjectionLineAngle2=0
+  Formula=
+  DisplayName=V4746
+  SystemName=V4746
+  Expose=0
+  ExposeName=
+  SubfixString2=<null>
+  SubfixAlignment= 
+  Layer=Predeterminado
+  AbsoluteTrackDistance=-7.8002495765686
+  PMIPlane=<null>
+  PMITrackDistance=0
+  UseStandardLimitAndFitTolerance=False
+  HoleClassString=<null>
+  ShaftClassString=<null>
+  InhibitZeroToleranceDisplay=False
+[SESDK_PROBE][METHODS] Dimension CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DIM] index=3
+[SESDK_PROBE][PROPS] Dimension TypeName=Dimension
+  Value=0.0110000000000002
+  Style=<COM:DimStyle>
+  DimensionType=Circular Diameter Dimension
+  Constraint=False
+  Leader=False
+  Jogged=False
+  TerminatorPosition=False
+  OffsetLeader=True
+  BreakPosition=Break Position Center
+  BreakDistance=0.5
+  MeasurementAxis=False
+  MeasurementAxisDirection=False
+  ProjectionLineDirection=<null>
+  ProjectionArc=<null>
+  OriginLineDirection=<null>
+  MeasureLineDirection=<null>
+  AngleClockwise=<null>
+  TrackDistance=0.00400000018998981
+  LeaderDistance=0.010499999858439
+  PrefixString=<null>
+  SuffixString=<null>
+  SubfixString=<null>
+  SuperfixString=<null>
+  OverrideString=<null>
+  PrimaryUpperTolerance=<null>
+  PrimaryLowerTolerance=<null>
+  PrimaryToleranceSymbol=<null>
+  SecondaryUpperTolerance=<null>
+  SecondaryLowerTolerance=<null>
+  SecondaryToleranceSymbol=<null>
+  DisplayType=Dimension Nominal
+  TrackAngle=0.5
+  TextScale=1
+  AngleCompliment=<null>
+  DisplayHalf=<null>
+  DisplayByName=False
+  Inspection=False
+  Plane=<null>
+  Axis=<null>
+  PrefixInside=False
+  StatusOfDimension=Dimension Driven
+  GroupMemberType=Dimension Not A Group Member
+  Application=<COM:Application>
+  Index=3
+  Parent=<COM:Sheet>
+  Type=488188096
+  ZOrder=10
+  Document=<COM:DraftDocument>
+  KeyPointCount=7
+  AttributeSets=<COM:AttributeSets>
+  SecondValue=0
+  OverrideChamferAngleString=<null>
+  ChamferDimensionMode=Not a Chamfer Dimension
+  VariableTableName=V4749
+  MeasurementAxisEx=Corresponds to By Two Points
+  ProjectionLineAngle1=2.07079632679486
+  ProjectionLineAngle2=2.07079632679486
+  Formula=
+  DisplayName=V4749
+  SystemName=V4749
+  Expose=0
+  ExposeName=
+  SubfixString2=<null>
+  SubfixAlignment= 
+  Layer=Predeterminado
+  AbsoluteTrackDistance=0.00400000018998981
+  PMIPlane=<null>
+  PMITrackDistance=0
+  UseStandardLimitAndFitTolerance=False
+  HoleClassString=<null>
+  ShaftClassString=<null>
+  InhibitZeroToleranceDisplay=False
+[SESDK_PROBE][METHODS] Dimension CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DIM] index=4 typename=Dimension
+[SESDK_PROBE][DIM] index=5 typename=Dimension
+[SESDK_PROBE][DIM] index=6 typename=Dimension
+[SESDK_PROBE][END]
+[707] [DIM] Fin acotado
+[708] [DV_METHODLAB][RUN] enabled=False
+[709] [DV_DIMLAB][RUN] enabled=False
+[710] [DROP2D][RUN] enabled=False
+[711] [DROP_SHEETS][RUN] enabled=False
+[712] [SUMMARY][DOC] file=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\25.9216.02.S01.002 Canal Artesa L=3000x #3.psm
+[713] [SUMMARY][VIEWS] count=5 layout=OK
+[714] [SUMMARY][PARTSLIST] created=True rows=1 cols=13
+[715] [SUMMARY][DIMS] created=6 connected=0 visible=0 failed=15
+[716] [SUMMARY][STYLE] U3,5
+[717] [SUMMARY][OUTPUT] dft=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\PLANOS AUTOMATICOS V00\DFT\25.9216.02.S01.002 Canal Artesa L=3000x #3.dft
+[718] [SUMMARY][RESULT] WARN
+[719] [SE][FOREGROUND] Foco devuelto a la aplicación.
+[720] [ENGINE][PARTLIST] Actualizando PART_LIST desde configuración del job (no depende de Insertar propiedades en cajetín).
+[721] [PARTLISTDATA][WRITE] Inicio ApplyPartListSourceProperties
+[722] [PARTLISTDATA][WRITE] Ruta PropertyText → documento de pieza (columnas %{…|G} / %{…/CP|G}).
+[723] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[724] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[725] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[726] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[727] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[728] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[729] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[730] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[731] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[732] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[733] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[734] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[735] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[736] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[737] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[738] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[739] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[740] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[741] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[742] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[743] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[744] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[745] [PARTLISTDATA][PARTSLISTS] Count=1 scope=working-sheet
+[746] [PARTLISTDATA][PARTSLIST] index=1 parentSheet='PartsList 4568'
+[747] [PROPS][INFO] No se pudo escribir SummaryInformation.Número de artículo en documento abierto.
+[748] [PROPS][INFO] No se pudo escribir ProjectInformation.Número de artículo en documento abierto.
+[749] [PROPS][INFO] No se pudo escribir MechanicalModeling.Número de artículo en documento abierto.
+[750] [PROPS] Custom.Número de artículo = '*pIEZA*' (add)
+[751] [PARTLISTDATA][PROP_TEXT_WRITE] col=1 header='Nº' field='Número de artículo' custom=False ok=True value='*pIEZA*'
+[752] [PROPS][INFO] No se pudo escribir SummaryInformation.Cantidad en documento abierto.
+[753] [PROPS][INFO] No se pudo escribir ProjectInformation.Cantidad en documento abierto.
+[754] [PROPS][INFO] No se pudo escribir MechanicalModeling.Cantidad en documento abierto.
+[755] [PROPS] Custom.Cantidad = '1' (add)
+[756] [PARTLISTDATA][PROP_TEXT_WRITE] col=2 header='Cantidad' field='Cantidad' custom=False ok=True value='1'
+[757] [PROPS][INFO] No se pudo escribir SummaryInformation.Nombre de archivo (sin extensión) en documento abierto.
+[758] [PROPS][INFO] No se pudo escribir ProjectInformation.Nombre de archivo (sin extensión) en documento abierto.
+[759] [PROPS][INFO] No se pudo escribir MechanicalModeling.Nombre de archivo (sin extensión) en documento abierto.
+[760] [PROPS] Custom.Nombre de archivo (sin extensión) = '25.9216.02.S01.002 Canal Artesa L=3000x #3' (add)
+[761] [PARTLISTDATA][PROP_TEXT_WRITE] col=3 header='CODIGO' field='Nombre de archivo (sin extensión)' custom=False ok=True value='25.9216.02.S01.002 Canal Artesa L=3000x #3'
+[762] [PROPS][INFO] No se pudo escribir SummaryInformation.Nombre de archivo en documento abierto.
+[763] [PROPS][INFO] No se pudo escribir ProjectInformation.Nombre de archivo en documento abierto.
+[764] [PROPS][INFO] No se pudo escribir MechanicalModeling.Nombre de archivo en documento abierto.
+[765] [PROPS] Custom.Nombre de archivo = '25.9216.02.S01.002 Canal Artesa L=3000x #3.psm' (add)
+[766] [PARTLISTDATA][PROP_TEXT_WRITE] col=4 header='Nombre archivo' field='Nombre de archivo' custom=False ok=True value='25.9216.02.S01.002 Canal Artesa L=3000x #3.psm'
+[767] [PROPS][INFO] No se pudo escribir SummaryInformation.Title en documento abierto.
+[768] [PROPS] SummaryInformation.Título = 'SINFIN 02 - 12 mts' (update:Value(Let))
+[769] [PARTLISTDATA][PROP_TEXT_WRITE] col=5 header='DENOMINACION' field='Título' custom=False ok=True value='SINFIN 02 - 12 mts'
+[770] [PROPS][INFO] No se pudo escribir SummaryInformation.Comments en documento abierto.
+[771] [PROPS] SummaryInformation.Comentarios = 'Acero' (update:Value(Let))
+[772] [PARTLISTDATA][PROP_TEXT_WRITE] col=6 header='MATERIAL / REFª. PROVEEDOR' field='Comentarios' custom=False ok=True value='Acero'
+[773] [PROPS] Custom.Espesor = '3,00 mm' (add)
+[774] [PARTLISTDATA][PROP_TEXT_WRITE] col=7 header='Espesor' field='Espesor' custom=False ok=True value='3,00 mm'
+[775] [PROPS] Custom.L = '3000' (add)
+[776] [PARTLISTDATA][PROP_TEXT_WRITE] col=8 header='L' field='L' custom=True ok=True value='3000'
+[777] [PROPS] Custom.H = '364' (add)
+[778] [PARTLISTDATA][PROP_TEXT_WRITE] col=9 header='H' field='H' custom=True ok=True value='364'
+[779] [PROPS] Custom.D = '276' (add)
+[780] [PARTLISTDATA][PROP_TEXT_WRITE] col=10 header='D' field='D' custom=True ok=True value='276'
+[781] [PROPS][INFO] No se pudo escribir SummaryInformation.Masa (Cantidad) en documento abierto.
+[782] [PROPS][INFO] No se pudo escribir ProjectInformation.Masa (Cantidad) en documento abierto.
+[783] [PROPS][INFO] No se pudo escribir MechanicalModeling.Masa (Cantidad) en documento abierto.
+[784] [PROPS] Custom.Masa (Cantidad) = '59.105' (add)
+[785] [PARTLISTDATA][PROP_TEXT_WRITE] col=11 header='PESO' field='Masa (Cantidad)' custom=False ok=True value='59.105'
+[786] [PARTLISTDATA][PROP_TEXT_WRITE] total=11
+[787] [PROPS] Custom.CODIGO = '*pIEZA*' (add)
+[788] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.CODIGO=*pIEZA*
+[789] [PROPS] Custom.CODIGO = '*pIEZA*' (add)
+[790] [PARTLISTDATA][WRITE_DFT_PROP] Custom.CODIGO=*pIEZA*
+[791] [PROPS] Custom.Material = 'Acero' (add)
+[792] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Material=Acero
+[793] [PROPS] Custom.Material = 'Acero' (add)
+[794] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Material=Acero
+[795] [PROPS] Custom.Espesor = '3,00 mm' (add)
+[796] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Espesor=3,00 mm
+[797] [PROPS] Custom.Espesor = '3,00 mm' (add)
+[798] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Espesor=3,00 mm
+[799] [PROPS] Custom.L = '3000' (add)
+[800] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.L=3000
+[801] [PROPS] Custom.L = '3000' (add)
+[802] [PARTLISTDATA][WRITE_DFT_PROP] Custom.L=3000
+[803] [PROPS] Custom.H = '364' (add)
+[804] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.H=364
+[805] [PROPS] Custom.H = '364' (add)
+[806] [PARTLISTDATA][WRITE_DFT_PROP] Custom.H=364
+[807] [PROPS] Custom.D = '276' (add)
+[808] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.D=276
+[809] [PROPS] Custom.D = '276' (add)
+[810] [PARTLISTDATA][WRITE_DFT_PROP] Custom.D=276
+[811] [PROPS] Custom.Peso = '59,105 kg' (add)
+[812] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Peso=59,105 kg
+[813] [PROPS] Custom.Peso = '59,105 kg' (add)
+[814] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Peso=59,105 kg
+[815] [PROPS] Custom.Denominacion = 'SINFIN 02 - 12 mts' (add)
+[816] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Denominacion=SINFIN 02 - 12 mts
+[817] [PROPS] Custom.Denominacion = 'SINFIN 02 - 12 mts' (add)
+[818] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Denominacion=SINFIN 02 - 12 mts
+[819] [PROPS] Custom.NombreArchivo = '25.9216.02.S01.002 Canal Artesa L=3000x #3.psm' (add)
+[820] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.NombreArchivo=25.9216.02.S01.002 Canal Artesa L=3000x #3.psm
+[821] [PROPS] Custom.NombreArchivo = '25.9216.02.S01.002 Canal Artesa L=3000x #3.psm' (add)
+[822] [PARTLISTDATA][WRITE_DFT_PROP] Custom.NombreArchivo=25.9216.02.S01.002 Canal Artesa L=3000x #3.psm
+[823] [PROPS] Custom.Nombre = '25.9216.02.S01.002 Canal Artesa L=3000x #3.psm' (add)
+[824] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Nombre=25.9216.02.S01.002 Canal Artesa L=3000x #3.psm
+[825] [PROPS] Custom.Nombre = '25.9216.02.S01.002 Canal Artesa L=3000x #3.psm' (add)
+[826] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Nombre=25.9216.02.S01.002 Canal Artesa L=3000x #3.psm
+[827] [PROPS] Custom.Cantidad = '1' (add)
+[828] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Cantidad=1
+[829] [PROPS] Custom.Cantidad = '1' (add)
+[830] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Cantidad=1
+[831] [PROPS] Custom.Numero = '*pIEZA*' (add)
+[832] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Numero=*pIEZA*
+[833] [PROPS] Custom.Numero = '*pIEZA*' (add)
+[834] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Numero=*pIEZA*
+[835] [PARTLISTDATA][WRITE_MODEL_MM][SKIP] MechanicalModeling.Material (evitar stock abreviado en PART_LIST; usar Custom + celdas)
+[836] [PROPS][INFO] No se pudo escribir MechanicalModeling.Sheet Metal Gauge en documento abierto.
+[837] [PROPS][INFO] No se pudo escribir MechanicalModeling.Mass en documento abierto.
+[838] [PROPS][MLINK] ModelLinks=1
+[839] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[840] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[841] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[842] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[843] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[844] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[845] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[846] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[847] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[848] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[849] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[850] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[851] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[852] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[853] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[854] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[855] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[856] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[857] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[858] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[859] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[860] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[861] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[862] [PARTLISTDATA][PARTSLISTS] Count=1 scope=working-sheet
+[863] [PARTLISTDATA][PARTSLIST] index=1 parentSheet='PartsList 4568'
+[864] [PARTSLIST][UPDATE][OK] post_props index=1
+[865] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[866] [PARTLISTDATA][SHEET][PARTSLIST_PARENT][WARN] No se encuentra el miembro público 'Activate' en el tipo 'PartsList'.
+[867] [PARTSLIST][COL_DIAG] list=1 col=1 show=True header='Nº' PropertyText='%{Número de artículo|G}'
+[868] [PARTSLIST][COL_DIAG] list=1 col=2 show=True header='Cantidad' PropertyText='%{Cantidad|G}'
+[869] [PARTSLIST][COL_DIAG] list=1 col=3 show=False header='CODIGO' PropertyText='%{Nombre de archivo (sin extensión)|G}'
+[870] [PARTSLIST][COL_DIAG] list=1 col=4 show=True header='Nombre archivo' PropertyText='%{Nombre de archivo|G}'
+[871] [PARTSLIST][COL_DIAG] list=1 col=5 show=True header='DENOMINACION' PropertyText='%{Título|G}'
+[872] [PARTSLIST][COL_DIAG] list=1 col=6 show=True header='MATERIAL / REFª. PROVEEDOR' PropertyText='%{Comentarios|G}'
+[873] [PARTSLIST][COL_DIAG] list=1 col=7 show=True header='Espesor' PropertyText='%{Espesor|G}'
+[874] [PARTSLIST][COL_DIAG] list=1 col=8 show=True header='L' PropertyText='%{L/CP|G}'
+[875] [PARTSLIST][COL_DIAG] list=1 col=9 show=True header='H' PropertyText='%{H/CP|G}'
+[876] [PARTSLIST][COL_DIAG] list=1 col=10 show=True header='D' PropertyText='%{D/CP|G}'
+[877] [PARTSLIST][COL_DIAG] list=1 col=11 show=True header='PESO' PropertyText='%{Masa (Cantidad)|G}'
+[878] [PARTSLIST][COL_DIAG] list=1 col=12 show=False header='Orden por tipo de componente' PropertyText='%{Orden por tipo de componente|G}'
+[879] [PARTSLIST][COL_DIAG] list=1 col=13 show=False header='Orden del conjunto' PropertyText='%{Orden del conjunto|G}'
+[880] [PARTLISTDATA][CELLS] list=1 rows=1 hdrRows=1 dataRow=1 candidates=1
+[881] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=3 value='*pIEZA*' IsOverridden=True
+[882] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=5 value='SINFIN 02 - 12 mts' IsOverridden=True
+[883] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=6 value='Acero' IsOverridden=True
+[884] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=7 value='3,00 mm' IsOverridden=True
+[885] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=8 value='3000' IsOverridden=True
+[886] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=9 value='364' IsOverridden=True
+[887] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=10 value='276' IsOverridden=True
+[888] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=11 value='59,105 kg' IsOverridden=True
+[889] [PARTLISTDATA][CELLS_PUSH] list=1 fila=1 CODIGO, DENOMINACION, Material, Espesor, L, H, D, Peso visibleEsp=False visibleLHD=FalseFalseFalse
+[890] [PARTSLIST][CELL_READBACK] list=1 hdrRows=1 rows=1 r1c3='25.9216.02.S01.002 Canal Artesa L=3000x #3'; r1c5='SINFIN 02 - 12 mts'; r1c6='Acero'; r1c11='59,105 kg'
+[891] [PARTLISTDATA][CONVERT_TABLE] Enlaces/override no muestran Espesor o L/H/D; convirtiendo a tabla y escribiendo celdas.
+[892] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[893] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[894] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[895] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[896] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[897] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[898] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[899] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[900] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[901] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[902] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[903] [PARTLISTDATA][SHEET][PARTSLIST_PARENT][WARN] No se encuentra el miembro público 'Activate' en el tipo 'Table'.
+[904] [TABLE][CELL_WRITE][OK] r=1 c=6 value='Acero' IsOverridden=False
+[905] [TABLE][CELL_WRITE][OK] r=1 c=7 value='3,00 mm' IsOverridden=False
+[906] [TABLE][CELL_WRITE][OK] r=1 c=8 value='3000' IsOverridden=False
+[907] [TABLE][CELL_WRITE][OK] r=1 c=9 value='364' IsOverridden=False
+[908] [TABLE][CELL_WRITE][OK] r=1 c=10 value='276' IsOverridden=False
+[909] [TABLE][CELL_WRITE][OK] r=1 c=5 value='SINFIN 02 - 12 mts' IsOverridden=False
+[910] [TABLE][CELL_WRITE][OK] r=1 c=11 value='59,105 kg' IsOverridden=False
+[911] [PARTLISTDATA][ConvertToTable] fila=1 Material, Espesor, L, H, D, DENOMINACION, Peso
+[912] [PARTLISTDATA][WRITE] Fin
+[913] [SE][FOREGROUND] Foco devuelto a la aplicación.
+[914] Guardando DFT...
+[915] [DFT][AUDIT][OK] C:\Planos_Automaticos-main\docs\logs\audit_25.9216.02.S01.002_Canal_Artesa_L=3000x_#3_20260520_091510.txt
+[916] [DIAG][AUDIT][OK] C:\Planos_Automaticos-main\docs\logs\audit_25.9216.02.S01.002_Canal_Artesa_L=3000x_#3_20260520_091510.txt
+[917] [GEOM][OK] C:\Planos_Automaticos-main\docs\logs\geometry_25.9216.02.S01.002_Canal_Artesa_L=3000x_#3_20260520_091510.txt
+[918] [DIAG][GEOM][OK] C:\Planos_Automaticos-main\docs\logs\geometry_25.9216.02.S01.002_Canal_Artesa_L=3000x_#3_20260520_091510.txt
+[919] [PROPS][MODE] ApplyPropertiesToSavedDraft -> FromModelLink
+[920] [PROPS][MLINK] ModelLinks=1
+[921] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[922] [PARTLISTDATA][DFT_RESOLVE][SCAN] Buscando '25.9216.02.S01.002 Canal Artesa L=3000x #3.dft' entre 2 documento(s) abiertos:
+[923] [PARTLISTDATA][DFT_RESOLVE][SCAN] #1 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\25.9216.002 CJTO SINFIN 12 MTS.dft'
+[924] [PARTLISTDATA][DFT_RESOLVE][SCAN] #2 match=True PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\PLANOS AUTOMATICOS V00\DFT\25.9216.02.S01.002 Canal Artesa L=3000x #3.dft'
+[925] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[926] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[927] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[928] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[929] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[930] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[931] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[932] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[933] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[934] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[935] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[936] [PARTLISTDATA][DFT_RESOLVE][SCAN] Buscando '25.9216.02.S01.002 Canal Artesa L=3000x #3.dft' entre 2 documento(s) abiertos:
+[937] [PARTLISTDATA][DFT_RESOLVE][SCAN] #1 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\25.9216.002 CJTO SINFIN 12 MTS.dft'
+[938] [PARTLISTDATA][DFT_RESOLVE][SCAN] #2 match=True PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\PLANOS AUTOMATICOS V00\DFT\25.9216.02.S01.002 Canal Artesa L=3000x #3.dft'
+[939] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[940] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[941] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[942] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[943] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[944] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[945] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[946] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[947] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[948] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[949] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[950] [PARTLISTDATA][SHEET_SCAN] --- Pestañas del DFT (la PART_LIST no está en plantillas A4/A3) ---
+[951] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[952] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[953] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[954] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[955] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[956] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[957] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[958] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[959] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[960] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[961] [PARTLISTDATA][PARTSLISTS][WARN] Sin listas de piezas en el DFT (Count=0). FullName=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\PLANOS AUTOMATICOS V00\DFT\25.9216.02.S01.002 Canal Artesa L=3000x #3.dft
+[962] [PARTLISTDATA][PARTSLISTS][HINT] La PART_LIST suele estar en «Hoja 1» (no en plantillas A4/A3/A2). Active esa pestaña en SE y reintente.
+[963] [PARTSLIST][UPDATE][SKIP] No hay PartsLists; la PART_LIST del plano no se refrescará por API.
+[964] [PARTLISTDATA][TABLE_INVENTORY] Tables=1 DraftTables=0
+[965] [PARTLISTDATA][TABLE_INVENTORY] #1 sheet='' cols=11 rows=1
+[966] Propiedades guardadas en DFT final: 25.9216.02.S01.002 Canal Artesa L=3000x #3.dft
+[967] DFT: 25.9216.02.S01.002 Canal Artesa L=3000x #3.dft
+[968] [DFT][SUMMARYINFO] Iniciando escritura directa sobre DFT.
+[969] [DFT][SUMMARYINFO][SKIP] Subject: Pedido vacío en UI (no se escribe denominación aquí).
+[970] [DFT][SUMMARYINFO] Title='SINFIN 02 - 12 mts'
+[971] [PROPS] ProjectInformation.Document Number = '*pIEZA*' (update:Value(Let))
+[972] [PROPS][INFO] No se pudo escribir ProjectInformation.Número de documento en documento abierto.
+[973] [DFT][SUMMARYINFO] Company='CADEBRO'
+[974] [DFT][SUMMARYINFO] ProjectName='RENOVACIÓN SINFIES'
+[975] [DFT][SUMMARYINFO] Save=True intento=1
+[976] [DFT][SUMMARYINFO] Save=True
+[977] Exportando PDF...
+[978] PDF: 25.9216.02.S01.002 Canal Artesa L=3000x #3.pdf
+[979] Exportando DXF desde DFT...
+[980] DXF(Draft): 25.9216.02.S01.002 Canal Artesa L=3000x #3.dxf
+[981] Documento DFT cerrado para: 25.9216.02.S01.002 Canal Artesa L=3000x #3.psm
+[982] [FLAT] Analizando pieza de chapa: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\25.9216.02.S01.002 Canal Artesa L=3000x #3.psm
+[983] [FLAT] Es documento SheetMetal: True
+[984] [FLAT] Tiene flat existente: True
+[985] [FLAT] Se reutilizará flat existente
+[986] [FLAT] No se intentará regenerar flat
+[987] [FLAT] Método de exportación utilizado: Models.SaveAsFlatDXFEx (sin referencias Face/Edge forzadas)
+[988] [FLAT] DXF Flat exportado correctamente: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\PLANOS AUTOMATICOS V00\DXF\25.9216.02.S01.002 Canal Artesa L=3000x #3_FLAT.dxf
+[989] DXF(Flat): 25.9216.02.S01.002 Canal Artesa L=3000x #3_FLAT.dxf
+[990] [SE][FOREGROUND] Foco devuelto a la aplicación.
+[991] RESUMEN -> Procesados=1, OK=1, Error=0, DFT=1, PDF=1, DXF=1, FLAT=1, Omitidos=0[992] [SUMMARY][DIAG] runLog=C:\Planos_Automaticos-main\docs\logs\run_log_20260520_091510.txt
+[993] [SUMMARY][DIAG] comErrors=C:\Planos_Automaticos-main\docs\logs\com_errors_20260520_091510.txt
+[994] [SUMMARY][DIAG] audit=C:\Planos_Automaticos-main\docs\logs\audit_25.9216.02.S01.002_Canal_Artesa_L=3000x_#3_20260520_091510.txt
+[995] [SUMMARY][DIAG] geometry=C:\Planos_Automaticos-main\docs\logs\geometry_25.9216.02.S01.002_Canal_Artesa_L=3000x_#3_20260520_091510.txt
+[996] Solid Edge permanece abierto (instancia preexistente).
+[997] Proceso finalizado OK. Procesados=1, Errores=0
+[998] [UI][SOLIDEDGE][FOREGROUND] ok created=False
+[999] [DIM] Config desde UI: EnableAutoDimensioning=True (chkAutoDimensioning=True, RunUnitHorizontalExterior=False), AutoDimensioningMotor=AlternatePlugIn, EnableSesdkPostDimensionIntrospection=True, PreferSweepAllDrawingDimensions=True, EnableDrawingViewDimensioningLab=False
+[1000] [PROPS][UI] Título modo=Manual, plantillas diagnóstico=False

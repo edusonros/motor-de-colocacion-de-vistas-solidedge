@@ -1,0 +1,40 @@
+﻿=== run_log open 2026-05-18T09:31:14.0862261+02:00
+[001] [DIAG][INIT] logsRoot=C:\Planos_Automaticos-main\docs\logs
+[002] [DIAG][INIT] jobOutputRoot=
+[003] [DIAG][INIT] runLog=C:\Planos_Automaticos-main\docs\logs\run_log_20260518_093114.txt
+[004] [DIAG][INIT] comErrors=C:\Planos_Automaticos-main\docs\logs\com_errors_20260518_093114.txt
+[005] [DIAG][INIT] sdkDocHint=docs\SDK_HTML (fuente prioritaria API Solid Edge)
+[006] [UI][GENERATE_BUTTON][VISIBLE]
+[007] [UI][METADATA][CLEAR_ON_START]
+[008] [BOOT][EXE_PATH] C:\Planos_Automaticos-main\bin\x64\Debug\Extraer_dft_dxf_flatdxf.exe
+[009] [BOOT][CURRENT_DIR] C:\Planos_Automaticos-main\bin\x64\Debug
+[010] [BOOT][STARTUP_PATH] C:\Planos_Automaticos-main\bin\x64\Debug
+[011] [BOOT][OUTPUT_ROOT] 
+[012] [UI][METADATA][CLEAR_BEFORE_LOAD] scope=ALL
+[013] [UI][METADATA][STEP] Conectando a Solid Edge...
+[014] [ASM] Inicio lectura ensamblaje (subproceso STA COM)
+[015] [UI][METADATA][STEP] Conexión lista (nueva_instancia=True), abriendo: C:\P9216_01_CAD_3D\CJTO SINFIN CADEBRO 7  mts 002.asm
+[016] [UI][METADATA][STEP] Documents.Open terminado.
+[017] [UI][METADATA][LOAD_ASM] path=C:\P9216_01_CAD_3D\CJTO SINFIN CADEBRO 7  mts 002.asm
+[018] [UI][TITLEBLOCK][LOAD] Origen=documento abierto fillPartList=False
+[019] [UI][METADATA][ASM_FIELD_FOUND] field=Cliente
+[020] [UI][METADATA][ASM_FIELD_FOUND] field=Proyecto
+[021] [METADATA][PEDIDO][FROM] Custom.Pedido = 9216
+[022] [UI][METADATA][ASM_FIELD_FOUND] field=Pedido
+[023] [UI][METADATA][ASM_FIELD_EMPTY] field=Plano
+[024] [UI][METADATA][ASM_FIELD_FOUND] field=Titulo
+[025] [UI][METADATA][ASM_FIELD_FOUND] field=Revision
+[026] [UI][METADATA][ASM_FIELD_FOUND] field=Autor
+[027] [UI][METADATA][ASM_FIELD_EMPTY] field=Fecha
+[028] [UI][METADATA][ASM_FIELD_EMPTY] field=Material
+[029] [UI][METADATA][ASM_FIELD_EMPTY] field=Espesor
+[030] [UI][METADATA][ASM_FIELD_EMPTY] field=Denominacion
+[031] [UI][METADATA][ASM_FIELD_EMPTY] field=NombreArchivo
+[032] [UI][METADATA][ASM_FIELD_EMPTY] field=Cantidad
+[033] [UI][METADATA][ASM_FIELD_EMPTY] field=Numero
+[034] [UI][METADATA][ASM_FIELD_EMPTY] field=L
+[035] [UI][METADATA][ASM_FIELD_EMPTY] field=H
+[036] [UI][METADATA][ASM_FIELD_EMPTY] field=D
+[037] [UI][METADATA][ASM_FIELD_EMPTY] field=Peso
+[038] [DIM] Config desde UI: EnableAutoDimensioning=True (chkAutoDimensioning=True, RunUnitHorizontalExterior=False), AutoDimensioningMotor=LegacyV02IsolatedCopy, EnableSesdkPostDimensionIntrospection=True, PreferSweepAllDrawingDimensions=True, EnableDrawingViewDimensioningLab=False
+[039] [PROPS][UI] Título modo=Manual, plantillas diagnóstico=False

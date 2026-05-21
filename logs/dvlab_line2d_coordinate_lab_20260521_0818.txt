@@ -1,0 +1,34 @@
+﻿[EX] RunDiagnosticsContext.Initialize CreateDirectory docs\logs: UnauthorizedAccessException -> Acceso denegado a la ruta de acceso 'C:\Windows\System32\docs\logs'.
+[001] [DVLAB][ENTER]
+[002] [DVLAB][DOC] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\PLANOS AUTOMATICOS V00\DFT\Bandeja Superior grande con pliegue.dft
+[003] [DVLAB][SHEET][TRY] name=2D Model
+[004] [DVLAB][SHEET][TRY] name=Hoja A4
+[005] [DVLAB][SHEET][TRY] name=Hoja A4V
+[006] [DVLAB][SHEET][TRY] name=Hoja A3
+[007] [DVLAB][SHEET][TRY] name=Hoja A3V
+[008] [DVLAB][SHEET][TRY] name=A2_HZ
+[009] [DVLAB][SHEET][TRY] name=A2_V
+[010] [DVLAB][SHEET][TRY] name=A1_HZ
+[011] [DVLAB][SHEET][TRY] name=A1_V
+[012] [DVLAB][SHEET][TRY] name=Hoja1
+[013] [DVLAB][SHEET][SELECT] name=Hoja1 views=5
+[014] [DVLAB][VIEW][TRY] name=DrawingView 4503
+[015] [DVLAB][VIEW][SELECT] name=DrawingView 4503 dvLines=28
+[016] [DVLAB][LINE][SELECT] idx=1 type=__ComObject
+[017] [DVLAB][RAW][INIT] x1=-9999 y1=-9999 x2=-9999 y2=-9999
+[018] [DVLAB][RAW][START][TRY]
+[019] [DVLAB][RAW][START][OK] x=0.4575 y=0.1785
+[020] [DVLAB][RAW][END][TRY]
+[021] [DVLAB][RAW][END][OK] x=0.4575 y=-0.1785
+[022] [DVLAB][RAW][DELTA] dx=0 dy=-0.357 length=0.357
+[023] [DVLAB][RANGE][TRY]
+[024] [DVLAB][RANGE][OK] xmin=0.4575 ymin=-0.1785 xmax=0.4575 ymax=0.1785
+[025] [DVLAB][SHEET][START][INIT] xs=-9999 ys=-9999
+[026] [DVLAB][SHEET][START][TRY]
+[027] [DVLAB][SHEET][START][OK] xs=0.166792811561 ys=0.23965
+[028] [DVLAB][SHEET][END][INIT] xs=-9999 ys=-9999
+[029] [DVLAB][SHEET][END][TRY]
+[030] [DVLAB][SHEET][END][OK] xs=0.166792811561 ys=0.20395
+[031] [DVLAB][SHEET][DELTA] dx=0 dy=-0.0357 length=0.0357
+[032] [DVLAB][SANITY] rawStillInit=False rawAllZero=False rawLengthPositive=True sheetStillInit=False sheetAllZero=False sheetLengthPositive=True
+[033] [DVLAB][RESULT] OK reason=DVLine2d coordinates usable

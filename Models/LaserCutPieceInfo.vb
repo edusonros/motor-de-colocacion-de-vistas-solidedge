@@ -20,6 +20,8 @@ Public Class LaserCutPieceInfo
     Public Property SourceDftPath As String = ""
     Public Property Status As String = "Pendiente"
     Public Property Notes As String = ""
+    ''' <summary>Flat 1:1 o Principal 1:1 tras generar el plano (informativo).</summary>
+    Public Property PlacedViewMode As String = ""
 End Class
 
 Public Class LaserCutGenerateResult
@@ -27,6 +29,8 @@ Public Class LaserCutGenerateResult
     Public Property DftPath As String = ""
     Public Property DxfPath As String = ""
     Public Property BendListPath As String = ""
+    Public Property ExcelListPath As String = ""
+    Public Property HardwareListPath As String = ""
     Public Property LaserLogPath As String = ""
     Public Property ErrorMessage As String = ""
 End Class

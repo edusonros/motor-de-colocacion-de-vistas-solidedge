@@ -1,0 +1,1619 @@
+﻿[001] Inicio de proceso.
+[002] [BOOT][EXE_PATH] C:\Planos_Automaticos-main\bin\x64\Debug\Extraer_dft_dxf_flatdxf.exe
+[003] [BOOT][CURRENT_DIR] C:\Planos_Automaticos-main\bin\x64\Debug
+[004] [BOOT][STARTUP_PATH] C:\Planos_Automaticos-main\bin\x64\Debug
+[005] [BOOT][OUTPUT_ROOT] C:\1084.9034.00.24432-04-004-01-R2 CJTO SINFIN V01\PLANOS AUTOMATICOS V03
+[006] [BOOT][EXE_PATH] C:\Planos_Automaticos-main\bin\x64\Debug\Extraer_dft_dxf_flatdxf.exe
+[007] [BOOT][CURRENT_DIR] C:\Planos_Automaticos-main\bin\x64\Debug
+[008] [BOOT][STARTUP_PATH] C:\Planos_Automaticos-main\bin\x64\Debug
+[009] [BOOT][OUTPUT_ROOT] C:\1084.9034.00.24432-04-004-01-R2 CJTO SINFIN V01\PLANOS AUTOMATICOS V03
+[010] [DIAG][INIT][REUSE] runLog=C:\Planos_Automaticos-main\docs\logs\run_log_20260515_120929.txt
+[011] [DIAG][INIT][REUSE] comErrors=C:\Planos_Automaticos-main\docs\logs\com_errors_20260515_120929.txt
+[012] [DIAG][INIT] jobOutputRoot=C:\1084.9034.00.24432-04-004-01-R2 CJTO SINFIN V01\PLANOS AUTOMATICOS V03
+[013] [SE][CONNECT] Reutilizar instancia activa (GetActiveObject)...
+[014] Solid Edge: instancia existente reutilizada.
+[015] [SE][VISIBLE] True
+[016] [SE][DISPLAY_ALERTS] True
+[017] Leyendo archivo origen: C:\1084.9034.00.24432-04-004-01-R2 CJTO SINFIN V01\1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm
+[018] Tipo detectado: SheetMetalFile
+[019] Opciones -> DFT=True, PDF=True, DXF_DRAFT=True, DXF_FLAT=True
+[020] Opciones -> InsertProps=True, SourceMode=FromModelLink
+[021] [TITLEBLOCK] Mode=FromModelLink
+[022] [MOTOR][CONFIG] MotorPhase=FullSequence
+[023] [ENGINE][MODE] ProductionMode=True DebugDiagnosticsMode=True DimLaboratoryMode=False AutoDimMotor=LegacyV02IsolatedCopy
+[024] [1/1] Procesando: 1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm
+[025] [MOTOR][PHASE] FullSequence
+[026] [PROPS][WRITE] Plano ← Custom Custom.Plano OK
+[027] [PROPS][WRITE] Plano ← Custom Custom.plan OK
+[028] [PROPS][WRITE] DenominacionTitulo ← SummaryInformation.Title OK
+[029] [PROPS][WRITE] DenominacionTitulo ← Custom Custom.Denominacion OK
+[030] [PROPS][WRITE] DenominacionTitulo ← Custom Custom.Titulo OK
+[031] [PROPS][WRITE] DenominacionTitulo ← Custom Custom.nom OK
+[032] [PROPS][WRITE] NombreProyecto ← ProjectInformation.Project Name OK
+[033] [PROPS][WRITE] NombreProyecto ← Custom Custom.Proyecto OK
+[034] [PROPS][WRITE] NombreProyecto ← Custom Custom.proy OK
+[035] [PROPS][WRITE] Material ← MechanicalModeling.Material OK
+[036] [PROPS][WRITE] Material ← Custom Custom.Material OK
+[037] [PROPS][WRITE] Material ← Custom Custom.mat OK
+[038] [PROPS][WRITE] EmpresaCliente ← DocumentSummaryInformation.Company OK
+[039] [PROPS][WRITE] EmpresaCliente ← Custom Custom.Cliente OK
+[040] [PROPS][WRITE] NumeroDocumento ← ProjectInformation.Document Number OK
+[041] [PROPS][WRITE] NumeroDocumento ← Custom Custom.Numero de plano OK
+[042] [PROPS][WRITE] NumeroDocumento ← Custom Custom.CODIGO OK
+[043] [PROPS][WRITE] Revision ← SummaryInformation.Número de revisión OK
+[044] [PROPS][WRITE] Revision ← Custom Custom.Revision OK
+[045] [PROPS][WRITE] Autor ← SummaryInformation.Author OK
+[046] [PROPS][WRITE] Autor ← Custom Custom.Autor OK
+[047] [PROPS][WRITE] Autor ← Custom Custom.autor OK
+[048] [PROPS][WRITE] Autor ← Custom Custom.aut OK
+[049] [PROPS][WRITE] Espesor ← Custom Custom.Espesor OK
+[050] [PROPS][WRITE][SKIP] Pedido: vacío
+[051] [PROPS][WRITE] FechaPlano ← Custom Custom.FechaPlano OK
+[052] [PROPS][WRITE] FechaPlano ← Custom Custom.fec OK
+[053] [PROPS][WRITE] PesoMeta ← Custom Custom.Peso OK
+[054] [PROPS][WRITE] PartMeta_NombreArchivo ← Custom Custom.NombreArchivo OK
+[055] [PROPS][WRITE] PartMeta_Cantidad ← Custom Custom.Cantidad OK
+[EX] ApplyPropertiesToOpenModelDocument.Save: InvalidCastException -> UiaProviderFromIAccessible no es compatible con IAccessibles del proxy OLEACC
+[056] [PROPS][WRITE] Campos escritos en modelo=29
+[057] [PROPS][WRITE] Save=False
+[058] [PROPS][MODEL] Escritura previa al draft completada. Campos=29
+[059] [DFT][FULLPATH] C:\1084.9034.00.24432-04-004-01-R2 CJTO SINFIN V01\PLANOS AUTOMATICOS V03\DFT\1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.dft
+[060] Creando draft...
+[061] [VIEWLAYOUT][ENTER] Slot+Bbox placement (Range center)
+[062] [VIEWLAYOUT][CONFIG] EnableSlotBBoxViewLayout ejecutando motor extendido tras inserción AddByFold clásica
+[063] [VIEWLAYOUT][SHEET] width=0.42 height=0.297 orientation=landscape
+[064] [VIEWLAYOUT][SLOT][REF] Main [0.0264,0.1723]-[0.2334,0.2719]
+[065] [VIEWLAYOUT][SLOT][REF] Right [0.2454,0.1717]-[0.3965,0.2719]
+[066] [VIEWLAYOUT][SLOT][REF] Below [0.0264,0.0883]-[0.2334,0.1723]
+[067] [VIEWLAYOUT][SLOT][REF] Flat [0.0156,0.01]-[0.2198,0.0869]
+[068] [VIEWLAYOUT][SLOT][REF] Iso [0.3163,0.04]-[0.4098,0.1013]
+[069] [VIEWLAYOUT][SLOT][ACTUAL] Main [0.0264,0.1723]-[0.2334,0.2719]
+[070] [VIEWLAYOUT][SLOT][ACTUAL] Right [0.2454,0.1717]-[0.3965,0.2719]
+[071] [VIEWLAYOUT][SLOT][ACTUAL] Below [0.0264,0.0883]-[0.2334,0.1723]
+[072] [VIEWLAYOUT][SLOT][ACTUAL] Flat [0.0156,0.01]-[0.2198,0.0869]
+[073] [VIEWLAYOUT][SLOT][ACTUAL] Iso [0.3163,0.04]-[0.4098,0.1013]
+[074] [VIEWLAYOUT][FREE_AREA] vtx0 Sheet=(0.01,0.01)
+[075] [VIEWLAYOUT][FREE_AREA] vtx1 Sheet=(0.2198,0.01)
+[076] [VIEWLAYOUT][FREE_AREA] vtx2 Sheet=(0.2198,0.04)
+[077] [VIEWLAYOUT][FREE_AREA] vtx3 Sheet=(0.4098,0.04)
+[078] [VIEWLAYOUT][FREE_AREA] vtx4 Sheet=(0.4098,0.2762)
+[079] [VIEWLAYOUT][FREE_AREA] vtx5 Sheet=(0.01,0.2762)
+[080] [VIEWLAYOUT][VIEW][RANGE] Main name=DrawingView 4503 Range=(0,04,0,1348)-(0,162198,0,257) SF=0,5
+[081] [VIEWLAYOUT][VIEW][RANGE] Right name=DrawingView 4475 Range=(0,187198,0,1348)-(0,208898,0,257) SF=0,5
+[082] [VIEWLAYOUT][VIEW][RANGE] Below name=DrawingView 4411 Range=(0,04,0,0881)-(0,162198,0,1098) SF=0,5
+[083] [VIEWLAYOUT][VIEW][RANGE] Iso name=DrawingView 4312 Range=(0,32,0,095544)-(0,381975,0,14) SF=0,225
+[084] [VIEWLAYOUT][VIEW][RANGE] Flat name=DrawingView 3605 Range=(0,035,0,078445)-(0,380204,0,1) SF=0,491972
+[085] [VIEWLAYOUT][ROTATE_CHECK] Main h/w ratio=1,000019 umb=2
+[086] [VIEWLAYOUT][ROTATE_SKIP] ratio bajo umbral
+[087] [VIEWLAYOUT][SCALE][MAIN_GROUP] fits mult min=0.815057283 ceilingSf=0.407528642
+[088] [VIEWLAYOUT][SCALE][FIT] maxAllowed=0.407528642
+[089] [VIEWLAYOUT][SCALE][UNE] chosen=0.2
+[090] [VIEWLAYOUT][SCALE][ISO] ceilingSf=0.31025236
+[091] [VIEWLAYOUT][SCALE][FIT] maxAllowed=0.31025236
+[092] [VIEWLAYOUT][SCALE][UNE] chosen=0.2
+[093] [VIEWLAYOUT][SCALE][FLAT] ceilingSf=0.291018296
+[094] [VIEWLAYOUT][SCALE][FIT] maxAllowed=0.291018296
+[095] [VIEWLAYOUT][SCALE][UNE] chosen=0.2
+[096] [VIEWLAYOUT][CENTER][BEFORE] name=DrawingView 4503 Range=(0,072849,0,16765)-(0,129348,0,22415) cenR=(0,101099,0,1959) ori=(0,101099,0,1959) tgt=(0,1299,0,2221)
+[097] [VIEWLAYOUT][CENTER][MOVE] name=DrawingView 4503 newOrigin=(0,1299,0,2221)
+[098] [VIEWLAYOUT][CENTER][AFTER] name=DrawingView 4503 Range=(0,10165,0,19385)-(0,15815,0,25035)
+[099] [VIEWLAYOUT][CENTER][BEFORE] name=DrawingView 4475 Range=(0,189898,0,19385)-(0,206198,0,25035) cenR=(0,198048,0,2221) ori=(0,198048,0,2221) tgt=(0,32095,0,2218)
+[100] [VIEWLAYOUT][CENTER][MOVE] name=DrawingView 4475 newOrigin=(0,32095,0,2218)
+[101] [VIEWLAYOUT][CENTER][AFTER] name=DrawingView 4475 Range=(0,3128,0,19355)-(0,3291,0,25005)
+[102] [VIEWLAYOUT][CENTER][BEFORE] name=DrawingView 4411 Range=(0,10165,0,0908)-(0,15815,0,1071) cenR=(0,1299,0,09895) ori=(0,1299,0,09895) tgt=(0,1299,0,1303)
+[103] [VIEWLAYOUT][CENTER][MOVE] name=DrawingView 4411 newOrigin=(0,1299,0,1303)
+[104] [VIEWLAYOUT][CENTER][AFTER] name=DrawingView 4411 Range=(0,10165,0,12215)-(0,15815,0,13845)
+[105] [VIEWLAYOUT][CENTER][BEFORE] name=DrawingView 4312 Range=(0,322738,0,097308)-(0,379238,0,138236) cenR=(0,350988,0,117772) ori=(0,350987,0,117772) tgt=(0,36305,0,07065)
+[106] [VIEWLAYOUT][CENTER][MOVE] name=DrawingView 4312 newOrigin=(0,36305,0,07065)
+[107] [VIEWLAYOUT][CENTER][AFTER] name=DrawingView 4312 Range=(0,3348,0,050186)-(0,3913,0,091114)
+[108] [VIEWLAYOUT][CENTER][BEFORE] name=DrawingView 3605 Range=(0,133666,0,081072)-(0,281538,0,097372) cenR=(0,207602,0,089222) ori=(0,207602,0,089222) tgt=(0,1177,0,04845)
+[109] [VIEWLAYOUT][CENTER][MOVE] name=DrawingView 3605 newOrigin=(0,1177,0,04845)
+[110] [VIEWLAYOUT][CENTER][AFTER] name=DrawingView 3605 Range=(0,043764,0,0403)-(0,191636,0,0566)
+[111] [VIEWLAYOUT][VALIDATE][OK] Main within slot.
+[112] [VIEWLAYOUT][VALIDATE][OK] Right within slot.
+[113] [VIEWLAYOUT][VALIDATE][OK] Below within slot.
+[114] [VIEWLAYOUT][VALIDATE][OK] Iso within slot.
+[115] [VIEWLAYOUT][VALIDATE][OK] Flat within slot.
+[116] [VIEWLAYOUT][SUMMARY] format=A3 orient=landscape sheet_m=0.42x0.297 uneMain=0.2 uneIso=0.2
+[117] [VIEWLAYOUT][SUMMARY] uneFlat=0.2
+[118] [VIEWLAYOUT][SUMMARY] assignedSlot Main=Main [0.0264,0.1723]-[0.2334,0.2719]
+[119] [VIEWLAYOUT][SUMMARY] assignedSlot Right=Right [0.2454,0.1717]-[0.3965,0.2719]
+[120] [VIEWLAYOUT][SUMMARY] assignedSlot Below=Below [0.0264,0.0883]-[0.2334,0.1723]
+[121] [VIEWLAYOUT][SUMMARY] assignedSlot Flat=Flat [0.0156,0.01]-[0.2198,0.0869]
+[122] [VIEWLAYOUT][SUMMARY] assignedSlot Iso=Iso [0.3163,0.04]-[0.4098,0.1013]
+[123] [VIEWLAYOUT][VIEW][RANGE] Main name=DrawingView 4503 Range=(0,10165,0,19355)-(0,15815,0,25005) SF=0,2
+[124] [VIEWLAYOUT][VIEW][RANGE] Right name=DrawingView 4475 Range=(0,3128,0,19355)-(0,3291,0,25005) SF=0,2
+[125] [VIEWLAYOUT][VIEW][RANGE] Below name=DrawingView 4411 Range=(0,10165,0,12215)-(0,15815,0,13845) SF=0,2
+[126] [VIEWLAYOUT][VIEW][RANGE] Iso name=DrawingView 4312 Range=(0,3348,0,050186)-(0,3913,0,091114) SF=0,2
+[127] [VIEWLAYOUT][VIEW][RANGE] Flat name=DrawingView 3605 Range=(0,043764,0,0403)-(0,191636,0,0566) SF=0,2
+[128] [VIEWLAYOUT][SUMMARY] dentro_slot Main=True Right=True Below=True
+[129] [VIEWLAYOUT][SUMMARY] dentro_slot Iso=True
+[130] [VIEWLAYOUT][SUMMARY] dentro_slot Flat=True
+[131] [VIEWLAYOUT][SUMMARY] fallback_a_layout_anterior=false
+[132] [VIEWLAYOUT][ENTER] DONE
+[133] [PROPS][TITLEBLOCK][WRITE] Inicio sincronización cajetín/propiedades
+[134] [PROPS][MODE] Estrategia configurada: FromModelLink
+[135] [PROPS][MODE] ModelLinks detectados para estrategia: 1
+[136] [PROPS][MODE] Estrategia efectiva: FromModelLink
+[137] [PROPS][MODE] FromModelLink: la escritura de propiedades se realiza antes de crear el DFT. En esta fase solo se refresca el draft.
+[138] [PROPS][MLINK] ModelLinks=1
+[139] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[140] [PROPS][MODE][CHECK] PlaceholderScore=3 Title='TITULO' Project='PROYECTO' Company='CLIENTE'
+[141] [PROPS] Custom.Plano = '1084.9034.00.24432.S01.002.004.001' (add)
+[142] [PROPS] Custom.plan = '1084.9034.00.24432.S01.002.004.001' (add)
+[143] [PROPS][DFT_OPEN] Plano='1084.9034.00.24432.S01.002.004.001' procesado.
+[144] [PROPS][INFO] No se pudo escribir SummaryInformation.Title en documento abierto.
+[145] [PROPS][INFO] No se pudo escribir SummaryInformation.Document Title en documento abierto.
+[146] [PROPS] SummaryInformation.Título = 'Cuello Inferior para brida loca.' (update:Value(Let))
+[147] [PROPS][INFO] No se pudo escribir SummaryInformation.Titulo en documento abierto.
+[148] [PROPS] Custom.Denominacion = 'Cuello Inferior para brida loca.' (add)
+[149] [PROPS] Custom.Titulo = 'Cuello Inferior para brida loca.' (add)
+[150] [PROPS] Custom.nom = 'Cuello Inferior para brida loca.' (add)
+[151] [PROPS][DFT_OPEN] DenominacionTitulo='Cuello Inferior para brida loca.' procesado.
+[152] [PROPS] ProjectInformation.Project Name = '24432-04-004-01-R2' (update:Value(Let))
+[153] [PROPS][INFO] No se pudo escribir ProjectInformation.Nombre de proyecto en documento abierto.
+[154] [PROPS] Custom.Proyecto = '24432-04-004-01-R2' (add)
+[155] [PROPS] Custom.proy = '24432-04-004-01-R2' (add)
+[156] [PROPS][DFT_OPEN] NombreProyecto='24432-04-004-01-R2' procesado.
+[157] [PROPS][INFO] PropertySet no disponible en este documento: MechanicalModeling
+[158] [PROPS][INFO] No se pudo escribir ProjectInformation.Material en documento abierto.
+[159] [PROPS] Custom.Material = 'Acero inoxidable, 304' (add)
+[160] [PROPS] Custom.mat = 'Acero inoxidable, 304' (add)
+[161] [PROPS][DFT_OPEN] Material='Acero inoxidable, 304' procesado.
+[162] [PROPS][INFO] No se pudo escribir DocumentSummaryInformation.Company en documento abierto.
+[163] [PROPS] DocumentSummaryInformation.Empresa = 'EQUIPOS Y PROCESOS' (update:Value(Let))
+[164] [PROPS] Custom.Cliente = 'EQUIPOS Y PROCESOS' (add)
+[165] [PROPS][DFT_OPEN] EmpresaCliente='EQUIPOS Y PROCESOS' procesado.
+[166] [PROPS] ProjectInformation.Document Number = '1084.9034.00.24432.S01.002.004.001' (update:Value(Let))
+[167] [PROPS][INFO] No se pudo escribir ProjectInformation.Número de documento en documento abierto.
+[168] [PROPS] Custom.Numero de plano = '1084.9034.00.24432.S01.002.004.001' (add)
+[169] [PROPS] Custom.CODIGO = '1084.9034.00.24432.S01.002.004.001' (add)
+[170] [PROPS][DFT_OPEN] NumeroDocumento='1084.9034.00.24432.S01.002.004.001' procesado.
+[171] [PROPS] SummaryInformation.Número de revisión = '7' (update:Value(Let))
+[172] [PROPS][INFO] No se pudo escribir SummaryInformation.Revision Number en documento abierto.
+[173] [PROPS] ProjectInformation.Revision = '7' (update:Value(Let))
+[174] [PROPS][INFO] No se pudo escribir ProjectInformation.Revisión en documento abierto.
+[175] [PROPS] Custom.Revision = '7' (add)
+[176] [PROPS][DFT_OPEN] Revision='7' procesado.
+[177] [PROPS][INFO] No se pudo escribir SummaryInformation.Author en documento abierto.
+[178] [PROPS] SummaryInformation.Autor = 'Eduardo Sonsona' (update:Value(Let))
+[179] [PROPS] Custom.Autor = 'Eduardo Sonsona' (add)
+[180] [PROPS] Custom.autor = 'Eduardo Sonsona' (add)
+[181] [PROPS] Custom.aut = 'Eduardo Sonsona' (add)
+[182] [PROPS][DFT_OPEN] Autor='Eduardo Sonsona' procesado.
+[183] [PROPS][INFO] PropertySet no disponible en este documento: MechanicalModeling
+[184] [PROPS] Custom.Espesor = '3,00 mm' (add)
+[185] [PROPS][DFT_OPEN] Espesor='3,00 mm' procesado.
+[186] [PROPS][DFT_OPEN][SKIP] Pedido: valor vacío, no se escribe.
+[187] [PROPS] Custom.FechaPlano = '2026-05-15' (add)
+[188] [PROPS] Custom.fec = '2026-05-15' (add)
+[189] [PROPS][DFT_OPEN] FechaPlano='2026-05-15' procesado.
+[190] [PROPS][INFO] PropertySet no disponible en este documento: MechanicalModeling
+[191] [PROPS][INFO] No se pudo escribir ProjectInformation.Mass en documento abierto.
+[192] [PROPS] Custom.Peso = '0,293 kg' (add)
+[193] [PROPS][DFT_OPEN] PesoMeta='0,293 kg' procesado.
+[194] [PROPS] Custom.NombreArchivo = '1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm' (add)
+[195] [PROPS][DFT_OPEN] PartMeta_NombreArchivo='1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm' procesado.
+[196] [PROPS] Custom.Cantidad = '1' (add)
+[197] [PROPS][DFT_OPEN] PartMeta_Cantidad='1' procesado.
+[198] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[199] [PROPS][MODE][FALLBACK] Se aplicó fallback a FromDraft en DFT actual. Campos=29
+[200] [PROPS] Sincronización pre-guardado completada. Campos escritos=29
+[201] [DIM][NORM] PreferSweepAllDrawingDimensions=True → SweepAllEntities keep_intentional_dupes=False caps>=24/18/8 bandas moderadas (~mitad densidad)
+[202] [PARTSLIST][COORD] sheet_origin=top_left_A3_horizontal sheet_se=bottom_left_y_up
+[203] [PARTSLIST][EXISTING][FOUND] count=0
+[204] [PARTSLIST][CREATE][ENTER]
+[205] [PARTSLIST][VIEW][SELECTED] name=DrawingView 4503 type=1 area=0.00319
+[206] [PARTSLIST][ADD][TRY] method=AddEx savedSettings=PART_LIST
+[207] [PARTSLIST][ADD][OK]
+[208] [PARTSLIST][TABLESTYLE][OK] PART_LIST
+[209] [PARTSLIST][SAVEDSETTINGS][OK] PART_LIST
+[210] [PARTSLIST][ORIGIN][TRY] x=0.01 y=0.287
+[211] [PARTSLIST][UPDATE][OK]
+[212] [PARTSLIST][ORIGIN][AFTER] x=0 y=0
+[213] [PARTSLIST][ORIGIN][WARN] requested=(0.01,0.287) actual=(0,0)
+[214] [PARTSLIST][SETTINGS][CALL] GetListOfSavedSettings ByRef(Int32,count) ByRef(String(0..127)) buffer (SDK: no Nothing)
+[215] [PARTSLIST][SETTINGS][COUNT] count=8
+[216] [PARTSLIST][SETTINGS][ITEM] name=PART_LIST
+[217] [PARTSLIST][SETTINGS][ITEM] name=PART_LIST_CORTE
+[218] [PARTSLIST][SETTINGS][ITEM] name=PART_LIST_MONT
+[219] [PARTSLIST][SETTINGS][ITEM] name=ANSI
+[220] [PARTSLIST][SETTINGS][ITEM] name=ISO
+[221] [PARTSLIST][SETTINGS][ITEM] name=ISO - Hojas nuevas
+[222] [PARTSLIST][SETTINGS][ITEM] name=ANSI - Hojas nuevas
+[223] [PARTSLIST][SETTINGS][ITEM] name=Explosionada
+[224] [PARTSLIST][SETTINGS][FOUND_PART_LIST] True
+[225] [PARTSLIST][AUDIT] rows=1 cols=13 isUpToDate=True tableStyle=PART_LIST savedSettingsProp=
+[226] [PARTSLIST][EXISTING][ASSEMBLYFILE] C:\1084.9034.00.24432-04-004-01-R2 CJTO SINFIN V01\1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm
+[227] [PARTSLIST][REFCHECK][WARN] saved_settings_not_confirmed actual= expected=PART_LIST
+[228] [PARTSLIST][REFCHECK][OK] style=PART_LIST savedSettings=?
+[229] [ZONE][PARTSLIST] minX=0 minY=0 maxX=0.315 maxY=0.005
+[230] [PARTSLIST][REF][OK] assembly_linked
+[231] [ZONE][TITLEBLOCK] minX=0.25 minY=0.245 maxX=0.415 maxY=0.292
+[232] [ZONE][REVISION] minX=0.21 minY=0.26 maxX=0.32 maxY=0.292
+[233] [ZONE][BORDER] sheetApproxW=0.42 sheetApproxH=0.297 margin=0.005 (UNE129+AvoidBorder)
+[234] [DIM][FLAGS] Config_EnableAutoDimensioning=True
+[235] [DIM][FLAGS] Config_AutoDimensioningMotor=LegacyV02IsolatedCopy
+[236] [DIM][FLAGS] Config_EnableProductionDvRefCleanEngine=False
+[237] [DIM][FLAGS] Config_EnableDrawingViewDimensioningLab=False
+[238] [DIM][FLAGS] DimensionInsertionConfig_EnableDrawingViewDimensioningLab=False
+[239] [DIM][FLAGS] Effective_runLab=False
+[240] [DIM][FLAGS] Effective_runProductionDvRefClean=False
+[241] [DIM][FLAGS] Effective_runMainDimensioning=True
+[242] [DIM][DECISION] runLab=False runProductionDvRefClean=False runMainDimensioning=True reason=normal
+[243] [DIM][PIPE] DimensioningEngine → motor LegacyV02IsolatedCopy (LegacyV02DimensionMotorBridge)
+[244] [DIM][PIPE][V02] LegacyV02DimensionMotorBridge → namespace LegacyV02Dimensioning.UniqueDvAutoDimensioningEngine
+[245] [DIM][ENTER] único motor DV*2d
+[246] [DIM][UNE] dedupe_cleanup=True dedupe_cross_view=True keep_intentional_dupes=False largest_first=True iso129=True
+[247] [DIM][DOC] name=Plano12
+[248] [DIM][SHEET] name=Hoja1
+[249] [DIM][STYLE][LIST] ANSI (ft), ANSI (in), ISO (mm), ISO (cm), ISO (m), ISO, UNE, 2,5_ISO, U2, U2,5, U1,5, U3, U3,5, U1,75, ISO-2
+[250] [DIM][STYLE] resolved=U3,5
+[251] [DIM][VIEW][FOUND] total=5
+[252] [DIM][VIEW][PROCESS] idx=1 name=DrawingView 4503 orientation=
+[253] [DIM][VIEW][PROCESS] idx=2 name=DrawingView 4475 orientation=
+[254] [DIM][VIEW][PROCESS] idx=3 name=DrawingView 4411 orientation=
+[255] [DIM][VIEW][SKIP] idx=4 name=DrawingView 4312 reason=isometric_or_non_orthogonal type=2
+[256] [DIM][VIEW][PROCESS] idx=5 name=DrawingView 3605 orientation=
+[257] [DIM][ERR] DVLines2d: no se obtuvo ninguna línea utilizable (todas bajo umbral o no válidas).
+[258] [DIM][GEOM][COUNT] view=1 lines=2 arcs=2 circles=0 linestrings=0 splines=0 points=0
+[259] [DIM] Filtrado DVLines2d: totales=10, umbral longitud=0.000815m (5% ancho=0.0163m), descartadas cortas=0, otras descartadas=4, válidas=6, tolerancia eje=0.000016m, horiz=4, vert=2, paso suelto=False
+[260] [DIM] Extremos elegidos — izq: DVLine2d índice=4 L=0.0438m hoja (0.3192,0.1999)-(0.3192,0.2437) | der: DVLine2d índice=6 L=0.0438m hoja (0.3228,0.1999)-(0.3228,0.2437) | inf: DVLine2d índice=5 L=0.0036m hoja (0.3192,0.2216)-(0.3228,0.2216) | sup: DVLine2d índice=3 L=0.0036m hoja (0.3192,0.222)-(0.3228,0.222)
+[261] [DIM][GEOM][COUNT] view=2 lines=10 arcs=0 circles=0 linestrings=0 splines=0 points=0
+[262] [DIM] Filtrado DVLines2d: totales=6, umbral longitud=0.002825m (5% ancho=0.056499m), descartadas cortas=0, otras descartadas=2, válidas=4, tolerancia eje=0.000056m, horiz=2, vert=2, paso suelto=False
+[263] [DIM] Extremos elegidos — izq: DVLine2d índice=1 L=0.0036m hoja (0.1512,0.1321)-(0.1512,0.1285) | der: DVLine2d índice=2 L=0.0036m hoja (0.1518,0.1321)-(0.1518,0.1285) | inf: DVLine2d índice=4 L=0.0438m hoja (0.1518,0.1285)-(0.108,0.1285) | sup: DVLine2d índice=3 L=0.0438m hoja (0.1518,0.1321)-(0.108,0.1321)
+[264] [DIM][GEOM][COUNT] view=3 lines=6 arcs=0 circles=0 linestrings=0 splines=0 points=0
+[265] [DIM] Filtrado DVLines2d: totales=5, umbral longitud=0.007394m (5% ancho=0.147872m), descartadas cortas=2, otras descartadas=1, válidas=2, tolerancia eje=0.000148m, horiz=2, vert=0, paso suelto=False
+[266] [DIM] Extremos elegidos — izq: DVLine2d índice=1 L=0.1352m hoja (0.1853,0.0467)-(0.0501,0.0467) | der: DVLine2d índice=3 L=0.1352m hoja (0.0501,0.0503)-(0.1853,0.0503) | inf: DVLine2d índice=1 L=0.1352m hoja (0.1853,0.0467)-(0.0501,0.0467) | sup: DVLine2d índice=3 L=0.1352m hoja (0.0501,0.0503)-(0.1853,0.0503)
+[267] [DIM][GEOM][COUNT] view=4 lines=5 arcs=0 circles=0 linestrings=0 splines=0 points=0
+[268] [DIM][UNE][ORDER] vistas_ortogonales por area en hoja (mayor primero)
+[269] [DIM][SHEET][ACTIVE] name=Hoja1
+[270] [DIM][STYLE][COLLECTION] source=VIEW_SWEEP mode=object
+[271] [DIM][SWEEP][ORDER] view=1 total=4 strategy=inside_to_outside_by_band gap=small une_strict=True
+[272] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[273] [DIM][UNE][APPLY] view=1 kind=LINE band=H orderInBand=0 trackDistance=0.007187
+[274] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[275] [DIM][UNE][APPLY] view=1 kind=LINE band=H orderInBand=1 trackDistance=0.011858
+[276] [DIM][SWEEP][CREATE][OK] kind=ARC method=AddRadius
+[277] [DIM][UNE][APPLY] view=1 kind=ARC band=R orderInBand=0 trackDistance=0.005989
+[278] [DIM][SWEEP][CREATE][OK] kind=ARC method=AddRadius
+[279] [DIM][UNE][APPLY] view=1 kind=ARC band=R orderInBand=1 trackDistance=0.010062
+[280] [DIM][SUMMARY][VIEW] idx=1 name=DrawingView 4503 lines=2 arcs=2 circles=0 created=4
+[281] [DIM][SHEET][ACTIVE] name=Hoja1
+[282] [DIM][STYLE][COLLECTION] source=VIEW_SWEEP mode=object
+[283] [DIM][SWEEP][ORDER] view=4 total=5 strategy=inside_to_outside_by_band gap=small une_strict=True
+[284] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[285] [DIM][UNE][APPLY] view=4 kind=LINE band=H orderInBand=0 trackDistance=0.018809
+[286] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[287] [DIM][UNE][APPLY] view=4 kind=LINE band=H orderInBand=1 trackDistance=0.031035
+[288] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[289] [DIM][UNE][APPLY] view=4 kind=LINE band=H orderInBand=2 trackDistance=0.03604
+[290] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[291] [DIM][UNE][APPLY] view=4 kind=LINE band=H orderInBand=3 trackDistance=0.03604
+[292] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[293] [DIM][UNE][APPLY] view=4 kind=LINE band=H orderInBand=4 trackDistance=0.03604
+[294] [DIM][SUMMARY][VIEW] idx=4 name=DrawingView 3605 lines=5 arcs=0 circles=0 created=5
+[295] [DIM][SHEET][ACTIVE] name=Hoja1
+[296] [DIM][STYLE][COLLECTION] source=VIEW_SWEEP mode=object
+[297] [DIM][SWEEP][ORDER] view=2 total=10 strategy=inside_to_outside_by_band gap=small une_strict=True
+[298] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[299] [DIM][UNE][APPLY] view=2 kind=LINE band=H orderInBand=0 trackDistance=0.007187
+[300] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[301] [DIM][UNE][APPLY] view=2 kind=LINE band=H orderInBand=1 trackDistance=0.011858
+[302] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[303] [DIM][UNE][APPLY] view=2 kind=LINE band=H orderInBand=2 trackDistance=0.01653
+[304] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[305] [DIM][UNE][APPLY] view=2 kind=LINE band=H orderInBand=3 trackDistance=0.021201
+[306] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[307] [DIM][UNE][APPLY] view=2 kind=LINE band=H orderInBand=4 trackDistance=0.025872
+[308] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[309] [DIM][UNE][APPLY] view=2 kind=LINE band=H orderInBand=5 trackDistance=0.030544
+[310] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[311] [DIM][UNE][APPLY] view=2 kind=LINE band=H orderInBand=6 trackDistance=0.035215
+[312] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[313] [DIM][UNE][APPLY] view=2 kind=LINE band=H orderInBand=7 trackDistance=0.03604
+[314] [DIM][UNE][BAND_LIMIT][SUMMARY] view=2 H:skipped=2/limit=8
+[315] [DIM][SUMMARY][VIEW] idx=2 name=DrawingView 4475 lines=10 arcs=0 circles=0 created=8
+[316] [DIM][SHEET][ACTIVE] name=Hoja1
+[317] [DIM][STYLE][COLLECTION] source=VIEW_SWEEP mode=object
+[318] [DIM][SWEEP][ORDER] view=3 total=6 strategy=inside_to_outside_by_band gap=small une_strict=True
+[319] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[320] [DIM][UNE][APPLY] view=3 kind=LINE band=H orderInBand=0 trackDistance=0.007187
+[321] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[322] [DIM][UNE][APPLY] view=3 kind=LINE band=H orderInBand=1 trackDistance=0.011858
+[323] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[324] [DIM][UNE][APPLY] view=3 kind=LINE band=H orderInBand=2 trackDistance=0.016529
+[325] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[326] [DIM][UNE][APPLY] view=3 kind=LINE band=H orderInBand=3 trackDistance=0.021201
+[327] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[328] [DIM][UNE][APPLY] view=3 kind=LINE band=H orderInBand=4 trackDistance=0.025872
+[329] [DIM][SWEEP][CREATE][OK] kind=LINE method=AddLength
+[330] [DIM][UNE][APPLY] view=3 kind=LINE band=H orderInBand=5 trackDistance=0.030543
+[331] [DIM][SUMMARY][VIEW] idx=3 name=DrawingView 4411 lines=6 arcs=0 circles=0 created=6
+[332] [DIM][UNE129][ENTER] OrdenarCotasExistentesUNE129 only_arrange=True keep_duplicates=False views_ctx=4
+[333] [DIM][UNE129][DUPLICATE][INFO] value=3 keep=True reason=intentional_manual_keypoint_workflow count=2
+[334] [DIM][UNE129][DUPLICATE][INFO] value=676 keep=True reason=intentional_manual_keypoint_workflow count=2
+[335] [DIM][UNE129][DUPLICATE][INFO] value=18 keep=True reason=intentional_manual_keypoint_workflow count=13
+[336] [DIM][UNE129][DUPLICATE][INFO] value=219 keep=True reason=intentional_manual_keypoint_workflow count=4
+[337] [DIM][UNE129][SUMMARY] initial=23 final=23 moved=19 kept=4 overlapsAvoided=119 zoneNudges=1 duplicatesDetected=21 duplicatesDeleted=0 corruptDeleted=0
+[338] [DIM][UNE129][EXIT]
+[339] [DIM][SUMMARY][DOC] viewsTotal=4 viewsProcessed=4 viewsSkipped=0 dvLines=23 dvCircles=0 dvArcs=2 dvLineStrings=0 dvSplines=0 dvPoints=0 linearCreated=21 radialCreated=2 totalCreated=23 discarded=2 errors=0 ms=4784
+[340] [DIM] Motor único DV*2d finalizado.
+[341] [SESDK_PROBE][START] Introspección post-acotado (geometría DV + cotas). Ayuda de referencia: F:\sesdk_extraido\sesdk.chm
+[SESDK_PROBE][SHEET] name=Hoja1
+[SESDK_PROBE][VIEWS] count=5
+[SESDK_PROBE][VIEW] index=1 name=DrawingView 4503
+[SESDK_PROBE][PROPS] DrawingView TypeName=DrawingView
+  ScaleFactor=0.2
+  DrawingViewType=Drawing View Type - Principle View
+  CropLeft=0.0282495433789954
+  CropRight=0.0282495433789954
+  CropTop=0.02825
+  CropBottom=0.02825
+  Crop=False
+  Caption=
+  Suffix=
+  Description=
+  DisplayCaption=False
+  DisplaySuffix=False
+  DisplayScale=False
+  DisplayAnnotation=False
+  Annotation=<null>
+  Sheet=<COM:Sheet>
+  DisplayWindow=False
+  ModelLink=<COM:ModelLink>
+  IsUpToDate=True
+  TextFont=Utsaah
+  TextFontStyle=Text Font Normal
+  TextHeight=0.0035
+  TextRatio=1
+  TextColor=8421376
+  StyleName=U
+  Application=<COM:Application>
+  Index=1
+  Parent=<COM:Sheet>
+  Type=1298446368
+  Visible=True
+  ZOrder=2
+  Document=<COM:DraftDocument>
+  CoordinateSystems2d=<COM:CoordinateSystems2d>
+  ModelMembers=<COM:ModelMembers>
+  GraphicMembers=<COM:GraphicMembers>
+  ShowEdgesHiddenByOtherParts=True
+  ProcessPartIntersections=False
+  DVLines2d=<COM:DVLines2d>
+  DVArcs2d=<COM:DVArcs2d>
+  DVBSplineCurves2d=<COM:DVBSplineCurves2d>
+  DVCircles2d=<COM:DVCircles2d>
+  DVEllipses2d=<COM:DVEllipses2d>
+  DVLineStrings2d=<COM:DVLineStrings2d>
+  DVEllipticalArcs2d=<COM:DVEllipticalArcs2d>
+  DVPoints2d=<COM:DVPoints2d>
+  Configuration=
+  ViewType=0
+  MatchConfiguration=False
+  ScaleDimensionsAndAnnotations=False
+  Shading=False
+  ShadingQuality= 
+  ShadingAllowAssemblyOverrides=True
+  ShadingAllowPartFaceColors=True
+  ShadingShowVisibleEdges=True
+  ShadingGrayscale=False
+  ShadingFlat=False
+  ShadingTextures=True
+  ShadingReflections=True
+  IsSnapShot=False
+  SnapShotQuality=DrawingView SnapShot/Draft Quality Constants - NOT A SNAPSHOT/DRAFT QUALITY VIEW
+  VHL_ToleranceOverrideQuality=DrawingView VHL Tolerance Constants - Using Solid Edge Default VHL Tolerance
+  IsBroken=False
+  Snapshot=False
+  TangencyTolerance=0
+  ThreadAxisTolerance=0
+  BsplineSimplification=DrawingView Bspline Simplification Constants - Only Simplify Non-Planar Bsplines
+  IntersectionProcessing=DrawingView Intersection Processing Constants - No Intersection Processing
+  Defaults_ShowSectionHatch=True
+  Defaults_DeriveSectionHatchStyleNameFromPart=True
+  Defaults_SectionHatchStyleName=Normal
+  Defaults_VisibleEdgeStyleName=Visible
+  Defaults_ShowHiddenEdges=True
+[SESDK_PROBE][METHODS] DrawingView CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVLine2d][view 1] count=2
+[SESDK_PROBE][PROPS] DVLine2d.Item(1) TypeName=DVLine2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Line
+  Document=<COM:DraftDocument>
+  Length=0.003
+  Angle=3.13246020176259
+  KeyPointCount=3
+  SegmentedStyleCount=1
+  BendAngle=0
+  BendRadius=1.97626258336499E-323
+  ModelWelds=<COM:ModelWelds>
+  BendQuantity=0
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVLine2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVArc2d][view 1] count=2
+[SESDK_PROBE][PROPS] DVArc2d.Item(1) TypeName=DVArc2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Arc
+  Document=<COM:DraftDocument>
+  Radius=0.1065
+  StartAngle=6.27405285535239
+  SweepAngle=6.26492040352519
+  Orientation=Objects drawn Clockwise
+  KeyPointCount=8
+  SegmentedStyleCount=1
+  ModelWelds=<COM:ModelWelds>
+  BendAngle=0
+  BendRadius=1.97626258336499E-323
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVArc2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVCircle2d][view 1] count=0
+[SESDK_PROBE][DVLineString2d][view 1] count=0
+[SESDK_PROBE][DVBSplineCurve2d][view 1] count=0
+[SESDK_PROBE][VIEW] index=2 name=DrawingView 4475
+[SESDK_PROBE][PROPS] DrawingView TypeName=DrawingView
+  ScaleFactor=0.2
+  DrawingViewType=Drawing View Type - Principle View
+  CropLeft=0.00814999999999999
+  CropRight=0.00814999999999999
+  CropTop=0.02825
+  CropBottom=0.02825
+  Crop=False
+  Caption=
+  Suffix=
+  Description=
+  DisplayCaption=False
+  DisplaySuffix=False
+  DisplayScale=False
+  DisplayAnnotation=False
+  Annotation=<null>
+  Sheet=<COM:Sheet>
+  DisplayWindow=False
+  ModelLink=<COM:ModelLink>
+  IsUpToDate=True
+  TextFont=Utsaah
+  TextFontStyle=Text Font Normal
+  TextHeight=0.0035
+  TextRatio=1
+  TextColor=8421376
+  StyleName=U
+  Application=<COM:Application>
+  Index=2
+  Parent=<COM:Sheet>
+  Type=1298446368
+  Visible=True
+  ZOrder=3
+  Document=<COM:DraftDocument>
+  CoordinateSystems2d=<COM:CoordinateSystems2d>
+  ModelMembers=<COM:ModelMembers>
+  GraphicMembers=<COM:GraphicMembers>
+  ShowEdgesHiddenByOtherParts=True
+  ProcessPartIntersections=False
+  DVLines2d=<COM:DVLines2d>
+  DVArcs2d=<COM:DVArcs2d>
+  DVBSplineCurves2d=<COM:DVBSplineCurves2d>
+  DVCircles2d=<COM:DVCircles2d>
+  DVEllipses2d=<COM:DVEllipses2d>
+  DVLineStrings2d=<COM:DVLineStrings2d>
+  DVEllipticalArcs2d=<COM:DVEllipticalArcs2d>
+  DVPoints2d=<COM:DVPoints2d>
+  Configuration=
+  ViewType=0
+  MatchConfiguration=False
+  ScaleDimensionsAndAnnotations=False
+  Shading=False
+  ShadingQuality= 
+  ShadingAllowAssemblyOverrides=True
+  ShadingAllowPartFaceColors=True
+  ShadingShowVisibleEdges=True
+  ShadingGrayscale=False
+  ShadingFlat=False
+  ShadingTextures=True
+  ShadingReflections=True
+  IsSnapShot=False
+  SnapShotQuality=DrawingView SnapShot/Draft Quality Constants - NOT A SNAPSHOT/DRAFT QUALITY VIEW
+  VHL_ToleranceOverrideQuality=DrawingView VHL Tolerance Constants - Using Solid Edge Default VHL Tolerance
+  IsBroken=False
+  Snapshot=False
+  TangencyTolerance=0
+  ThreadAxisTolerance=0
+  BsplineSimplification=DrawingView Bspline Simplification Constants - Only Simplify Non-Planar Bsplines
+  IntersectionProcessing=DrawingView Intersection Processing Constants - No Intersection Processing
+  Defaults_ShowSectionHatch=True
+  Defaults_DeriveSectionHatchStyleNameFromPart=True
+  Defaults_SectionHatchStyleName=Normal
+  Defaults_VisibleEdgeStyleName=Visible
+  Defaults_ShowHiddenEdges=True
+[SESDK_PROBE][METHODS] DrawingView CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVLine2d][view 2] count=10
+[SESDK_PROBE][PROPS] DVLine2d.Item(1) TypeName=DVLine2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Line
+  Document=<COM:DraftDocument>
+  Length=0.018
+  Angle=0
+  KeyPointCount=3
+  SegmentedStyleCount=1
+  BendAngle=0
+  BendRadius=1.97626258336499E-323
+  ModelWelds=<COM:ModelWelds>
+  BendQuantity=0
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVLine2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVArc2d][view 2] count=0
+[SESDK_PROBE][DVCircle2d][view 2] count=0
+[SESDK_PROBE][DVLineString2d][view 2] count=0
+[SESDK_PROBE][DVBSplineCurve2d][view 2] count=0
+[SESDK_PROBE][VIEW] index=3 name=DrawingView 4411
+[SESDK_PROBE][PROPS] DrawingView TypeName=DrawingView
+  ScaleFactor=0.2
+  DrawingViewType=Drawing View Type - Principle View
+  CropLeft=0.0282495433789954
+  CropRight=0.0282495433789954
+  CropTop=0.00814999999999999
+  CropBottom=0.00814999999999999
+  Crop=False
+  Caption=
+  Suffix=
+  Description=
+  DisplayCaption=False
+  DisplaySuffix=False
+  DisplayScale=False
+  DisplayAnnotation=False
+  Annotation=<null>
+  Sheet=<COM:Sheet>
+  DisplayWindow=False
+  ModelLink=<COM:ModelLink>
+  IsUpToDate=True
+  TextFont=Utsaah
+  TextFontStyle=Text Font Normal
+  TextHeight=0.0035
+  TextRatio=1
+  TextColor=8421376
+  StyleName=U
+  Application=<COM:Application>
+  Index=3
+  Parent=<COM:Sheet>
+  Type=1298446368
+  Visible=True
+  ZOrder=4
+  Document=<COM:DraftDocument>
+  CoordinateSystems2d=<COM:CoordinateSystems2d>
+  ModelMembers=<COM:ModelMembers>
+  GraphicMembers=<COM:GraphicMembers>
+  ShowEdgesHiddenByOtherParts=True
+  ProcessPartIntersections=False
+  DVLines2d=<COM:DVLines2d>
+  DVArcs2d=<COM:DVArcs2d>
+  DVBSplineCurves2d=<COM:DVBSplineCurves2d>
+  DVCircles2d=<COM:DVCircles2d>
+  DVEllipses2d=<COM:DVEllipses2d>
+  DVLineStrings2d=<COM:DVLineStrings2d>
+  DVEllipticalArcs2d=<COM:DVEllipticalArcs2d>
+  DVPoints2d=<COM:DVPoints2d>
+  Configuration=
+  ViewType=0
+  MatchConfiguration=False
+  ScaleDimensionsAndAnnotations=False
+  Shading=False
+  ShadingQuality= 
+  ShadingAllowAssemblyOverrides=True
+  ShadingAllowPartFaceColors=True
+  ShadingShowVisibleEdges=True
+  ShadingGrayscale=False
+  ShadingFlat=False
+  ShadingTextures=True
+  ShadingReflections=True
+  IsSnapShot=False
+  SnapShotQuality=DrawingView SnapShot/Draft Quality Constants - NOT A SNAPSHOT/DRAFT QUALITY VIEW
+  VHL_ToleranceOverrideQuality=DrawingView VHL Tolerance Constants - Using Solid Edge Default VHL Tolerance
+  IsBroken=False
+  Snapshot=False
+  TangencyTolerance=0
+  ThreadAxisTolerance=0
+  BsplineSimplification=DrawingView Bspline Simplification Constants - Only Simplify Non-Planar Bsplines
+  IntersectionProcessing=DrawingView Intersection Processing Constants - No Intersection Processing
+  Defaults_ShowSectionHatch=True
+  Defaults_DeriveSectionHatchStyleNameFromPart=True
+  Defaults_SectionHatchStyleName=Normal
+  Defaults_VisibleEdgeStyleName=Visible
+  Defaults_ShowHiddenEdges=True
+[SESDK_PROBE][METHODS] DrawingView CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVLine2d][view 3] count=6
+[SESDK_PROBE][PROPS] DVLine2d.Item(1) TypeName=DVLine2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Line
+  Document=<COM:DraftDocument>
+  Length=0.018
+  Angle=-1.5707963267949
+  KeyPointCount=3
+  SegmentedStyleCount=1
+  BendAngle=0
+  BendRadius=1.97626258336499E-323
+  ModelWelds=<COM:ModelWelds>
+  BendQuantity=0
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVLine2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVArc2d][view 3] count=0
+[SESDK_PROBE][DVCircle2d][view 3] count=0
+[SESDK_PROBE][DVLineString2d][view 3] count=0
+[SESDK_PROBE][DVBSplineCurve2d][view 3] count=0
+[SESDK_PROBE][VIEW] index=4 name=DrawingView 4312
+[SESDK_PROBE][PROPS] DrawingView TypeName=DrawingView
+  ScaleFactor=0.2
+  DrawingViewType=Drawing View Type - Isometric View
+  CropLeft=0.0282496771201913
+  CropRight=0.0282503228798088
+  CropTop=0.0204634783261782
+  CropBottom=0.0204638511556672
+  Crop=False
+  Caption=
+  Suffix=
+  Description=
+  DisplayCaption=False
+  DisplaySuffix=False
+  DisplayScale=False
+  DisplayAnnotation=False
+  Annotation=<null>
+  Sheet=<COM:Sheet>
+  DisplayWindow=False
+  ModelLink=<COM:ModelLink>
+  IsUpToDate=True
+  TextFont=Utsaah
+  TextFontStyle=Text Font Normal
+  TextHeight=0.0035
+  TextRatio=1
+  TextColor=8421376
+  StyleName=U
+  Application=<COM:Application>
+  Index=4
+  Parent=<COM:Sheet>
+  Type=1298446368
+  Visible=True
+  ZOrder=5
+  Document=<COM:DraftDocument>
+  CoordinateSystems2d=<COM:CoordinateSystems2d>
+  ModelMembers=<COM:ModelMembers>
+  GraphicMembers=<COM:GraphicMembers>
+  ShowEdgesHiddenByOtherParts=False
+  ProcessPartIntersections=False
+  DVLines2d=<COM:DVLines2d>
+  DVArcs2d=<COM:DVArcs2d>
+  DVBSplineCurves2d=<COM:DVBSplineCurves2d>
+  DVCircles2d=<COM:DVCircles2d>
+  DVEllipses2d=<COM:DVEllipses2d>
+  DVLineStrings2d=<COM:DVLineStrings2d>
+  DVEllipticalArcs2d=<COM:DVEllipticalArcs2d>
+  DVPoints2d=<COM:DVPoints2d>
+  Configuration=
+  ViewType=0
+  MatchConfiguration=False
+  ScaleDimensionsAndAnnotations=False
+  Shading=False
+  ShadingQuality= 
+  ShadingAllowAssemblyOverrides=True
+  ShadingAllowPartFaceColors=True
+  ShadingShowVisibleEdges=True
+  ShadingGrayscale=False
+  ShadingFlat=False
+  ShadingTextures=True
+  ShadingReflections=True
+  IsSnapShot=False
+  SnapShotQuality=DrawingView SnapShot/Draft Quality Constants - NOT A SNAPSHOT/DRAFT QUALITY VIEW
+  VHL_ToleranceOverrideQuality=DrawingView VHL Tolerance Constants - Using Solid Edge Default VHL Tolerance
+  IsBroken=False
+  Snapshot=False
+  TangencyTolerance=0
+  ThreadAxisTolerance=0
+  BsplineSimplification=DrawingView Bspline Simplification Constants - Only Simplify Non-Planar Bsplines
+  IntersectionProcessing=DrawingView Intersection Processing Constants - No Intersection Processing
+  Defaults_ShowSectionHatch=True
+  Defaults_DeriveSectionHatchStyleNameFromPart=True
+  Defaults_SectionHatchStyleName=Normal
+  Defaults_VisibleEdgeStyleName=Visible
+  Defaults_ShowHiddenEdges=False
+[SESDK_PROBE][METHODS] DrawingView CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVLine2d][view 4] count=8
+[SESDK_PROBE][PROPS] DVLine2d.Item(1) TypeName=DVLine2d
+  Relationships=<COM:Relationships2d>
+  Application=<COM:Application>
+  DrawingView=<COM:DrawingView>
+  ModelMember=<COM:ModelMember>
+  EdgeType=GraphicMember Edge Type Constants - Model
+  Reference=<COM:Reference>
+  Type=DrawingView Derived Line
+  Document=<COM:DraftDocument>
+  Length=0.0146969384566991
+  Angle=1.5707963267949
+  KeyPointCount=3
+  SegmentedStyleCount=2
+  BendAngle=0
+  BendRadius=1.97626258336499E-323
+  ModelWelds=<COM:ModelWelds>
+  BendQuantity=0
+  AttributeSets=<COM:AttributeSets>
+[SESDK_PROBE][METHODS] DVLine2d.Item(1) CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DVArc2d][view 4] count=0
+[SESDK_PROBE][DVCircle2d][view 4] count=0
+[SESDK_PROBE][DVLineString2d][view 4] count=0
+[SESDK_PROBE][DVBSplineCurve2d][view 4] count=0
+[SESDK_PROBE][DIMENSIONS] count=23
+[SESDK_PROBE][DIM] index=1
+[SESDK_PROBE][PROPS] Dimension TypeName=Dimension
+  Value=0.00300000000000002
+  Style=<COM:DimStyle>
+  DimensionType=Linear Dimension
+  Constraint=False
+  Leader=False
+  Jogged=False
+  TerminatorPosition=False
+  OffsetLeader=False
+  BreakPosition=Break Position Center
+  BreakDistance=0.5
+  MeasurementAxis=False
+  MeasurementAxisDirection=False
+  ProjectionLineDirection=True
+  ProjectionArc=<null>
+  OriginLineDirection=<null>
+  MeasureLineDirection=<null>
+  AngleClockwise=<null>
+  TrackDistance=0.021442798897624
+  LeaderDistance=0.010499999858439
+  PrefixString=<null>
+  SuffixString=<null>
+  SubfixString=<null>
+  SuperfixString=<null>
+  OverrideString=<null>
+  PrimaryUpperTolerance=<null>
+  PrimaryLowerTolerance=<null>
+  PrimaryToleranceSymbol=<null>
+  SecondaryUpperTolerance=<null>
+  SecondaryLowerTolerance=<null>
+  SecondaryToleranceSymbol=<null>
+  DisplayType=Dimension Nominal
+  TrackAngle=-99
+  TextScale=1
+  AngleCompliment=<null>
+  DisplayHalf=<null>
+  DisplayByName=False
+  Inspection=False
+  Plane=<null>
+  Axis=<null>
+  PrefixInside=False
+  StatusOfDimension=Dimension Driven
+  GroupMemberType=Dimension Not A Group Member
+  Application=<COM:Application>
+  Index=1
+  Parent=<COM:Sheet>
+  Type=488188096
+  ZOrder=8
+  Document=<COM:DraftDocument>
+  KeyPointCount=7
+  AttributeSets=<COM:AttributeSets>
+  SecondValue=0
+  OverrideChamferAngleString=<null>
+  ChamferDimensionMode=Not a Chamfer Dimension
+  VariableTableName=V4590
+  MeasurementAxisEx=Corresponds to By Two Points
+  ProjectionLineAngle1=1.56166387496771
+  ProjectionLineAngle2=1.56166387496771
+  Formula=
+  DisplayName=V4590
+  SystemName=V4590
+  Expose=0
+  ExposeName=
+  SubfixString2=<null>
+  SubfixAlignment= 
+  Layer=Predeterminado
+  AbsoluteTrackDistance=0.021442798897624
+  PMIPlane=<null>
+  PMITrackDistance=0
+  UseStandardLimitAndFitTolerance=False
+  HoleClassString=<null>
+  ShaftClassString=<null>
+  InhibitZeroToleranceDisplay=False
+[SESDK_PROBE][METHODS] Dimension CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DIM] index=2
+[SESDK_PROBE][PROPS] Dimension TypeName=Dimension
+  Value=0.00300000000000002
+  Style=<COM:DimStyle>
+  DimensionType=Linear Dimension
+  Constraint=False
+  Leader=False
+  Jogged=False
+  TerminatorPosition=False
+  OffsetLeader=False
+  BreakPosition=Break Position Center
+  BreakDistance=0.5
+  MeasurementAxis=False
+  MeasurementAxisDirection=False
+  ProjectionLineDirection=True
+  ProjectionArc=<null>
+  OriginLineDirection=<null>
+  MeasureLineDirection=<null>
+  AngleClockwise=<null>
+  TrackDistance=0.0118582202121615
+  LeaderDistance=0.010499999858439
+  PrefixString=<null>
+  SuffixString=<null>
+  SubfixString=<null>
+  SuperfixString=<null>
+  OverrideString=<null>
+  PrimaryUpperTolerance=<null>
+  PrimaryLowerTolerance=<null>
+  PrimaryToleranceSymbol=<null>
+  SecondaryUpperTolerance=<null>
+  SecondaryLowerTolerance=<null>
+  SecondaryToleranceSymbol=<null>
+  DisplayType=Dimension Nominal
+  TrackAngle=-99
+  TextScale=1
+  AngleCompliment=<null>
+  DisplayHalf=<null>
+  DisplayByName=False
+  Inspection=False
+  Plane=<null>
+  Axis=<null>
+  PrefixInside=False
+  StatusOfDimension=Dimension Driven
+  GroupMemberType=Dimension Not A Group Member
+  Application=<COM:Application>
+  Index=2
+  Parent=<COM:Sheet>
+  Type=488188096
+  ZOrder=9
+  Document=<COM:DraftDocument>
+  KeyPointCount=7
+  AttributeSets=<COM:AttributeSets>
+  SecondValue=0
+  OverrideChamferAngleString=<null>
+  ChamferDimensionMode=Not a Chamfer Dimension
+  VariableTableName=V4592
+  MeasurementAxisEx=Corresponds to By Two Points
+  ProjectionLineAngle1=1.57992877862209
+  ProjectionLineAngle2=1.57992877862209
+  Formula=
+  DisplayName=V4592
+  SystemName=V4592
+  Expose=0
+  ExposeName=
+  SubfixString2=<null>
+  SubfixAlignment= 
+  Layer=Predeterminado
+  AbsoluteTrackDistance=0.0118582202121615
+  PMIPlane=<null>
+  PMITrackDistance=0
+  UseStandardLimitAndFitTolerance=False
+  HoleClassString=<null>
+  ShaftClassString=<null>
+  InhibitZeroToleranceDisplay=False
+[SESDK_PROBE][METHODS] Dimension CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DIM] index=3
+[SESDK_PROBE][PROPS] Dimension TypeName=Dimension
+  Value=0.1065
+  Style=<COM:DimStyle>
+  DimensionType=Radial Dimension
+  Constraint=False
+  Leader=False
+  Jogged=False
+  TerminatorPosition=False
+  OffsetLeader=False
+  BreakPosition=Break Position Center
+  BreakDistance=0.5
+  MeasurementAxis=False
+  MeasurementAxisDirection=False
+  ProjectionLineDirection=<null>
+  ProjectionArc=Projection Arc None
+  OriginLineDirection=<null>
+  MeasureLineDirection=<null>
+  AngleClockwise=<null>
+  TrackDistance=0.0166810005903244
+  LeaderDistance=0.010499999858439
+  PrefixString=<null>
+  SuffixString=<null>
+  SubfixString=<null>
+  SuperfixString=<null>
+  OverrideString=<null>
+  PrimaryUpperTolerance=<null>
+  PrimaryLowerTolerance=<null>
+  PrimaryToleranceSymbol=<null>
+  SecondaryUpperTolerance=<null>
+  SecondaryLowerTolerance=<null>
+  SecondaryToleranceSymbol=<null>
+  DisplayType=Dimension Nominal
+  TrackAngle=-99
+  TextScale=1
+  AngleCompliment=<null>
+  DisplayHalf=<null>
+  DisplayByName=False
+  Inspection=False
+  Plane=<null>
+  Axis=<null>
+  PrefixInside=False
+  StatusOfDimension=Dimension Driven
+  GroupMemberType=Dimension Not A Group Member
+  Application=<COM:Application>
+  Index=3
+  Parent=<COM:Sheet>
+  Type=488188096
+  ZOrder=10
+  Document=<COM:DraftDocument>
+  KeyPointCount=4
+  AttributeSets=<COM:AttributeSets>
+  SecondValue=0
+  OverrideChamferAngleString=<null>
+  ChamferDimensionMode=Not a Chamfer Dimension
+  VariableTableName=V4594
+  MeasurementAxisEx=Corresponds to Horizontal/Vertical
+  ProjectionLineAngle1=6.16954771440285
+  ProjectionLineAngle2=6.16954771440285
+  Formula=
+  DisplayName=V4594
+  SystemName=V4594
+  Expose=0
+  ExposeName=
+  SubfixString2=<null>
+  SubfixAlignment= 
+  Layer=Predeterminado
+  AbsoluteTrackDistance=0.0166810005903244
+  PMIPlane=<null>
+  PMITrackDistance=0
+  UseStandardLimitAndFitTolerance=False
+  HoleClassString=<null>
+  ShaftClassString=<null>
+  InhibitZeroToleranceDisplay=False
+[SESDK_PROBE][METHODS] Dimension CLR=System.__ComObject
+  ToString()
+[SESDK_PROBE][DIM] index=4 typename=Dimension
+[SESDK_PROBE][DIM] index=5 typename=Dimension
+[SESDK_PROBE][DIM] index=6 typename=Dimension
+[SESDK_PROBE][DIM] index=7 typename=Dimension
+[SESDK_PROBE][DIM] index=8 typename=Dimension
+[SESDK_PROBE][DIM] index=9 typename=Dimension
+[SESDK_PROBE][DIM] index=10 typename=Dimension
+[SESDK_PROBE][DIM] index=11 typename=Dimension
+[SESDK_PROBE][DIM] index=12 typename=Dimension
+[SESDK_PROBE][END]
+[342] [DIM] Fin acotado
+[343] [DV_METHODLAB][RUN] enabled=False
+[344] [DV_DIMLAB][RUN] enabled=False
+[345] [DROP2D][RUN] enabled=False
+[346] [DROP_SHEETS][RUN] enabled=False
+[347] [SUMMARY][DOC] file=C:\1084.9034.00.24432-04-004-01-R2 CJTO SINFIN V01\1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm
+[348] [SUMMARY][VIEWS] count=5 layout=OK
+[349] [SUMMARY][PARTSLIST] created=True rows=1 cols=13
+[350] [SUMMARY][DIMS] created=0 connected=0 visible=0 failed=0
+[351] [SUMMARY][STYLE] U3,5
+[352] [SUMMARY][OUTPUT] dft=C:\1084.9034.00.24432-04-004-01-R2 CJTO SINFIN V01\PLANOS AUTOMATICOS V03\DFT\1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.dft
+[353] [SUMMARY][RESULT] OK
+[354] [PARTLISTDATA][LHD][FROM_DIMENSIONS]
+[355] [PARTLISTDATA][LHD][VALUES_UNIQUE] 675,86,219,00,109,50,106,50,18,00,3,00
+[356] [PARTLISTDATA][LHD][ASSIGN] L=676 H=219 D=110
+[357] [ENGINE][PARTLIST][LHD] Calculado (DFT) → L=676 H=219 D=110
+[358] [ENGINE][PARTLIST] Actualizando PART_LIST desde configuración del job (no depende de Insertar propiedades en cajetín).
+[359] [PARTLISTDATA][WRITE] Inicio ApplyPartListSourceProperties
+[360] [PARTLISTDATA][WRITE] Ruta PropertyText → documento de pieza (columnas %{…|G} / %{…/CP|G}).
+[361] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[362] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[363] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[364] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[365] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[366] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[367] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[368] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[369] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[370] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[371] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[372] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[373] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[374] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[375] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[376] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[377] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[378] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[379] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[380] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[381] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[382] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[383] [PARTLISTDATA][PARTSLISTS] Count=1 scope=working-sheet
+[384] [PARTLISTDATA][PARTSLIST] index=1 parentSheet='PartsList 4560'
+[385] [PROPS][INFO] No se pudo escribir SummaryInformation.Número de artículo en documento abierto.
+[386] [PROPS][INFO] No se pudo escribir ProjectInformation.Número de artículo en documento abierto.
+[387] [PROPS][INFO] No se pudo escribir MechanicalModeling.Número de artículo en documento abierto.
+[388] [PROPS] Custom.Número de artículo = '1084.9034.00.24432.S01.002.004.001' (add)
+[389] [PARTLISTDATA][PROP_TEXT_WRITE] col=1 header='Nº' field='Número de artículo' custom=False ok=True value='1084.9034.00.24432.S01.002.004.001'
+[390] [PROPS][INFO] No se pudo escribir SummaryInformation.Cantidad en documento abierto.
+[391] [PROPS][INFO] No se pudo escribir ProjectInformation.Cantidad en documento abierto.
+[392] [PROPS][INFO] No se pudo escribir MechanicalModeling.Cantidad en documento abierto.
+[393] [PROPS] Custom.Cantidad = '1' (add)
+[394] [PARTLISTDATA][PROP_TEXT_WRITE] col=2 header='Cantidad' field='Cantidad' custom=False ok=True value='1'
+[395] [PROPS][INFO] No se pudo escribir SummaryInformation.Nombre de archivo (sin extensión) en documento abierto.
+[396] [PROPS][INFO] No se pudo escribir ProjectInformation.Nombre de archivo (sin extensión) en documento abierto.
+[397] [PROPS][INFO] No se pudo escribir MechanicalModeling.Nombre de archivo (sin extensión) en documento abierto.
+[398] [PROPS] Custom.Nombre de archivo (sin extensión) = '1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm' (add)
+[399] [PARTLISTDATA][PROP_TEXT_WRITE] col=3 header='CODIGO' field='Nombre de archivo (sin extensión)' custom=False ok=True value='1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm'
+[400] [PROPS][INFO] No se pudo escribir SummaryInformation.Nombre de archivo en documento abierto.
+[401] [PROPS][INFO] No se pudo escribir ProjectInformation.Nombre de archivo en documento abierto.
+[402] [PROPS][INFO] No se pudo escribir MechanicalModeling.Nombre de archivo en documento abierto.
+[403] [PROPS] Custom.Nombre de archivo = '1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm' (add)
+[404] [PARTLISTDATA][PROP_TEXT_WRITE] col=4 header='Nombre archivo' field='Nombre de archivo' custom=False ok=True value='1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm'
+[405] [PROPS][INFO] No se pudo escribir SummaryInformation.Title en documento abierto.
+[406] [PROPS] SummaryInformation.Título = 'Cuello Inferior para brida loca.' (update:Value(Let))
+[407] [PARTLISTDATA][PROP_TEXT_WRITE] col=5 header='DENOMINACION' field='Título' custom=False ok=True value='Cuello Inferior para brida loca.'
+[408] [PROPS][INFO] No se pudo escribir SummaryInformation.Comments en documento abierto.
+[409] [PROPS] SummaryInformation.Comentarios = 'Acero inoxidable, 304' (update:Value(Let))
+[410] [PARTLISTDATA][PROP_TEXT_WRITE] col=6 header='MATERIAL / REFª. PROVEEDOR' field='Comentarios' custom=False ok=True value='Acero inoxidable, 304'
+[411] [PROPS] Custom.Espesor = '3,00 mm' (add)
+[412] [PARTLISTDATA][PROP_TEXT_WRITE] col=7 header='Espesor' field='Espesor' custom=False ok=True value='3,00 mm'
+[413] [PROPS] Custom.L = '676' (add)
+[414] [PARTLISTDATA][PROP_TEXT_WRITE] col=8 header='L' field='L' custom=True ok=True value='676'
+[415] [PROPS] Custom.H = '219' (add)
+[416] [PARTLISTDATA][PROP_TEXT_WRITE] col=9 header='H' field='H' custom=True ok=True value='219'
+[417] [PROPS] Custom.D = '110' (add)
+[418] [PARTLISTDATA][PROP_TEXT_WRITE] col=10 header='D' field='D' custom=True ok=True value='110'
+[419] [PROPS][INFO] No se pudo escribir SummaryInformation.Masa (Cantidad) en documento abierto.
+[420] [PROPS][INFO] No se pudo escribir ProjectInformation.Masa (Cantidad) en documento abierto.
+[421] [PROPS][INFO] No se pudo escribir MechanicalModeling.Masa (Cantidad) en documento abierto.
+[422] [PROPS] Custom.Masa (Cantidad) = '0.293' (add)
+[423] [PARTLISTDATA][PROP_TEXT_WRITE] col=11 header='PESO' field='Masa (Cantidad)' custom=False ok=True value='0.293'
+[424] [PARTLISTDATA][PROP_TEXT_WRITE] total=11
+[425] [PROPS] Custom.CODIGO = '1084.9034.00.24432.S01.002.004.001' (add)
+[426] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.CODIGO=1084.9034.00.24432.S01.002.004.001
+[427] [PROPS] Custom.CODIGO = '1084.9034.00.24432.S01.002.004.001' (add)
+[428] [PARTLISTDATA][WRITE_DFT_PROP] Custom.CODIGO=1084.9034.00.24432.S01.002.004.001
+[429] [PROPS] Custom.Material = 'Acero inoxidable, 304' (add)
+[430] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Material=Acero inoxidable, 304
+[431] [PROPS] Custom.Material = 'Acero inoxidable, 304' (add)
+[432] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Material=Acero inoxidable, 304
+[433] [PROPS] Custom.Espesor = '3,00 mm' (add)
+[434] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Espesor=3,00 mm
+[435] [PROPS] Custom.Espesor = '3,00 mm' (add)
+[436] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Espesor=3,00 mm
+[437] [PROPS] Custom.L = '676' (add)
+[438] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.L=676
+[439] [PROPS] Custom.L = '676' (add)
+[440] [PARTLISTDATA][WRITE_DFT_PROP] Custom.L=676
+[441] [PROPS] Custom.H = '219' (add)
+[442] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.H=219
+[443] [PROPS] Custom.H = '219' (add)
+[444] [PARTLISTDATA][WRITE_DFT_PROP] Custom.H=219
+[445] [PROPS] Custom.D = '110' (add)
+[446] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.D=110
+[447] [PROPS] Custom.D = '110' (add)
+[448] [PARTLISTDATA][WRITE_DFT_PROP] Custom.D=110
+[449] [PROPS] Custom.Peso = '0,293 kg' (add)
+[450] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Peso=0,293 kg
+[451] [PROPS] Custom.Peso = '0,293 kg' (add)
+[452] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Peso=0,293 kg
+[453] [PROPS] Custom.Denominacion = 'Cuello Inferior para brida loca.' (add)
+[454] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Denominacion=Cuello Inferior para brida loca.
+[455] [PROPS] Custom.Denominacion = 'Cuello Inferior para brida loca.' (add)
+[456] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Denominacion=Cuello Inferior para brida loca.
+[457] [PROPS] Custom.NombreArchivo = '1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm' (add)
+[458] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.NombreArchivo=1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm
+[459] [PROPS] Custom.NombreArchivo = '1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm' (add)
+[460] [PARTLISTDATA][WRITE_DFT_PROP] Custom.NombreArchivo=1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm
+[461] [PROPS] Custom.Nombre = '1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm' (add)
+[462] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Nombre=1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm
+[463] [PROPS] Custom.Nombre = '1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm' (add)
+[464] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Nombre=1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm
+[465] [PROPS] Custom.Cantidad = '1' (add)
+[466] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Cantidad=1
+[467] [PROPS] Custom.Cantidad = '1' (add)
+[468] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Cantidad=1
+[469] [PROPS] Custom.Numero = '1084.9034.00.24432.S01.002.004.001' (add)
+[470] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Numero=1084.9034.00.24432.S01.002.004.001
+[471] [PROPS] Custom.Numero = '1084.9034.00.24432.S01.002.004.001' (add)
+[472] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Numero=1084.9034.00.24432.S01.002.004.001
+[473] [PARTLISTDATA][WRITE_MODEL_MM][SKIP] MechanicalModeling.Material (evitar stock abreviado en PART_LIST; usar Custom + celdas)
+[474] [PROPS][INFO] No se pudo escribir MechanicalModeling.Sheet Metal Gauge en documento abierto.
+[475] [PROPS][INFO] No se pudo escribir MechanicalModeling.Mass en documento abierto.
+[476] [PARTLISTDATA][WRITE_MODEL_MM][SAVE][WARN] UiaProviderFromIAccessible no es compatible con IAccessibles del proxy OLEACC
+[477] [PROPS][MLINK] ModelLinks=1
+[478] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[479] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[480] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[481] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[482] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[483] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[484] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[485] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[486] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[487] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[488] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[489] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[490] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[491] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[492] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[493] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[494] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[495] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[496] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[497] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[498] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[499] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[500] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[501] [PARTLISTDATA][PARTSLISTS] Count=1 scope=working-sheet
+[502] [PARTLISTDATA][PARTSLIST] index=1 parentSheet='PartsList 4560'
+[503] [PARTSLIST][UPDATE][OK] post_props index=1
+[504] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[505] [PARTLISTDATA][SHEET][PARTSLIST_PARENT][WARN] No se encuentra el miembro público 'Activate' en el tipo 'PartsList'.
+[506] [PARTSLIST][COL_DIAG] list=1 col=1 show=True header='Nº' PropertyText='%{Número de artículo|G}'
+[507] [PARTSLIST][COL_DIAG] list=1 col=2 show=True header='Cantidad' PropertyText='%{Cantidad|G}'
+[508] [PARTSLIST][COL_DIAG] list=1 col=3 show=False header='CODIGO' PropertyText='%{Nombre de archivo (sin extensión)|G}'
+[509] [PARTSLIST][COL_DIAG] list=1 col=4 show=True header='Nombre archivo' PropertyText='%{Nombre de archivo|G}'
+[510] [PARTSLIST][COL_DIAG] list=1 col=5 show=True header='DENOMINACION' PropertyText='%{Título|G}'
+[511] [PARTSLIST][COL_DIAG] list=1 col=6 show=True header='MATERIAL / REFª. PROVEEDOR' PropertyText='%{Comentarios|G}'
+[512] [PARTSLIST][COL_DIAG] list=1 col=7 show=True header='Espesor' PropertyText='%{Espesor|G}'
+[513] [PARTSLIST][COL_DIAG] list=1 col=8 show=True header='L' PropertyText='%{L/CP|G}'
+[514] [PARTSLIST][COL_DIAG] list=1 col=9 show=True header='H' PropertyText='%{H/CP|G}'
+[515] [PARTSLIST][COL_DIAG] list=1 col=10 show=True header='D' PropertyText='%{D/CP|G}'
+[516] [PARTSLIST][COL_DIAG] list=1 col=11 show=True header='PESO' PropertyText='%{Masa (Cantidad)|G}'
+[517] [PARTSLIST][COL_DIAG] list=1 col=12 show=False header='Orden por tipo de componente' PropertyText='%{Orden por tipo de componente|G}'
+[518] [PARTSLIST][COL_DIAG] list=1 col=13 show=False header='Orden del conjunto' PropertyText='%{Orden del conjunto|G}'
+[519] [PARTLISTDATA][CELLS] list=1 rows=1 hdrRows=1 dataRow=1 candidates=1
+[520] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=3 value='1084.9034.00.24432.S01.002.004.001' IsOverridden=True
+[521] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=5 value='Cuello Inferior para brida loca.' IsOverridden=True
+[522] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=6 value='Acero inoxidable, 304' IsOverridden=True
+[523] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=7 value='3,00 mm' IsOverridden=True
+[524] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=8 value='676' IsOverridden=True
+[525] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=9 value='219' IsOverridden=True
+[526] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=10 value='110' IsOverridden=True
+[527] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=11 value='0,293 kg' IsOverridden=True
+[528] [PARTLISTDATA][CELLS_PUSH] list=1 fila=1 CODIGO, DENOMINACION, Material, Espesor, L, H, D, Peso visibleEsp=False visibleLHD=FalseFalseFalse
+[529] [PARTSLIST][CELL_READBACK] list=1 hdrRows=1 rows=1 r1c3='1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm'; r1c5='Cuello Inferior para brida loca.'; r1c6='Acero inoxidable, 304'; r1c11='0,293 kg'
+[530] [PARTLISTDATA][CONVERT_TABLE] Enlaces/override no muestran Espesor o L/H/D; convirtiendo a tabla y escribiendo celdas.
+[531] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[532] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[533] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[534] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[535] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[536] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[537] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[538] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[539] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[540] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[541] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[542] [PARTLISTDATA][SHEET][PARTSLIST_PARENT][WARN] No se encuentra el miembro público 'Activate' en el tipo 'Table'.
+[543] [TABLE][CELL_WRITE][OK] r=1 c=6 value='Acero inoxidable, 304' IsOverridden=False
+[544] [TABLE][CELL_WRITE][OK] r=1 c=7 value='3,00 mm' IsOverridden=False
+[545] [TABLE][CELL_WRITE][OK] r=1 c=8 value='676' IsOverridden=False
+[546] [TABLE][CELL_WRITE][OK] r=1 c=9 value='219' IsOverridden=False
+[547] [TABLE][CELL_WRITE][OK] r=1 c=10 value='110' IsOverridden=False
+[548] [TABLE][CELL_WRITE][OK] r=1 c=5 value='Cuello Inferior para brida loca.' IsOverridden=False
+[549] [TABLE][CELL_WRITE][OK] r=1 c=11 value='0,293 kg' IsOverridden=False
+[550] [PARTLISTDATA][ConvertToTable] fila=1 Material, Espesor, L, H, D, DENOMINACION, Peso
+[551] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[552] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[553] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[554] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[555] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[556] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[557] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[558] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[559] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[560] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[561] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[562] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[563] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[564] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[565] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[566] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[567] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[568] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[569] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[570] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[571] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[572] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[573] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[574] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[575] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[576] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[577] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[578] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[579] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[580] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[581] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[582] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[583] [PARTLISTDATA][TABLE_INVENTORY] Tables=1 DraftTables=0
+[584] [PARTLISTDATA][TABLE_INVENTORY] #1 sheet='' cols=11 rows=1
+[585] [PARTLISTDATA][TABLE_FALLBACK] Tabla candidata sheet='' score=9 (pestaña «Datos» de Propiedades de tabla)
+[586] [TABLE][COL_DIAG] col=1 header='Nº' PropertyText=''
+[587] [TABLE][COL_DIAG] col=2 header='Cantidad' PropertyText=''
+[588] [TABLE][COL_DIAG] col=3 header='CODIGO' PropertyText=''
+[589] [TABLE][COL_DIAG] col=4 header='Nombre archivo' PropertyText=''
+[590] [TABLE][COL_DIAG] col=5 header='DENOMINACION' PropertyText=''
+[591] [TABLE][COL_DIAG] col=6 header='MATERIAL / REFª. PROVEEDOR' PropertyText=''
+[592] [TABLE][COL_DIAG] col=7 header='Espesor' PropertyText=''
+[593] [TABLE][COL_DIAG] col=8 header='L' PropertyText=''
+[594] [TABLE][COL_DIAG] col=9 header='H' PropertyText=''
+[595] [TABLE][COL_DIAG] col=10 header='D' PropertyText=''
+[596] [TABLE][COL_DIAG] col=11 header='PESO' PropertyText=''
+[597] [TABLE][CELL_WRITE][OK] r=1 c=6 value='Acero inoxidable, 304' IsOverridden=False
+[598] [TABLE][CELL_WRITE][OK] r=1 c=7 value='3,00 mm' IsOverridden=False
+[599] [TABLE][CELL_WRITE][OK] r=1 c=8 value='676' IsOverridden=False
+[600] [TABLE][CELL_WRITE][OK] r=1 c=9 value='219' IsOverridden=False
+[601] [TABLE][CELL_WRITE][OK] r=1 c=10 value='110' IsOverridden=False
+[602] [TABLE][CELL_WRITE][OK] r=1 c=5 value='Cuello Inferior para brida loca.' IsOverridden=False
+[603] [TABLE][CELL_WRITE][OK] r=1 c=11 value='0,293 kg' IsOverridden=False
+[604] [PARTLISTDATA][TABLE_FALLBACK] fila=1 Material, Espesor, L, H, D, DENOMINACION, Peso
+[605] [PARTLISTDATA][TABLE_FALLBACK][UPDATE][OK]
+[606] [PARTLISTDATA][WRITE] Fin
+[607] Guardando DFT...
+[608] [DFT][AUDIT][OK] C:\Planos_Automaticos-main\docs\logs\audit_1084.9034.00.24432.S01.002.004.001_L3_Collarin_18_mm_20260515_120929.txt
+[609] [DIAG][AUDIT][OK] C:\Planos_Automaticos-main\docs\logs\audit_1084.9034.00.24432.S01.002.004.001_L3_Collarin_18_mm_20260515_120929.txt
+[610] [GEOM][OK] C:\Planos_Automaticos-main\docs\logs\geometry_1084.9034.00.24432.S01.002.004.001_L3_Collarin_18_mm_20260515_120929.txt
+[611] [DIAG][GEOM][OK] C:\Planos_Automaticos-main\docs\logs\geometry_1084.9034.00.24432.S01.002.004.001_L3_Collarin_18_mm_20260515_120929.txt
+[612] [PROPS][MODE] ApplyPropertiesToSavedDraft -> FromModelLink
+[613] [PROPS][MLINK] ModelLinks=1
+[614] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[615] [PARTLISTDATA][DFT_RESOLVE][SCAN] Buscando '1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.dft' entre 3 documento(s) abiertos:
+[616] [PARTLISTDATA][DFT_RESOLVE][SCAN] #1 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\CJTO SINFIN CADEBRO 7  mts 002.asm'
+[617] [PARTLISTDATA][DFT_RESOLVE][SCAN] #2 match=False PartsLists=0 'C:\Eduardo\PLANOS AUTOMATICOS V08\DFT\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.dft'
+[618] [PARTLISTDATA][DFT_RESOLVE][SCAN] #3 match=True PartsLists=0 'C:\1084.9034.00.24432-04-004-01-R2 CJTO SINFIN V01\PLANOS AUTOMATICOS V03\DFT\1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.dft'
+[619] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[620] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[621] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[622] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[623] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[624] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[625] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[626] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[627] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[628] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[629] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[630] [PARTLISTDATA][DFT_RESOLVE][SCAN] Buscando '1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.dft' entre 3 documento(s) abiertos:
+[631] [PARTLISTDATA][DFT_RESOLVE][SCAN] #1 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\CJTO SINFIN CADEBRO 7  mts 002.asm'
+[632] [PARTLISTDATA][DFT_RESOLVE][SCAN] #2 match=False PartsLists=0 'C:\Eduardo\PLANOS AUTOMATICOS V08\DFT\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.dft'
+[633] [PARTLISTDATA][DFT_RESOLVE][SCAN] #3 match=True PartsLists=0 'C:\1084.9034.00.24432-04-004-01-R2 CJTO SINFIN V01\PLANOS AUTOMATICOS V03\DFT\1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.dft'
+[634] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[635] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[636] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[637] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[638] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[639] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[640] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[641] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[642] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[643] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[644] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[645] [PARTLISTDATA][SHEET_SCAN] --- Pestañas del DFT (la PART_LIST no está en plantillas A4/A3) ---
+[646] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[647] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[648] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[649] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[650] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[651] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[652] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[653] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[654] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[655] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[656] [PARTLISTDATA][PARTSLISTS][WARN] Sin listas de piezas en el DFT (Count=0). FullName=C:\1084.9034.00.24432-04-004-01-R2 CJTO SINFIN V01\PLANOS AUTOMATICOS V03\DFT\1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.dft
+[657] [PARTLISTDATA][PARTSLISTS][HINT] La PART_LIST suele estar en «Hoja 1» (no en plantillas A4/A3/A2). Active esa pestaña en SE y reintente.
+[658] [PARTSLIST][UPDATE][SKIP] No hay PartsLists; la PART_LIST del plano no se refrescará por API.
+[659] [PARTLISTDATA][TABLE_INVENTORY] Tables=1 DraftTables=0
+[660] [PARTLISTDATA][TABLE_INVENTORY] #1 sheet='' cols=11 rows=1
+[661] Propiedades guardadas en DFT final: 1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.dft
+[662] DFT: 1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.dft
+[663] [DFT][SUMMARYINFO] Iniciando escritura directa sobre DFT.
+[664] [DFT][SUMMARYINFO][SKIP] Subject: Pedido vacío en UI (no se escribe denominación aquí).
+[665] [DFT][SUMMARYINFO] Title='Cuello Inferior para brida loca.'
+[666] [PROPS] ProjectInformation.Document Number = '1084.9034.00.24432.S01.002.004.001' (update:Value(Let))
+[667] [PROPS][INFO] No se pudo escribir ProjectInformation.Número de documento en documento abierto.
+[668] [DFT][SUMMARYINFO] Company='EQUIPOS Y PROCESOS'
+[669] [DFT][SUMMARYINFO] ProjectName='24432-04-004-01-R2'
+[670] [DFT][SUMMARYINFO] Save=True intento=1
+[671] [DFT][SUMMARYINFO] Save=True
+[672] Exportando PDF...
+[673] PDF: 1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.pdf
+[674] Exportando DXF desde DFT...
+[675] DXF(Draft): 1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.dxf
+[676] Documento DFT cerrado para: 1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm
+[677] [FLAT] Analizando pieza de chapa: C:\1084.9034.00.24432-04-004-01-R2 CJTO SINFIN V01\1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm
+[678] [FLAT] Es documento SheetMetal: True
+[679] [FLAT] Tiene flat existente: True
+[680] [FLAT] Se reutilizará flat existente
+[681] [FLAT] No se intentará regenerar flat
+[682] [FLAT] Método de exportación utilizado: Models.SaveAsFlatDXFEx (sin referencias Face/Edge forzadas)
+[683] [FLAT] DXF Flat exportado correctamente: C:\1084.9034.00.24432-04-004-01-R2 CJTO SINFIN V01\PLANOS AUTOMATICOS V03\DXF\1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm_FLAT.dxf
+[684] DXF(Flat): 1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm_FLAT.dxf
+[685] RESUMEN -> Procesados=1, OK=1, Error=0, DFT=1, PDF=1, DXF=1, FLAT=1, Omitidos=0[686] [SUMMARY][DIAG] runLog=C:\Planos_Automaticos-main\docs\logs\run_log_20260515_120929.txt
+[687] [SUMMARY][DIAG] comErrors=C:\Planos_Automaticos-main\docs\logs\com_errors_20260515_120929.txt
+[688] [SUMMARY][DIAG] audit=C:\Planos_Automaticos-main\docs\logs\audit_1084.9034.00.24432.S01.002.004.001_L3_Collarin_18_mm_20260515_120929.txt
+[689] [SUMMARY][DIAG] geometry=C:\Planos_Automaticos-main\docs\logs\geometry_1084.9034.00.24432.S01.002.004.001_L3_Collarin_18_mm_20260515_120929.txt
+[690] Solid Edge permanece abierto (instancia preexistente).
+[691] Proceso finalizado OK. Procesados=1, Errores=0
+[692] [UI][METADATA][DFT][STEP] Conectando y abriendo: C:\Eduardo\PLANOS AUTOMATICOS V16\DFT\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.dft
+[693] [UI][TITLEBLOCK][LOAD] Origen=documento abierto fillPartList=True
+[694] [UI][METADATA][DFT_FIELD_FOUND] field=Cliente
+[695] [UI][METADATA][DFT_FIELD_FOUND] field=Proyecto
+[696] [METADATA][PEDIDO][FROM] Custom.Pedido = 3586
+[697] [UI][METADATA][DFT_FIELD_FOUND] field=Pedido
+[698] [UI][METADATA][DFT_FIELD_EMPTY] field=Plano
+[699] [UI][METADATA][DFT_FIELD_FOUND] field=Titulo
+[700] [UI][METADATA][DFT_FIELD_FOUND] field=Denominacion
+[701] [UI][METADATA][DFT_FIELD_FOUND] field=Revision
+[702] [UI][METADATA][DFT_FIELD_FOUND] field=Autor
+[703] [UI][METADATA][DFT_FIELD_EMPTY] field=Fecha
+[704] [PARTLISTDATA][MATERIAL][MISSING]
+[705] [UI][METADATA][DFT_FIELD_EMPTY] field=Material
+[706] [PARTLISTDATA][ESPESOR][MISSING]
+[707] [UI][METADATA][DFT_FIELD_EMPTY] field=Espesor
+[708] [PESO][MISSING] Sin PartDocument/SheetMetalDocument o Models(1).
+[709] [PESO][MISSING]
+[710] [UI][METADATA][DFT_FIELD_EMPTY] field=Peso
+[711] [PARTLISTDATA][LHD][FROM_DV_BBOX]
+[712] [PARTLISTDATA][LHD][VALUES_UNIQUE] 189,70,124,88,77,60,67,20,57,70,55,85,30,70
+[713] [PARTLISTDATA][LHD][ASSIGN] L=190 H=125 D=78
+[714] [UI][METADATA][DFT_FIELD_FOUND] field=NombreArchivo
+[715] [UI][METADATA][DFT_FIELD_FOUND] field=L
+[716] [UI][METADATA][DFT_FIELD_FOUND] field=H
+[717] [UI][METADATA][DFT_FIELD_FOUND] field=D
+[718] [UI][METADATA][DFT][OVERLAY] Custom PART_LIST aplicado si existía en DFT.
+[719] [UI][METADATA][DFT][PARTSLIST_ROW] Material
+[720] [UI][METADATA][DFT][LINK] Enriqueciendo desde: C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[721] [UI][METADATA][DFT_FIELD_FOUND] field=NombreArchivo
+[722] [PARTLISTDATA][ESPESOR][FOUND_MODEL] 3,00 mm
+[723] [UI][METADATA][DFT_FIELD_FOUND] field=Espesor
+[724] [PESO][FOUND] value=0.920675399436905 source=Model.MassProperties
+[725] [UI][METADATA][DFT_FIELD_FOUND] field=Peso
+[726] [PARTLISTDATA][LHD][FROM_DV_BBOX]
+[727] [PARTLISTDATA][LHD][VALUES_UNIQUE] 189,70,124,88,77,60,67,20,57,70,55,85,30,70
+[728] [PARTLISTDATA][LHD][ASSIGN] L=190 H=125 D=78
+[729] [UI][METADATA][DFT_FIELD_FOUND] field=L
+[730] [UI][METADATA][DFT_FIELD_FOUND] field=H
+[731] [UI][METADATA][DFT_FIELD_FOUND] field=D
+[732] [UI][METADATA][DFT_LOAD] path=C:\Eduardo\PLANOS AUTOMATICOS V16\DFT\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.dft
+[733] [DIM] Config desde UI: EnableAutoDimensioning=True (chkAutoDimensioning=True, RunUnitHorizontalExterior=False), AutoDimensioningMotor=LegacyV02IsolatedCopy, EnableSesdkPostDimensionIntrospection=True, PreferSweepAllDrawingDimensions=True, EnableDrawingViewDimensioningLab=False
+[734] [PROPS][UI] Título modo=Manual, plantillas diagnóstico=False
+[735] [UI][DFT] Aplicación manual iniciada para: C:\1084.9034.00.24432-04-004-01-R2 CJTO SINFIN V01\1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm
+[736] [UI][DFT] DFT encontrado: C:\Eduardo\PLANOS AUTOMATICOS V16\DFT\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.dft
+[737] [UI][DFT][APPLY] Abriendo DFT: C:\Eduardo\PLANOS AUTOMATICOS V16\DFT\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.dft
+[738] [UI][DFT][APPLY] Modelo enlazado: C:\1084.9034.00.24432-04-004-01-R2 CJTO SINFIN V01\1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm
+[739] [PARTLISTDATA][DFT_OPEN] C:\Eduardo\PLANOS AUTOMATICOS V16\DFT\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.dft
+[740] [PARTLISTDATA][MODEL_OPEN] C:\1084.9034.00.24432-04-004-01-R2 CJTO SINFIN V01\1084.9034.00.24432.S01.002.004.001 L3 Collarin 18 mm.psm
+[741] [DFT][SUMMARYINFO] Iniciando escritura directa sobre DFT.
+[742] [DFT][SUMMARYINFO] Subject='3586'
+[743] [DFT][SUMMARYINFO] Title='Cuello Superior'
+[744] [DFT][SUMMARYINFO] Company='BUDENHEIM / 01'
+[745] [DFT][SUMMARYINFO] ProjectName='24432-04-004-01-R2'
+[746] [DFT][SUMMARYINFO] Save=True intento=1
+[747] [DFT][SUMMARYINFO] Save=True
+[748] [UI][DFT][APPLY] SummaryInfo=True
+[749] [PARTLISTDATA][SNAPSHOT] --- Valores UI → Custom.* (pieza + DFT) y fila PART_LIST ---
+[750] [PARTLISTDATA][SNAPSHOT] Plano:
+[751] [PARTLISTDATA][SNAPSHOT] Título: Cuello Superior
+[752] [PARTLISTDATA][SNAPSHOT] Denominación (lista):
+[753] [PARTLISTDATA][SNAPSHOT] Material / Espesor: Acero inoxidable, 304 | 3,00 mm
+[754] [PARTLISTDATA][SNAPSHOT] L/H/D: 190 × 125 × 78
+[755] [PARTLISTDATA][SNAPSHOT] Peso: 0,921 kg
+[756] [PARTLISTDATA][SNAPSHOT] Cliente / Proyecto / Pedido: BUDENHEIM / 01 | 24432-04-004-01-R2 | 3586
+[757] [PARTLISTDATA][SNAPSHOT] Origen campo Pedido (propiedad Solid Edge): Custom.Pedido
+[758] [PARTLISTDATA][SNAPSHOT] Claves Custom escritas: CODIGO, Material, Espesor, L, H, D, Peso, Denominacion, NombreArchivo, Nombre, Cantidad, Numero
+[759] [PARTLISTDATA][SNAPSHOT] Tras aplicar: busque [PARTSLIST][COL_DIAG] (header + PropertyText); deben coincidir nombres con Custom.
+[760] [PARTLISTDATA][WRITE] Inicio ApplyPartListSourceProperties
+[761] [PARTLISTDATA][WRITE] Ruta PropertyText → documento de pieza (columnas %{…|G} / %{…/CP|G}).
+[762] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[763] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[764] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[765] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[766] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[767] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[768] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[769] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[770] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[771] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[772] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[773] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[774] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[775] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[776] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[777] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[778] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[779] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[780] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[781] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[782] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[783] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[784] [PARTLISTDATA][PARTSLISTS] Count=1 scope=working-sheet
+[785] [PARTLISTDATA][PARTSLIST] index=1 parentSheet='PartsList 4552'
+[786] [PROPS][INFO] No se pudo escribir SummaryInformation.Número de artículo en documento abierto.
+[787] [PROPS][INFO] No se pudo escribir ProjectInformation.Número de artículo en documento abierto.
+[788] [PROPS][INFO] No se pudo escribir MechanicalModeling.Número de artículo en documento abierto.
+[789] [PROPS] Custom.Número de artículo = '1' (add)
+[790] [PARTLISTDATA][PROP_TEXT_WRITE] col=1 header='Nº' field='Número de artículo' custom=False ok=True value='1'
+[791] [PROPS][INFO] No se pudo escribir SummaryInformation.Cantidad en documento abierto.
+[792] [PROPS][INFO] No se pudo escribir ProjectInformation.Cantidad en documento abierto.
+[793] [PROPS][INFO] No se pudo escribir MechanicalModeling.Cantidad en documento abierto.
+[794] [PROPS] Custom.Cantidad = '1' (add)
+[795] [PARTLISTDATA][PROP_TEXT_WRITE] col=2 header='Cantidad' field='Cantidad' custom=False ok=True value='1'
+[796] [PROPS][INFO] No se pudo escribir SummaryInformation.Nombre de archivo (sin extensión) en documento abierto.
+[797] [PROPS][INFO] No se pudo escribir ProjectInformation.Nombre de archivo (sin extensión) en documento abierto.
+[798] [PROPS][INFO] No se pudo escribir MechanicalModeling.Nombre de archivo (sin extensión) en documento abierto.
+[799] [PROPS] Custom.Nombre de archivo (sin extensión) = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello' (add)
+[800] [PARTLISTDATA][PROP_TEXT_WRITE] col=3 header='CODIGO' field='Nombre de archivo (sin extensión)' custom=False ok=True value='1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello'
+[801] [PROPS][INFO] No se pudo escribir SummaryInformation.Nombre de archivo en documento abierto.
+[802] [PROPS][INFO] No se pudo escribir ProjectInformation.Nombre de archivo en documento abierto.
+[803] [PROPS][INFO] No se pudo escribir MechanicalModeling.Nombre de archivo en documento abierto.
+[804] [PROPS] Custom.Nombre de archivo = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm' (add)
+[805] [PARTLISTDATA][PROP_TEXT_WRITE] col=4 header='Nombre archivo' field='Nombre de archivo' custom=False ok=True value='1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm'
+[806] [PROPS][INFO] No se pudo escribir SummaryInformation.Title en documento abierto.
+[807] [PROPS] SummaryInformation.Título = 'Cuello Superior' (update:Value(Let))
+[808] [PARTLISTDATA][PROP_TEXT_WRITE] col=5 header='DENOMINACION' field='Título' custom=False ok=True value='Cuello Superior'
+[809] [PROPS][INFO] No se pudo escribir SummaryInformation.Comments en documento abierto.
+[810] [PROPS] SummaryInformation.Comentarios = 'Acero inoxidable, 304' (update:Value(Let))
+[811] [PARTLISTDATA][PROP_TEXT_WRITE] col=6 header='MATERIAL / REFª. PROVEEDOR' field='Comentarios' custom=False ok=True value='Acero inoxidable, 304'
+[812] [PROPS] Custom.Espesor = '3,00 mm' (add)
+[813] [PARTLISTDATA][PROP_TEXT_WRITE] col=7 header='Espesor' field='Espesor' custom=False ok=True value='3,00 mm'
+[814] [PROPS] Custom.L = '190' (add)
+[815] [PARTLISTDATA][PROP_TEXT_WRITE] col=8 header='L' field='L' custom=True ok=True value='190'
+[816] [PROPS] Custom.H = '125' (add)
+[817] [PARTLISTDATA][PROP_TEXT_WRITE] col=9 header='H' field='H' custom=True ok=True value='125'
+[818] [PROPS] Custom.D = '78' (add)
+[819] [PARTLISTDATA][PROP_TEXT_WRITE] col=10 header='D' field='D' custom=True ok=True value='78'
+[820] [PROPS][INFO] No se pudo escribir SummaryInformation.Masa (Cantidad) en documento abierto.
+[821] [PROPS][INFO] No se pudo escribir ProjectInformation.Masa (Cantidad) en documento abierto.
+[822] [PROPS][INFO] No se pudo escribir MechanicalModeling.Masa (Cantidad) en documento abierto.
+[823] [PROPS] Custom.Masa (Cantidad) = '0.921' (add)
+[824] [PARTLISTDATA][PROP_TEXT_WRITE] col=11 header='PESO' field='Masa (Cantidad)' custom=False ok=True value='0.921'
+[825] [PARTLISTDATA][PROP_TEXT_WRITE] total=11
+[826] [PROPS] Custom.Material = 'Acero inoxidable, 304' (add)
+[827] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Material=Acero inoxidable, 304
+[828] [PROPS] Custom.Material = 'Acero inoxidable, 304' (add)
+[829] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Material=Acero inoxidable, 304
+[830] [PROPS] Custom.Espesor = '3,00 mm' (add)
+[831] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Espesor=3,00 mm
+[832] [PROPS] Custom.Espesor = '3,00 mm' (add)
+[833] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Espesor=3,00 mm
+[834] [PROPS] Custom.L = '190' (add)
+[835] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.L=190
+[836] [PROPS] Custom.L = '190' (add)
+[837] [PARTLISTDATA][WRITE_DFT_PROP] Custom.L=190
+[838] [PROPS] Custom.H = '125' (add)
+[839] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.H=125
+[840] [PROPS] Custom.H = '125' (add)
+[841] [PARTLISTDATA][WRITE_DFT_PROP] Custom.H=125
+[842] [PROPS] Custom.D = '78' (add)
+[843] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.D=78
+[844] [PROPS] Custom.D = '78' (add)
+[845] [PARTLISTDATA][WRITE_DFT_PROP] Custom.D=78
+[846] [PROPS] Custom.Peso = '0,921 kg' (add)
+[847] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Peso=0,921 kg
+[848] [PROPS] Custom.Peso = '0,921 kg' (add)
+[849] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Peso=0,921 kg
+[850] [PROPS] Custom.Denominacion = 'Cuello Superior' (add)
+[851] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Denominacion=Cuello Superior
+[852] [PROPS] Custom.Denominacion = 'Cuello Superior' (add)
+[853] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Denominacion=Cuello Superior
+[854] [PROPS] Custom.NombreArchivo = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm' (add)
+[855] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.NombreArchivo=1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[856] [PROPS] Custom.NombreArchivo = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm' (add)
+[857] [PARTLISTDATA][WRITE_DFT_PROP] Custom.NombreArchivo=1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[858] [PROPS] Custom.Nombre = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm' (add)
+[859] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Nombre=1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[860] [PROPS] Custom.Nombre = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm' (add)
+[861] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Nombre=1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[862] [PROPS] Custom.Cantidad = '1' (add)
+[863] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Cantidad=1
+[864] [PROPS] Custom.Cantidad = '1' (add)
+[865] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Cantidad=1
+[866] [PROPS] Custom.Numero = '1' (add)
+[867] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Numero=1
+[868] [PROPS] Custom.Numero = '1' (add)
+[869] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Numero=1
+[870] [PARTLISTDATA][WRITE_MODEL_MM][SKIP] MechanicalModeling.Material (evitar stock abreviado en PART_LIST; usar Custom + celdas)
+[871] [PROPS][INFO] No se pudo escribir MechanicalModeling.Sheet Metal Gauge en documento abierto.
+[872] [PROPS][INFO] No se pudo escribir MechanicalModeling.Mass en documento abierto.
+[873] [PARTLISTDATA][WRITE_MODEL_MM][SAVE][WARN] Interfaz no compatible (Excepción de HRESULT: 0x80004002 (E_NOINTERFACE))
+[874] [PROPS][MLINK] ModelLinks=1
+[875] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[876] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[877] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[878] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[879] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[880] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[881] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[882] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[883] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[884] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[885] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[886] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[887] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[888] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[889] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[890] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[891] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[892] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[893] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[894] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[895] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[896] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[897] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[898] [PARTLISTDATA][PARTSLISTS] Count=1 scope=working-sheet
+[899] [PARTLISTDATA][PARTSLIST] index=1 parentSheet='PartsList 4552'
+[900] [PARTSLIST][UPDATE][OK] post_props index=1
+[901] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[902] [PARTLISTDATA][SHEET][PARTSLIST_PARENT][WARN] No se encuentra el miembro público 'Activate' en el tipo 'PartsList'.
+[903] [PARTSLIST][COL_DIAG] list=1 col=1 show=True header='Nº' PropertyText='%{Número de artículo|G}'
+[904] [PARTSLIST][COL_DIAG] list=1 col=2 show=True header='Cantidad' PropertyText='%{Cantidad|G}'
+[905] [PARTSLIST][COL_DIAG] list=1 col=3 show=False header='CODIGO' PropertyText='%{Nombre de archivo (sin extensión)|G}'
+[906] [PARTSLIST][COL_DIAG] list=1 col=4 show=True header='Nombre archivo' PropertyText='%{Nombre de archivo|G}'
+[907] [PARTSLIST][COL_DIAG] list=1 col=5 show=True header='DENOMINACION' PropertyText='%{Título|G}'
+[908] [PARTSLIST][COL_DIAG] list=1 col=6 show=True header='MATERIAL / REFª. PROVEEDOR' PropertyText='%{Comentarios|G}'
+[909] [PARTSLIST][COL_DIAG] list=1 col=7 show=True header='Espesor' PropertyText='%{Espesor|G}'
+[910] [PARTSLIST][COL_DIAG] list=1 col=8 show=True header='L' PropertyText='%{L/CP|G}'
+[911] [PARTSLIST][COL_DIAG] list=1 col=9 show=True header='H' PropertyText='%{H/CP|G}'
+[912] [PARTSLIST][COL_DIAG] list=1 col=10 show=True header='D' PropertyText='%{D/CP|G}'
+[913] [PARTSLIST][COL_DIAG] list=1 col=11 show=True header='PESO' PropertyText='%{Masa (Cantidad)|G}'
+[914] [PARTSLIST][COL_DIAG] list=1 col=12 show=False header='Orden por tipo de componente' PropertyText='%{Orden por tipo de componente|G}'
+[915] [PARTSLIST][COL_DIAG] list=1 col=13 show=False header='Orden del conjunto' PropertyText='%{Orden del conjunto|G}'
+[916] [PARTLISTDATA][CELLS] list=1 rows=1 hdrRows=1 dataRow=1 candidates=1
+[917] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=5 value='Cuello Superior' IsOverridden=True
+[918] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=6 value='Acero inoxidable, 304' IsOverridden=True
+[919] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=7 value='3,00 mm' IsOverridden=True
+[920] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=8 value='190' IsOverridden=True
+[921] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=9 value='125' IsOverridden=True
+[922] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=10 value='78' IsOverridden=True
+[923] [PARTSLIST][DATA_TAB][CELL_WRITE][OK] r=1 c=11 value='0,921 kg' IsOverridden=True
+[924] [PARTLISTDATA][CELLS_PUSH] list=1 fila=1 DENOMINACION, Material, Espesor, L, H, D, Peso visibleEsp=False visibleLHD=FalseFalseFalse
+[925] [PARTSLIST][CELL_READBACK] list=1 hdrRows=1 rows=1 r1c3='1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello'; r1c5='Cuello Superior'; r1c6='Acero inoxidable, 304'; r1c11='0,921 kg'
+[926] [PARTLISTDATA][CONVERT_TABLE] Enlaces/override no muestran Espesor o L/H/D; convirtiendo a tabla y escribiendo celdas.
+[927] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[928] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[929] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[930] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[931] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[932] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[933] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[934] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[935] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[936] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[937] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[938] [PARTLISTDATA][SHEET][PARTSLIST_PARENT][WARN] No se encuentra el miembro público 'Activate' en el tipo 'Table'.
+[939] [TABLE][CELL_WRITE][OK] r=1 c=6 value='Acero inoxidable, 304' IsOverridden=False
+[940] [TABLE][CELL_WRITE][OK] r=1 c=7 value='3,00 mm' IsOverridden=False
+[941] [TABLE][CELL_WRITE][OK] r=1 c=8 value='190' IsOverridden=False
+[942] [TABLE][CELL_WRITE][OK] r=1 c=9 value='125' IsOverridden=False
+[943] [TABLE][CELL_WRITE][OK] r=1 c=10 value='78' IsOverridden=False
+[944] [TABLE][CELL_WRITE][OK] r=1 c=5 value='Cuello Superior' IsOverridden=False
+[945] [TABLE][CELL_WRITE][OK] r=1 c=11 value='0,921 kg' IsOverridden=False
+[946] [PARTLISTDATA][ConvertToTable] fila=1 Material, Espesor, L, H, D, DENOMINACION, Peso
+[947] [PARTLISTDATA][WRITE] Fin
+[948] [UI][DFT][APPLY][WARN] Save modelo: Interfaz no compatible (Excepción de HRESULT: 0x80004002 (E_NOINTERFACE))
+[949] [UI][DFT][APPLY] DFT guardado.
+[950] [UI][DFT][APPLY] Fin SummaryInfo=True PartList=True Revise [PARTSLIST][COL_DIAG] para ver PropertyText de cada columna.
+[951] [UI][DFT] Resultado SummaryInfo=True PartList=True DftSaved=True
+[952] [DIM] Config desde UI: EnableAutoDimensioning=True (chkAutoDimensioning=True, RunUnitHorizontalExterior=False), AutoDimensioningMotor=LegacyV02IsolatedCopy, EnableSesdkPostDimensionIntrospection=True, PreferSweepAllDrawingDimensions=True, EnableDrawingViewDimensioningLab=False
+[953] [PROPS][UI] Título modo=Manual, plantillas diagnóstico=False

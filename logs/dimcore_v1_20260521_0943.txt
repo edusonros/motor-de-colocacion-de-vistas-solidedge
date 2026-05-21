@@ -1,0 +1,119 @@
+[DVGEOM2][ENTER]
+[DVGEOM2][DOC] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\PLANOS AUTOMATICOS V00\DFT\Bandeja Superior grande con pliegue.dft
+[DVGEOM2][SHEET][TRY] name=2D Model
+[DVGEOM2][SHEET][TRY] name=Hoja A4
+[DVGEOM2][SHEET][TRY] name=Hoja A4V
+[DVGEOM2][SHEET][TRY] name=Hoja A3
+[DVGEOM2][SHEET][TRY] name=Hoja A3V
+[DVGEOM2][SHEET][TRY] name=A2_HZ
+[DVGEOM2][SHEET][TRY] name=A2_V
+[DVGEOM2][SHEET][TRY] name=A1_HZ
+[DVGEOM2][SHEET][TRY] name=A1_V
+[DVGEOM2][SHEET][TRY] name=Hoja1
+[DVGEOM2][SHEET][SELECT] name=Hoja1 views=5
+[DVGEOM2][VIEW][TRY] name=DrawingView 4503
+[DVGEOM2][VIEW][SELECT] name=DrawingView 4503 dvLines=28
+[DVGEOM2][VIEW][LINES] view=DrawingView 4503 count=28
+[DVGEOM2][VIEW][SCALE] value=0.1 source=ScaleFactor
+[DVGEOM2][VIEW][ROTATION] angle=4.712388980385 success=True
+[DVGEOM2][LINE] view=DrawingView 4503 idx=1 orientation=vertical rawStart=(0.4575;0.1785) rawEnd=(0.4575;-0.1785) sheetStart=(0.166792811561;0.23965) sheetEnd=(0.166792811561;0.20395) lengthRaw=0.357 lengthSheet=0.0357
+[DVGEOM2][LINE] view=DrawingView 4503 idx=2 orientation=vertical rawStart=(0.4575;-0.1785) rawEnd=(0.4575;-0.183) sheetStart=(0.166792811561;0.20395) sheetEnd=(0.166792811561;0.2035) lengthRaw=0.0045 lengthSheet=0.00045
+[DVGEOM2][LINE] view=DrawingView 4503 idx=3 orientation=vertical rawStart=(0.4575;0.183) rawEnd=(0.4575;0.1785) sheetStart=(0.166792811561;0.2401) sheetEnd=(0.166792811561;0.23965) lengthRaw=0.0045 lengthSheet=0.00045
+[DVGEOM2][LINE] view=DrawingView 4503 idx=4 orientation=horizontal rawStart=(0.4575;0.1785) rawEnd=(-0.4425;0.1785) sheetStart=(0.166792811561;0.23965) sheetEnd=(0.076792811561;0.23965) lengthRaw=0.9 lengthSheet=0.09
+[DVGEOM2][LINE] view=DrawingView 4503 idx=5 orientation=horizontal rawStart=(0.4575;-0.1785) rawEnd=(-0.4425;-0.1785) sheetStart=(0.166792811561;0.20395) sheetEnd=(0.076792811561;0.20395) lengthRaw=0.9 lengthSheet=0.09
+[DVGEOM2][VIEW][BBOX][RAW] view=DrawingView 4503 xmin=-0.4575 ymin=-0.185 xmax=0.4575 ymax=0.185
+[DVGEOM2][VIEW][BBOX][SHEET] view=DrawingView 4503 xmin=0.075292811561 ymin=0.2033 xmax=0.166792811561 ymax=0.2403
+[DVGEOM2][VIEW][SUMMARY] view=DrawingView 4503 total=28 usable=28 horizontal=12 vertical=16 inclined=0 degenerate=0 errors=0
+[DVGEOM2][VIEW][TRY] name=DrawingView 4475
+[DVGEOM2][VIEW][SELECT] name=DrawingView 4475 dvLines=26
+[DVGEOM2][VIEW][LINES] view=DrawingView 4475 count=26
+[DVGEOM2][VIEW][SCALE] value=0.1 source=ScaleFactor
+[DVGEOM2][VIEW][ROTATION] angle=0 success=True
+[DVGEOM2][LINE] view=DrawingView 4475 idx=1 orientation=horizontal rawStart=(0.0085;-0.183) rawEnd=(0.032;-0.183) sheetStart=(0.3218;0.2035) sheetEnd=(0.32415;0.2035) lengthRaw=0.0235 lengthSheet=0.00235
+[DVGEOM2][LINE] view=DrawingView 4475 idx=2 orientation=horizontal rawStart=(0.032;0.183) rawEnd=(0.0085;0.183) sheetStart=(0.32415;0.2401) sheetEnd=(0.3218;0.2401) lengthRaw=0.0235 lengthSheet=0.00235
+[DVGEOM2][LINE] view=DrawingView 4475 idx=3 orientation=horizontal rawStart=(0.032;0.185) rawEnd=(0.0085;0.185) sheetStart=(0.32415;0.2403) sheetEnd=(0.3218;0.2403) lengthRaw=0.0235 lengthSheet=0.00235
+[DVGEOM2][LINE] view=DrawingView 4475 idx=4 orientation=horizontal rawStart=(0.0085;-0.185) rawEnd=(0.032;-0.185) sheetStart=(0.3218;0.2033) sheetEnd=(0.32415;0.2033) lengthRaw=0.0235 lengthSheet=0.00235
+[DVGEOM2][LINE] view=DrawingView 4475 idx=5 orientation=vertical rawStart=(0.032;0.185) rawEnd=(0.032;0.183) sheetStart=(0.32415;0.2403) sheetEnd=(0.32415;0.2401) lengthRaw=0.002 lengthSheet=0.0002
+[DVGEOM2][VIEW][BBOX][RAW] view=DrawingView 4475 xmin=-0.032 ymin=-0.185 xmax=0.032 ymax=0.185
+[DVGEOM2][VIEW][BBOX][SHEET] view=DrawingView 4475 xmin=0.31775 ymin=0.2033 xmax=0.32415 ymax=0.2403
+[DVGEOM2][VIEW][SUMMARY] view=DrawingView 4475 total=26 usable=26 horizontal=16 vertical=10 inclined=0 degenerate=0 errors=0
+[DVGEOM2][VIEW][TRY] name=DrawingView 4411
+[DVGEOM2][VIEW][SELECT] name=DrawingView 4411 dvLines=20
+[DVGEOM2][VIEW][LINES] view=DrawingView 4411 count=20
+[DVGEOM2][VIEW][SCALE] value=0.1 source=ScaleFactor
+[DVGEOM2][VIEW][ROTATION] angle=0 success=True
+[DVGEOM2][LINE] view=DrawingView 4411 idx=1 orientation=horizontal rawStart=(0.4575;-0.004) rawEnd=(-0.4425;-0.004) sheetStart=(0.166792811561;0.128537355625) sheetEnd=(0.076792811561;0.128537355625) lengthRaw=0.9 lengthSheet=0.09
+[DVGEOM2][LINE] view=DrawingView 4411 idx=2 orientation=vertical rawStart=(0.4575;-0.032) rawEnd=(0.4575;-0.0085) sheetStart=(0.166792811561;0.125737355625) sheetEnd=(0.166792811561;0.128087355625) lengthRaw=0.0235 lengthSheet=0.00235
+[DVGEOM2][LINE] view=DrawingView 4411 idx=3 orientation=horizontal rawStart=(0.4575;-0.032) rawEnd=(-0.4455;-0.032) sheetStart=(0.166792811561;0.125737355625) sheetEnd=(0.076492811561;0.125737355625) lengthRaw=0.903 lengthSheet=0.0903
+[DVGEOM2][LINE] view=DrawingView 4411 idx=4 orientation=vertical rawStart=(-0.4455;-0.032) rawEnd=(-0.4455;-0.0085) sheetStart=(0.076492811561;0.125737355625) sheetEnd=(0.076492811561;0.128087355625) lengthRaw=0.0235 lengthSheet=0.00235
+[DVGEOM2][LINE] view=DrawingView 4411 idx=5 orientation=vertical rawStart=(0.4575;-0.0085) rawEnd=(0.4575;-0.002) sheetStart=(0.166792811561;0.128087355625) sheetEnd=(0.166792811561;0.128737355625) lengthRaw=0.0065 lengthSheet=0.00065
+[DVGEOM2][VIEW][BBOX][RAW] view=DrawingView 4411 xmin=-0.4575 ymin=-0.032 xmax=0.4575 ymax=0.032
+[DVGEOM2][VIEW][BBOX][SHEET] view=DrawingView 4411 xmin=0.075292811561 ymin=0.125737355625 xmax=0.166792811561 ymax=0.132137355625
+[DVGEOM2][VIEW][SUMMARY] view=DrawingView 4411 total=20 usable=20 horizontal=7 vertical=13 inclined=0 degenerate=0 errors=0
+[DVGEOM2][VIEW][TRY] name=DrawingView 4312
+[DVGEOM2][VIEW][SELECT] name=DrawingView 4312 dvLines=34
+[DVGEOM2][VIEW][LINES] view=DrawingView 4312 count=34
+[DVGEOM2][VIEW][SCALE] value=0.05 source=ScaleFactor
+[DVGEOM2][VIEW][ROTATION] angle=0 success=True
+[DVGEOM2][LINE] view=DrawingView 4312 idx=1 orientation=inclined rawStart=(-0.152027957955;0.435192677634) rawEnd=(-0.135410948597;0.44478651246) sheetStart=(0.355563506954;0.09255055723) sheetEnd=(0.356394357422;0.093030248971) lengthRaw=0.019187669652 lengthSheet=0.000959383483
+[DVGEOM2][LINE] view=DrawingView 4312 idx=2 orientation=inclined rawStart=(-0.129046987567;0.44478651246) rawEnd=(0.123390133317;0.299041872765) sheetStart=(0.356712555474;0.093030248971) sheetEnd=(0.369334411518;0.085743016987) lengthRaw=0.291489279391 lengthSheet=0.01457446397
+[DVGEOM2][LINE] view=DrawingView 4312 idx=3 orientation=inclined rawStart=(0.123390133317;0.295367638151) rawEnd=(0.106773123959;0.285773803325) sheetStart=(0.369334411518;0.085559305256) sheetEnd=(0.36850356105;0.085079613515) lengthRaw=0.019187669652 lengthSheet=0.000959383483
+[DVGEOM2][LINE] view=DrawingView 4312 idx=4 orientation=inclined rawStart=(-0.152027957955;-0.302103734943) rawEnd=(-0.135410948597;-0.292509900117) sheetStart=(0.355563506954;0.055685736601) sheetEnd=(0.356394357422;0.056165428342) lengthRaw=0.019187669652 lengthSheet=0.000959383483
+[DVGEOM2][LINE] view=DrawingView 4312 idx=5 orientation=vertical rawStart=(-0.135410948597;0.44478651246) rawEnd=(-0.135410948597;-0.290060410375) sheetStart=(0.356394357422;0.093030248971) sheetEnd=(0.356394357422;0.05628790283) lengthRaw=0.734846922835 lengthSheet=0.036742346142
+[DVGEOM2][VIEW][BBOX][RAW] view=DrawingView 4312 xmin=-0.153442171517 ymin=-0.452339105834 xmax=0.14884597744 ymax=0.445603009041
+[DVGEOM2][VIEW][BBOX][SHEET] view=DrawingView 4312 xmin=0.355492796276 ymin=0.048173968057 xmax=0.370607203724 ymax=0.0930710738
+[DVGEOM2][VIEW][SUMMARY] view=DrawingView 4312 total=34 usable=34 horizontal=0 vertical=13 inclined=21 degenerate=0 errors=0
+[DVGEOM2][VIEW][TRY] name=DrawingView 3605
+[DVGEOM2][VIEW][SELECT] name=DrawingView 3605 dvLines=34
+[DVGEOM2][VIEW][LINES] view=DrawingView 3605 count=34
+[DVGEOM2][VIEW][SCALE] value=0.1 source=ScaleFactor
+[DVGEOM2][VIEW][ROTATION] angle=4.712388980385 success=True
+[DVGEOM2][LINE] view=DrawingView 3605 idx=1 orientation=vertical rawStart=(-0.473107521902;0.1785) rawEnd=(-0.473107521902;-0.1785) sheetStart=(0.07038924781;0.0663) sheetEnd=(0.07038924781;0.0306) lengthRaw=0.357 lengthSheet=0.0357
+[DVGEOM2][LINE] view=DrawingView 3605 idx=2 orientation=horizontal rawStart=(-0.473107521902;0.1785) rawEnd=(0.426892478098;0.1785) sheetStart=(0.07038924781;0.0663) sheetEnd=(0.16038924781;0.0663) lengthRaw=0.9 lengthSheet=0.09
+[DVGEOM2][LINE] view=DrawingView 3605 idx=3 orientation=horizontal rawStart=(-0.473107521902;-0.1785) rawEnd=(0.426892478098;-0.1785) sheetStart=(0.07038924781;0.0306) sheetEnd=(0.16038924781;0.0306) lengthRaw=0.9 lengthSheet=0.09
+[DVGEOM2][LINE] view=DrawingView 3605 idx=4 orientation=vertical rawStart=(0.426892478098;0.1785) rawEnd=(0.426892478098;-0.1785) sheetStart=(0.16038924781;0.0663) sheetEnd=(0.16038924781;0.0306) lengthRaw=0.357 lengthSheet=0.0357
+[DVGEOM2][LINE] view=DrawingView 3605 idx=5 orientation=horizontal rawStart=(0.426892478098;0.186605309046) rawEnd=(0.429892478098;0.186605309046) sheetStart=(0.16038924781;0.067110530905) sheetEnd=(0.16068924781;0.067110530905) lengthRaw=0.003 lengthSheet=0.0003
+[DVGEOM2][VIEW][BBOX][RAW] view=DrawingView 3605 xmin=-0.473107521902 ymin=-0.210105309046 xmax=0.473107521902 ymax=0.210105309046
+[DVGEOM2][VIEW][BBOX][SHEET] view=DrawingView 3605 xmin=0.07038924781 ymin=0.027439469095 xmax=0.16501075219 ymax=0.069460530905
+[DVGEOM2][VIEW][SUMMARY] view=DrawingView 3605 total=34 usable=34 horizontal=18 vertical=16 inclined=0 degenerate=0 errors=0
+[DVGEOM2][SHEET][TRY] name=4501
+[DVGEOM2][SHEET][TRY] name=4473
+[DVGEOM2][SHEET][TRY] name=4409
+[DVGEOM2][SHEET][TRY] name=4310
+[DVGEOM2][SHEET][TRY] name=3402
+[DVGEOM2][ARTIFACT][CSV] path=C:\Planos_Automaticos-main\logs\dvgeom2_lines_20260521_095115.csv
+[DVGEOM2][ARTIFACT][SUMMARY] path=C:\Planos_Automaticos-main\logs\dvgeom2_summary_20260521_095115.txt
+[DVGEOM2][SUMMARY][DOC] sheets=15 views=5 lines=142 usable=142 comErrors=0
+[DVGEOM2][RESULT] OK reason=typed DVLine2d extraction completed
+[DVGEOM2][END]
+[DIMCORE][ENTER]
+[DIMCORE][MODE] mode=TestOneView
+[DIMCORE][DOC] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\PLANOS AUTOMATICOS V00\DFT\Bandeja Superior grande con pliegue.dft
+[DIMCORE][SOURCE] source=DVGEOM2 lines=142 usable=142 comErrors=0
+[DIMCORE][VIEW][EVAL] view=DrawingView 4503 total=28 usable=28 horizontal=12 vertical=16 inclined=0 inclinedRatio=0
+[DIMCORE][VIEW][ACCEPT] view=DrawingView 4503 reason=orthogonal
+[DIMCORE][VIEW][EVAL] view=DrawingView 4475 total=26 usable=26 horizontal=16 vertical=10 inclined=0 inclinedRatio=0
+[DIMCORE][VIEW][ACCEPT] view=DrawingView 4475 reason=orthogonal
+[DIMCORE][VIEW][EVAL] view=DrawingView 4411 total=20 usable=20 horizontal=7 vertical=13 inclined=0 inclinedRatio=0
+[DIMCORE][VIEW][ACCEPT] view=DrawingView 4411 reason=orthogonal
+[DIMCORE][VIEW][EVAL] view=DrawingView 4312 total=34 usable=34 horizontal=0 vertical=13 inclined=21 inclinedRatio=0.617647058824
+[DIMCORE][VIEW][SKIP] view=DrawingView 4312 reason=missing_horizontal_or_vertical_lines
+[DIMCORE][VIEW][EVAL] view=DrawingView 3605 total=34 usable=34 horizontal=18 vertical=16 inclined=0 inclinedRatio=0
+[DIMCORE][VIEW][ACCEPT] view=DrawingView 3605 reason=orthogonal
+[DIMCORE][H_TOTAL][CANDIDATE] view=DrawingView 4503 idx=8 sheetLength=0.0903 rawLength=0.903 ratio=0.986885245902 y=0.2403
+[DIMCORE][H_TOTAL][SELECT] view=DrawingView 4503 idx=8 reason=longest_horizontal_near_bbox_width sheetStart=(0.166792811561;0.2403) sheetEnd=(0.076492811561;0.2403) rawStart=(0.4575;0.185) rawEnd=(-0.4455;0.185)
+[DIMCORE][V_TOTAL][CANDIDATE] view=DrawingView 4503 idx=24 sheetLength=0.0357 rawLength=0.357 ratio=0.964864864865 x=0.075292811561
+[DIMCORE][V_TOTAL][SELECT] view=DrawingView 4503 idx=24 reason=longest_vertical_near_bbox_height sheetStart=(0.075292811561;0.20395) sheetEnd=(0.075292811561;0.23965) rawStart=(-0.4575;-0.1785) rawEnd=(-0.4575;0.1785)
+[DIMCORE][PLACEMENT][H] view=DrawingView 4503 side=top x=0.121642811561 y=0.2603 offset=0.02
+[DIMCORE][PLACEMENT][V] view=DrawingView 4503 side=left x=0.055292811561 y=0.2218 offset=0.02
+[DIMCORE][DIM][H][TRY] method=AddLength view=DrawingView 4503 lineIdx=8
+[DIMCORE][STYLE][SKIP] reason=not_in_this_iteration
+[DIMCORE][DIM][H][OK] method=AddLength value=0.903 status=4
+[DIMCORE][DIM][VERIFY] orientation=H value=0.903 expectedRaw=0.903 expectedSheet=0.0903 status=4
+[DIMCORE][DIM][V][TRY] method=AddLength view=DrawingView 4503 lineIdx=24
+[DIMCORE][STYLE][SKIP] reason=not_in_this_iteration
+[DIMCORE][DIM][V][OK] method=AddLength value=0.357 status=4
+[DIMCORE][DIM][VERIFY] orientation=V value=0.357 expectedRaw=0.357 expectedSheet=0.0357 status=4
+[DIMCORE][SUMMARY] viewsEvaluated=5 viewsAccepted=4 dimsTried=2 dimsOk=2 dimsFail=0
+[DIMCORE][RESULT] OK reason=two exterior dimensions created
+[DIMCORE][END]

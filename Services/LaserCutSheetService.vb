@@ -19,10 +19,16 @@ Public Class LaserCutSheetService
     Public Const LaserRowGapY As Double = 0.2
     ''' <summary>Espacio reservado a la izquierda para la etiqueta de espesor en cada fila (m).</summary>
     Public Const LaserThicknessLabelWidth As Double = 0.12
+    ''' <summary>Escala del texto de etiquetas en el plano (1 = tamaño plantilla; 5 ≈ cinco veces mayor).</summary>
+    Public Const LaserLabelTextScale As Double = 5.0
+    ''' <summary>Separación vertical entre vista y texto de pieza (m), proporcional a <see cref="LaserLabelTextScale"/>.</summary>
+    Private Const LaserLabelGapBelowViewBase As Double = 0.012
 
     Private Const ScaleOne As Double = 1.0
     Private Const LaserDftFileName As String = "Piezas a pedir de Corte"
-    Private Const LaserOutputSubfolder As String = "Corte Laser"
+    Public Const LaserOutputSubfolder As String = "Corte Laser"
+    Private Const LaserPiezas3dSubfolder As String = "piezas 3d"
+    Private Const LaserPlanosDftSubfolder As String = "planos DFT"
     Private Const BendListFileName As String = "Piezas a plegar.txt"
 
     Private ReadOnly _logger As Logger
@@ -138,33 +144,126 @@ Public Class LaserCutSheetService
         Return list
     End Function
 
-    ''' <summary>Espesor desde DFT generado (ruta esperada) o propiedades del PAR/PSM.</summary>
+    ''' <summary>Tornillería y elementos comerciales del ASM (piezas excluidas del plano láser).</summary>
+    Public Function BuildHardwareListFromComponentItems(items As IEnumerable(Of AssemblyComponentItem)) As List(Of AssemblyHardwareItem)
+        Dim hardware As New Dictionary(Of String, AssemblyHardwareItem)(StringComparer.OrdinalIgnoreCase)
+        If items Is Nothing Then Return New List(Of AssemblyHardwareItem)()
+
+        For Each it In items
+            If it Is Nothing OrElse String.IsNullOrWhiteSpace(it.FullPath) Then Continue For
+            If String.Equals(it.Kind, "ASM", StringComparison.OrdinalIgnoreCase) Then Continue For
+
+            Dim fullPath As String = it.FullPath.Trim()
+            Dim category As String = LaserCutPartFilters.ClassifyHardwareCategory(fullPath)
+            If category Is Nothing Then Continue For
+
+            If hardware.ContainsKey(fullPath) Then
+                hardware(fullPath).Quantity += Math.Max(1, it.OccurrenceCount)
+                LogLaser("[LASER][HARDWARE][QTY][MERGE] file=" & IOPath.GetFileName(fullPath) &
+                         " qty=" & hardware(fullPath).Quantity.ToString(CultureInfo.InvariantCulture))
+                Continue For
+            End If
+
+            Dim spec As String = LaserCutPartFilters.TryParseSizeSpec(fullPath)
+            Dim info As New AssemblyHardwareItem With {
+                .Category = category,
+                .FilePath = fullPath,
+                .FileName = IOPath.GetFileName(fullPath),
+                .FileNameNoExt = IOPath.GetFileNameWithoutExtension(fullPath),
+                .Kind = If(it.Kind, ""),
+                .Quantity = Math.Max(1, it.OccurrenceCount),
+                .SizeSpec = spec,
+                .Notes = If(String.IsNullOrWhiteSpace(spec), "", "Especificación desde nombre de fichero")
+            }
+            hardware(fullPath) = info
+            LogLaser("[LASER][HARDWARE][INCLUDE] cat=" & category & " file=" & info.FileName &
+                     " qty=" & info.Quantity.ToString(CultureInfo.InvariantCulture) &
+                     If(String.IsNullOrWhiteSpace(spec), "", " spec=" & spec))
+        Next
+
+        Dim list = hardware.Values.OrderBy(Function(h) h.Category, StringComparer.OrdinalIgnoreCase).
+            ThenBy(Function(h) h.FileNameNoExt, StringComparer.OrdinalIgnoreCase).ToList()
+        LogLaser("[LASER][HARDWARE][SUMMARY] refs=" & list.Count.ToString(CultureInfo.InvariantCulture) &
+                 " totalQty=" & list.Sum(Function(h) Math.Max(1, h.Quantity)).ToString(CultureInfo.InvariantCulture))
+        Return list
+    End Function
+
+    ''' <summary>Espesor rápido en escaneo: solo DFT ya generados (no abre PAR/PSM).</summary>
+    Public Sub FillThicknessesFromExistingDraftsOnly(pieces As IList(Of LaserCutPieceInfo),
+                                                     outputFolder As String,
+                                                     showSolidEdge As Boolean,
+                                                     Optional progress As Action(Of Integer, Integer, String) = Nothing)
+        If pieces Is Nothing OrElse pieces.Count = 0 Then Return
+        Dim total As Integer = pieces.Count
+        Dim index As Integer = 0
+        For Each p In pieces
+            index += 1
+            If p Is Nothing Then Continue For
+            progress?.Invoke(index, total, p.FileName)
+            Dim needThickness As Boolean = Not p.ThicknessMm.HasValue OrElse p.ThicknessMm.Value <= 0
+            Dim needMaterial As Boolean = String.IsNullOrWhiteSpace(p.Material)
+            If Not needThickness AndAlso Not needMaterial Then Continue For
+
+            Dim dftPath As String = ResolveExistingPieceDraftPath(p, outputFolder)
+            If String.IsNullOrWhiteSpace(dftPath) Then Continue For
+            Try
+                Dim mdDft As DrawingMetadataInput = Nothing
+                If DrawingMetadataService.TryLoadMetadataFromDraftPath(dftPath, showSolidEdge, _logger, mdDft) AndAlso mdDft IsNot Nothing Then
+                    ApplyThicknessFromMetadata(p, mdDft.Espesor, If(mdDft.EspesorSource, "DFT"))
+                    ApplyMaterialFromMetadata(p, mdDft.Material, If(mdDft.MaterialSource, "DFT"))
+                End If
+            Catch ex As Exception
+                If _logger IsNot Nothing Then _logger.LogException("FillThickness dft " & p.FileName, ex)
+            End Try
+        Next
+    End Sub
+
+    ''' <summary>Espesor desde DFT y, si falta, abriendo PAR/PSM (lento; usar solo bajo demanda).</summary>
     Public Sub FillThicknessesFromDraftsAndModels(pieces As IList(Of LaserCutPieceInfo), showSolidEdge As Boolean)
         If pieces Is Nothing OrElse pieces.Count = 0 Then Return
         For Each p In pieces
             If p Is Nothing Then Continue For
             If p.ThicknessMm.HasValue AndAlso p.ThicknessMm.Value > 0 Then Continue For
 
+            Dim outRoot As String = ""
+            If Not String.IsNullOrWhiteSpace(p.SourceDftPath) Then
+                Try
+                    outRoot = IOPath.GetDirectoryName(IOPath.GetDirectoryName(p.SourceDftPath))
+                Catch
+                    outRoot = ""
+                End Try
+            End If
+            Dim dftPath As String = ResolveExistingPieceDraftPath(p, outRoot)
+            If Not String.IsNullOrWhiteSpace(dftPath) AndAlso File.Exists(dftPath) Then
+                Try
+                    Dim mdDft As DrawingMetadataInput = Nothing
+                    If DrawingMetadataService.TryLoadMetadataFromDraftPath(dftPath, showSolidEdge, _logger, mdDft) AndAlso mdDft IsNot Nothing Then
+                        ApplyThicknessFromMetadata(p, mdDft.Espesor, If(mdDft.EspesorSource, "DFT"))
+                        ApplyMaterialFromMetadata(p, mdDft.Material, If(mdDft.MaterialSource, "DFT"))
+                    End If
+                Catch ex As Exception
+                    If _logger IsNot Nothing Then _logger.LogException("FillThickness dft " & p.FileName, ex)
+                End Try
+            End If
+
+            If p.ThicknessMm.HasValue AndAlso p.ThicknessMm.Value > 0 AndAlso Not String.IsNullOrWhiteSpace(p.Material) Then Continue For
             Try
                 Dim md As DrawingMetadataInput = Nothing
                 If DrawingMetadataService.TryLoadMetadataFromModelFile(p.FilePath, showSolidEdge, _logger, md) AndAlso md IsNot Nothing Then
                     ApplyThicknessFromMetadata(p, md.Espesor, If(md.EspesorSource, "modelo"))
+                    ApplyMaterialFromMetadata(p, md.Material, If(md.MaterialSource, "modelo"))
                 End If
             Catch ex As Exception
                 If _logger IsNot Nothing Then _logger.LogException("FillThickness model " & p.FileName, ex)
             End Try
-
-            If p.ThicknessMm.HasValue AndAlso p.ThicknessMm.Value > 0 Then Continue For
-            If String.IsNullOrWhiteSpace(p.SourceDftPath) OrElse Not File.Exists(p.SourceDftPath) Then Continue For
-            Try
-                Dim mdDft As DrawingMetadataInput = Nothing
-                If DrawingMetadataService.TryLoadMetadataFromDraftPath(p.SourceDftPath, showSolidEdge, _logger, mdDft) AndAlso mdDft IsNot Nothing Then
-                    ApplyThicknessFromMetadata(p, mdDft.Espesor, If(mdDft.EspesorSource, "DFT"))
-                End If
-            Catch ex As Exception
-                If _logger IsNot Nothing Then _logger.LogException("FillThickness dft " & p.FileName, ex)
-            End Try
         Next
+    End Sub
+
+    Private Sub ApplyMaterialFromMetadata(piece As LaserCutPieceInfo, materialText As String, source As String)
+        If piece Is Nothing OrElse String.IsNullOrWhiteSpace(materialText) Then Return
+        If Not String.IsNullOrWhiteSpace(piece.Material) Then Return
+        piece.Material = materialText.Trim()
+        LogLaser("[LASER][MATERIAL][" & source & "] file=" & piece.FileName & " mat=" & piece.Material)
     End Sub
 
     Private Sub ApplyThicknessFromMetadata(piece As LaserCutPieceInfo, thicknessText As String, source As String)
@@ -186,7 +285,9 @@ Public Class LaserCutSheetService
                                           pieces As IList(Of LaserCutPieceInfo),
                                           outputFolder As String,
                                           templateDxfPath As String,
-                                          showSolidEdge As Boolean) As LaserCutGenerateResult
+                                          showSolidEdge As Boolean,
+                                          Optional sourceAsmPath As String = Nothing,
+                                          Optional asmComponents As IEnumerable(Of AssemblyComponentItem) = Nothing) As LaserCutGenerateResult
         Dim result As New LaserCutGenerateResult()
         LogLaser("[LASER][DFT][CREATE]")
         If app Is Nothing Then
@@ -243,14 +344,20 @@ Public Class LaserCutSheetService
                 Dim rowLeftX As Double = LaserStartX + LaserThicknessLabelWidth
                 Dim rowMaxHeight As Double = 0
 
-                InsertSheetText(sheet, LaserStartX, rowTopY, "Espesor " & thicknessKey.ToString("0.###", CultureInfo.InvariantCulture) & " mm")
+                InsertSheetText(sheet, LaserStartX, rowTopY,
+                                "Espesor " & thicknessKey.ToString("0.###", CultureInfo.InvariantCulture) & " mm",
+                                LaserLabelTextScale)
 
                 For Each piece In grp.OrderBy(Function(p) p.FileNameNoExt, StringComparer.OrdinalIgnoreCase)
                     Dim useFlat As Boolean = True
                     If piece.IsSheetMetal AndAlso piece.HasFlatPattern.HasValue AndAlso Not piece.HasFlatPattern.Value Then
                         useFlat = False
-                        LogLaser("[LASER][FLAT][MISSING] file=" & piece.FileName & " -> vista principal 1:1")
+                        piece.PlacedViewMode = "Principal 1:1"
+                        LogLaser("[LASER][NO_FLAT] file=" & piece.FileName & " -> vista principal 1:1 (mayor Range, como DFT)")
                         piece.Notes = "Sin flat: vista principal 1:1"
+                    ElseIf piece.IsSheetMetal AndAlso Not piece.HasFlatPattern.HasValue Then
+                        ' Sin dato de flat: intentar flat primero; InsertLaserCutPieceView hace fallback a principal.
+                        LogLaser("[LASER][FLAT][UNKNOWN] file=" & piece.FileName & " -> flat, con fallback a principal")
                     End If
 
                     Dim dv As DrawingView = Nothing
@@ -263,8 +370,13 @@ Public Class LaserCutSheetService
                         If dv Is Nothing Then
                             LogLaser("[LASER][VIEW][FAIL] name=" & piece.FileNameNoExt)
                             piece.Status = "Error vista"
+                            piece.PlacedViewMode = ""
                             piece.Notes = "No se pudo insertar vista 1:1"
                             Continue For
+                        End If
+
+                        If String.IsNullOrWhiteSpace(piece.PlacedViewMode) Then
+                            piece.PlacedViewMode = If(useFlat, "Flat 1:1", "Principal 1:1")
                         End If
 
                         MoveViewTopLeft(app, dv, rowLeftX, rowTopY)
@@ -291,14 +403,15 @@ Public Class LaserCutSheetService
                                  " rangeW=" & w.ToString("0.0000", CultureInfo.InvariantCulture) &
                                  " rangeH=" & h.ToString("0.0000", CultureInfo.InvariantCulture))
 
-                        Dim labelY As Double = Math.Min(ymin, ymax) - 0.012
+                        Dim labelGapY As Double = LaserLabelGapBelowViewBase * LaserLabelTextScale
+                        Dim labelY As Double = Math.Min(ymin, ymax) - labelGapY
                         Dim centerX As Double = (Math.Min(xmin, xmax) + Math.Max(xmin, xmax)) / 2.0
                         Dim labelText As String = FormatLaserPieceLabel(piece)
-                        InsertSheetText(sheet, centerX, labelY, labelText)
-                        LogLaser("[LASER][TEXT][NAME] text=" & labelText)
+                        InsertSheetText(sheet, centerX, labelY, labelText, LaserLabelTextScale)
+                        LogLaser("[LASER][TEXT][NAME] text=" & labelText.Replace(System.Environment.NewLine, " | "))
 
                         If piece.IsSheetMetal AndAlso piece.IsBent.GetValueOrDefault(False) Then
-                            InsertSheetText(sheet, centerX, labelY - 0.01, "LLEVA PLIEGUE")
+                            InsertSheetText(sheet, centerX, labelY - labelGapY * 0.85, "LLEVA PLIEGUE", LaserLabelTextScale)
                             LogLaser("[LASER][TEXT][BEND] name=" & piece.FileNameNoExt)
                         End If
 
@@ -326,20 +439,37 @@ Public Class LaserCutSheetService
             Try : viewsAfter = sheet.DrawingViews.Count : Catch : End Try
             LogLaser("[LASER][DFT][VIEWS_AFTER] count=" & viewsAfter.ToString(CultureInfo.InvariantCulture))
 
-            draftDoc.SaveAs(dftPath)
+            SaveDraftDocumentSafe(draftDoc, dftPath, "DFT")
             LogLaser("[LASER][DFT][SAVE] path=" & dftPath)
             result.DftPath = dftPath
 
             LogLaser("[LASER][DXF][EXPORT]")
-            ExportDraftToDxf(draftDoc, dxfPath)
-            LogLaser("[LASER][DXF][OK] path=" & dxfPath)
-            result.DxfPath = dxfPath
+            Try
+                SaveDraftCopySafe(draftDoc, dxfPath, "DXF")
+                LogLaser("[LASER][DXF][OK] path=" & dxfPath)
+                result.DxfPath = dxfPath
+            Catch exDxf As Exception
+                LogLaser("[LASER][DXF][WARN] " & exDxf.Message)
+                If _logger IsNot Nothing Then _logger.LogException("LaserCut DXF export", exDxf)
+            End Try
 
             result.BendListPath = SaveBendList(outDir, included)
-            CopyFlatPieceDraftsToLaserFolder(outDir, outputFolder.Trim(), included)
+            CopyIncludedPieceAssetsToLaserFolders(outDir, outputFolder.Trim(), included)
+            result.ExcelListPath = LaserCutPieceListExport.SaveExcelCompatibleList(
+                outDir, included, sourceAsmPath, AddressOf LogLaser)
+            If asmComponents IsNot Nothing Then
+                Dim hardware = BuildHardwareListFromComponentItems(asmComponents)
+                If hardware.Count > 0 Then
+                    result.HardwareListPath = AssemblyHardwareListExport.SaveExcelCompatibleList(
+                        outDir, hardware, sourceAsmPath, AddressOf LogLaser)
+                End If
+            End If
             result.Success = True
         Catch ex As Exception
-            result.ErrorMessage = ex.Message
+            result.ErrorMessage = "Error al generar el plano de corte láser: " & ex.Message
+            If ex.InnerException IsNot Nothing Then
+                result.ErrorMessage &= " (" & ex.InnerException.Message & ")"
+            End If
             If _logger IsNot Nothing Then _logger.LogException("GenerateLaserCutSheet", ex)
         Finally
             Try
@@ -359,50 +489,73 @@ Public Class LaserCutSheetService
         Return result
     End Function
 
-    ''' <summary>Copia a <paramref name="laserOutDir"/> los DFT individuales de piezas PSM con desarrollo flat.</summary>
-    Private Sub CopyFlatPieceDraftsToLaserFolder(laserOutDir As String,
-                                                  outputFolder As String,
-                                                  pieces As IList(Of LaserCutPieceInfo))
+    ''' <summary>Copia modelos 3D (PAR/PSM) y planos DFT individuales de las piezas incluidas en el plano láser.</summary>
+    Private Sub CopyIncludedPieceAssetsToLaserFolders(laserOutDir As String,
+                                                        outputFolder As String,
+                                                        pieces As IList(Of LaserCutPieceInfo))
         If String.IsNullOrWhiteSpace(laserOutDir) OrElse pieces Is Nothing Then Return
-        Directory.CreateDirectory(laserOutDir)
-        Dim copied As Integer = 0
-        Dim skipped As Integer = 0
+
+        Dim dir3d As String = IOPath.Combine(laserOutDir, LaserPiezas3dSubfolder)
+        Dim dirDft As String = IOPath.Combine(laserOutDir, LaserPlanosDftSubfolder)
+        Directory.CreateDirectory(dir3d)
+        Directory.CreateDirectory(dirDft)
+
+        Dim copied3d As Integer = 0
+        Dim skipped3d As Integer = 0
+        Dim copiedDft As Integer = 0
+        Dim skippedDft As Integer = 0
 
         For Each p In pieces
-            If p Is Nothing OrElse Not p.Include OrElse Not p.IsSheetMetal Then Continue For
-            If p.HasFlatPattern.HasValue AndAlso Not p.HasFlatPattern.Value Then
-                LogLaser("[LASER][COPY][SKIP] sin flat file=" & p.FileName)
-                skipped += 1
-                Continue For
-            End If
+            If p Is Nothing OrElse Not p.Include Then Continue For
 
-            Dim src As String = ResolveExistingPieceDraftPath(p, outputFolder)
-            If String.IsNullOrWhiteSpace(src) Then
-                LogLaser("[LASER][COPY][SKIP] DFT no encontrado file=" & p.FileName)
-                skipped += 1
-                Continue For
-            End If
-
-            Dim dest As String = IOPath.Combine(laserOutDir, IOPath.GetFileName(src))
-            Try
-                If String.Equals(IOPath.GetFullPath(src), IOPath.GetFullPath(dest), StringComparison.OrdinalIgnoreCase) Then
-                    LogLaser("[LASER][COPY][SKIP] mismo archivo file=" & p.FileName)
-                    Continue For
+            If Not String.IsNullOrWhiteSpace(p.FilePath) AndAlso File.Exists(p.FilePath) Then
+                Dim ext As String = IOPath.GetExtension(p.FilePath).ToLowerInvariant()
+                If ext = ".par" OrElse ext = ".psm" Then
+                    If TryCopyAssetFile(p.FilePath, dir3d, "[LASER][COPY][3D]") Then
+                        copied3d += 1
+                    Else
+                        skipped3d += 1
+                    End If
                 End If
-                File.Copy(src, dest, overwrite:=True)
-                copied += 1
-                LogLaser("[LASER][COPY][DFT] src=" & src & " -> " & dest)
-            Catch ex As Exception
-                skipped += 1
-                LogLaser("[LASER][COPY][FAIL] file=" & p.FileName & " " & ex.Message)
-                If _logger IsNot Nothing Then _logger.LogException("CopyFlatPieceDrafts", ex)
-            End Try
+            Else
+                LogLaser("[LASER][COPY][3D][SKIP] modelo no encontrado file=" & If(p.FileName, ""))
+                skipped3d += 1
+            End If
+
+            Dim srcDft As String = ResolveExistingPieceDraftPath(p, outputFolder)
+            If String.IsNullOrWhiteSpace(srcDft) Then
+                LogLaser("[LASER][COPY][DFT][SKIP] no encontrado file=" & If(p.FileName, ""))
+                skippedDft += 1
+            ElseIf TryCopyAssetFile(srcDft, dirDft, "[LASER][COPY][DFT]") Then
+                copiedDft += 1
+            Else
+                skippedDft += 1
+            End If
         Next
 
-        LogLaser("[LASER][COPY][SUMMARY] copied=" & copied.ToString(CultureInfo.InvariantCulture) &
-                 " skipped=" & skipped.ToString(CultureInfo.InvariantCulture) &
-                 " dir=" & laserOutDir)
+        LogLaser("[LASER][COPY][3D][SUMMARY] copied=" & copied3d.ToString(CultureInfo.InvariantCulture) &
+                 " skipped=" & skipped3d.ToString(CultureInfo.InvariantCulture) & " dir=" & dir3d)
+        LogLaser("[LASER][COPY][DFT][SUMMARY] copied=" & copiedDft.ToString(CultureInfo.InvariantCulture) &
+                 " skipped=" & skippedDft.ToString(CultureInfo.InvariantCulture) & " dir=" & dirDft)
     End Sub
+
+    Private Function TryCopyAssetFile(src As String, destDir As String, logPrefix As String) As Boolean
+        If String.IsNullOrWhiteSpace(src) OrElse Not File.Exists(src) OrElse String.IsNullOrWhiteSpace(destDir) Then Return False
+        Dim dest As String = IOPath.Combine(destDir, IOPath.GetFileName(src))
+        Try
+            If String.Equals(IOPath.GetFullPath(src), IOPath.GetFullPath(dest), StringComparison.OrdinalIgnoreCase) Then
+                LogLaser(logPrefix & "[SKIP] mismo archivo " & IOPath.GetFileName(src))
+                Return False
+            End If
+            File.Copy(src, dest, overwrite:=True)
+            LogLaser(logPrefix & " " & src & " -> " & dest)
+            Return True
+        Catch ex As Exception
+            LogLaser(logPrefix & "[FAIL] " & IOPath.GetFileName(src) & " " & ex.Message)
+            If _logger IsNot Nothing Then _logger.LogException("TryCopyAssetFile", ex)
+            Return False
+        End Try
+    End Function
 
     ''' <summary>Localiza el DFT generado bajo OutputFolder\DFT (incluye sufijos _001 y DIMLAB).</summary>
     Private Shared Function ResolveExistingPieceDraftPath(piece As LaserCutPieceInfo, outputFolder As String) As String
@@ -442,23 +595,59 @@ Public Class LaserCutSheetService
     Private Shared Function FormatLaserPieceLabel(piece As LaserCutPieceInfo) As String
         If piece Is Nothing Then Return ""
         Dim qty As Integer = Math.Max(1, piece.Quantity)
-        Return piece.FileNameNoExt & "  (" & qty.ToString(CultureInfo.InvariantCulture) & " ud.)"
+        Dim thickTxt As String = "?"
+        If piece.ThicknessMm.HasValue AndAlso piece.ThicknessMm.Value > 0 Then
+            thickTxt = piece.ThicknessMm.Value.ToString("0.###", CultureInfo.InvariantCulture) & " mm"
+        ElseIf Not String.IsNullOrWhiteSpace(piece.ThicknessText) Then
+            thickTxt = piece.ThicknessText.Trim()
+        End If
+        Dim matTxt As String = If(String.IsNullOrWhiteSpace(piece.Material), "—", piece.Material.Trim())
+        Return piece.FileNameNoExt & "  |  Esp. " & thickTxt & "  |  " &
+               qty.ToString(CultureInfo.InvariantCulture) & " ud.  |  " & matTxt
     End Function
 
-    Private Sub InsertSheetText(sheet As Sheet, x As Double, y As Double, text As String)
+    Private Sub InsertSheetText(sheet As Sheet, x As Double, y As Double, text As String, Optional textScale As Double = LaserLabelTextScale)
         If sheet Is Nothing OrElse String.IsNullOrWhiteSpace(text) Then Return
+        If Not IsFiniteCoord(x) OrElse Not IsFiniteCoord(y) Then
+            LogLaser("[LASER][TEXT][SKIP] coordenadas no válidas x=" & x.ToString(CultureInfo.InvariantCulture) &
+                     " y=" & y.ToString(CultureInfo.InvariantCulture))
+            Return
+        End If
+
+        Dim singleLine As String = text.Replace(System.Environment.NewLine, " | ").Replace(ControlChars.Cr, " ").Replace(ControlChars.Lf, " ").Trim()
+        If singleLine.Length = 0 Then Return
+
         Try
             Dim boxes As TextBoxes = sheet.TextBoxes
             Dim tb As TextBox = boxes.Add(x, y, 0)
-            tb.TextScale = 1
-            tb.Text = text
-            LogLaser("[LASER][TEXT][ADD] """ & text & """ @ " & x.ToString("0.0000", CultureInfo.InvariantCulture) &
+            tb.Text = singleLine
+            ApplyTextBoxScale(tb, textScale)
+            LogLaser("[LASER][TEXT][ADD] scale=" & tb.TextScale.ToString("0.##", CultureInfo.InvariantCulture) &
+                     " """ & singleLine & """ @ " &
+                     x.ToString("0.0000", CultureInfo.InvariantCulture) &
                      "," & y.ToString("0.0000", CultureInfo.InvariantCulture))
         Catch ex As Exception
             LogLaser("[LASER][TEXT][ERR] " & ex.Message)
             If _logger IsNot Nothing Then _logger.LogException("InsertSheetText", ex)
         End Try
     End Sub
+
+    Private Shared Sub ApplyTextBoxScale(tb As TextBox, preferredScale As Double)
+        If tb Is Nothing Then Return
+        Dim candidates As Double() = {preferredScale, 4.0R, 2.0R, 1.0R, 0.5R}
+        For Each s In candidates
+            If s <= 0 Then Continue For
+            Try
+                tb.TextScale = s
+                Return
+            Catch
+            End Try
+        Next
+    End Sub
+
+    Private Shared Function IsFiniteCoord(v As Double) As Boolean
+        Return Not Double.IsNaN(v) AndAlso Not Double.IsInfinity(v)
+    End Function
 
     Private Function SaveBendList(outDir As String, pieces As IList(Of LaserCutPieceInfo)) As String
         Dim path As String = IOPath.Combine(outDir, BendListFileName)
@@ -482,13 +671,98 @@ Public Class LaserCutSheetService
         Return path
     End Function
 
-    Private Sub ExportDraftToDxf(draftDoc As DraftDocument, dxfPath As String)
+    ''' <summary>Guarda DFT; en rutas UNC guarda primero en temp local (evita E_INVALIDARG de Solid Edge).</summary>
+    Private Sub SaveDraftDocumentSafe(draftDoc As DraftDocument, destPath As String, stage As String)
+        If draftDoc Is Nothing Then Throw New ArgumentNullException(NameOf(draftDoc))
+        If String.IsNullOrWhiteSpace(destPath) Then Throw New ArgumentException("Ruta de destino vacía.", NameOf(destPath))
+
+        Dim dir As String = IOPath.GetDirectoryName(destPath)
+        If Not String.IsNullOrWhiteSpace(dir) Then Directory.CreateDirectory(dir)
+
+        If Not IsUncPath(destPath) Then
+            Try
+                draftDoc.SaveAs(destPath)
+                LogLaser("[LASER][" & stage & "][SAVE] direct path=" & destPath)
+                Return
+            Catch ex As Exception
+                LogLaser("[LASER][" & stage & "][SAVE][RETRY] directo falló: " & ex.Message)
+            End Try
+        Else
+            LogLaser("[LASER][" & stage & "][SAVE] UNC detectada, usando temp local")
+        End If
+
+        Dim ext As String = IOPath.GetExtension(destPath)
+        If String.IsNullOrWhiteSpace(ext) Then ext = ".dft"
+        Dim tempPath As String = IOPath.Combine(
+            IOPath.GetTempPath(),
+            "laser_" & stage & "_" & Guid.NewGuid().ToString("N") & ext)
         Try
-            draftDoc.SaveCopyAs(dxfPath)
-        Catch
-            draftDoc.SaveAs(dxfPath)
+            draftDoc.SaveAs(tempPath)
+            File.Copy(tempPath, destPath, overwrite:=True)
+            LogLaser("[LASER][" & stage & "][SAVE] via temp -> " & destPath)
+        Catch ex As Exception
+            Throw New Exception("No se pudo guardar " & stage & " en """ & destPath & """: " & ex.Message, ex)
+        Finally
+            Try
+                If File.Exists(tempPath) Then File.Delete(tempPath)
+            Catch
+            End Try
         End Try
     End Sub
+
+    Private Sub SaveDraftCopySafe(draftDoc As DraftDocument, destPath As String, stage As String)
+        If draftDoc Is Nothing Then Throw New ArgumentNullException(NameOf(draftDoc))
+        If String.IsNullOrWhiteSpace(destPath) Then Throw New ArgumentException("Ruta de destino vacía.", NameOf(destPath))
+
+        Dim dir As String = IOPath.GetDirectoryName(destPath)
+        If Not String.IsNullOrWhiteSpace(dir) Then Directory.CreateDirectory(dir)
+
+        If Not IsUncPath(destPath) Then
+            Try
+                draftDoc.SaveCopyAs(destPath)
+                LogLaser("[LASER][" & stage & "][SAVE] direct path=" & destPath)
+                Return
+            Catch ex As Exception
+                LogLaser("[LASER][" & stage & "][SAVE][RETRY] SaveCopyAs directo falló: " & ex.Message)
+                Try
+                    draftDoc.SaveAs(destPath)
+                    LogLaser("[LASER][" & stage & "][SAVE] SaveAs direct path=" & destPath)
+                    Return
+                Catch ex2 As Exception
+                    LogLaser("[LASER][" & stage & "][SAVE][RETRY] SaveAs directo falló: " & ex2.Message)
+                End Try
+            End Try
+        Else
+            LogLaser("[LASER][" & stage & "][SAVE] UNC detectada, usando temp local")
+        End If
+
+        Dim ext As String = IOPath.GetExtension(destPath)
+        If String.IsNullOrWhiteSpace(ext) Then ext = ".dxf"
+        Dim tempPath As String = IOPath.Combine(
+            IOPath.GetTempPath(),
+            "laser_" & stage & "_" & Guid.NewGuid().ToString("N") & ext)
+        Try
+            Try
+                draftDoc.SaveCopyAs(tempPath)
+            Catch
+                draftDoc.SaveAs(tempPath)
+            End Try
+            File.Copy(tempPath, destPath, overwrite:=True)
+            LogLaser("[LASER][" & stage & "][SAVE] via temp -> " & destPath)
+        Catch ex As Exception
+            Throw New Exception("No se pudo exportar " & stage & " a """ & destPath & """: " & ex.Message, ex)
+        Finally
+            Try
+                If File.Exists(tempPath) Then File.Delete(tempPath)
+            Catch
+            End Try
+        End Try
+    End Sub
+
+    Private Shared Function IsUncPath(path As String) As Boolean
+        If String.IsNullOrWhiteSpace(path) Then Return False
+        Return path.Trim().StartsWith("\\", StringComparison.Ordinal)
+    End Function
 
     Private Sub WriteSummaryLogs(list As List(Of LaserCutPieceInfo))
         Dim par = list.Where(Function(p) String.Equals(p.FileType, "PAR", StringComparison.OrdinalIgnoreCase)).Count()
@@ -555,13 +829,17 @@ Public Class LaserCutSheetService
 
     Private Shared Sub MoveViewTopLeft(app As Application, dv As DrawingView, targetLeft As Double, targetTop As Double)
         If dv Is Nothing Then Return
+        If Not IsFiniteCoord(targetLeft) OrElse Not IsFiniteCoord(targetTop) Then Return
         Dim xmin As Double, ymin As Double, xmax As Double, ymax As Double
         If Not TryGetViewRange(dv, xmin, ymin, xmax, ymax) Then Return
         Dim left As Double = Math.Min(xmin, xmax)
         Dim top As Double = Math.Max(ymin, ymax)
         Dim ox As Double = 0, oy As Double = 0
-        dv.GetOrigin(ox, oy)
-        dv.SetOrigin(ox + (targetLeft - left), oy + (targetTop - top))
-        DoIdle(app)
+        Try
+            dv.GetOrigin(ox, oy)
+            dv.SetOrigin(ox + (targetLeft - left), oy + (targetTop - top))
+            DoIdle(app)
+        Catch
+        End Try
     End Sub
 End Class

@@ -468,7 +468,7 @@ Public Class DraftGenerationEngine
                     Case AutoDimensioningMotorKind.LegacyV02IsolatedCopy
                         pipe = "[DIM][PIPE] DimensioningEngine → motor LegacyV02IsolatedCopy (LegacyV02DimensionMotorBridge)"
                     Case AutoDimensioningMotorKind.AlternatePlugIn
-                        pipe = "[DIM][PIPE] DimensioningEngine → motor AlternatePlugIn (plugin alternativo, sin UniqueDv principal)"
+                        pipe = "[DIM][PIPE] DimensioningEngine → motor AlternatePlugIn (V3 por intencion, sin UniqueDv principal)"
                     Case Else
                         pipe = "[DIM][PIPE] DimensioningEngine → motor CurrentMainPipeline (UniqueDv + UNE/ISO 129)"
                 End Select

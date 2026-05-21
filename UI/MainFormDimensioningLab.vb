@@ -1,0 +1,771 @@
+Option Strict Off
+
+Imports System.Diagnostics
+Imports System.Drawing
+Imports System.Globalization
+Imports System.IO
+Imports System.Linq
+Imports System.Runtime.InteropServices
+Imports System.Threading.Tasks
+Imports System.Windows.Forms
+Imports Extraer_dft_dxf_flatdxf.DimensioningCore
+Imports Extraer_dft_dxf_flatdxf.DimensioningLab
+Imports SolidEdgeDraft
+
+Partial Public Class MainForm
+    Private _dimensioningLabController As DVGeometryAuditController
+    Private _tabPageDimensioningLab As TabPage
+    Private _lblDimAuditPath As Label
+    Private _lblDimAuditStatus As Label
+    Private _txtDimAuditSummary As TextBox
+    Private _treeDimAudit As TreeView
+    Private _dgvDimAuditEntities As DataGridView
+    Private _btnDimAuditLoadDft As Button
+    Private _btnDimAuditExtract As Button
+    Private _btnDimAuditExportCsv As Button
+    Private _btnDimAuditOpenLogs As Button
+    Private _btnTestDvLine2dCoords As Button
+    Private _btnExtractDvGeom2Lines As Button
+    Private _btnRunDimCoreV1 As Button
+    Private _dimAuditLoadedPath As String = ""
+
+    Private Sub InitDimensioningLabTabOnce()
+        Static done As Boolean = False
+        If done Then Return
+        done = True
+        If tabMotors Is Nothing Then Return
+
+        _dimensioningLabController = New DVGeometryAuditController(Sub(msg) _logger?.Log(msg))
+        _tabPageDimensioningLab = New TabPage With {
+            .Name = "tabPageDimensioningLab",
+            .Text = "Ensayos de Dimensioning",
+            .Padding = New Padding(6),
+            .BackColor = Color.FromArgb(48, 52, 56),
+            .ForeColor = Color.FromArgb(245, 238, 230)
+        }
+
+        Dim root As New TableLayoutPanel With {.Dock = DockStyle.Fill, .ColumnCount = 1, .RowCount = 4}
+        root.RowStyles.Add(New RowStyle(SizeType.Absolute, 122.0F))
+        root.RowStyles.Add(New RowStyle(SizeType.Absolute, 138.0F))
+        root.RowStyles.Add(New RowStyle(SizeType.Percent, 48.0F))
+        root.RowStyles.Add(New RowStyle(SizeType.Percent, 52.0F))
+
+        Dim top As New TableLayoutPanel With {.Dock = DockStyle.Fill, .ColumnCount = 1, .RowCount = 3, .Padding = New Padding(4)}
+        top.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+        top.RowStyles.Add(New RowStyle(SizeType.Absolute, 72.0F))
+        top.RowStyles.Add(New RowStyle(SizeType.Absolute, 24.0F))
+        top.RowStyles.Add(New RowStyle(SizeType.Absolute, 24.0F))
+
+        Dim buttons As New FlowLayoutPanel With {
+            .Dock = DockStyle.Fill,
+            .FlowDirection = FlowDirection.LeftToRight,
+            .WrapContents = True,
+            .AutoScroll = True,
+            .Padding = New Padding(0, 2, 0, 0)
+        }
+        _btnDimAuditLoadDft = New Button With {.Text = "Cargar DFT para analizar geometría", .MinimumSize = New Size(250, 34), .AutoSize = True}
+        _btnDimAuditExtract = New Button With {.Text = "Extraer geometría DrawingViews", .MinimumSize = New Size(245, 34), .AutoSize = True, .Enabled = False}
+        _btnDimAuditExportCsv = New Button With {.Text = "Exportar CSV", .MinimumSize = New Size(120, 34), .AutoSize = True, .Enabled = False}
+        _btnDimAuditOpenLogs = New Button With {.Text = "Abrir carpeta de logs", .MinimumSize = New Size(160, 34), .AutoSize = True}
+        _btnTestDvLine2dCoords = New Button With {.Name = "btnTestDvLine2dCoords", .Text = "Probar coordenadas DVLine2d", .MinimumSize = New Size(220, 34), .AutoSize = True}
+        _btnExtractDvGeom2Lines = New Button With {.Name = "btnExtractDvGeom2Lines", .Text = "Extraer líneas DVGEOM2", .MinimumSize = New Size(190, 34), .AutoSize = True}
+        _btnRunDimCoreV1 = New Button With {.Name = "btnRunDimCoreV1", .Text = "Probar DIMCORE V1", .MinimumSize = New Size(170, 34), .AutoSize = True}
+        buttons.Controls.AddRange({_btnDimAuditLoadDft, _btnDimAuditExtract, _btnDimAuditExportCsv, _btnDimAuditOpenLogs, _btnTestDvLine2dCoords, _btnExtractDvGeom2Lines, _btnRunDimCoreV1})
+
+        _lblDimAuditStatus = New Label With {.Text = "Estado: Sin DFT", .Dock = DockStyle.Fill, .AutoEllipsis = True, .TextAlign = ContentAlignment.MiddleLeft}
+        _lblDimAuditPath = New Label With {.Text = "Ruta DFT: (sin cargar)", .Dock = DockStyle.Fill, .AutoEllipsis = True, .TextAlign = ContentAlignment.MiddleLeft}
+        top.Controls.Add(buttons, 0, 0)
+        top.Controls.Add(_lblDimAuditStatus, 0, 1)
+        top.Controls.Add(_lblDimAuditPath, 0, 2)
+
+        _txtDimAuditSummary = New TextBox With {
+            .Dock = DockStyle.Fill,
+            .Multiline = True,
+            .ReadOnly = True,
+            .ScrollBars = ScrollBars.Vertical,
+            .Font = New Font("Consolas", 9.0F),
+            .Text = "Resumen: sin análisis."
+        }
+
+        _treeDimAudit = New TreeView With {.Dock = DockStyle.Fill, .HideSelection = False}
+        _dgvDimAuditEntities = New DataGridView With {
+            .Dock = DockStyle.Fill,
+            .AllowUserToAddRows = False,
+            .AllowUserToDeleteRows = False,
+            .ReadOnly = True,
+            .RowHeadersVisible = False,
+            .SelectionMode = DataGridViewSelectionMode.FullRowSelect,
+            .AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None
+        }
+        ConfigureDimensionAuditGrid()
+
+        root.Controls.Add(top, 0, 0)
+        root.Controls.Add(_txtDimAuditSummary, 0, 1)
+        root.Controls.Add(_treeDimAudit, 0, 2)
+        root.Controls.Add(_dgvDimAuditEntities, 0, 3)
+        _tabPageDimensioningLab.Controls.Add(root)
+        tabMotors.TabPages.Add(_tabPageDimensioningLab)
+
+        AddHandler _btnDimAuditLoadDft.Click, AddressOf btnDimAuditLoadDft_Click
+        AddHandler _btnDimAuditExtract.Click, AddressOf btnDimAuditExtract_Click
+        AddHandler _btnDimAuditExportCsv.Click, AddressOf btnDimAuditExportCsv_Click
+        AddHandler _btnDimAuditOpenLogs.Click, AddressOf btnDimAuditOpenLogs_Click
+        AddHandler _btnTestDvLine2dCoords.Click, AddressOf btnTestDvLine2dCoords_Click
+        AddHandler _btnExtractDvGeom2Lines.Click, AddressOf btnExtractDvGeom2Lines_Click
+        AddHandler _btnRunDimCoreV1.Click, AddressOf btnRunDimCoreV1_Click
+    End Sub
+
+    Private Sub ConfigureDimensionAuditGrid()
+        _dgvDimAuditEntities.Columns.Clear()
+        _dgvDimAuditEntities.Columns.Add(New DataGridViewTextBoxColumn With {.Name = "colAuditSheet", .HeaderText = "Sheet", .Width = 120})
+        _dgvDimAuditEntities.Columns.Add(New DataGridViewTextBoxColumn With {.Name = "colAuditView", .HeaderText = "DrawingView", .Width = 150})
+        _dgvDimAuditEntities.Columns.Add(New DataGridViewTextBoxColumn With {.Name = "colAuditMember", .HeaderText = "ModelMember", .Width = 180})
+        _dgvDimAuditEntities.Columns.Add(New DataGridViewTextBoxColumn With {.Name = "colAuditKind", .HeaderText = "EntityKind", .Width = 130})
+        _dgvDimAuditEntities.Columns.Add(New DataGridViewTextBoxColumn With {.Name = "colAuditIndex", .HeaderText = "EntityIndex", .Width = 80})
+        _dgvDimAuditEntities.Columns.Add(New DataGridViewTextBoxColumn With {.Name = "colAuditClass", .HeaderText = "Orientation/Class", .Width = 120})
+        _dgvDimAuditEntities.Columns.Add(New DataGridViewTextBoxColumn With {.Name = "colAuditSize", .HeaderText = "Length/Radius/Diameter", .Width = 150})
+        _dgvDimAuditEntities.Columns.Add(New DataGridViewTextBoxColumn With {.Name = "colAuditPoints", .HeaderText = "Nº puntos", .Width = 82})
+        _dgvDimAuditEntities.Columns.Add(New DataGridViewTextBoxColumn With {.Name = "colAuditRef", .HeaderText = "ReferenceExists", .Width = 104})
+        _dgvDimAuditEntities.Columns.Add(New DataGridViewTextBoxColumn With {.Name = "colAuditRefKey", .HeaderText = "ReferenceKeyExists", .Width = 124})
+        _dgvDimAuditEntities.Columns.Add(New DataGridViewTextBoxColumn With {.Name = "colAuditErrors", .HeaderText = "ErrorCount", .Width = 82})
+    End Sub
+
+    Private Async Sub btnDimAuditLoadDft_Click(sender As Object, e As EventArgs)
+        Using ofd As New OpenFileDialog()
+            ofd.Title = "Cargar DFT para analizar geometría"
+            ofd.Filter = "Solid Edge Draft (*.dft)|*.dft|Todos los archivos (*.*)|*.*"
+            If ofd.ShowDialog(Me) <> DialogResult.OK Then Return
+            _dimAuditLoadedPath = ofd.FileName
+        End Using
+
+        SetDimensionAuditStatus("Cargando DFT...")
+        Try
+            Await StaComInvoker.Run(Function()
+                                        _dimensioningLabController.LoadDft(_dimAuditLoadedPath)
+                                        Return True
+                                    End Function).ConfigureAwait(True)
+            _lblDimAuditPath.Text = "Ruta DFT: " & _dimAuditLoadedPath
+            _btnDimAuditExtract.Enabled = True
+            SetDimensionAuditStatus("DFT cargado")
+        Catch ex As Exception
+            SetDimensionAuditStatus("Error cargando DFT")
+            MessageBox.Show(ex.Message, "Ensayos de Dimensioning", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
+
+    Private Async Sub btnDimAuditExtract_Click(sender As Object, e As EventArgs)
+        If String.IsNullOrWhiteSpace(_dimAuditLoadedPath) Then
+            MessageBox.Show("Primero carga un DFT.", "Ensayos de Dimensioning", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Return
+        End If
+        SetDimensionAuditStatus("Analizando")
+        _btnDimAuditExtract.Enabled = False
+        Try
+            Dim snapshot = Await StaComInvoker.Run(Function() _dimensioningLabController.ExtractGeometry()).ConfigureAwait(True)
+            BindDimensionAuditSnapshot(snapshot)
+            _btnDimAuditExportCsv.Enabled = True
+            SetDimensionAuditStatus(If(snapshot.Summary.ComErrorCount > 0, "Análisis terminado con errores", "Análisis terminado"))
+        Catch ex As Exception
+            SetDimensionAuditStatus("Análisis terminado con errores")
+            MessageBox.Show(ex.Message, "Ensayos de Dimensioning", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            _btnDimAuditExtract.Enabled = True
+        End Try
+    End Sub
+
+    Private Sub btnDimAuditExportCsv_Click(sender As Object, e As EventArgs)
+        Try
+            _dimensioningLabController.ExportLastSnapshotCsv()
+            SetDimensionAuditStatus("CSV exportado")
+            MessageBox.Show("CSV exportado en: " & DVGeometryAuditController.GetLogsFolder(), "Ensayos de Dimensioning", MessageBoxButtons.OK, MessageBoxIcon.Information)
+        Catch ex As Exception
+            MessageBox.Show(ex.Message, "Ensayos de Dimensioning", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
+
+    Private Sub btnDimAuditOpenLogs_Click(sender As Object, e As EventArgs)
+        Try
+            Dim folder = DVGeometryAuditController.GetLogsFolder()
+            Process.Start(New ProcessStartInfo With {.FileName = folder, .UseShellExecute = True})
+        Catch ex As Exception
+            MessageBox.Show(ex.Message, "Ensayos de Dimensioning", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
+
+    Private Async Sub btnTestDvLine2dCoords_Click(sender As Object, e As EventArgs)
+        _btnTestDvLine2dCoords.Enabled = False
+        SetDimensionAuditStatus("DVLAB probando coordenadas DVLine2d...")
+        Try
+            Await StaComInvoker.Run(Function()
+                                        RunDvLine2dCoordinateLab()
+                                        Return True
+                                    End Function).ConfigureAwait(True)
+            SetDimensionAuditStatus("DVLAB finalizado")
+        Catch ex As Exception
+            SetDimensionAuditStatus("DVLAB terminado con error")
+            MessageBox.Show(ex.Message, "DVLAB", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            _btnTestDvLine2dCoords.Enabled = True
+        End Try
+    End Sub
+
+    Private Async Sub btnExtractDvGeom2Lines_Click(sender As Object, e As EventArgs)
+        _btnExtractDvGeom2Lines.Enabled = False
+        SetDimensionAuditStatus("DVGEOM2 extrayendo líneas tipadas...")
+        Try
+            Dim snapshot = Await StaComInvoker.Run(Function() RunDvGeom2LineExtractionLab()).ConfigureAwait(True)
+            BindDvGeom2Summary(snapshot)
+            SetDimensionAuditStatus("DVGEOM2 finalizado")
+        Catch ex As Exception
+            SetDimensionAuditStatus("DVGEOM2 terminado con error")
+            MessageBox.Show(ex.Message, "DVGEOM2", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            _btnExtractDvGeom2Lines.Enabled = True
+        End Try
+    End Sub
+
+    Private Async Sub btnRunDimCoreV1_Click(sender As Object, e As EventArgs)
+        _btnRunDimCoreV1.Enabled = False
+        SetDimensionAuditStatus("DIMCORE V1 en modo TestOneView...")
+        Try
+            Dim result = Await StaComInvoker.Run(Function() RunDimCoreV1Lab()).ConfigureAwait(True)
+            SetDimensionAuditStatus("DIMCORE V1 finalizado: " & result.Reason)
+        Catch ex As Exception
+            SetDimensionAuditStatus("DIMCORE V1 terminado con error")
+            MessageBox.Show(ex.Message, "DIMCORE V1", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            _btnRunDimCoreV1.Enabled = True
+        End Try
+    End Sub
+
+    Private Function RunDimCoreV1Lab() As DimCoreResult
+        Dim app As SolidEdgeFramework.Application = Nothing
+        Dim draft As DraftDocument = Nothing
+        Dim openedForLab As Boolean = False
+        Dim createdApp As Boolean = False
+        Try
+            OleMessageFilter.Register()
+            Try
+                app = CType(Marshal.GetActiveObject("SolidEdge.Application"), SolidEdgeFramework.Application)
+            Catch
+                If Not String.IsNullOrWhiteSpace(_dimAuditLoadedPath) AndAlso File.Exists(_dimAuditLoadedPath) Then
+                    Dim t = Type.GetTypeFromProgID("SolidEdge.Application", throwOnError:=False)
+                    If t Is Nothing Then Throw New InvalidOperationException("Solid Edge no está registrado como SolidEdge.Application.")
+                    app = CType(Activator.CreateInstance(t), SolidEdgeFramework.Application)
+                    createdApp = True
+                Else
+                    Throw New InvalidOperationException("No hay Solid Edge activo ni DFT cargado en la pestaña.")
+                End If
+            End Try
+
+            If Not String.IsNullOrWhiteSpace(_dimAuditLoadedPath) AndAlso File.Exists(_dimAuditLoadedPath) Then
+                Dim openDoc As Object = FindOpenDraftForDvLab(app, _dimAuditLoadedPath)
+                If openDoc Is Nothing Then
+                    openDoc = app.Documents.Open(_dimAuditLoadedPath)
+                    openedForLab = True
+                End If
+                draft = TryCast(openDoc, DraftDocument)
+            Else
+                draft = TryCast(app.ActiveDocument, DraftDocument)
+            End If
+            If draft Is Nothing Then Throw New InvalidCastException("El documento activo/seleccionado no es DraftDocument.")
+
+            Dim extractor As New DVGeom2Extractor(Sub(msg) _logger?.Log(msg))
+            Dim snapshot = extractor.ExtractDvLinesTypedFromDraft(draft, DVGeometryAuditController.GetLogsFolder(), verboseLines:=False)
+            Dim core As New DimensioningCoreV1(Sub(msg) _logger?.Log(msg))
+            Return core.RunDimCoreV1(draft, snapshot, DimCoreMode.TestOneView)
+        Finally
+            ' En DIMCORE dejamos el DFT abierto si ya lo estaba; si lo abrió el laboratorio, no se guarda.
+            Try
+                If openedForLab AndAlso draft IsNot Nothing Then draft.Close(False)
+            Catch
+            End Try
+            Try
+                If draft IsNot Nothing AndAlso Marshal.IsComObject(draft) Then Marshal.ReleaseComObject(draft)
+            Catch
+            End Try
+            Try
+                If createdApp AndAlso app IsNot Nothing Then app.Quit()
+            Catch
+            End Try
+            Try
+                If app IsNot Nothing AndAlso Marshal.IsComObject(app) Then Marshal.ReleaseComObject(app)
+            Catch
+            End Try
+            Try : OleMessageFilter.Revoke() : Catch : End Try
+        End Try
+    End Function
+
+    Private Function RunDvGeom2LineExtractionLab() As DVGeom2Snapshot
+        Dim app As SolidEdgeFramework.Application = Nothing
+        Dim draft As DraftDocument = Nothing
+        Dim openedForLab As Boolean = False
+        Dim createdApp As Boolean = False
+        Try
+            OleMessageFilter.Register()
+            Try
+                app = CType(Marshal.GetActiveObject("SolidEdge.Application"), SolidEdgeFramework.Application)
+            Catch
+                If Not String.IsNullOrWhiteSpace(_dimAuditLoadedPath) AndAlso File.Exists(_dimAuditLoadedPath) Then
+                    Dim t = Type.GetTypeFromProgID("SolidEdge.Application", throwOnError:=False)
+                    If t Is Nothing Then Throw New InvalidOperationException("Solid Edge no está registrado como SolidEdge.Application.")
+                    app = CType(Activator.CreateInstance(t), SolidEdgeFramework.Application)
+                    createdApp = True
+                Else
+                    Throw New InvalidOperationException("No hay Solid Edge activo ni DFT cargado en la pestaña.")
+                End If
+            End Try
+
+            If Not String.IsNullOrWhiteSpace(_dimAuditLoadedPath) AndAlso File.Exists(_dimAuditLoadedPath) Then
+                Dim openDoc As Object = FindOpenDraftForDvLab(app, _dimAuditLoadedPath)
+                If openDoc Is Nothing Then
+                    openDoc = app.Documents.Open(_dimAuditLoadedPath)
+                    openedForLab = True
+                End If
+                draft = TryCast(openDoc, DraftDocument)
+            Else
+                draft = TryCast(app.ActiveDocument, DraftDocument)
+            End If
+            If draft Is Nothing Then Throw New InvalidCastException("El documento activo/seleccionado no es DraftDocument.")
+
+            Dim extractor As New DVGeom2Extractor(Sub(msg) _logger?.Log(msg))
+            Return extractor.ExtractDvLinesTypedFromDraft(draft, DVGeometryAuditController.GetLogsFolder(), verboseLines:=False)
+        Finally
+            Try
+                If openedForLab AndAlso draft IsNot Nothing Then draft.Close(False)
+            Catch
+            End Try
+            Try
+                If draft IsNot Nothing AndAlso Marshal.IsComObject(draft) Then Marshal.ReleaseComObject(draft)
+            Catch
+            End Try
+            Try
+                If createdApp AndAlso app IsNot Nothing Then app.Quit()
+            Catch
+            End Try
+            Try
+                If app IsNot Nothing AndAlso Marshal.IsComObject(app) Then Marshal.ReleaseComObject(app)
+            Catch
+            End Try
+            Try : OleMessageFilter.Revoke() : Catch : End Try
+        End Try
+    End Function
+
+    Private Sub BindDvGeom2Summary(snapshot As DVGeom2Snapshot)
+        If snapshot Is Nothing Then Return
+        If InvokeRequired Then
+            BeginInvoke(New Action(Of DVGeom2Snapshot)(AddressOf BindDvGeom2Summary), snapshot)
+            Return
+        End If
+        Dim s = snapshot.Summary
+        Dim sb As New System.Text.StringBuilder()
+        sb.AppendLine("DVGEOM2 - extracción tipada DVLine2d")
+        sb.AppendLine("DFT: " & snapshot.DftPath)
+        sb.AppendLine("Hojas: " & s.SheetCount.ToString(CultureInfo.InvariantCulture))
+        sb.AppendLine("Vistas: " & s.ViewCount.ToString(CultureInfo.InvariantCulture))
+        sb.AppendLine("Líneas: " & s.LineCount.ToString(CultureInfo.InvariantCulture))
+        sb.AppendLine("Usables: " & s.UsableLineCount.ToString(CultureInfo.InvariantCulture))
+        sb.AppendLine("Errores COM: " & s.ComErrorCount.ToString(CultureInfo.InvariantCulture))
+        sb.AppendLine("CSV: " & snapshot.LinesCsvPath)
+        sb.AppendLine("Summary: " & snapshot.SummaryPath)
+        For Each v In snapshot.Views.Take(20)
+            sb.AppendLine("[VIEW] " & v.ViewName &
+                          " total=" & v.TotalLines.ToString(CultureInfo.InvariantCulture) &
+                          " usable=" & v.UsableLines.ToString(CultureInfo.InvariantCulture) &
+                          " H=" & v.HorizontalLines.ToString(CultureInfo.InvariantCulture) &
+                          " V=" & v.VerticalLines.ToString(CultureInfo.InvariantCulture) &
+                          " I=" & v.InclinedLines.ToString(CultureInfo.InvariantCulture) &
+                          " D=" & v.DegenerateLines.ToString(CultureInfo.InvariantCulture) &
+                          " errors=" & v.ErrorCount.ToString(CultureInfo.InvariantCulture))
+        Next
+        If _txtDimAuditSummary IsNot Nothing Then _txtDimAuditSummary.Text = sb.ToString()
+    End Sub
+
+    Private Sub RunDvLine2dCoordinateLab()
+        Dim labLines As New List(Of String)()
+        Dim app As SolidEdgeFramework.Application = Nothing
+        Dim draft As DraftDocument = Nothing
+        Dim openedForLab As Boolean = False
+        Dim createdApp As Boolean = False
+
+        Try
+            OleMessageFilter.Register()
+            LogDvLab(labLines, "[DVLAB][ENTER]")
+
+            Try
+                app = CType(Marshal.GetActiveObject("SolidEdge.Application"), SolidEdgeFramework.Application)
+            Catch
+                If Not String.IsNullOrWhiteSpace(_dimAuditLoadedPath) AndAlso File.Exists(_dimAuditLoadedPath) Then
+                    Dim t = Type.GetTypeFromProgID("SolidEdge.Application", throwOnError:=False)
+                    If t Is Nothing Then Throw New InvalidOperationException("Solid Edge no está registrado como SolidEdge.Application.")
+                    app = CType(Activator.CreateInstance(t), SolidEdgeFramework.Application)
+                    createdApp = True
+                Else
+                    Throw New InvalidOperationException("No hay Solid Edge activo ni DFT cargado en la pestaña.")
+                End If
+            End Try
+
+            If Not String.IsNullOrWhiteSpace(_dimAuditLoadedPath) AndAlso File.Exists(_dimAuditLoadedPath) Then
+                Dim openDoc As Object = FindOpenDraftForDvLab(app, _dimAuditLoadedPath)
+                If openDoc Is Nothing Then
+                    openDoc = app.Documents.Open(_dimAuditLoadedPath)
+                    openedForLab = True
+                End If
+                draft = TryCast(openDoc, DraftDocument)
+            Else
+                draft = TryCast(app.ActiveDocument, DraftDocument)
+            End If
+
+            If draft Is Nothing Then Throw New InvalidCastException("El documento activo/seleccionado no es DraftDocument.")
+            LogDvLab(labLines, "[DVLAB][DOC] path=" & SafeDvLabDocPath(draft))
+
+            Dim selectedSheet As Sheet = Nothing
+            Dim selectedViews As DrawingViews = Nothing
+            For si As Integer = 1 To CInt(draft.Sheets.Count)
+                Dim sh As Sheet = Nothing
+                Try : sh = CType(draft.Sheets.Item(si), Sheet) : Catch : sh = Nothing : End Try
+                If sh Is Nothing Then Continue For
+                LogDvLab(labLines, "[DVLAB][SHEET][TRY] name=" & SafeDvLabName(sh, "Sheet" & si.ToString(CultureInfo.InvariantCulture)))
+                Dim views As DrawingViews = Nothing
+                Dim viewCount As Integer = 0
+                Try
+                    views = sh.DrawingViews
+                    viewCount = CInt(views.Count)
+                Catch
+                    views = Nothing
+                    viewCount = 0
+                End Try
+                If views IsNot Nothing AndAlso viewCount > 0 Then
+                    selectedSheet = sh
+                    selectedViews = views
+                    LogDvLab(labLines, "[DVLAB][SHEET][SELECT] name=" & SafeDvLabName(sh, "Sheet" & si.ToString(CultureInfo.InvariantCulture)) &
+                             " views=" & viewCount.ToString(CultureInfo.InvariantCulture))
+                    Exit For
+                End If
+            Next
+
+            If selectedSheet Is Nothing OrElse selectedViews Is Nothing Then
+                LogDvLab(labLines, "[DVLAB][RESULT] FAIL reason=No sheet with DrawingViews")
+                Return
+            End If
+
+            Dim selectedView As DrawingView = Nothing
+            Dim selectedLineCount As Integer = 0
+            For vi As Integer = 1 To CInt(selectedViews.Count)
+                Dim dv As DrawingView = Nothing
+                Try : dv = CType(selectedViews.Item(vi), DrawingView) : Catch : dv = Nothing : End Try
+                If dv Is Nothing Then Continue For
+                LogDvLab(labLines, "[DVLAB][VIEW][TRY] name=" & SafeDvLabName(dv, "DrawingView" & vi.ToString(CultureInfo.InvariantCulture)))
+                Dim nLines As Integer = 0
+                Try : nLines = CInt(dv.DVLines2d.Count) : Catch : nLines = 0 : End Try
+                If nLines > 0 Then
+                    selectedView = dv
+                    selectedLineCount = nLines
+                    LogDvLab(labLines, "[DVLAB][VIEW][SELECT] name=" & SafeDvLabName(dv, "DrawingView" & vi.ToString(CultureInfo.InvariantCulture)) &
+                             " dvLines=" & nLines.ToString(CultureInfo.InvariantCulture))
+                    Exit For
+                End If
+            Next
+
+            If selectedView Is Nothing Then
+                LogDvLab(labLines, "[DVLAB][RESULT] FAIL reason=No DrawingView with DVLines2d")
+                Return
+            End If
+
+            Dim selectedLine As DVLine2d = Nothing
+            Dim selectedLineIndex As Integer = 0
+            Dim firstLineType As String = ""
+            Dim maxProbe As Integer = Math.Min(10, selectedLineCount)
+            For li As Integer = 1 To maxProbe
+                Dim candidate As DVLine2d = Nothing
+                Try : candidate = CType(selectedView.DVLines2d.Item(li), DVLine2d) : Catch : candidate = Nothing : End Try
+                If candidate Is Nothing Then Continue For
+
+                Dim px1 As Double = -9999.0
+                Dim py1 As Double = -9999.0
+                Dim px2 As Double = -9999.0
+                Dim py2 As Double = -9999.0
+                candidate.GetStartPoint(px1, py1)
+                candidate.GetEndPoint(px2, py2)
+                Dim plen As Double = Math.Sqrt(Math.Pow(px2 - px1, 2.0) + Math.Pow(py2 - py1, 2.0))
+
+                If li = 1 Then
+                    firstLineType = candidate.GetType().Name
+                    LogDvLab(labLines, "[DVLAB][LINE][SELECT] idx=1 type=" & firstLineType)
+                End If
+
+                If plen > 0.000000001 Then
+                    selectedLine = candidate
+                    selectedLineIndex = li
+                    If li > 1 Then LogDvLab(labLines, "[DVLAB][LINE][SELECT] idx=" & li.ToString(CultureInfo.InvariantCulture) & " reason=first_positive_length")
+                    Exit For
+                End If
+
+                If li = 1 Then
+                    LogDvLab(labLines, "[DVLAB][LINE][SKIP] idx=1 reason=zero_length")
+                Else
+                    LogDvLab(labLines, "[DVLAB][LINE][SKIP] idx=" & li.ToString(CultureInfo.InvariantCulture) & " reason=zero_length")
+                End If
+            Next
+
+            If selectedLine Is Nothing Then
+                LogDvLab(labLines, "[DVLAB][RESULT] FAIL reason=Degenerate DVLine2d")
+                Return
+            End If
+
+            Dim x1 As Double = -9999.0
+            Dim y1 As Double = -9999.0
+            Dim x2 As Double = -9999.0
+            Dim y2 As Double = -9999.0
+            LogDvLab(labLines, "[DVLAB][RAW][INIT] x1=-9999 y1=-9999 x2=-9999 y2=-9999")
+            LogDvLab(labLines, "[DVLAB][RAW][START][TRY]")
+            selectedLine.GetStartPoint(x1, y1)
+            LogDvLab(labLines, "[DVLAB][RAW][START][OK] x=" & FmtDvLab(x1) & " y=" & FmtDvLab(y1))
+            LogDvLab(labLines, "[DVLAB][RAW][END][TRY]")
+            selectedLine.GetEndPoint(x2, y2)
+            LogDvLab(labLines, "[DVLAB][RAW][END][OK] x=" & FmtDvLab(x2) & " y=" & FmtDvLab(y2))
+
+            Dim rawDx As Double = x2 - x1
+            Dim rawDy As Double = y2 - y1
+            Dim rawLen As Double = Math.Sqrt(rawDx * rawDx + rawDy * rawDy)
+            LogDvLab(labLines, "[DVLAB][RAW][DELTA] dx=" & FmtDvLab(rawDx) & " dy=" & FmtDvLab(rawDy) & " length=" & FmtDvLab(rawLen))
+
+            Dim xmin As Double = -9999.0
+            Dim ymin As Double = -9999.0
+            Dim xmax As Double = -9999.0
+            Dim ymax As Double = -9999.0
+            LogDvLab(labLines, "[DVLAB][RANGE][TRY]")
+            selectedLine.Range(xmin, ymin, xmax, ymax)
+            LogDvLab(labLines, "[DVLAB][RANGE][OK] xmin=" & FmtDvLab(xmin) & " ymin=" & FmtDvLab(ymin) &
+                     " xmax=" & FmtDvLab(xmax) & " ymax=" & FmtDvLab(ymax))
+
+            Dim xs1 As Double = -9999.0
+            Dim ys1 As Double = -9999.0
+            LogDvLab(labLines, "[DVLAB][SHEET][START][INIT] xs=-9999 ys=-9999")
+            LogDvLab(labLines, "[DVLAB][SHEET][START][TRY]")
+            selectedView.ViewToSheet(x1, y1, xs1, ys1)
+            LogDvLab(labLines, "[DVLAB][SHEET][START][OK] xs=" & FmtDvLab(xs1) & " ys=" & FmtDvLab(ys1))
+
+            Dim xs2 As Double = -9999.0
+            Dim ys2 As Double = -9999.0
+            LogDvLab(labLines, "[DVLAB][SHEET][END][INIT] xs=-9999 ys=-9999")
+            LogDvLab(labLines, "[DVLAB][SHEET][END][TRY]")
+            selectedView.ViewToSheet(x2, y2, xs2, ys2)
+            LogDvLab(labLines, "[DVLAB][SHEET][END][OK] xs=" & FmtDvLab(xs2) & " ys=" & FmtDvLab(ys2))
+
+            Dim sheetDx As Double = xs2 - xs1
+            Dim sheetDy As Double = ys2 - ys1
+            Dim sheetLen As Double = Math.Sqrt(sheetDx * sheetDx + sheetDy * sheetDy)
+            LogDvLab(labLines, "[DVLAB][SHEET][DELTA] dx=" & FmtDvLab(sheetDx) & " dy=" & FmtDvLab(sheetDy) & " length=" & FmtDvLab(sheetLen))
+
+            Dim rawStillInit As Boolean = (x1 = -9999.0 OrElse y1 = -9999.0 OrElse x2 = -9999.0 OrElse y2 = -9999.0)
+            Dim rawAllZero As Boolean = (x1 = 0.0 AndAlso y1 = 0.0 AndAlso x2 = 0.0 AndAlso y2 = 0.0)
+            Dim rawLengthPositive As Boolean = (rawLen > 0.000000001)
+            Dim sheetStillInit As Boolean = (xs1 = -9999.0 OrElse ys1 = -9999.0 OrElse xs2 = -9999.0 OrElse ys2 = -9999.0)
+            Dim sheetAllZero As Boolean = (xs1 = 0.0 AndAlso ys1 = 0.0 AndAlso xs2 = 0.0 AndAlso ys2 = 0.0)
+            Dim sheetLengthPositive As Boolean = (sheetLen > 0.000000001)
+            LogDvLab(labLines, "[DVLAB][SANITY] rawStillInit=" & rawStillInit.ToString() &
+                     " rawAllZero=" & rawAllZero.ToString() &
+                     " rawLengthPositive=" & rawLengthPositive.ToString() &
+                     " sheetStillInit=" & sheetStillInit.ToString() &
+                     " sheetAllZero=" & sheetAllZero.ToString() &
+                     " sheetLengthPositive=" & sheetLengthPositive.ToString())
+
+            Dim reason As String = "DVLine2d coordinates usable"
+            Dim ok As Boolean = True
+            If rawStillInit Then
+                ok = False : reason = "ByRef not modified"
+            ElseIf rawAllZero Then
+                ok = False : reason = "Coordinates returned all zero"
+            ElseIf Not rawLengthPositive Then
+                ok = False : reason = "Degenerate DVLine2d"
+            ElseIf sheetStillInit Then
+                ok = False : reason = "ViewToSheet ByRef not modified"
+            ElseIf Not sheetLengthPositive Then
+                ok = False : reason = "ViewToSheet returned degenerate coordinates"
+            End If
+            LogDvLab(labLines, "[DVLAB][RESULT] " & If(ok, "OK", "FAIL") & " reason=" & reason)
+        Catch ex As Exception
+            LogDvLab(labLines, "[DVLAB][RESULT] FAIL reason=" & OneLineDvLab(ex.Message))
+        Finally
+            Try
+                If openedForLab AndAlso draft IsNot Nothing Then draft.Close(False)
+            Catch
+            End Try
+            Try
+                If draft IsNot Nothing AndAlso Marshal.IsComObject(draft) Then Marshal.ReleaseComObject(draft)
+            Catch
+            End Try
+            Try
+                If createdApp AndAlso app IsNot Nothing Then app.Quit()
+            Catch
+            End Try
+            Try
+                If app IsNot Nothing AndAlso Marshal.IsComObject(app) Then Marshal.ReleaseComObject(app)
+            Catch
+            End Try
+            Try : OleMessageFilter.Revoke() : Catch : End Try
+            PostDvLabSummary(labLines)
+        End Try
+    End Sub
+
+    Private Function FindOpenDraftForDvLab(app As SolidEdgeFramework.Application, dftPath As String) As Object
+        If app Is Nothing OrElse String.IsNullOrWhiteSpace(dftPath) Then Return Nothing
+        Dim wanted As String = Path.GetFullPath(dftPath)
+        Try
+            Dim docs As Object = app.Documents
+            Dim count As Integer = CInt(docs.Count)
+            For i As Integer = 1 To count
+                Dim doc As Object = Nothing
+                Try : doc = docs.Item(i) : Catch : doc = Nothing : End Try
+                If doc Is Nothing Then Continue For
+                Dim full As String = ""
+                Try : full = CStr(doc.FullName) : Catch : full = "" : End Try
+                If Not String.IsNullOrWhiteSpace(full) AndAlso
+                   String.Equals(Path.GetFullPath(full), wanted, StringComparison.OrdinalIgnoreCase) Then
+                    Return doc
+                End If
+            Next
+        Catch
+        End Try
+        Return Nothing
+    End Function
+
+    Private Function SafeDvLabDocPath(draft As DraftDocument) As String
+        Try
+            Dim full As String = CStr(draft.FullName)
+            If Not String.IsNullOrWhiteSpace(full) Then Return full
+        Catch
+        End Try
+        Return "(active draft)"
+    End Function
+
+    Private Function SafeDvLabName(obj As Object, fallback As String) As String
+        Try
+            Dim name As String = CStr(obj.Name)
+            If Not String.IsNullOrWhiteSpace(name) Then Return name
+        Catch
+        End Try
+        Return fallback
+    End Function
+
+    Private Sub LogDvLab(lines As List(Of String), line As String)
+        If lines IsNot Nothing Then lines.Add(line)
+        Try
+            _logger?.Log(line)
+        Catch
+        End Try
+    End Sub
+
+    Private Sub PostDvLabSummary(lines As List(Of String))
+        If InvokeRequired Then
+            BeginInvoke(New Action(Of List(Of String))(AddressOf PostDvLabSummary), lines)
+            Return
+        End If
+        Try
+            If _txtDimAuditSummary IsNot Nothing Then
+                _txtDimAuditSummary.Text = String.Join(Environment.NewLine, If(lines, New List(Of String)()))
+            End If
+        Catch
+        End Try
+    End Sub
+
+    Private Shared Function FmtDvLab(value As Double) As String
+        Return value.ToString("0.############", CultureInfo.InvariantCulture)
+    End Function
+
+    Private Shared Function OneLineDvLab(value As String) As String
+        Return If(value, "").Replace(vbCr, " ").Replace(vbLf, " ")
+    End Function
+
+    Private Sub BindDimensionAuditSnapshot(snapshot As DVGeometrySnapshot)
+        If snapshot Is Nothing Then Return
+        BindDimensionAuditSummary(snapshot)
+        BindDimensionAuditTree(snapshot)
+        BindDimensionAuditGrid(snapshot)
+    End Sub
+
+    Private Sub BindDimensionAuditSummary(snapshot As DVGeometrySnapshot)
+        Dim s = snapshot.Summary
+        _txtDimAuditSummary.Text =
+            "DFT: " & snapshot.DftPath & Environment.NewLine &
+            "Logs: " & snapshot.LogFolder & Environment.NewLine &
+            "Hojas: " & s.SheetCount & Environment.NewLine &
+            "DrawingViews: " & s.DrawingViewCount & Environment.NewLine &
+            "ModelMembers: " & s.ModelMemberCount & Environment.NewLine &
+            "DVLines2d: " & s.DVLines2dCount & " | DVArcs2d: " & s.DVArcs2dCount & " | DVCircles2d: " & s.DVCircles2dCount & Environment.NewLine &
+            "DVEllipses2d: " & s.DVEllipses2dCount & " | DVEllipticalArcs2d: " & s.DVEllipticalArcs2dCount & Environment.NewLine &
+            "DVLineStrings2d: " & s.DVLineStrings2dCount & " | DVPoints2d: " & s.DVPoints2dCount & " | DVBSplineCurves2d: " & s.DVBSplineCurves2dCount & Environment.NewLine &
+            "GraphicMembers: " & s.GraphicMemberCount & Environment.NewLine &
+            "Errores COM: " & s.ComErrorCount & Environment.NewLine &
+            "summary: " & snapshot.SummaryLogPath & Environment.NewLine &
+            "entities: " & snapshot.EntitiesCsvPath & Environment.NewLine &
+            "points: " & snapshot.PointsCsvPath
+    End Sub
+
+    Private Sub BindDimensionAuditTree(snapshot As DVGeometrySnapshot)
+        _treeDimAudit.BeginUpdate()
+        _treeDimAudit.Nodes.Clear()
+        Dim root = _treeDimAudit.Nodes.Add("DFT: " & Path.GetFileName(snapshot.DftPath))
+        For Each sh In snapshot.Sheets
+            Dim shNode = root.Nodes.Add("Sheet " & sh.SheetIndex & ": " & sh.SheetName)
+            For Each v In sh.DrawingViews
+                Dim vNode = shNode.Nodes.Add("DrawingView " & v.ViewIndex & ": " & v.ViewName)
+                Dim directNode = vNode.Nodes.Add("Entidades directas (" & v.DirectEntities.Count & ")")
+                For Each ent In v.DirectEntities.Take(300)
+                    directNode.Nodes.Add(ent.EntityKind & " #" & ent.EntityIndex & " " & ent.OrientationClass)
+                Next
+                For Each mm In v.ModelMembers
+                    AddModelMemberNode(vNode, mm)
+                Next
+            Next
+        Next
+        root.Expand()
+        _treeDimAudit.EndUpdate()
+    End Sub
+
+    Private Sub AddModelMemberNode(parent As TreeNode, mm As DVModelMemberInfo)
+        Dim node = parent.Nodes.Add("ModelMember: " & If(String.IsNullOrWhiteSpace(mm.ComponentName), mm.FileName, mm.ComponentName) & " (" & mm.Entities.Count & ")")
+        For Each ent In mm.Entities.Take(300)
+            node.Nodes.Add(ent.EntityKind & " #" & ent.EntityIndex & " " & ent.OrientationClass)
+        Next
+        For Each child In mm.ChildModelMembers
+            AddModelMemberNode(node, child)
+        Next
+    End Sub
+
+    Private Sub BindDimensionAuditGrid(snapshot As DVGeometrySnapshot)
+        _dgvDimAuditEntities.Rows.Clear()
+        For Each e In snapshot.AllEntities()
+            _dgvDimAuditEntities.Rows.Add(
+                e.SheetName,
+                e.ViewName,
+                e.ModelMemberName,
+                e.EntityKind,
+                e.EntityIndex,
+                e.OrientationClass,
+                BuildEntitySizeText(e),
+                If(e.ReferencePoints Is Nothing, 0, e.ReferencePoints.Count),
+                e.ReferenceExists,
+                e.ReferenceKeyExists,
+                e.ErrorCount)
+        Next
+    End Sub
+
+    Private Function BuildEntitySizeText(e As DVEntityInfo) As String
+        If e Is Nothing OrElse e.RawProperties Is Nothing Then Return ""
+        Dim parts As New List(Of String)()
+        For Each key In {"Length", "Radius", "Diameter"}
+            If e.RawProperties.ContainsKey(key) Then parts.Add(key & "=" & e.RawProperties(key))
+        Next
+        Return String.Join(" | ", parts)
+    End Function
+
+    Private Sub SetDimensionAuditStatus(statusText As String)
+        If _lblDimAuditStatus IsNot Nothing Then _lblDimAuditStatus.Text = "Estado: " & statusText
+        Try
+            UpdateStatus("Ensayos de Dimensioning — " & statusText)
+        Catch
+        End Try
+    End Sub
+End Class

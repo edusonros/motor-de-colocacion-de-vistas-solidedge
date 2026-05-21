@@ -1,0 +1,8 @@
+﻿[DVGEOM2][SUMMARY][DOC] sheets=15 views=5 lines=142 usable=142 comErrors=0
+DftPath=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\PLANOS AUTOMATICOS V00\DFT\Bandeja Superior grande con pliegue.dft
+LinesCsv=C:\Planos_Automaticos-main\logs\dvgeom2_lines_20260521_092648.csv
+[DVGEOM2][VIEW][SUMMARY] view=DrawingView 4503 total=28 usable=28 horizontal=12 vertical=16 inclined=0 degenerate=0 errors=0
+[DVGEOM2][VIEW][SUMMARY] view=DrawingView 4475 total=26 usable=26 horizontal=16 vertical=10 inclined=0 degenerate=0 errors=0
+[DVGEOM2][VIEW][SUMMARY] view=DrawingView 4411 total=20 usable=20 horizontal=7 vertical=13 inclined=0 degenerate=0 errors=0
+[DVGEOM2][VIEW][SUMMARY] view=DrawingView 4312 total=34 usable=34 horizontal=0 vertical=13 inclined=21 degenerate=0 errors=0
+[DVGEOM2][VIEW][SUMMARY] view=DrawingView 3605 total=34 usable=34 horizontal=18 vertical=16 inclined=0 degenerate=0 errors=0

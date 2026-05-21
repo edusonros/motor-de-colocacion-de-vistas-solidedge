@@ -61,6 +61,12 @@ Partial Public Class MainForm
     Private _btnAnalyzeDft As Button
     Private _btnDimRelinkLab As Button
     Private _btnAdboGuidedLab As Button
+    Private _btnDimensionExistingDft As Button
+    Private _grpDimensionQuickActions As GroupBox
+    Private _flowDimensionQuickActions As FlowLayoutPanel
+    Private _radDimV2Quick As RadioButton
+    Private _radDimV3Quick As RadioButton
+    Private _btnDimensionExistingDftTab As Button
     Private _btnBringSolidEdgeFront As Button
     Private _btnToggleSolidEdgeVisible As Button
     Private chkProductionDvRefClean As CheckBox
@@ -69,6 +75,8 @@ Partial Public Class MainForm
     Private _runDropCreatedSheetsDimensionLab As Boolean = False
     Private _dropCreatedSheetsLabDebugSave As Boolean = False
     Private _runDVGeometryDimensionPlacementLab As Boolean = True
+    ''' <summary>Tras confirmar salida, no volver a preguntar (reentrada al cerrar).</summary>
+    Private _exitCloseConfirmed As Boolean = False
 
     <DllImport("user32.dll")>
     Private Shared Function SetForegroundWindow(hWnd As IntPtr) As Boolean
@@ -96,6 +104,7 @@ Partial Public Class MainForm
         SetupAsmDataGridView()
         SetupTraceabilityDataGridView()
         InitLaserTabOnce()
+        InitDimensioningLabTabOnce()
     End Sub
 
     Private Sub SetupAsmDataGridView()
@@ -220,6 +229,7 @@ Partial Public Class MainForm
         EnsureMainLayoutGeometry()
         EnsureDrawingPlanMetadataPanel()
         ApplyUiReform()
+        InitDimensioningLabTabOnce()
         If chkStrictMetadata Is Nothing Then
             chkStrictMetadata = New CheckBox With {.Text = "Validación estricta de metadatos (bloquea generar si falta dato obligatorio)", .AutoSize = True, .Checked = False}
             flowGenerationLeft.Controls.Add(chkStrictMetadata)
@@ -233,6 +243,9 @@ Partial Public Class MainForm
             flowGenerationLeft.Controls.Add(chkProductionDvRefClean)
         End If
         ApplySettingsToUi(_loadedSettings)
+        ConfigureDimensionMotorV2V3Ui()
+        EnsureDimensionQuickActionsPanel()
+        EnsureDimensionExistingDftButton()
         RemoveLabControlsFromUi()
         DimensionInsertionConfig.EnableDrawingViewDimensioningLab = False
         If ForceTitleBlockModeForDebug Then
@@ -323,6 +336,133 @@ Partial Public Class MainForm
             chkDimLabAlternativePlacement.Checked = False
         Catch
         End Try
+    End Sub
+
+    Private Sub ConfigureDimensionMotorV2V3Ui()
+        If lblAutoDimensionMotor IsNot Nothing Then
+            lblAutoDimensionMotor.Text = "Motor de acotación (solo uno activo):"
+        End If
+        If radAutoDimMotorMain IsNot Nothing Then
+            radAutoDimMotorMain.Text = "V2 actual (motor existente)"
+            radAutoDimMotorMain.Visible = True
+            radAutoDimMotorMain.Enabled = True
+        End If
+        If radAutoDimMotorAlternatePlugIn IsNot Nothing Then
+            radAutoDimMotorAlternatePlugIn.Text = "V3 nuevo (por intención)"
+            radAutoDimMotorAlternatePlugIn.Visible = True
+            radAutoDimMotorAlternatePlugIn.Enabled = True
+        End If
+        If radAutoDimMotorLegacyV02 IsNot Nothing Then
+            If radAutoDimMotorLegacyV02.Checked AndAlso radAutoDimMotorMain IsNot Nothing Then
+                radAutoDimMotorMain.Checked = True
+            End If
+            radAutoDimMotorLegacyV02.Checked = False
+            radAutoDimMotorLegacyV02.Visible = False
+            radAutoDimMotorLegacyV02.Enabled = False
+        End If
+        If radAutoDimMotorMain IsNot Nothing AndAlso radAutoDimMotorAlternatePlugIn IsNot Nothing AndAlso
+           Not radAutoDimMotorMain.Checked AndAlso Not radAutoDimMotorAlternatePlugIn.Checked Then
+            radAutoDimMotorMain.Checked = True
+        End If
+        SyncDimensionQuickMotorRadiosFromMain()
+    End Sub
+
+    Private Sub EnsureDimensionQuickActionsPanel()
+        If tabPageMotorDimensions Is Nothing Then Return
+        If _grpDimensionQuickActions Is Nothing Then
+            _grpDimensionQuickActions = New GroupBox With {
+                .Name = "grpDimensionQuickActions",
+                .Text = "Motor de acotación",
+                .Dock = DockStyle.Top,
+                .Height = 74,
+                .Padding = New Padding(8, 12, 8, 8),
+                .Margin = New Padding(4)
+            }
+            _flowDimensionQuickActions = New FlowLayoutPanel With {
+                .Dock = DockStyle.Fill,
+                .FlowDirection = FlowDirection.LeftToRight,
+                .WrapContents = False,
+                .AutoScroll = True,
+                .Padding = New Padding(0, 4, 0, 0)
+            }
+            _radDimV2Quick = New RadioButton With {
+                .Text = "V2 actual",
+                .AutoSize = True,
+                .Margin = New Padding(0, 7, 18, 0)
+            }
+            _radDimV3Quick = New RadioButton With {
+                .Text = "V3 nuevo",
+                .AutoSize = True,
+                .Margin = New Padding(0, 7, 24, 0)
+            }
+            _btnDimensionExistingDftTab = New Button With {
+                .Text = "Acotar DFT seleccionado...",
+                .AutoSize = True,
+                .MinimumSize = New Size(210, 36),
+                .Margin = New Padding(0, 0, 10, 0)
+            }
+            AddHandler _radDimV2Quick.CheckedChanged, AddressOf DimensionQuickMotorRadio_CheckedChanged
+            AddHandler _radDimV3Quick.CheckedChanged, AddressOf DimensionQuickMotorRadio_CheckedChanged
+            AddHandler _btnDimensionExistingDftTab.Click, AddressOf btnDimensionExistingDft_Click
+            _flowDimensionQuickActions.Controls.Add(New Label With {
+                .Text = "Selecciona motor:",
+                .AutoSize = True,
+                .Margin = New Padding(0, 9, 12, 0)
+            })
+            _flowDimensionQuickActions.Controls.Add(_radDimV2Quick)
+            _flowDimensionQuickActions.Controls.Add(_radDimV3Quick)
+            _flowDimensionQuickActions.Controls.Add(_btnDimensionExistingDftTab)
+            _grpDimensionQuickActions.Controls.Add(_flowDimensionQuickActions)
+        End If
+
+        If _grpDimensionQuickActions.Parent IsNot tabPageMotorDimensions Then
+            If _grpDimensionQuickActions.Parent IsNot Nothing Then _grpDimensionQuickActions.Parent.Controls.Remove(_grpDimensionQuickActions)
+            tabPageMotorDimensions.Controls.Add(_grpDimensionQuickActions)
+        End If
+        _grpDimensionQuickActions.Visible = True
+        _grpDimensionQuickActions.Enabled = True
+        _grpDimensionQuickActions.BringToFront()
+        SyncDimensionQuickMotorRadiosFromMain()
+    End Sub
+
+    Private Sub DimensionQuickMotorRadio_CheckedChanged(sender As Object, e As EventArgs)
+        If sender Is _radDimV2Quick AndAlso _radDimV2Quick IsNot Nothing AndAlso _radDimV2Quick.Checked Then
+            If radAutoDimMotorMain IsNot Nothing Then radAutoDimMotorMain.Checked = True
+            If radAutoDimMotorAlternatePlugIn IsNot Nothing Then radAutoDimMotorAlternatePlugIn.Checked = False
+        ElseIf sender Is _radDimV3Quick AndAlso _radDimV3Quick IsNot Nothing AndAlso _radDimV3Quick.Checked Then
+            If radAutoDimMotorAlternatePlugIn IsNot Nothing Then radAutoDimMotorAlternatePlugIn.Checked = True
+            If radAutoDimMotorMain IsNot Nothing Then radAutoDimMotorMain.Checked = False
+        End If
+    End Sub
+
+    Private Sub SyncDimensionQuickMotorRadiosFromMain()
+        Try
+            If _radDimV2Quick Is Nothing OrElse _radDimV3Quick Is Nothing Then Return
+            Dim v3 As Boolean = (radAutoDimMotorAlternatePlugIn IsNot Nothing AndAlso radAutoDimMotorAlternatePlugIn.Checked)
+            _radDimV3Quick.Checked = v3
+            _radDimV2Quick.Checked = Not v3
+        Catch
+        End Try
+    End Sub
+
+    Private Sub EnsureDimensionExistingDftButton()
+        If flowGenerateBar Is Nothing Then Return
+        If _btnDimensionExistingDft Is Nothing Then
+            _btnDimensionExistingDft = New Button With {
+                .Name = "btnDimensionExistingDft",
+                .Text = "Acotar DFT...",
+                .AutoSize = True,
+                .MinimumSize = New Size(150, 44),
+                .Margin = New Padding(12, 0, 0, 0)
+            }
+            AddHandler _btnDimensionExistingDft.Click, AddressOf btnDimensionExistingDft_Click
+        End If
+        If _btnDimensionExistingDft.Parent IsNot flowGenerateBar Then
+            If _btnDimensionExistingDft.Parent IsNot Nothing Then _btnDimensionExistingDft.Parent.Controls.Remove(_btnDimensionExistingDft)
+            flowGenerateBar.Controls.Add(_btnDimensionExistingDft)
+        End If
+        _btnDimensionExistingDft.Visible = True
+        _btnDimensionExistingDft.Enabled = True
     End Sub
 
     ''' <summary>Crea los botones de acceso rápido a Solid Edge (se colocan en la barra inferior).</summary>
@@ -557,9 +697,31 @@ Partial Public Class MainForm
 
     Private Sub MainForm_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
         Try
-            If chkKeepSolidEdgeVisible IsNot Nothing AndAlso chkKeepSolidEdgeVisible.Checked Then
-                RestoreSolidEdgeVisibleIfHidden()
+            If Not _exitCloseConfirmed Then
+                Dim askExit As Boolean =
+                    e.CloseReason = CloseReason.UserClosing OrElse
+                    e.CloseReason = CloseReason.None OrElse
+                    e.CloseReason = CloseReason.MdiFormClosing
+                If askExit Then
+                    Dim answer = MessageBox.Show(
+                        "¿Desea salir de la aplicación?" & Environment.NewLine & Environment.NewLine &
+                        "Solid Edge se mostrará en primer plano antes de cerrar.",
+                        "Confirmar salida",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Question,
+                        MessageBoxDefaultButton.Button2)
+                    If answer <> DialogResult.Yes Then
+                        e.Cancel = True
+                        Return
+                    End If
+                End If
+                _exitCloseConfirmed = True
+                Try
+                    BringSolidEdgeToFront()
+                Catch
+                End Try
             End If
+
             If _progressUiTimer IsNot Nothing Then
                 _progressUiTimer.Stop()
                 RemoveHandler _progressUiTimer.Tick, AddressOf RefreshProgressTelemetry
@@ -1742,6 +1904,167 @@ Partial Public Class MainForm
         End Try
     End Sub
 
+    Private Sub btnDimensionExistingDft_Click(sender As Object, e As EventArgs)
+        If _isRunning Then Return
+        Try
+            Using ofd As New OpenFileDialog()
+                ofd.Title = "Selecciona DFT a acotar"
+                ofd.Filter = "Draft (*.dft)|*.dft|Todos los archivos|*.*"
+                ofd.Multiselect = False
+                If ofd.ShowDialog() <> DialogResult.OK Then Return
+                DimensionExistingDft(ofd.FileName)
+            End Using
+        Catch ex As Exception
+            _logger.LogException("btnDimensionExistingDft_Click", ex)
+            MessageBox.Show(ex.Message, "Acotar DFT", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
+
+    Private Sub DimensionExistingDft(dftPath As String)
+        If String.IsNullOrWhiteSpace(dftPath) OrElse Not File.Exists(dftPath) Then
+            MessageBox.Show("El DFT seleccionado no existe.", "Acotar DFT", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Return
+        End If
+
+        Dim app As SolidEdgeFramework.Application = Nothing
+        Dim createdApp As Boolean = False
+        Dim dftDoc As DraftDocument = Nothing
+        Dim keepOpen As Boolean = (chkKeepSolidEdgeVisible IsNot Nothing AndAlso chkKeepSolidEdgeVisible.Checked)
+        Dim previousAlerts As Boolean = True
+        Dim previousVisible As Boolean = True
+
+        _isRunning = True
+        ToggleUi(False)
+        SetBusy(True, "Acotando DFT seleccionado...", True)
+        _logger.Log("[DIM][DFT_BUTTON][START] file=" & dftPath)
+
+        Try
+            Try
+                app = CType(Marshal.GetActiveObject("SolidEdge.Application"), SolidEdgeFramework.Application)
+            Catch
+                Dim t As Type = Type.GetTypeFromProgID("SolidEdge.Application")
+                If t IsNot Nothing Then
+                    app = CType(Activator.CreateInstance(t), SolidEdgeFramework.Application)
+                    createdApp = True
+                End If
+            End Try
+
+            If app Is Nothing Then
+                MessageBox.Show("No se pudo abrir/conectar Solid Edge.", "Acotar DFT", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Return
+            End If
+
+            Try : previousAlerts = CBool(app.DisplayAlerts) : Catch : previousAlerts = True : End Try
+            Try : previousVisible = CBool(app.Visible) : Catch : previousVisible = True : End Try
+            Try
+                If keepOpen OrElse createdApp Then app.Visible = keepOpen
+            Catch
+            End Try
+            Try : app.DisplayAlerts = False : Catch : End Try
+
+            dftDoc = CType(app.Documents.Open(dftPath), DraftDocument)
+            If dftDoc Is Nothing Then
+                MessageBox.Show("No se pudo abrir el DFT seleccionado.", "Acotar DFT", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Return
+            End If
+
+            Dim selectedMotor As AutoDimensioningMotorKind = ResolveAutoDimensioningMotorFromUi(False, False)
+            Dim norm As DimensioningNormConfig = BuildDimensionNormFromCurrentUi()
+            Dim cfg As New JobConfiguration With {
+                .EnableAutoDimensioning = True,
+                .EnableProductionDvRefCleanEngine = False,
+                .AutoDimensioningMotor = selectedMotor,
+                .DimensioningNormConfig = norm,
+                .EnableSesdkPostDimensionIntrospection = If(chkSesdkPostDimensionIntrospection Is Nothing, False, chkSesdkPostDimensionIntrospection.Checked)
+            }
+
+            DimensionProductionRunSummary.Reset()
+            GenerationEngineRuntime.ResetForRun()
+            GenerationEngineRuntime.ApplyFromJob(cfg, runExclusiveDimLab:=False)
+            _logger.Log("[DIM][DFT_BUTTON] motor=" & selectedMotor.ToString())
+            _logger.Log(GenerationEngineRuntime.FormatFlagsLog())
+
+            Dim mainView As DrawingView = TryResolveFirstDrawingView(dftDoc)
+            DimensioningEngine.RunAutoDimensioning(dftDoc, mainView, _logger, norm, Nothing)
+
+            Try
+                dftDoc.UpdateAll(True)
+            Catch exUpdate As Exception
+                _logger.Log("[DIM][DFT_BUTTON][WARN] UpdateAll: " & exUpdate.Message)
+            End Try
+            Try
+                dftDoc.Save()
+                _logger.Log("[DIM][DFT_BUTTON][SAVE] OK file=" & dftPath)
+            Catch exSave As Exception
+                _logger.Log("[DIM][DFT_BUTTON][SAVE][ERR] " & exSave.Message)
+                Throw
+            End Try
+
+            MessageBox.Show("Acotado aplicado y DFT guardado.", "Acotar DFT", MessageBoxButtons.OK, MessageBoxIcon.Information)
+        Catch ex As Exception
+            _logger.LogException("DimensionExistingDft", ex)
+            MessageBox.Show(ex.Message, "Acotar DFT", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            Try
+                If app IsNot Nothing Then app.DisplayAlerts = previousAlerts
+            Catch
+            End Try
+            Try
+                If app IsNot Nothing AndAlso Not createdApp Then app.Visible = previousVisible
+            Catch
+            End Try
+            Try
+                If dftDoc IsNot Nothing AndAlso Not keepOpen Then dftDoc.Close(False)
+            Catch
+            End Try
+            Try
+                If createdApp AndAlso app IsNot Nothing AndAlso Not keepOpen Then app.Quit()
+            Catch
+            End Try
+            Try
+                If dftDoc IsNot Nothing AndAlso Marshal.IsComObject(dftDoc) Then Marshal.ReleaseComObject(dftDoc)
+            Catch
+            End Try
+            Try
+                If app IsNot Nothing AndAlso Marshal.IsComObject(app) Then Marshal.ReleaseComObject(app)
+            Catch
+            End Try
+            _logger.Log("[DIM][DFT_BUTTON][END]")
+            SetBusy(False, "Preparado", False)
+            ToggleUi(True)
+            _isRunning = False
+        End Try
+    End Sub
+
+    Private Function BuildDimensionNormFromCurrentUi() As DimensioningNormConfig
+        Dim norm As DimensioningNormConfig = DimensioningNormConfig.DefaultUneLegacyConfig()
+        If chkPreferSweepAllDrawingDimensions IsNot Nothing AndAlso chkPreferSweepAllDrawingDimensions.Checked Then
+            norm.DimensionCreationMode = DimensioningNormConfig.ModeSweepAll
+            norm.KeepIntentionalDuplicateDimensions = False
+            norm.MaxTotalDimensionsTarget = Math.Max(norm.MaxTotalDimensionsTarget, 24)
+            norm.MaxLinearDimensionsTarget = Math.Max(norm.MaxLinearDimensionsTarget, 18)
+            norm.MaxRadialDimensionsTarget = Math.Max(norm.MaxRadialDimensionsTarget, 8)
+        End If
+        norm.EnableSesdkPostDimensionIntrospection = If(chkSesdkPostDimensionIntrospection Is Nothing, False, chkSesdkPostDimensionIntrospection.Checked)
+        norm.SuppressDimensionTrackDistanceSpacing = If(chkSuppressDimTrackSpacing Is Nothing, False, chkSuppressDimTrackSpacing.Checked)
+        norm.EnableKeypointValueDuplicateCleanup = If(chkDedupDimensionsByKeypoints Is Nothing, True, chkDedupDimensionsByKeypoints.Checked)
+        Return norm
+    End Function
+
+    Private Function TryResolveFirstDrawingView(dftDoc As DraftDocument) As DrawingView
+        If dftDoc Is Nothing Then Return Nothing
+        Dim sh As Sheet = Nothing
+        Try : sh = dftDoc.ActiveSheet : Catch : sh = Nothing : End Try
+        If sh Is Nothing Then Return Nothing
+        Try
+            If sh.DrawingViews IsNot Nothing AndAlso sh.DrawingViews.Count > 0 Then
+                Return CType(sh.DrawingViews.Item(1), DrawingView)
+            End If
+        Catch
+        End Try
+        Return Nothing
+    End Function
+
     Private Sub btnDimRelinkLab_Click(sender As Object, e As EventArgs)
         Const debugSave As Boolean = False
         Const debugCleanup As Boolean = True
@@ -2496,7 +2819,9 @@ Partial Public Class MainForm
         End Try
     End Sub
 
-    Private Sub FinishAsmComponentsLoadTask(task As Task(Of List(Of AssemblyComponentItem)), asmPathSnap As String)
+    Private Sub FinishAsmComponentsLoadTask(task As Task(Of List(Of AssemblyComponentItem)),
+                                            asmPathSnap As String,
+                                            Optional releaseBusyOnExit As Boolean = True)
         Try
             If Not String.Equals(asmPathSnap, If(txtInputFile?.Text, "").Trim(), StringComparison.OrdinalIgnoreCase) Then
                 _logger.Log("[ASM][SKIP] El archivo de entrada cambió antes de aplicar la lista de componentes.")
@@ -2542,7 +2867,7 @@ Partial Public Class MainForm
             Next
             lblAsmComponentHint.Text = $"Total: {_asmComponents.Count} (ASM={totalAsm}, PAR={totalPar}, PSM={totalPsm}) | Auto desmarcados={autoUnchecked} | El ASM raíz es la 1ª fila"
         Finally
-            SetBusy(False, "Preparado", False)
+            If releaseBusyOnExit Then SetBusy(False, "Preparado", False)
         End Try
     End Sub
 
@@ -2575,7 +2900,6 @@ Partial Public Class MainForm
 
     Private Function ResolveAutoDimensioningMotorFromUi(runUnitHorizontalTest As Boolean, runDrawingViewLab As Boolean) As AutoDimensioningMotorKind
         If runUnitHorizontalTest OrElse runDrawingViewLab Then Return AutoDimensioningMotorKind.CurrentMainPipeline
-        If radAutoDimMotorLegacyV02 IsNot Nothing AndAlso radAutoDimMotorLegacyV02.Checked Then Return AutoDimensioningMotorKind.LegacyV02IsolatedCopy
         If radAutoDimMotorAlternatePlugIn IsNot Nothing AndAlso radAutoDimMotorAlternatePlugIn.Checked Then Return AutoDimensioningMotorKind.AlternatePlugIn
         Return AutoDimensioningMotorKind.CurrentMainPipeline
     End Function
@@ -3015,6 +3339,9 @@ Partial Public Class MainForm
         If _btnAnalyzeDft IsNot Nothing Then _btnAnalyzeDft.Enabled = enabled
         If _btnDimRelinkLab IsNot Nothing Then _btnDimRelinkLab.Enabled = enabled
         If _btnAdboGuidedLab IsNot Nothing Then _btnAdboGuidedLab.Enabled = enabled
+        If _btnDimensionExistingDft IsNot Nothing Then _btnDimensionExistingDft.Enabled = enabled
+        If _btnDimensionExistingDftTab IsNot Nothing Then _btnDimensionExistingDftTab.Enabled = enabled
+        If _grpDimensionQuickActions IsNot Nothing Then _grpDimensionQuickActions.Enabled = enabled
         If chkStrictMetadata IsNot Nothing Then chkStrictMetadata.Enabled = enabled
     End Sub
 
@@ -3406,8 +3733,9 @@ Partial Public Class MainForm
         If radAutoDimMotorMain IsNot Nothing AndAlso radAutoDimMotorLegacyV02 IsNot Nothing AndAlso radAutoDimMotorAlternatePlugIn IsNot Nothing Then
             Dim am As Integer = settings.AutoDimensioningMotor
             If am < 0 OrElse am > 2 Then am = 0
+            If am = CInt(AutoDimensioningMotorKind.LegacyV02IsolatedCopy) Then am = CInt(AutoDimensioningMotorKind.CurrentMainPipeline)
             radAutoDimMotorMain.Checked = (am = CInt(AutoDimensioningMotorKind.CurrentMainPipeline))
-            radAutoDimMotorLegacyV02.Checked = (am = CInt(AutoDimensioningMotorKind.LegacyV02IsolatedCopy))
+            radAutoDimMotorLegacyV02.Checked = False
             radAutoDimMotorAlternatePlugIn.Checked = (am = CInt(AutoDimensioningMotorKind.AlternatePlugIn))
         End If
         If chkSesdkPostDimensionIntrospection IsNot Nothing Then
@@ -3438,6 +3766,9 @@ Partial Public Class MainForm
         If chkDimLabVisibleProbe IsNot Nothing Then chkDimLabVisibleProbe.Checked = settings.EnableDimLabVisibleProbe
         If chkDimLabAlternativePlacement IsNot Nothing Then chkDimLabAlternativePlacement.Checked = settings.EnableDimLabAlternativePlacement
         DimensionInsertionConfig.EnableDrawingViewDimensioningLab = settings.EnableDrawingViewDimensioningLab
+        ConfigureDimensionMotorV2V3Ui()
+        EnsureDimensionQuickActionsPanel()
+        EnsureDimensionExistingDftButton()
         RemoveLabControlsFromUi()
         chkPmiRetrievalProbe.Checked = False
         chkExperimentalPmiModelView.Checked = False

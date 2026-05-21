@@ -1,0 +1,812 @@
+﻿=== run_log open 2026-05-15T10:50:32.9532857+02:00
+[001] [DIAG][INIT] logsRoot=C:\Planos_Automaticos-main\docs\logs
+[002] [DIAG][INIT] jobOutputRoot=
+[003] [DIAG][INIT] runLog=C:\Planos_Automaticos-main\docs\logs\run_log_20260515_105032.txt
+[004] [DIAG][INIT] comErrors=C:\Planos_Automaticos-main\docs\logs\com_errors_20260515_105032.txt
+[005] [DIAG][INIT] sdkDocHint=docs\SDK_HTML (fuente prioritaria API Solid Edge)
+[006] [UI][GENERATE_BUTTON][VISIBLE]
+[007] [UI][METADATA][CLEAR_ON_START]
+[008] [BOOT][EXE_PATH] C:\Planos_Automaticos-main\bin\x64\Debug\Extraer_dft_dxf_flatdxf.exe
+[009] [BOOT][CURRENT_DIR] C:\Planos_Automaticos-main\bin\x64\Debug
+[010] [BOOT][STARTUP_PATH] C:\Planos_Automaticos-main\bin\x64\Debug
+[011] [BOOT][OUTPUT_ROOT] 
+[012] [UI][METADATA][DFT][STEP] Conectando y abriendo: C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft
+[013] [UI][TITLEBLOCK][LOAD] Origen=documento abierto fillPartList=True
+[014] [UI][METADATA][DFT_FIELD_EMPTY] field=Cliente
+[015] [UI][METADATA][DFT_FIELD_FOUND] field=Proyecto
+[016] [METADATA][PEDIDO][FROM] Custom.Pedido = 3586
+[017] [UI][METADATA][DFT_FIELD_FOUND] field=Pedido
+[018] [UI][METADATA][DFT_FIELD_EMPTY] field=Plano
+[019] [UI][METADATA][DFT_FIELD_EMPTY] field=Titulo
+[020] [UI][METADATA][DFT_FIELD_EMPTY] field=Denominacion
+[021] [UI][METADATA][DFT_FIELD_FOUND] field=Revision
+[022] [UI][METADATA][DFT_FIELD_FOUND] field=Autor
+[023] [UI][METADATA][DFT_FIELD_EMPTY] field=Fecha
+[024] [PARTLISTDATA][MATERIAL][MISSING]
+[025] [UI][METADATA][DFT_FIELD_EMPTY] field=Material
+[026] [PARTLISTDATA][ESPESOR][DRAFT_SMALL_DIM] mm=3,00
+[027] [PARTLISTDATA][ESPESOR][FOUND_DRAFT] 3,00
+[028] [UI][METADATA][DFT_FIELD_FOUND] field=Espesor
+[029] [PESO][MISSING] Sin PartDocument/SheetMetalDocument o Models(1).
+[030] [PESO][MISSING]
+[031] [UI][METADATA][DFT_FIELD_EMPTY] field=Peso
+[032] [PARTLISTDATA][LHD][FROM_DIMENSIONS]
+[033] [PARTLISTDATA][LHD][VALUES_UNIQUE] 354,00,289,04,11,51,3,00
+[034] [PARTLISTDATA][LHD][ASSIGN] L=354 H=289 D=12
+[035] [UI][METADATA][DFT_FIELD_FOUND] field=NombreArchivo
+[036] [UI][METADATA][DFT_FIELD_FOUND] field=L
+[037] [UI][METADATA][DFT_FIELD_FOUND] field=H
+[038] [UI][METADATA][DFT_FIELD_FOUND] field=D
+[039] [UI][METADATA][DFT][OVERLAY] Custom PART_LIST aplicado si existía en DFT.
+[040] [UI][METADATA][DFT][LINK] Enriqueciendo desde: C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[041] [UI][METADATA][DFT_FIELD_FOUND] field=NombreArchivo
+[042] [PARTLISTDATA][MATERIAL][FOUND] Acero inoxidable, 304
+[043] [UI][METADATA][DFT_FIELD_FOUND] field=Material
+[044] [PESO][FOUND] value=0.920675399436905 source=Model.MassProperties
+[045] [UI][METADATA][DFT_FIELD_FOUND] field=Peso
+[046] [UI][METADATA][DFT_FIELD_FOUND] field=Titulo
+[047] [UI][METADATA][DFT_FIELD_FOUND] field=Denominacion
+[048] [PARTLISTDATA][LHD][FROM_DIMENSIONS]
+[049] [PARTLISTDATA][LHD][VALUES_UNIQUE] 354,00,289,04,11,51,3,00
+[050] [PARTLISTDATA][LHD][ASSIGN] L=354 H=289 D=12
+[051] [UI][METADATA][DFT_FIELD_FOUND] field=L
+[052] [UI][METADATA][DFT_FIELD_FOUND] field=H
+[053] [UI][METADATA][DFT_FIELD_FOUND] field=D
+[054] [UI][METADATA][DFT_LOAD] path=C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft
+[055] [DIM] Config desde UI: EnableAutoDimensioning=True (chkAutoDimensioning=True, RunUnitHorizontalExterior=False), AutoDimensioningMotor=LegacyV02IsolatedCopy, EnableSesdkPostDimensionIntrospection=True, PreferSweepAllDrawingDimensions=True, EnableDrawingViewDimensioningLab=False
+[056] [PROPS][UI] Título modo=Manual, plantillas diagnóstico=False
+[057] [UI][DFT] Aplicación manual iniciada para: 
+[058] [UI][DFT] DFT encontrado: C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft
+[059] [UI][DFT][APPLY] Abriendo DFT: C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft
+[060] [PARTLISTDATA][DFT_OPEN] C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft
+[061] [PARTLISTDATA][DFT_RESOLVE][SCAN] Buscando '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft' entre 5 documento(s) abiertos:
+[062] [PARTLISTDATA][DFT_RESOLVE][SCAN] #1 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\CJTO SINFIN CADEBRO 7  mts 002.asm'
+[063] [PARTLISTDATA][DFT_RESOLVE][SCAN] #2 match=False PartsLists=0 '\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Contra.par'
+[064] [PARTLISTDATA][DFT_RESOLVE][SCAN] #3 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\PLANOS AUTOMATICOS V00\DFT\Mangon de Accionamiento 7 mts.dft'
+[065] [PARTLISTDATA][DFT_RESOLVE][SCAN] #4 match=False PartsLists=1 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Contra.dft'
+[066] [PARTLISTDATA][DFT_RESOLVE][SCAN] #5 match=True PartsLists=0 'C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft'
+[067] [PARTLISTDATA][DFT_RESOLVE][SCAN] Buscando '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft' entre 5 documento(s) abiertos:
+[068] [PARTLISTDATA][DFT_RESOLVE][SCAN] #1 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\CJTO SINFIN CADEBRO 7  mts 002.asm'
+[069] [PARTLISTDATA][DFT_RESOLVE][SCAN] #2 match=False PartsLists=0 '\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Contra.par'
+[070] [PARTLISTDATA][DFT_RESOLVE][SCAN] #3 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\PLANOS AUTOMATICOS V00\DFT\Mangon de Accionamiento 7 mts.dft'
+[071] [PARTLISTDATA][DFT_RESOLVE][SCAN] #4 match=False PartsLists=1 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Contra.dft'
+[072] [PARTLISTDATA][DFT_RESOLVE][SCAN] #5 match=True PartsLists=0 'C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft'
+[073] [UI][DFT][APPLY] Modelo desde enlace DFT: C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[074] [PARTLISTDATA][MODEL_OPEN] C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[075] [DFT][SUMMARYINFO] Iniciando escritura directa sobre DFT.
+[076] [DFT][SUMMARYINFO] Subject='3586'
+[077] [DFT][SUMMARYINFO] Title='Cuello Superior'
+[078] [DFT][SUMMARYINFO] ProjectName='24432-04-004-01-R2'
+[079] [DFT][SUMMARYINFO] Save=True intento=1
+[080] [DFT][SUMMARYINFO] Save=True
+[081] [UI][DFT][APPLY] SummaryInfo=True
+[082] [PARTLISTDATA][SNAPSHOT] --- Valores UI → Custom.* (pieza + DFT) y fila PART_LIST ---
+[083] [PARTLISTDATA][SNAPSHOT] Plano:
+[084] [PARTLISTDATA][SNAPSHOT] Título: Cuello Superior
+[085] [PARTLISTDATA][SNAPSHOT] Denominación (lista):
+[086] [PARTLISTDATA][SNAPSHOT] Material / Espesor: Acero inoxidable, 304 | 3,00
+[087] [PARTLISTDATA][SNAPSHOT] L/H/D: 354 × 289 × 12
+[088] [PARTLISTDATA][SNAPSHOT] Peso: 0,921 kg
+[089] [PARTLISTDATA][SNAPSHOT] Cliente / Proyecto / Pedido:  | 24432-04-004-01-R2 | 3586
+[090] [PARTLISTDATA][SNAPSHOT] Origen campo Pedido (propiedad Solid Edge): Custom.Pedido
+[091] [PARTLISTDATA][SNAPSHOT] Claves Custom escritas: CODIGO, Material, Espesor, L, H, D, Peso, Denominacion, NombreArchivo, Nombre, Cantidad, Numero
+[092] [PARTLISTDATA][SNAPSHOT] Tras aplicar: busque [PARTSLIST][COL_DIAG] (header + PropertyText); deben coincidir nombres con Custom.
+[093] [PARTLISTDATA][WRITE] Inicio ApplyPartListSourceProperties
+[094] [PARTLISTDATA][DFT_RESOLVE][SCAN] Buscando '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft' entre 6 documento(s) abiertos:
+[095] [PARTLISTDATA][DFT_RESOLVE][SCAN] #1 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\CJTO SINFIN CADEBRO 7  mts 002.asm'
+[096] [PARTLISTDATA][DFT_RESOLVE][SCAN] #2 match=False PartsLists=0 '\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Contra.par'
+[097] [PARTLISTDATA][DFT_RESOLVE][SCAN] #3 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\PLANOS AUTOMATICOS V00\DFT\Mangon de Accionamiento 7 mts.dft'
+[098] [PARTLISTDATA][DFT_RESOLVE][SCAN] #4 match=False PartsLists=1 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Contra.dft'
+[099] [PARTLISTDATA][DFT_RESOLVE][SCAN] #5 match=True PartsLists=0 'C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft'
+[100] [PARTLISTDATA][DFT_RESOLVE][SCAN] #6 match=False PartsLists=0 'C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm'
+[101] [PARTLISTDATA][WRITE] Ruta PropertyText → documento de pieza (columnas %{…|G} / %{…/CP|G}).
+[102] [PARTLISTDATA][DFT_RESOLVE][SCAN] Buscando '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft' entre 6 documento(s) abiertos:
+[103] [PARTLISTDATA][DFT_RESOLVE][SCAN] #1 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\CJTO SINFIN CADEBRO 7  mts 002.asm'
+[104] [PARTLISTDATA][DFT_RESOLVE][SCAN] #2 match=False PartsLists=0 '\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Contra.par'
+[105] [PARTLISTDATA][DFT_RESOLVE][SCAN] #3 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\PLANOS AUTOMATICOS V00\DFT\Mangon de Accionamiento 7 mts.dft'
+[106] [PARTLISTDATA][DFT_RESOLVE][SCAN] #4 match=False PartsLists=1 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Contra.dft'
+[107] [PARTLISTDATA][DFT_RESOLVE][SCAN] #5 match=True PartsLists=0 'C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft'
+[108] [PARTLISTDATA][DFT_RESOLVE][SCAN] #6 match=False PartsLists=0 'C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm'
+[109] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[110] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[111] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[112] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[113] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[114] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[115] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[116] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[117] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[118] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=4 template=True
+[119] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[120] [PARTLISTDATA][DFT_RESOLVE][SCAN] Buscando '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft' entre 6 documento(s) abiertos:
+[121] [PARTLISTDATA][DFT_RESOLVE][SCAN] #1 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\CJTO SINFIN CADEBRO 7  mts 002.asm'
+[122] [PARTLISTDATA][DFT_RESOLVE][SCAN] #2 match=False PartsLists=0 '\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Contra.par'
+[123] [PARTLISTDATA][DFT_RESOLVE][SCAN] #3 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\PLANOS AUTOMATICOS V00\DFT\Mangon de Accionamiento 7 mts.dft'
+[124] [PARTLISTDATA][DFT_RESOLVE][SCAN] #4 match=False PartsLists=1 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Contra.dft'
+[125] [PARTLISTDATA][DFT_RESOLVE][SCAN] #5 match=True PartsLists=0 'C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft'
+[126] [PARTLISTDATA][DFT_RESOLVE][SCAN] #6 match=False PartsLists=0 'C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm'
+[127] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[128] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[129] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[130] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[131] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[132] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[133] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[134] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[135] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[136] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=4 template=True
+[137] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[138] [PARTLISTDATA][SHEET_SCAN] --- Pestañas del DFT (la PART_LIST no está en plantillas A4/A3) ---
+[139] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[140] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[141] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[142] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[143] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[144] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[145] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[146] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[147] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[148] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=4 template=True
+[149] [PARTLISTDATA][PARTSLISTS][WARN] Sin listas de piezas en el DFT (Count=0). FullName=C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft
+[150] [PARTLISTDATA][PARTSLISTS][HINT] La PART_LIST suele estar en «Hoja 1» (no en plantillas A4/A3/A2). Active esa pestaña en SE y reintente.
+[151] [PARTLISTDATA][PROP_TEXT_WRITE] Sin escritura por columnas; plantilla CADEBRO por defecto (PartsLists=0).
+[152] [PROPS][INFO] No se pudo escribir SummaryInformation.Número de artículo en documento abierto.
+[153] [PROPS][INFO] No se pudo escribir ProjectInformation.Número de artículo en documento abierto.
+[154] [PROPS][INFO] No se pudo escribir MechanicalModeling.Número de artículo en documento abierto.
+[155] [PROPS] Custom.Número de artículo = '1' (add)
+[156] [PARTLISTDATA][PROP_TEXT_FALLBACK] field='Número de artículo' value='1'
+[157] [PROPS][INFO] No se pudo escribir SummaryInformation.Cantidad en documento abierto.
+[158] [PROPS][INFO] No se pudo escribir ProjectInformation.Cantidad en documento abierto.
+[159] [PROPS][INFO] No se pudo escribir MechanicalModeling.Cantidad en documento abierto.
+[160] [PROPS] Custom.Cantidad = '1' (add)
+[161] [PARTLISTDATA][PROP_TEXT_FALLBACK] field='Cantidad' value='1'
+[162] [PROPS][INFO] No se pudo escribir SummaryInformation.Title en documento abierto.
+[163] [PROPS] SummaryInformation.Título = 'Cuello Superior' (update:Value(Let))
+[164] [PARTLISTDATA][PROP_TEXT_FALLBACK] field='Título' value='Cuello Superior'
+[165] [PROPS][INFO] No se pudo escribir SummaryInformation.Comments en documento abierto.
+[166] [PROPS] SummaryInformation.Comentarios = 'Acero inoxidable, 304' (update:Value(Let))
+[167] [PARTLISTDATA][PROP_TEXT_FALLBACK] field='Comentarios' value='Acero inoxidable, 304'
+[168] [PROPS] Custom.Espesor = '3,00' (add)
+[169] [PARTLISTDATA][PROP_TEXT_FALLBACK] field='Espesor' value='3,00'
+[170] [PROPS] Custom.L = '354' (add)
+[171] [PARTLISTDATA][PROP_TEXT_FALLBACK] field='L' value='354'
+[172] [PROPS] Custom.H = '289' (add)
+[173] [PARTLISTDATA][PROP_TEXT_FALLBACK] field='H' value='289'
+[174] [PROPS] Custom.D = '12' (add)
+[175] [PARTLISTDATA][PROP_TEXT_FALLBACK] field='D' value='12'
+[176] [PROPS][INFO] No se pudo escribir SummaryInformation.Masa (Cantidad) en documento abierto.
+[177] [PROPS][INFO] No se pudo escribir ProjectInformation.Masa (Cantidad) en documento abierto.
+[178] [PROPS][INFO] No se pudo escribir MechanicalModeling.Masa (Cantidad) en documento abierto.
+[179] [PROPS] Custom.Masa (Cantidad) = '0.921' (add)
+[180] [PARTLISTDATA][PROP_TEXT_FALLBACK] field='Masa (Cantidad)' value='0.921'
+[181] [PARTLISTDATA][PROP_TEXT_WRITE] total=9
+[182] [PROPS] Custom.Material = 'Acero inoxidable, 304' (add)
+[183] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Material=Acero inoxidable, 304
+[184] [PROPS] Custom.Material = 'Acero inoxidable, 304' (add)
+[185] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Material=Acero inoxidable, 304
+[186] [PROPS] Custom.Espesor = '3,00' (add)
+[187] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Espesor=3,00
+[188] [PROPS] Custom.Espesor = '3,00' (add)
+[189] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Espesor=3,00
+[190] [PROPS] Custom.L = '354' (add)
+[191] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.L=354
+[192] [PROPS] Custom.L = '354' (add)
+[193] [PARTLISTDATA][WRITE_DFT_PROP] Custom.L=354
+[194] [PROPS] Custom.H = '289' (add)
+[195] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.H=289
+[196] [PROPS] Custom.H = '289' (add)
+[197] [PARTLISTDATA][WRITE_DFT_PROP] Custom.H=289
+[198] [PROPS] Custom.D = '12' (add)
+[199] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.D=12
+[200] [PROPS] Custom.D = '12' (add)
+[201] [PARTLISTDATA][WRITE_DFT_PROP] Custom.D=12
+[202] [PROPS] Custom.Peso = '0,921 kg' (add)
+[203] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Peso=0,921 kg
+[204] [PROPS] Custom.Peso = '0,921 kg' (add)
+[205] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Peso=0,921 kg
+[206] [PROPS] Custom.Denominacion = 'Cuello Superior' (add)
+[207] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Denominacion=Cuello Superior
+[208] [PROPS] Custom.Denominacion = 'Cuello Superior' (add)
+[209] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Denominacion=Cuello Superior
+[210] [PROPS] Custom.NombreArchivo = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm' (add)
+[211] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.NombreArchivo=1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[212] [PROPS] Custom.NombreArchivo = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm' (add)
+[213] [PARTLISTDATA][WRITE_DFT_PROP] Custom.NombreArchivo=1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[214] [PROPS] Custom.Nombre = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm' (add)
+[215] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Nombre=1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[216] [PROPS] Custom.Nombre = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm' (add)
+[217] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Nombre=1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[218] [PROPS] Custom.Cantidad = '1' (add)
+[219] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Cantidad=1
+[220] [PROPS] Custom.Cantidad = '1' (add)
+[221] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Cantidad=1
+[222] [PROPS] Custom.Numero = '1' (add)
+[223] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Numero=1
+[224] [PROPS] Custom.Numero = '1' (add)
+[225] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Numero=1
+[226] [PARTLISTDATA][WRITE_MODEL_MM][SKIP] MechanicalModeling.Material (evitar stock abreviado en PART_LIST; usar Custom + celdas)
+[227] [PROPS][INFO] No se pudo escribir MechanicalModeling.Sheet Metal Gauge en documento abierto.
+[228] [PROPS][INFO] No se pudo escribir MechanicalModeling.Mass en documento abierto.
+[229] [PROPS][MLINK] ModelLinks=1
+[230] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[231] [PARTLISTDATA][DFT_RESOLVE][SCAN] Buscando '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft' entre 6 documento(s) abiertos:
+[232] [PARTLISTDATA][DFT_RESOLVE][SCAN] #1 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\CJTO SINFIN CADEBRO 7  mts 002.asm'
+[233] [PARTLISTDATA][DFT_RESOLVE][SCAN] #2 match=False PartsLists=0 '\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Contra.par'
+[234] [PARTLISTDATA][DFT_RESOLVE][SCAN] #3 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\PLANOS AUTOMATICOS V00\DFT\Mangon de Accionamiento 7 mts.dft'
+[235] [PARTLISTDATA][DFT_RESOLVE][SCAN] #4 match=False PartsLists=1 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Contra.dft'
+[236] [PARTLISTDATA][DFT_RESOLVE][SCAN] #5 match=True PartsLists=0 'C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft'
+[237] [PARTLISTDATA][DFT_RESOLVE][SCAN] #6 match=False PartsLists=0 'C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm'
+[238] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[239] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[240] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[241] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[242] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[243] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[244] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[245] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[246] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[247] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=4 template=True
+[248] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[249] [PARTLISTDATA][DFT_RESOLVE][SCAN] Buscando '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft' entre 6 documento(s) abiertos:
+[250] [PARTLISTDATA][DFT_RESOLVE][SCAN] #1 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\CJTO SINFIN CADEBRO 7  mts 002.asm'
+[251] [PARTLISTDATA][DFT_RESOLVE][SCAN] #2 match=False PartsLists=0 '\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Contra.par'
+[252] [PARTLISTDATA][DFT_RESOLVE][SCAN] #3 match=False PartsLists=0 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\PLANOS AUTOMATICOS V00\DFT\Mangon de Accionamiento 7 mts.dft'
+[253] [PARTLISTDATA][DFT_RESOLVE][SCAN] #4 match=False PartsLists=1 'Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Contra.dft'
+[254] [PARTLISTDATA][DFT_RESOLVE][SCAN] #5 match=True PartsLists=0 'C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft'
+[255] [PARTLISTDATA][DFT_RESOLVE][SCAN] #6 match=False PartsLists=0 'C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm'
+[256] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[257] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[258] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[259] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[260] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[261] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[262] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[263] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[264] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[265] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=4 template=True
+[266] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[267] [PARTLISTDATA][SHEET_SCAN] --- Pestañas del DFT (la PART_LIST no está en plantillas A4/A3) ---
+[268] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[269] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[270] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[271] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[272] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[273] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[274] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[275] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[276] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[277] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=4 template=True
+[278] [PARTLISTDATA][PARTSLISTS][WARN] Sin listas de piezas en el DFT (Count=0). FullName=C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello  FINAL.dft
+[279] [PARTLISTDATA][PARTSLISTS][HINT] La PART_LIST suele estar en «Hoja 1» (no en plantillas A4/A3/A2). Active esa pestaña en SE y reintente.
+[280] [PARTSLIST][UPDATE][SKIP] No hay PartsLists; la PART_LIST del plano no se refrescará por API.
+[281] [PARTLISTDATA][TABLE_INVENTORY] Tables=0 DraftTables=0
+[282] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[283] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[284] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[285] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[286] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[287] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[288] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[289] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[290] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[291] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[292] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=4 template=True
+[293] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[294] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[295] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[296] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[297] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[298] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[299] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[300] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[301] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[302] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[303] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=4 template=True
+[304] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[305] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[306] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[307] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[308] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[309] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[310] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[311] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[312] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[313] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[314] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=4 template=True
+[315] [PARTLISTDATA][TABLE_INVENTORY] Tables=0 DraftTables=0
+[316] [PARTLISTDATA][TABLE_FALLBACK][WARN] Sin tabla PART_LIST en Tables/DraftTables (score máx=0). Los datos están en el .par; en SE use Actualizar lista de piezas o inserte PartsList nativa.
+[317] [PARTLISTDATA][WRITE] Fin
+[318] [UI][DFT][APPLY] Modelo guardado.
+[319] [UI][DFT][APPLY] DFT guardado.
+[320] [UI][DFT][APPLY] Fin SummaryInfo=True PartList=True Revise [PARTSLIST][COL_DIAG] para ver PropertyText de cada columna.
+[321] [UI][DFT] Resultado SummaryInfo=True PartList=True DftSaved=True
+[322] [UI][METADATA][DFT][STEP] Conectando y abriendo: C:\Eduardo\PLANOS AUTOMATICOS V13\DFT\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.dft
+[323] [UI][TITLEBLOCK][LOAD] Origen=documento abierto fillPartList=True
+[324] [UI][METADATA][DFT_FIELD_FOUND] field=Cliente
+[325] [UI][METADATA][DFT_FIELD_FOUND] field=Proyecto
+[326] [METADATA][PEDIDO][FROM] Custom.Pedido = 3586
+[327] [UI][METADATA][DFT_FIELD_FOUND] field=Pedido
+[328] [UI][METADATA][DFT_FIELD_EMPTY] field=Plano
+[329] [UI][METADATA][DFT_FIELD_FOUND] field=Titulo
+[330] [UI][METADATA][DFT_FIELD_FOUND] field=Denominacion
+[331] [UI][METADATA][DFT_FIELD_FOUND] field=Revision
+[332] [UI][METADATA][DFT_FIELD_FOUND] field=Autor
+[333] [UI][METADATA][DFT_FIELD_EMPTY] field=Fecha
+[334] [PARTLISTDATA][MATERIAL][MISSING]
+[335] [UI][METADATA][DFT_FIELD_EMPTY] field=Material
+[336] [PARTLISTDATA][ESPESOR][MISSING]
+[337] [UI][METADATA][DFT_FIELD_EMPTY] field=Espesor
+[338] [PESO][MISSING] Sin PartDocument/SheetMetalDocument o Models(1).
+[339] [PESO][MISSING]
+[340] [UI][METADATA][DFT_FIELD_EMPTY] field=Peso
+[341] [PARTLISTDATA][LHD][FROM_DV_BBOX]
+[342] [PARTLISTDATA][LHD][VALUES_UNIQUE] 189,70,124,88,77,60,67,20,57,70,55,85,30,70
+[343] [PARTLISTDATA][LHD][ASSIGN] L=190 H=125 D=78
+[344] [UI][METADATA][DFT_FIELD_FOUND] field=NombreArchivo
+[345] [UI][METADATA][DFT_FIELD_FOUND] field=L
+[346] [UI][METADATA][DFT_FIELD_FOUND] field=H
+[347] [UI][METADATA][DFT_FIELD_FOUND] field=D
+[348] [UI][METADATA][DFT][OVERLAY] Custom PART_LIST aplicado si existía en DFT.
+[349] [UI][METADATA][DFT][LINK] Enriqueciendo desde: C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[350] [UI][METADATA][DFT_FIELD_FOUND] field=NombreArchivo
+[351] [PARTLISTDATA][MATERIAL][FOUND] Acero inoxidable, 304
+[352] [UI][METADATA][DFT_FIELD_FOUND] field=Material
+[353] [PARTLISTDATA][ESPESOR][FOUND_MODEL] 3,00 mm
+[354] [UI][METADATA][DFT_FIELD_FOUND] field=Espesor
+[355] [PESO][FOUND] value=0.920675399436905 source=Model.MassProperties
+[356] [UI][METADATA][DFT_FIELD_FOUND] field=Peso
+[357] [PARTLISTDATA][LHD][FROM_DV_BBOX]
+[358] [PARTLISTDATA][LHD][VALUES_UNIQUE] 189,70,124,88,77,60,67,20,57,70,55,85,30,70
+[359] [PARTLISTDATA][LHD][ASSIGN] L=190 H=125 D=78
+[360] [UI][METADATA][DFT_FIELD_FOUND] field=L
+[361] [UI][METADATA][DFT_FIELD_FOUND] field=H
+[362] [UI][METADATA][DFT_FIELD_FOUND] field=D
+[363] [UI][METADATA][DFT_LOAD] path=C:\Eduardo\PLANOS AUTOMATICOS V13\DFT\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.dft
+[364] [DIM] Config desde UI: EnableAutoDimensioning=True (chkAutoDimensioning=True, RunUnitHorizontalExterior=False), AutoDimensioningMotor=LegacyV02IsolatedCopy, EnableSesdkPostDimensionIntrospection=True, PreferSweepAllDrawingDimensions=True, EnableDrawingViewDimensioningLab=False
+[365] [PROPS][UI] Título modo=Manual, plantillas diagnóstico=False
+[366] [UI][DFT] Aplicación manual iniciada para: 
+[367] [UI][DFT] DFT encontrado: C:\Eduardo\PLANOS AUTOMATICOS V13\DFT\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.dft
+[368] [UI][DFT][APPLY] Abriendo DFT: C:\Eduardo\PLANOS AUTOMATICOS V13\DFT\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.dft
+[369] [PARTLISTDATA][DFT_OPEN] C:\Eduardo\PLANOS AUTOMATICOS V13\DFT\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.dft
+[370] [UI][DFT][APPLY] Modelo desde enlace DFT: C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[371] [PARTLISTDATA][MODEL_OPEN] C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[372] [DFT][SUMMARYINFO] Iniciando escritura directa sobre DFT.
+[373] [DFT][SUMMARYINFO] Subject='3586'
+[374] [DFT][SUMMARYINFO] Title='Cuello Superior'
+[375] [PROPS] ProjectInformation.Document Number = '00' (update:Value(Let))
+[376] [PROPS][INFO] No se pudo escribir ProjectInformation.Número de documento en documento abierto.
+[377] [DFT][SUMMARYINFO] Company='BUDENHEIM / 01'
+[378] [DFT][SUMMARYINFO] ProjectName='24432-04-004-01-R2'
+[379] [DFT][SUMMARYINFO] Save=True intento=1
+[380] [DFT][SUMMARYINFO] Save=True
+[381] [UI][DFT][APPLY] SummaryInfo=True
+[382] [PARTLISTDATA][SNAPSHOT] --- Valores UI → Custom.* (pieza + DFT) y fila PART_LIST ---
+[383] [PARTLISTDATA][SNAPSHOT] Plano: 00
+[384] [PARTLISTDATA][SNAPSHOT] Título: Cuello Superior
+[385] [PARTLISTDATA][SNAPSHOT] Denominación (lista):
+[386] [PARTLISTDATA][SNAPSHOT] Material / Espesor: Acero inoxidable, 304 | 3,00 mm
+[387] [PARTLISTDATA][SNAPSHOT] L/H/D: 190 × 125 × 78
+[388] [PARTLISTDATA][SNAPSHOT] Peso: 0,921 kg
+[389] [PARTLISTDATA][SNAPSHOT] Cliente / Proyecto / Pedido: BUDENHEIM / 01 | 24432-04-004-01-R2 | 3586
+[390] [PARTLISTDATA][SNAPSHOT] Origen campo Pedido (propiedad Solid Edge): Custom.Pedido
+[391] [PARTLISTDATA][SNAPSHOT] Claves Custom escritas: CODIGO, Material, Espesor, L, H, D, Peso, Denominacion, NombreArchivo, Nombre, Cantidad, Numero
+[392] [PARTLISTDATA][SNAPSHOT] Tras aplicar: busque [PARTSLIST][COL_DIAG] (header + PropertyText); deben coincidir nombres con Custom.
+[393] [PARTLISTDATA][WRITE] Inicio ApplyPartListSourceProperties
+[394] [PARTLISTDATA][WRITE] Ruta PropertyText → documento de pieza (columnas %{…|G} / %{…/CP|G}).
+[395] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[396] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[397] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[398] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[399] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[400] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[401] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[402] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[403] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[404] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[405] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[406] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[407] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[408] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[409] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[410] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[411] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[412] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[413] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[414] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[415] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[416] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[417] [PARTLISTDATA][PARTSLISTS] Count=1 scope=working-sheet
+[418] [PARTLISTDATA][PARTSLIST] index=1 parentSheet='PartsList 4552'
+[419] [PROPS][INFO] No se pudo escribir SummaryInformation.Número de artículo en documento abierto.
+[420] [PROPS][INFO] No se pudo escribir ProjectInformation.Número de artículo en documento abierto.
+[421] [PROPS][INFO] No se pudo escribir MechanicalModeling.Número de artículo en documento abierto.
+[422] [PROPS] Custom.Número de artículo = '1' (add)
+[423] [PARTLISTDATA][PROP_TEXT_WRITE] col=1 header='Nº' field='Número de artículo' custom=False ok=True value='1'
+[424] [PROPS][INFO] No se pudo escribir SummaryInformation.Cantidad en documento abierto.
+[425] [PROPS][INFO] No se pudo escribir ProjectInformation.Cantidad en documento abierto.
+[426] [PROPS][INFO] No se pudo escribir MechanicalModeling.Cantidad en documento abierto.
+[427] [PROPS] Custom.Cantidad = '1' (add)
+[428] [PARTLISTDATA][PROP_TEXT_WRITE] col=2 header='Cantidad' field='Cantidad' custom=False ok=True value='1'
+[429] [PROPS][INFO] No se pudo escribir SummaryInformation.Nombre de archivo (sin extensión) en documento abierto.
+[430] [PROPS][INFO] No se pudo escribir ProjectInformation.Nombre de archivo (sin extensión) en documento abierto.
+[431] [PROPS][INFO] No se pudo escribir MechanicalModeling.Nombre de archivo (sin extensión) en documento abierto.
+[432] [PROPS] Custom.Nombre de archivo (sin extensión) = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello' (add)
+[433] [PARTLISTDATA][PROP_TEXT_WRITE] col=3 header='CODIGO' field='Nombre de archivo (sin extensión)' custom=False ok=True value='1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello'
+[434] [PROPS][INFO] No se pudo escribir SummaryInformation.Nombre de archivo en documento abierto.
+[435] [PROPS][INFO] No se pudo escribir ProjectInformation.Nombre de archivo en documento abierto.
+[436] [PROPS][INFO] No se pudo escribir MechanicalModeling.Nombre de archivo en documento abierto.
+[437] [PROPS] Custom.Nombre de archivo = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm' (add)
+[438] [PARTLISTDATA][PROP_TEXT_WRITE] col=4 header='Nombre archivo' field='Nombre de archivo' custom=False ok=True value='1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm'
+[439] [PROPS][INFO] No se pudo escribir SummaryInformation.Title en documento abierto.
+[440] [PROPS] SummaryInformation.Título = 'Cuello Superior' (update:Value(Let))
+[441] [PARTLISTDATA][PROP_TEXT_WRITE] col=5 header='DENOMINACION' field='Título' custom=False ok=True value='Cuello Superior'
+[442] [PROPS][INFO] No se pudo escribir SummaryInformation.Comments en documento abierto.
+[443] [PROPS] SummaryInformation.Comentarios = 'Acero inoxidable, 304' (update:Value(Let))
+[444] [PARTLISTDATA][PROP_TEXT_WRITE] col=6 header='MATERIAL / REFª. PROVEEDOR' field='Comentarios' custom=False ok=True value='Acero inoxidable, 304'
+[445] [PROPS] Custom.Espesor = '3,00 mm' (add)
+[446] [PARTLISTDATA][PROP_TEXT_WRITE] col=7 header='Espesor' field='Espesor' custom=False ok=True value='3,00 mm'
+[447] [PROPS] Custom.L = '190' (add)
+[448] [PARTLISTDATA][PROP_TEXT_WRITE] col=8 header='L' field='L' custom=True ok=True value='190'
+[449] [PROPS] Custom.H = '125' (add)
+[450] [PARTLISTDATA][PROP_TEXT_WRITE] col=9 header='H' field='H' custom=True ok=True value='125'
+[451] [PROPS] Custom.D = '78' (add)
+[452] [PARTLISTDATA][PROP_TEXT_WRITE] col=10 header='D' field='D' custom=True ok=True value='78'
+[453] [PROPS][INFO] No se pudo escribir SummaryInformation.Masa (Cantidad) en documento abierto.
+[454] [PROPS][INFO] No se pudo escribir ProjectInformation.Masa (Cantidad) en documento abierto.
+[455] [PROPS][INFO] No se pudo escribir MechanicalModeling.Masa (Cantidad) en documento abierto.
+[456] [PROPS] Custom.Masa (Cantidad) = '0.921' (add)
+[457] [PARTLISTDATA][PROP_TEXT_WRITE] col=11 header='PESO' field='Masa (Cantidad)' custom=False ok=True value='0.921'
+[458] [PARTLISTDATA][PROP_TEXT_WRITE] total=11
+[459] [PROPS] Custom.CODIGO = '00' (add)
+[460] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.CODIGO=00
+[461] [PROPS] Custom.CODIGO = '00' (add)
+[462] [PARTLISTDATA][WRITE_DFT_PROP] Custom.CODIGO=00
+[463] [PROPS] Custom.Material = 'Acero inoxidable, 304' (add)
+[464] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Material=Acero inoxidable, 304
+[465] [PROPS] Custom.Material = 'Acero inoxidable, 304' (add)
+[466] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Material=Acero inoxidable, 304
+[467] [PROPS] Custom.Espesor = '3,00 mm' (add)
+[468] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Espesor=3,00 mm
+[469] [PROPS] Custom.Espesor = '3,00 mm' (add)
+[470] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Espesor=3,00 mm
+[471] [PROPS] Custom.L = '190' (add)
+[472] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.L=190
+[473] [PROPS] Custom.L = '190' (add)
+[474] [PARTLISTDATA][WRITE_DFT_PROP] Custom.L=190
+[475] [PROPS] Custom.H = '125' (add)
+[476] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.H=125
+[477] [PROPS] Custom.H = '125' (add)
+[478] [PARTLISTDATA][WRITE_DFT_PROP] Custom.H=125
+[479] [PROPS] Custom.D = '78' (add)
+[480] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.D=78
+[481] [PROPS] Custom.D = '78' (add)
+[482] [PARTLISTDATA][WRITE_DFT_PROP] Custom.D=78
+[483] [PROPS] Custom.Peso = '0,921 kg' (add)
+[484] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Peso=0,921 kg
+[485] [PROPS] Custom.Peso = '0,921 kg' (add)
+[486] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Peso=0,921 kg
+[487] [PROPS] Custom.Denominacion = 'Cuello Superior' (add)
+[488] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Denominacion=Cuello Superior
+[489] [PROPS] Custom.Denominacion = 'Cuello Superior' (add)
+[490] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Denominacion=Cuello Superior
+[491] [PROPS] Custom.NombreArchivo = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm' (add)
+[492] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.NombreArchivo=1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[493] [PROPS] Custom.NombreArchivo = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm' (add)
+[494] [PARTLISTDATA][WRITE_DFT_PROP] Custom.NombreArchivo=1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[495] [PROPS] Custom.Nombre = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm' (add)
+[496] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Nombre=1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[497] [PROPS] Custom.Nombre = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm' (add)
+[498] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Nombre=1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[499] [PROPS] Custom.Cantidad = '1' (add)
+[500] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Cantidad=1
+[501] [PROPS] Custom.Cantidad = '1' (add)
+[502] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Cantidad=1
+[503] [PROPS] Custom.Numero = '1' (add)
+[504] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Numero=1
+[505] [PROPS] Custom.Numero = '1' (add)
+[506] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Numero=1
+[507] [PARTLISTDATA][WRITE_MODEL_MM][SKIP] MechanicalModeling.Material (evitar stock abreviado en PART_LIST; usar Custom + celdas)
+[508] [PROPS][INFO] No se pudo escribir MechanicalModeling.Sheet Metal Gauge en documento abierto.
+[509] [PROPS][INFO] No se pudo escribir MechanicalModeling.Mass en documento abierto.
+[510] [PROPS][MLINK] ModelLinks=1
+[511] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[512] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[513] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[514] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[515] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[516] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[517] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[518] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[519] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[520] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[521] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[522] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[523] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[524] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[525] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[526] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[527] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[528] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[529] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[530] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[531] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[532] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[533] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[534] [PARTLISTDATA][PARTSLISTS] Count=1 scope=working-sheet
+[535] [PARTLISTDATA][PARTSLIST] index=1 parentSheet='PartsList 4552'
+[536] [PARTSLIST][UPDATE][OK] post_props index=1
+[537] [PARTSLIST][COL_DIAG] list=1 col=1 show=True header='Nº' PropertyText='%{Número de artículo|G}'
+[538] [PARTSLIST][COL_DIAG] list=1 col=2 show=True header='Cantidad' PropertyText='%{Cantidad|G}'
+[539] [PARTSLIST][COL_DIAG] list=1 col=3 show=False header='CODIGO' PropertyText='%{Nombre de archivo (sin extensión)|G}'
+[540] [PARTSLIST][COL_DIAG] list=1 col=4 show=True header='Nombre archivo' PropertyText='%{Nombre de archivo|G}'
+[541] [PARTSLIST][COL_DIAG] list=1 col=5 show=True header='DENOMINACION' PropertyText='%{Título|G}'
+[542] [PARTSLIST][COL_DIAG] list=1 col=6 show=True header='MATERIAL / REFª. PROVEEDOR' PropertyText='%{Comentarios|G}'
+[543] [PARTSLIST][COL_DIAG] list=1 col=7 show=True header='Espesor' PropertyText='%{Espesor|G}'
+[544] [PARTSLIST][COL_DIAG] list=1 col=8 show=True header='L' PropertyText='%{L/CP|G}'
+[545] [PARTSLIST][COL_DIAG] list=1 col=9 show=True header='H' PropertyText='%{H/CP|G}'
+[546] [PARTSLIST][COL_DIAG] list=1 col=10 show=True header='D' PropertyText='%{D/CP|G}'
+[547] [PARTSLIST][COL_DIAG] list=1 col=11 show=True header='PESO' PropertyText='%{Masa (Cantidad)|G}'
+[548] [PARTSLIST][COL_DIAG] list=1 col=12 show=False header='Orden por tipo de componente' PropertyText='%{Orden por tipo de componente|G}'
+[549] [PARTSLIST][COL_DIAG] list=1 col=13 show=False header='Orden del conjunto' PropertyText='%{Orden del conjunto|G}'
+[550] [PARTLISTDATA][CELLS] list=1 rows=1 hdrRows=1 dataRow=1
+[551] [PARTLISTDATA][CELLS][SKIP] col=3 CODIGO (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[552] [PARTLISTDATA][CELLS][SKIP] col=5 DENOMINACION (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[553] [PARTLISTDATA][CELLS][SKIP] col=6 Material (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[554] [PARTLISTDATA][CELLS][SKIP] col=7 Espesor (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[555] [PARTLISTDATA][CELLS][SKIP] col=8 L (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[556] [PARTLISTDATA][CELLS][SKIP] col=9 H (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[557] [PARTLISTDATA][CELLS][SKIP] col=10 D (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[558] [PARTLISTDATA][CELLS][SKIP] col=11 Peso (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[559] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[560] [PARTSLIST][COL_DIAG] list=1 col=1 show=True header='Nº' PropertyText='%{Número de artículo|G}'
+[561] [PARTSLIST][COL_DIAG] list=1 col=2 show=True header='Cantidad' PropertyText='%{Cantidad|G}'
+[562] [PARTSLIST][COL_DIAG] list=1 col=3 show=False header='CODIGO' PropertyText='%{Nombre de archivo (sin extensión)|G}'
+[563] [PARTSLIST][COL_DIAG] list=1 col=4 show=True header='Nombre archivo' PropertyText='%{Nombre de archivo|G}'
+[564] [PARTSLIST][COL_DIAG] list=1 col=5 show=True header='DENOMINACION' PropertyText='%{Título|G}'
+[565] [PARTSLIST][COL_DIAG] list=1 col=6 show=True header='MATERIAL / REFª. PROVEEDOR' PropertyText='%{Comentarios|G}'
+[566] [PARTSLIST][COL_DIAG] list=1 col=7 show=True header='Espesor' PropertyText='%{Espesor|G}'
+[567] [PARTSLIST][COL_DIAG] list=1 col=8 show=True header='L' PropertyText='%{L/CP|G}'
+[568] [PARTSLIST][COL_DIAG] list=1 col=9 show=True header='H' PropertyText='%{H/CP|G}'
+[569] [PARTSLIST][COL_DIAG] list=1 col=10 show=True header='D' PropertyText='%{D/CP|G}'
+[570] [PARTSLIST][COL_DIAG] list=1 col=11 show=True header='PESO' PropertyText='%{Masa (Cantidad)|G}'
+[571] [PARTSLIST][COL_DIAG] list=1 col=12 show=False header='Orden por tipo de componente' PropertyText='%{Orden por tipo de componente|G}'
+[572] [PARTSLIST][COL_DIAG] list=1 col=13 show=False header='Orden del conjunto' PropertyText='%{Orden del conjunto|G}'
+[573] [PARTLISTDATA][CELLS] list=1 rows=1 hdrRows=1 dataRow=1
+[574] [PARTLISTDATA][CELLS][SKIP] col=3 CODIGO (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[575] [PARTLISTDATA][CELLS][SKIP] col=5 DENOMINACION (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[576] [PARTLISTDATA][CELLS][SKIP] col=6 Material (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[577] [PARTLISTDATA][CELLS][SKIP] col=7 Espesor (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[578] [PARTLISTDATA][CELLS][SKIP] col=8 L (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[579] [PARTLISTDATA][CELLS][SKIP] col=9 H (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[580] [PARTLISTDATA][CELLS][SKIP] col=10 D (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[581] [PARTLISTDATA][CELLS][SKIP] col=11 Peso (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[582] [PARTLISTDATA][WRITE] Fin
+[583] [UI][DFT][APPLY] Modelo guardado.
+[584] [UI][DFT][APPLY] DFT guardado.
+[585] [UI][DFT][APPLY] Fin SummaryInfo=True PartList=True Revise [PARTSLIST][COL_DIAG] para ver PropertyText de cada columna.
+[586] [UI][DFT] Resultado SummaryInfo=True PartList=True DftSaved=True
+[587] [DIM] Config desde UI: EnableAutoDimensioning=True (chkAutoDimensioning=True, RunUnitHorizontalExterior=False), AutoDimensioningMotor=LegacyV02IsolatedCopy, EnableSesdkPostDimensionIntrospection=True, PreferSweepAllDrawingDimensions=True, EnableDrawingViewDimensioningLab=False
+[588] [PROPS][UI] Título modo=Manual, plantillas diagnóstico=False
+[589] [UI][DFT] Aplicación manual iniciada para: 
+[590] [UI][DFT] DFT encontrado: C:\Eduardo\PLANOS AUTOMATICOS V13\DFT\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.dft
+[591] [UI][DFT][APPLY] Abriendo DFT: C:\Eduardo\PLANOS AUTOMATICOS V13\DFT\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.dft
+[592] [PARTLISTDATA][DFT_OPEN] C:\Eduardo\PLANOS AUTOMATICOS V13\DFT\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.dft
+[593] [UI][DFT][APPLY] Modelo desde enlace DFT: C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[594] [PARTLISTDATA][MODEL_OPEN] C:\Eduardo\1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[595] [DFT][SUMMARYINFO] Iniciando escritura directa sobre DFT.
+[596] [DFT][SUMMARYINFO] Subject='3586'
+[597] [DFT][SUMMARYINFO] Title='Cuello Superior'
+[598] [PROPS] ProjectInformation.Document Number = '00' (update:Value(Let))
+[599] [PROPS][INFO] No se pudo escribir ProjectInformation.Número de documento en documento abierto.
+[600] [DFT][SUMMARYINFO] Company='BUDENHEIM / 01'
+[601] [DFT][SUMMARYINFO] ProjectName='24432-04-004-01-R2'
+[602] [DFT][SUMMARYINFO] Save=True intento=1
+[603] [DFT][SUMMARYINFO] Save=True
+[604] [UI][DFT][APPLY] SummaryInfo=True
+[605] [PARTLISTDATA][SNAPSHOT] --- Valores UI → Custom.* (pieza + DFT) y fila PART_LIST ---
+[606] [PARTLISTDATA][SNAPSHOT] Plano: 00
+[607] [PARTLISTDATA][SNAPSHOT] Título: Cuello Superior
+[608] [PARTLISTDATA][SNAPSHOT] Denominación (lista):
+[609] [PARTLISTDATA][SNAPSHOT] Material / Espesor: Acero inoxidable, 304 | 3,00 mm
+[610] [PARTLISTDATA][SNAPSHOT] L/H/D: 190 × 125 × 78
+[611] [PARTLISTDATA][SNAPSHOT] Peso: 0,921 kg
+[612] [PARTLISTDATA][SNAPSHOT] Cliente / Proyecto / Pedido: BUDENHEIM / 01 | 24432-04-004-01-R2 | 3586
+[613] [PARTLISTDATA][SNAPSHOT] Origen campo Pedido (propiedad Solid Edge): Custom.Pedido
+[614] [PARTLISTDATA][SNAPSHOT] Claves Custom escritas: CODIGO, Material, Espesor, L, H, D, Peso, Denominacion, NombreArchivo, Nombre, Cantidad, Numero
+[615] [PARTLISTDATA][SNAPSHOT] Tras aplicar: busque [PARTSLIST][COL_DIAG] (header + PropertyText); deben coincidir nombres con Custom.
+[616] [PARTLISTDATA][WRITE] Inicio ApplyPartListSourceProperties
+[617] [PARTLISTDATA][WRITE] Ruta PropertyText → documento de pieza (columnas %{…|G} / %{…/CP|G}).
+[618] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[619] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[620] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[621] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[622] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[623] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[624] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[625] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[626] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[627] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[628] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[629] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[630] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[631] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[632] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[633] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[634] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[635] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[636] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[637] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[638] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[639] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[640] [PARTLISTDATA][PARTSLISTS] Count=1 scope=working-sheet
+[641] [PARTLISTDATA][PARTSLIST] index=1 parentSheet='PartsList 4552'
+[642] [PROPS][INFO] No se pudo escribir SummaryInformation.Número de artículo en documento abierto.
+[643] [PROPS][INFO] No se pudo escribir ProjectInformation.Número de artículo en documento abierto.
+[644] [PROPS][INFO] No se pudo escribir MechanicalModeling.Número de artículo en documento abierto.
+[645] [PROPS] Custom.Número de artículo = '1' (add)
+[646] [PARTLISTDATA][PROP_TEXT_WRITE] col=1 header='Nº' field='Número de artículo' custom=False ok=True value='1'
+[647] [PROPS][INFO] No se pudo escribir SummaryInformation.Cantidad en documento abierto.
+[648] [PROPS][INFO] No se pudo escribir ProjectInformation.Cantidad en documento abierto.
+[649] [PROPS][INFO] No se pudo escribir MechanicalModeling.Cantidad en documento abierto.
+[650] [PROPS] Custom.Cantidad = '1' (add)
+[651] [PARTLISTDATA][PROP_TEXT_WRITE] col=2 header='Cantidad' field='Cantidad' custom=False ok=True value='1'
+[652] [PROPS][INFO] No se pudo escribir SummaryInformation.Nombre de archivo (sin extensión) en documento abierto.
+[653] [PROPS][INFO] No se pudo escribir ProjectInformation.Nombre de archivo (sin extensión) en documento abierto.
+[654] [PROPS][INFO] No se pudo escribir MechanicalModeling.Nombre de archivo (sin extensión) en documento abierto.
+[655] [PROPS] Custom.Nombre de archivo (sin extensión) = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello' (add)
+[656] [PARTLISTDATA][PROP_TEXT_WRITE] col=3 header='CODIGO' field='Nombre de archivo (sin extensión)' custom=False ok=True value='1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello'
+[657] [PROPS][INFO] No se pudo escribir SummaryInformation.Nombre de archivo en documento abierto.
+[658] [PROPS][INFO] No se pudo escribir ProjectInformation.Nombre de archivo en documento abierto.
+[659] [PROPS][INFO] No se pudo escribir MechanicalModeling.Nombre de archivo en documento abierto.
+[660] [PROPS] Custom.Nombre de archivo = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm' (add)
+[661] [PARTLISTDATA][PROP_TEXT_WRITE] col=4 header='Nombre archivo' field='Nombre de archivo' custom=False ok=True value='1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm'
+[662] [PROPS][INFO] No se pudo escribir SummaryInformation.Title en documento abierto.
+[663] [PROPS] SummaryInformation.Título = 'Cuello Superior' (update:Value(Let))
+[664] [PARTLISTDATA][PROP_TEXT_WRITE] col=5 header='DENOMINACION' field='Título' custom=False ok=True value='Cuello Superior'
+[665] [PROPS][INFO] No se pudo escribir SummaryInformation.Comments en documento abierto.
+[666] [PROPS] SummaryInformation.Comentarios = 'Acero inoxidable, 304' (update:Value(Let))
+[667] [PARTLISTDATA][PROP_TEXT_WRITE] col=6 header='MATERIAL / REFª. PROVEEDOR' field='Comentarios' custom=False ok=True value='Acero inoxidable, 304'
+[668] [PROPS] Custom.Espesor = '3,00 mm' (add)
+[669] [PARTLISTDATA][PROP_TEXT_WRITE] col=7 header='Espesor' field='Espesor' custom=False ok=True value='3,00 mm'
+[670] [PROPS] Custom.L = '190' (add)
+[671] [PARTLISTDATA][PROP_TEXT_WRITE] col=8 header='L' field='L' custom=True ok=True value='190'
+[672] [PROPS] Custom.H = '125' (add)
+[673] [PARTLISTDATA][PROP_TEXT_WRITE] col=9 header='H' field='H' custom=True ok=True value='125'
+[674] [PROPS] Custom.D = '78' (add)
+[675] [PARTLISTDATA][PROP_TEXT_WRITE] col=10 header='D' field='D' custom=True ok=True value='78'
+[676] [PROPS][INFO] No se pudo escribir SummaryInformation.Masa (Cantidad) en documento abierto.
+[677] [PROPS][INFO] No se pudo escribir ProjectInformation.Masa (Cantidad) en documento abierto.
+[678] [PROPS][INFO] No se pudo escribir MechanicalModeling.Masa (Cantidad) en documento abierto.
+[679] [PROPS] Custom.Masa (Cantidad) = '0.921' (add)
+[680] [PARTLISTDATA][PROP_TEXT_WRITE] col=11 header='PESO' field='Masa (Cantidad)' custom=False ok=True value='0.921'
+[681] [PARTLISTDATA][PROP_TEXT_WRITE] total=11
+[682] [PROPS] Custom.CODIGO = '00' (add)
+[683] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.CODIGO=00
+[684] [PROPS] Custom.CODIGO = '00' (add)
+[685] [PARTLISTDATA][WRITE_DFT_PROP] Custom.CODIGO=00
+[686] [PROPS] Custom.Material = 'Acero inoxidable, 304' (add)
+[687] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Material=Acero inoxidable, 304
+[688] [PROPS] Custom.Material = 'Acero inoxidable, 304' (add)
+[689] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Material=Acero inoxidable, 304
+[690] [PROPS] Custom.Espesor = '3,00 mm' (add)
+[691] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Espesor=3,00 mm
+[692] [PROPS] Custom.Espesor = '3,00 mm' (add)
+[693] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Espesor=3,00 mm
+[694] [PROPS] Custom.L = '190' (add)
+[695] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.L=190
+[696] [PROPS] Custom.L = '190' (add)
+[697] [PARTLISTDATA][WRITE_DFT_PROP] Custom.L=190
+[698] [PROPS] Custom.H = '125' (add)
+[699] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.H=125
+[700] [PROPS] Custom.H = '125' (add)
+[701] [PARTLISTDATA][WRITE_DFT_PROP] Custom.H=125
+[702] [PROPS] Custom.D = '78' (add)
+[703] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.D=78
+[704] [PROPS] Custom.D = '78' (add)
+[705] [PARTLISTDATA][WRITE_DFT_PROP] Custom.D=78
+[706] [PROPS] Custom.Peso = '0,921 kg' (add)
+[707] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Peso=0,921 kg
+[708] [PROPS] Custom.Peso = '0,921 kg' (add)
+[709] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Peso=0,921 kg
+[710] [PROPS] Custom.Denominacion = 'Cuello Superior' (add)
+[711] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Denominacion=Cuello Superior
+[712] [PROPS] Custom.Denominacion = 'Cuello Superior' (add)
+[713] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Denominacion=Cuello Superior
+[714] [PROPS] Custom.NombreArchivo = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm' (add)
+[715] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.NombreArchivo=1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[716] [PROPS] Custom.NombreArchivo = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm' (add)
+[717] [PARTLISTDATA][WRITE_DFT_PROP] Custom.NombreArchivo=1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[718] [PROPS] Custom.Nombre = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm' (add)
+[719] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Nombre=1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[720] [PROPS] Custom.Nombre = '1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm' (add)
+[721] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Nombre=1084.9034.00.24432.S01.002.003.001 LM1 Chapa Cuello.psm
+[722] [PROPS] Custom.Cantidad = '1' (add)
+[723] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Cantidad=1
+[724] [PROPS] Custom.Cantidad = '1' (add)
+[725] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Cantidad=1
+[726] [PROPS] Custom.Numero = '1' (add)
+[727] [PARTLISTDATA][WRITE_MODEL_PROP] Custom.Numero=1
+[728] [PROPS] Custom.Numero = '1' (add)
+[729] [PARTLISTDATA][WRITE_DFT_PROP] Custom.Numero=1
+[730] [PARTLISTDATA][WRITE_MODEL_MM][SKIP] MechanicalModeling.Material (evitar stock abreviado en PART_LIST; usar Custom + celdas)
+[731] [PROPS][INFO] No se pudo escribir MechanicalModeling.Sheet Metal Gauge en documento abierto.
+[732] [PROPS][INFO] No se pudo escribir MechanicalModeling.Mass en documento abierto.
+[733] [PROPS][MLINK] ModelLinks=1
+[734] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[735] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[736] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[737] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[738] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[739] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[740] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[741] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[742] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[743] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[744] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[745] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[746] [PARTLISTDATA][SHEET_SCAN] name='Hoja1' drawingViews=5 template=False
+[747] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4' drawingViews=0 template=True
+[748] [PARTLISTDATA][SHEET_SCAN] name='Hoja A4V' drawingViews=0 template=True
+[749] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3' drawingViews=0 template=True
+[750] [PARTLISTDATA][SHEET_SCAN] name='Hoja A3V' drawingViews=0 template=True
+[751] [PARTLISTDATA][SHEET_SCAN] name='A2_HZ' drawingViews=0 template=True
+[752] [PARTLISTDATA][SHEET_SCAN] name='A2_V' drawingViews=0 template=True
+[753] [PARTLISTDATA][SHEET_SCAN] name='A1_HZ' drawingViews=0 template=True
+[754] [PARTLISTDATA][SHEET_SCAN] name='A1_V' drawingViews=0 template=True
+[755] [PARTLISTDATA][SHEET_SCAN] name='2D Model' drawingViews=0 template=True
+[756] [PARTLISTDATA][SHEET] Hoja activa para PART_LIST: 'Hoja1'
+[757] [PARTLISTDATA][PARTSLISTS] Count=1 scope=working-sheet
+[758] [PARTLISTDATA][PARTSLIST] index=1 parentSheet='PartsList 4552'
+[759] [PARTSLIST][UPDATE][OK] post_props index=1
+[760] [PARTSLIST][COL_DIAG] list=1 col=1 show=True header='Nº' PropertyText='%{Número de artículo|G}'
+[761] [PARTSLIST][COL_DIAG] list=1 col=2 show=True header='Cantidad' PropertyText='%{Cantidad|G}'
+[762] [PARTSLIST][COL_DIAG] list=1 col=3 show=False header='CODIGO' PropertyText='%{Nombre de archivo (sin extensión)|G}'
+[763] [PARTSLIST][COL_DIAG] list=1 col=4 show=True header='Nombre archivo' PropertyText='%{Nombre de archivo|G}'
+[764] [PARTSLIST][COL_DIAG] list=1 col=5 show=True header='DENOMINACION' PropertyText='%{Título|G}'
+[765] [PARTSLIST][COL_DIAG] list=1 col=6 show=True header='MATERIAL / REFª. PROVEEDOR' PropertyText='%{Comentarios|G}'
+[766] [PARTSLIST][COL_DIAG] list=1 col=7 show=True header='Espesor' PropertyText='%{Espesor|G}'
+[767] [PARTSLIST][COL_DIAG] list=1 col=8 show=True header='L' PropertyText='%{L/CP|G}'
+[768] [PARTSLIST][COL_DIAG] list=1 col=9 show=True header='H' PropertyText='%{H/CP|G}'
+[769] [PARTSLIST][COL_DIAG] list=1 col=10 show=True header='D' PropertyText='%{D/CP|G}'
+[770] [PARTSLIST][COL_DIAG] list=1 col=11 show=True header='PESO' PropertyText='%{Masa (Cantidad)|G}'
+[771] [PARTSLIST][COL_DIAG] list=1 col=12 show=False header='Orden por tipo de componente' PropertyText='%{Orden por tipo de componente|G}'
+[772] [PARTSLIST][COL_DIAG] list=1 col=13 show=False header='Orden del conjunto' PropertyText='%{Orden del conjunto|G}'
+[773] [PARTLISTDATA][CELLS] list=1 rows=1 hdrRows=1 dataRow=1
+[774] [PARTLISTDATA][CELLS][SKIP] col=3 CODIGO (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[775] [PARTLISTDATA][CELLS][SKIP] col=5 DENOMINACION (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[776] [PARTLISTDATA][CELLS][SKIP] col=6 Material (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[777] [PARTLISTDATA][CELLS][SKIP] col=7 Espesor (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[778] [PARTLISTDATA][CELLS][SKIP] col=8 L (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[779] [PARTLISTDATA][CELLS][SKIP] col=9 H (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[780] [PARTLISTDATA][CELLS][SKIP] col=10 D (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[781] [PARTLISTDATA][CELLS][SKIP] col=11 Peso (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[782] [PROPS][REFRESH] UpdatePropertyTextCacheAndDisplay=True, UpdatePropertyTextDisplay=True
+[783] [PARTSLIST][COL_DIAG] list=1 col=1 show=True header='Nº' PropertyText='%{Número de artículo|G}'
+[784] [PARTSLIST][COL_DIAG] list=1 col=2 show=True header='Cantidad' PropertyText='%{Cantidad|G}'
+[785] [PARTSLIST][COL_DIAG] list=1 col=3 show=False header='CODIGO' PropertyText='%{Nombre de archivo (sin extensión)|G}'
+[786] [PARTSLIST][COL_DIAG] list=1 col=4 show=True header='Nombre archivo' PropertyText='%{Nombre de archivo|G}'
+[787] [PARTSLIST][COL_DIAG] list=1 col=5 show=True header='DENOMINACION' PropertyText='%{Título|G}'
+[788] [PARTSLIST][COL_DIAG] list=1 col=6 show=True header='MATERIAL / REFª. PROVEEDOR' PropertyText='%{Comentarios|G}'
+[789] [PARTSLIST][COL_DIAG] list=1 col=7 show=True header='Espesor' PropertyText='%{Espesor|G}'
+[790] [PARTSLIST][COL_DIAG] list=1 col=8 show=True header='L' PropertyText='%{L/CP|G}'
+[791] [PARTSLIST][COL_DIAG] list=1 col=9 show=True header='H' PropertyText='%{H/CP|G}'
+[792] [PARTSLIST][COL_DIAG] list=1 col=10 show=True header='D' PropertyText='%{D/CP|G}'
+[793] [PARTSLIST][COL_DIAG] list=1 col=11 show=True header='PESO' PropertyText='%{Masa (Cantidad)|G}'
+[794] [PARTSLIST][COL_DIAG] list=1 col=12 show=False header='Orden por tipo de componente' PropertyText='%{Orden por tipo de componente|G}'
+[795] [PARTSLIST][COL_DIAG] list=1 col=13 show=False header='Orden del conjunto' PropertyText='%{Orden del conjunto|G}'
+[796] [PARTLISTDATA][CELLS] list=1 rows=1 hdrRows=1 dataRow=1
+[797] [PARTLISTDATA][CELLS][SKIP] col=3 CODIGO (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[798] [PARTLISTDATA][CELLS][SKIP] col=5 DENOMINACION (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[799] [PARTLISTDATA][CELLS][SKIP] col=6 Material (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[800] [PARTLISTDATA][CELLS][SKIP] col=7 Espesor (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[801] [PARTLISTDATA][CELLS][SKIP] col=8 L (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[802] [PARTLISTDATA][CELLS][SKIP] col=9 H (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[803] [PARTLISTDATA][CELLS][SKIP] col=10 D (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[804] [PARTLISTDATA][CELLS][SKIP] col=11 Peso (columna enlazada por PropertyText; usar PROP_TEXT_WRITE + Update)
+[805] [PARTLISTDATA][WRITE] Fin
+[806] [UI][DFT][APPLY] Modelo guardado.
+[807] [UI][DFT][APPLY] DFT guardado.
+[808] [UI][DFT][APPLY] Fin SummaryInfo=True PartList=True Revise [PARTSLIST][COL_DIAG] para ver PropertyText de cada columna.
+[809] [UI][DFT] Resultado SummaryInfo=True PartList=True DftSaved=True
+[810] [DIM] Config desde UI: EnableAutoDimensioning=True (chkAutoDimensioning=True, RunUnitHorizontalExterior=False), AutoDimensioningMotor=LegacyV02IsolatedCopy, EnableSesdkPostDimensionIntrospection=True, PreferSweepAllDrawingDimensions=True, EnableDrawingViewDimensioningLab=False
+[811] [PROPS][UI] Título modo=Manual, plantillas diagnóstico=False

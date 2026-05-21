@@ -1,0 +1,1346 @@
+﻿=== run_log open 2026-05-19T08:22:07.6765492+02:00
+[001] [DIAG][INIT] logsRoot=C:\Planos_Automaticos-main\docs\logs
+[002] [DIAG][INIT] jobOutputRoot=
+[003] [DIAG][INIT] runLog=C:\Planos_Automaticos-main\docs\logs\run_log_20260519_082207.txt
+[004] [DIAG][INIT] comErrors=C:\Planos_Automaticos-main\docs\logs\com_errors_20260519_082207.txt
+[005] [DIAG][INIT] sdkDocHint=docs\SDK_HTML (fuente prioritaria API Solid Edge)
+[006] [UI][GENERATE_BUTTON][VISIBLE]
+[007] [UI][METADATA][CLEAR_ON_START]
+[008] [BOOT][EXE_PATH] C:\Planos_Automaticos-main\bin\x64\Debug\Extraer_dft_dxf_flatdxf.exe
+[009] [BOOT][CURRENT_DIR] C:\Planos_Automaticos-main\bin\x64\Debug
+[010] [BOOT][STARTUP_PATH] C:\Planos_Automaticos-main\bin\x64\Debug
+[011] [BOOT][OUTPUT_ROOT] 
+[012] [UI][METADATA][CLEAR_BEFORE_LOAD] scope=ALL
+[013] [UI][METADATA][STEP] Conectando a Solid Edge...
+[014] [UI][METADATA][STEP] Conexión lista (nueva_instancia=False), abriendo: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\CJTO SINFIN CADEBRO 7  mts 002.asm
+[015] [ASM] Inicio lectura ensamblaje (subproceso STA COM)
+[016] [UI][METADATA][STEP] Documents.Open terminado.
+[017] [UI][METADATA][LOAD_ASM] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\CJTO SINFIN CADEBRO 7  mts 002.asm
+[018] [UI][TITLEBLOCK][LOAD] Origen=documento abierto fillPartList=False
+[019] [UI][METADATA][ASM_FIELD_FOUND] field=Cliente
+[020] [UI][METADATA][ASM_FIELD_FOUND] field=Proyecto
+[021] [METADATA][PEDIDO][FROM] Custom.Pedido = 9216
+[022] [UI][METADATA][ASM_FIELD_FOUND] field=Pedido
+[023] [UI][METADATA][ASM_FIELD_EMPTY] field=Plano
+[024] [UI][METADATA][ASM_FIELD_FOUND] field=Titulo
+[025] [UI][METADATA][ASM_FIELD_FOUND] field=Revision
+[026] [UI][METADATA][ASM_FIELD_FOUND] field=Autor
+[027] [UI][METADATA][ASM_FIELD_EMPTY] field=Fecha
+[028] [UI][METADATA][ASM_FIELD_EMPTY] field=Material
+[029] [UI][METADATA][ASM_FIELD_EMPTY] field=Espesor
+[030] [UI][METADATA][ASM_FIELD_EMPTY] field=Denominacion
+[031] [UI][METADATA][ASM_FIELD_EMPTY] field=NombreArchivo
+[032] [UI][METADATA][ASM_FIELD_EMPTY] field=Cantidad
+[033] [UI][METADATA][ASM_FIELD_EMPTY] field=Numero
+[034] [UI][METADATA][ASM_FIELD_EMPTY] field=L
+[035] [UI][METADATA][ASM_FIELD_EMPTY] field=H
+[036] [UI][METADATA][ASM_FIELD_EMPTY] field=D
+[037] [UI][METADATA][ASM_FIELD_EMPTY] field=Peso
+[038] [ASM] Inicio lectura ensamblaje
+[039] [UI][METADATA] Metadatos aplicados desde modelo de entrada.
+[040] [ASM] Inicio lectura ensamblaje (subproceso STA COM)
+[041] Solid Edge: instancia existente detectada para lectura de componentes ASM.
+[042] [ASM] Obteniendo ocurrencias
+[043] [ASM][STEP] Documents.Open ASM: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\CJTO SINFIN CADEBRO 7  mts 002.asm
+[044] [ASM][STEP] Documents.Open ASM OK — recorriendo ocurrencias
+[045] [ASM] Recorriendo componentes
+[046] Componentes ASM detectados: 59
+[047] [ASM] Lectura finalizada
+[048] [ASM] Inicio lectura ensamblaje
+[049] [UI][COMPONENT][STATUS] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\CJTO SINFIN CADEBRO 7  mts 002.asm status=Pending
+[050] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01 Cjto Canal 7 mts.asm status=Pending
+[051] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.001 Canal Artesa L=3500x #3.psm status=Pending
+[052] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.004 Testero #8 .psm status=Pending
+[053] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.003 Testero intermedios#8 .psm status=Pending
+[054] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.002 Canal Artesa L=3500x #3 SIN CORTE.psm status=Pending
+[055] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.005 Placa Soporte Mtr.psm status=Pending
+[056] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.006 Boca de Salida.psm status=Pending
+[057] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Accionamiento\25.9216.01.S0  Cjto Soporte Accion 7 mts.asm status=Pending
+[058] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Contra\Brida Accionado.psm status=Pending
+[059] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\ucf_209.par status=Pending
+[060] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\SOPORTE INTERMEDIO\25.9216.01.S06 Cjto Soporte intermdio.asm status=Pending
+[061] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.001 Sop Intermedio.asm status=Pending
+[062] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.001.01 Sop Interm.par status=Pending
+[063] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.001.02 Sop Interm.par status=Pending
+[064] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.004 Sop Interm.asm status=Pending
+[065] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.004.01 Sop Interm.par status=Pending
+[066] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.004.02 Sop Interm.par status=Pending
+[067] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.002 Sop Interm.par status=Pending
+[068] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.003 Sop Interm.par status=Pending
+[069] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.005 Sop Interm.par status=Pending
+[070] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\Tuerca M-24 DIN 934.par status=Pending
+[071] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\Tornillo allen M8x30.par status=Pending
+[072] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\engrasador 1-4 GAS.par status=Pending
+[073] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.006 Sop Interm.psm status=Pending
+[074] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\25.9216.01.S03 Cjto Tornilllo.asm status=Pending
+[075] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\Tubo ø60-3 eje espiras 3500.par status=Pending
+[076] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\Espira ø250-ø60.3 paso 250 CADEBRO.par status=Pending
+[077] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO.par status=Pending
+[078] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Accionamiento 7 mts.par status=Pending
+[079] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\Mangon Intermedio.par status=Pending
+[080] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Contra.par status=Pending
+[081] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02 Cjto Bandejas Canal.asm status=Pending
+[082] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.002 Bandeja mediana.asm status=Pending
+[083] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.002.01 Bandeja Sup Med.psm status=Pending
+[084] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.001 Asa Bandejas.psm status=Pending
+[085] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.004 Bandeja Big.asm status=Pending
+[086] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.004.01 Bandeja Sup Big.psm status=Pending
+[087] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.003.01 Bandeja Sup Peq End 7 m.psm status=Pending
+[088] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S0.2.005.01 Bandeja Sup Peq Door 7 m.psm status=Pending
+[089] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Cjto Tornillos y Accesorios 7 mts.asm status=Pending
+[090] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tornillo M8x35.par status=Pending
+[091] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Arandela M8 DIN 125.par status=Pending
+[092] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tuerca M8_DIN 934.par status=Pending
+[093] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Arandela M12.par status=Pending
+[094] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tornillo M12x40.par status=Pending
+[095] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tuerca hexagonal M12.par status=Pending
+[096] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Arandela M14_DIN 125.par status=Pending
+[097] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tornillo M14x50.par status=Pending
+[098] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tuerca hexagonal M14.par status=Pending
+[099] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa cierre Cadena interior.psm status=Pending
+[100] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa contorno cieerre cadena.psm status=Pending
+[102] Solid Edge: instancia existente detectada para lectura de componentes ASM.
+[101] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa cierre Cadena.psm status=Pending
+[103] [ASM] Obteniendo ocurrencias
+[104] [ASM][STEP] Documents.Open ASM: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\CJTO SINFIN CADEBRO 7  mts 002.asm
+[105] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Washer DIN 125-1 A 13 38153_120_001(High).par status=Pending
+[106] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Hexagon bolts  DIN933 M12x70 04110_120_070 (High).par status=Pending
+[107] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Hexagon nut DIN 934 M12 51080_120_001(High).par status=Pending
+[108] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\SOPORTE INTERMEDIO\BN 419 1173340 threaded rod M12x1000.par status=Pending
+[109] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Cjto CIDEPA CRB 67.2.asm status=Pending
+[110] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\276701132.par status=Pending
+[111] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa inferior bajo mtr.psm status=Pending
+[112] [ASM][COMPONENTS][LOADED] count=60 (incluye fila virtual del ASM raíz)
+[113] [ASM][STEP] Documents.Open ASM OK — recorriendo ocurrencias
+[114] [ASM] Recorriendo componentes
+[115] Componentes ASM detectados: 59
+[116] [ASM] Lectura finalizada
+[117] [UI][COMPONENT][STATUS] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\CJTO SINFIN CADEBRO 7  mts 002.asm status=Pending
+[118] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01 Cjto Canal 7 mts.asm status=Pending
+[119] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.001 Canal Artesa L=3500x #3.psm status=Pending
+[120] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.004 Testero #8 .psm status=Pending
+[121] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.003 Testero intermedios#8 .psm status=Pending
+[122] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.002 Canal Artesa L=3500x #3 SIN CORTE.psm status=Pending
+[123] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.005 Placa Soporte Mtr.psm status=Pending
+[124] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.006 Boca de Salida.psm status=Pending
+[125] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Accionamiento\25.9216.01.S0  Cjto Soporte Accion 7 mts.asm status=Pending
+[126] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Contra\Brida Accionado.psm status=Pending
+[127] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\ucf_209.par status=Pending
+[128] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\SOPORTE INTERMEDIO\25.9216.01.S06 Cjto Soporte intermdio.asm status=Pending
+[129] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.001 Sop Intermedio.asm status=Pending
+[130] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.001.01 Sop Interm.par status=Pending
+[131] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.001.02 Sop Interm.par status=Pending
+[132] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.004 Sop Interm.asm status=Pending
+[133] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.004.01 Sop Interm.par status=Pending
+[134] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.004.02 Sop Interm.par status=Pending
+[135] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.002 Sop Interm.par status=Pending
+[136] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.003 Sop Interm.par status=Pending
+[137] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.005 Sop Interm.par status=Pending
+[138] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\Tuerca M-24 DIN 934.par status=Pending
+[139] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\Tornillo allen M8x30.par status=Pending
+[140] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\engrasador 1-4 GAS.par status=Pending
+[141] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.006 Sop Interm.psm status=Pending
+[142] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\25.9216.01.S03 Cjto Tornilllo.asm status=Pending
+[143] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\Tubo ø60-3 eje espiras 3500.par status=Pending
+[144] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\Espira ø250-ø60.3 paso 250 CADEBRO.par status=Pending
+[145] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO.par status=Pending
+[146] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Accionamiento 7 mts.par status=Pending
+[147] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\Mangon Intermedio.par status=Pending
+[148] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Contra.par status=Pending
+[149] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02 Cjto Bandejas Canal.asm status=Pending
+[150] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.002 Bandeja mediana.asm status=Pending
+[151] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.002.01 Bandeja Sup Med.psm status=Pending
+[152] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.001 Asa Bandejas.psm status=Pending
+[153] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.004 Bandeja Big.asm status=Pending
+[154] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.004.01 Bandeja Sup Big.psm status=Pending
+[155] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.003.01 Bandeja Sup Peq End 7 m.psm status=Pending
+[156] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S0.2.005.01 Bandeja Sup Peq Door 7 m.psm status=Pending
+[157] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Cjto Tornillos y Accesorios 7 mts.asm status=Pending
+[158] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tornillo M8x35.par status=Pending
+[159] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Arandela M8 DIN 125.par status=Pending
+[160] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tuerca M8_DIN 934.par status=Pending
+[161] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Arandela M12.par status=Pending
+[162] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tornillo M12x40.par status=Pending
+[163] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tuerca hexagonal M12.par status=Pending
+[164] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Arandela M14_DIN 125.par status=Pending
+[165] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tornillo M14x50.par status=Pending
+[166] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tuerca hexagonal M14.par status=Pending
+[167] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa cierre Cadena interior.psm status=Pending
+[168] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa contorno cieerre cadena.psm status=Pending
+[169] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa cierre Cadena.psm status=Pending
+[170] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Washer DIN 125-1 A 13 38153_120_001(High).par status=Pending
+[171] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Hexagon bolts  DIN933 M12x70 04110_120_070 (High).par status=Pending
+[172] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Hexagon nut DIN 934 M12 51080_120_001(High).par status=Pending
+[173] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\SOPORTE INTERMEDIO\BN 419 1173340 threaded rod M12x1000.par status=Pending
+[174] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Cjto CIDEPA CRB 67.2.asm status=Pending
+[175] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\276701132.par status=Pending
+[176] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa inferior bajo mtr.psm status=Pending
+[177] [ASM][COMPONENTS][LOADED] count=60 (incluye fila virtual del ASM raíz)
+[178] [LASER][ASM] Cargando componentes (AssemblyComponentService, STA)...
+[179] [ASM] Inicio lectura ensamblaje
+[180] Solid Edge: instancia existente detectada para lectura de componentes ASM.
+[181] [ASM] Obteniendo ocurrencias
+[182] [ASM][STEP] Documents.Open ASM: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\CJTO SINFIN CADEBRO 7  mts 002.asm
+[183] [ASM][STEP] Documents.Open ASM OK — recorriendo ocurrencias
+[184] [ASM] Recorriendo componentes
+[185] Componentes ASM detectados: 59
+[186] [ASM] Lectura finalizada
+[187] [UI][COMPONENT][STATUS] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\CJTO SINFIN CADEBRO 7  mts 002.asm status=Pending
+[188] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01 Cjto Canal 7 mts.asm status=Pending
+[189] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.001 Canal Artesa L=3500x #3.psm status=Pending
+[190] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.004 Testero #8 .psm status=Pending
+[191] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.003 Testero intermedios#8 .psm status=Pending
+[192] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.002 Canal Artesa L=3500x #3 SIN CORTE.psm status=Pending
+[193] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.005 Placa Soporte Mtr.psm status=Pending
+[194] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.006 Boca de Salida.psm status=Pending
+[195] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Accionamiento\25.9216.01.S0  Cjto Soporte Accion 7 mts.asm status=Pending
+[196] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Contra\Brida Accionado.psm status=Pending
+[197] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\ucf_209.par status=Pending
+[198] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\SOPORTE INTERMEDIO\25.9216.01.S06 Cjto Soporte intermdio.asm status=Pending
+[199] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.001 Sop Intermedio.asm status=Pending
+[200] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.001.01 Sop Interm.par status=Pending
+[201] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.001.02 Sop Interm.par status=Pending
+[202] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.004 Sop Interm.asm status=Pending
+[203] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.004.01 Sop Interm.par status=Pending
+[204] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.004.02 Sop Interm.par status=Pending
+[205] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.002 Sop Interm.par status=Pending
+[206] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.003 Sop Interm.par status=Pending
+[207] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.005 Sop Interm.par status=Pending
+[208] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\Tuerca M-24 DIN 934.par status=Pending
+[209] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\Tornillo allen M8x30.par status=Pending
+[210] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\engrasador 1-4 GAS.par status=Pending
+[211] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.006 Sop Interm.psm status=Pending
+[212] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\25.9216.01.S03 Cjto Tornilllo.asm status=Pending
+[213] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\Tubo ø60-3 eje espiras 3500.par status=Pending
+[214] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\Espira ø250-ø60.3 paso 250 CADEBRO.par status=Pending
+[215] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO.par status=Pending
+[216] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Accionamiento 7 mts.par status=Pending
+[217] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\Mangon Intermedio.par status=Pending
+[218] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Contra.par status=Pending
+[219] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02 Cjto Bandejas Canal.asm status=Pending
+[220] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.002 Bandeja mediana.asm status=Pending
+[221] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.002.01 Bandeja Sup Med.psm status=Pending
+[222] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.001 Asa Bandejas.psm status=Pending
+[223] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.004 Bandeja Big.asm status=Pending
+[224] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.004.01 Bandeja Sup Big.psm status=Pending
+[225] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.003.01 Bandeja Sup Peq End 7 m.psm status=Pending
+[226] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S0.2.005.01 Bandeja Sup Peq Door 7 m.psm status=Pending
+[227] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Cjto Tornillos y Accesorios 7 mts.asm status=Pending
+[228] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tornillo M8x35.par status=Pending
+[229] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Arandela M8 DIN 125.par status=Pending
+[230] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tuerca M8_DIN 934.par status=Pending
+[231] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Arandela M12.par status=Pending
+[232] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tornillo M12x40.par status=Pending
+[233] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tuerca hexagonal M12.par status=Pending
+[234] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Arandela M14_DIN 125.par status=Pending
+[235] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tornillo M14x50.par status=Pending
+[236] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tuerca hexagonal M14.par status=Pending
+[237] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa cierre Cadena interior.psm status=Pending
+[238] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa contorno cieerre cadena.psm status=Pending
+[239] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa cierre Cadena.psm status=Pending
+[240] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Washer DIN 125-1 A 13 38153_120_001(High).par status=Pending
+[241] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Hexagon bolts  DIN933 M12x70 04110_120_070 (High).par status=Pending
+[242] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Hexagon nut DIN 934 M12 51080_120_001(High).par status=Pending
+[243] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\SOPORTE INTERMEDIO\BN 419 1173340 threaded rod M12x1000.par status=Pending
+[244] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Cjto CIDEPA CRB 67.2.asm status=Pending
+[245] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\276701132.par status=Pending
+[246] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa inferior bajo mtr.psm status=Pending
+[247] [ASM][COMPONENTS][LOADED] count=60 (incluye fila virtual del ASM raíz)
+[248] [LASER][FILTER][INCLUDE] file=25.9216.01.S01.001 Canal Artesa L=3500x #3.psm
+[249] [LASER][PSM][FLAT] file=25.9216.01.S01.001 Canal Artesa L=3500x #3.psm hasFlat=True
+[250] [LASER][QTY] file=25.9216.01.S01.001 Canal Artesa L=3500x #3.psm occurrences=1
+[251] [LASER][FILTER][INCLUDE] file=25.9216.01.S01.004 Testero #8 .psm
+[252] [LASER][PSM][FLAT] file=25.9216.01.S01.004 Testero #8 .psm hasFlat=False
+[253] [LASER][QTY] file=25.9216.01.S01.004 Testero #8 .psm occurrences=2
+[254] [LASER][FILTER][INCLUDE] file=25.9216.01.S01.003 Testero intermedios#8 .psm
+[255] [LASER][PSM][FLAT] file=25.9216.01.S01.003 Testero intermedios#8 .psm hasFlat=False
+[256] [LASER][QTY] file=25.9216.01.S01.003 Testero intermedios#8 .psm occurrences=2
+[257] [LASER][FILTER][INCLUDE] file=25.9216.01.S01.002 Canal Artesa L=3500x #3 SIN CORTE.psm
+[258] [LASER][PSM][FLAT] file=25.9216.01.S01.002 Canal Artesa L=3500x #3 SIN CORTE.psm hasFlat=True
+[259] [LASER][QTY] file=25.9216.01.S01.002 Canal Artesa L=3500x #3 SIN CORTE.psm occurrences=1
+[260] [LASER][FILTER][INCLUDE] file=25.9216.01.S01.005 Placa Soporte Mtr.psm
+[261] [LASER][PSM][FLAT] file=25.9216.01.S01.005 Placa Soporte Mtr.psm hasFlat=False
+[262] [LASER][QTY] file=25.9216.01.S01.005 Placa Soporte Mtr.psm occurrences=1
+[263] [LASER][FILTER][INCLUDE] file=25.9216.01.S01.006 Boca de Salida.psm
+[264] [LASER][PSM][FLAT] file=25.9216.01.S01.006 Boca de Salida.psm hasFlat=True
+[265] [LASER][QTY] file=25.9216.01.S01.006 Boca de Salida.psm occurrences=1
+[266] [LASER][FILTER][INCLUDE] file=Brida Accionado.psm
+[267] [LASER][PSM][FLAT] file=Brida Accionado.psm hasFlat=True
+[268] [LASER][QTY] file=Brida Accionado.psm occurrences=2
+[269] [LASER][FILTER][INCLUDE] file=ucf_209.par
+[270] [LASER][QTY] file=ucf_209.par occurrences=2
+[271] [LASER][FILTER][INCLUDE] file=25.9216.01.S06.001.01 Sop Interm.par
+[272] [LASER][QTY] file=25.9216.01.S06.001.01 Sop Interm.par occurrences=1
+[273] [LASER][FILTER][INCLUDE] file=25.9216.01.S06.001.02 Sop Interm.par
+[274] [LASER][QTY] file=25.9216.01.S06.001.02 Sop Interm.par occurrences=1
+[275] [LASER][FILTER][INCLUDE] file=25.9216.01.S06.004.01 Sop Interm.par
+[276] [LASER][QTY] file=25.9216.01.S06.004.01 Sop Interm.par occurrences=1
+[277] [LASER][FILTER][INCLUDE] file=25.9216.01.S06.004.02 Sop Interm.par
+[278] [LASER][QTY] file=25.9216.01.S06.004.02 Sop Interm.par occurrences=1
+[279] [LASER][FILTER][INCLUDE] file=25.9216.01.S06.002 Sop Interm.par
+[280] [LASER][QTY] file=25.9216.01.S06.002 Sop Interm.par occurrences=1
+[281] [LASER][FILTER][INCLUDE] file=25.9216.01.S06.003 Sop Interm.par
+[282] [LASER][QTY] file=25.9216.01.S06.003 Sop Interm.par occurrences=1
+[283] [LASER][FILTER][INCLUDE] file=25.9216.01.S06.005 Sop Interm.par
+[284] [LASER][QTY] file=25.9216.01.S06.005 Sop Interm.par occurrences=1
+[285] [LASER][FILTER][EXCLUDE] file=Tuerca M-24 DIN 934.par
+[286] [LASER][FILTER][EXCLUDE] file=Tornillo allen M8x30.par
+[287] [LASER][FILTER][INCLUDE] file=engrasador 1-4 GAS.par
+[288] [LASER][QTY] file=engrasador 1-4 GAS.par occurrences=1
+[289] [LASER][FILTER][INCLUDE] file=25.9216.01.S06.006 Sop Interm.psm
+[290] [LASER][PSM][FLAT] file=25.9216.01.S06.006 Sop Interm.psm hasFlat=True
+[291] [LASER][QTY] file=25.9216.01.S06.006 Sop Interm.psm occurrences=1
+[292] [LASER][FILTER][INCLUDE] file=Tubo ø60-3 eje espiras 3500.par
+[293] [LASER][QTY] file=Tubo ø60-3 eje espiras 3500.par occurrences=2
+[294] [LASER][FILTER][INCLUDE] file=Espira ø250-ø60.3 paso 250 CADEBRO.par
+[295] [LASER][QTY] file=Espira ø250-ø60.3 paso 250 CADEBRO.par occurrences=26
+[296] [LASER][FILTER][INCLUDE] file=Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO.par
+[297] [LASER][QTY] file=Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO.par occurrences=2
+[298] [LASER][FILTER][INCLUDE] file=Mangon de Accionamiento 7 mts.par
+[299] [LASER][QTY] file=Mangon de Accionamiento 7 mts.par occurrences=1
+[300] [LASER][FILTER][INCLUDE] file=Mangon Intermedio.par
+[301] [LASER][QTY] file=Mangon Intermedio.par occurrences=1
+[302] [LASER][FILTER][INCLUDE] file=Mangon de Contra.par
+[303] [LASER][QTY] file=Mangon de Contra.par occurrences=1
+[304] [LASER][FILTER][INCLUDE] file=25.9216.01.S02.002.01 Bandeja Sup Med.psm
+[305] [LASER][PSM][FLAT] file=25.9216.01.S02.002.01 Bandeja Sup Med.psm hasFlat=True
+[306] [LASER][QTY] file=25.9216.01.S02.002.01 Bandeja Sup Med.psm occurrences=1
+[307] [LASER][FILTER][INCLUDE] file=25.9216.01.S02.001 Asa Bandejas.psm
+[308] [LASER][PSM][FLAT] file=25.9216.01.S02.001 Asa Bandejas.psm hasFlat=False
+[309] [LASER][QTY] file=25.9216.01.S02.001 Asa Bandejas.psm occurrences=14
+[310] [LASER][FILTER][INCLUDE] file=25.9216.01.S02.004.01 Bandeja Sup Big.psm
+[311] [LASER][PSM][FLAT] file=25.9216.01.S02.004.01 Bandeja Sup Big.psm hasFlat=True
+[312] [LASER][QTY] file=25.9216.01.S02.004.01 Bandeja Sup Big.psm occurrences=6
+[313] [LASER][FILTER][INCLUDE] file=25.9216.01.S02.003.01 Bandeja Sup Peq End 7 m.psm
+[314] [LASER][PSM][FLAT] file=25.9216.01.S02.003.01 Bandeja Sup Peq End 7 m.psm hasFlat=True
+[315] [LASER][QTY] file=25.9216.01.S02.003.01 Bandeja Sup Peq End 7 m.psm occurrences=1
+[316] [LASER][FILTER][INCLUDE] file=25.9216.01.S0.2.005.01 Bandeja Sup Peq Door 7 m.psm
+[317] [LASER][PSM][FLAT] file=25.9216.01.S0.2.005.01 Bandeja Sup Peq Door 7 m.psm hasFlat=True
+[318] [LASER][QTY] file=25.9216.01.S0.2.005.01 Bandeja Sup Peq Door 7 m.psm occurrences=1
+[319] [LASER][FILTER][EXCLUDE] file=Tornillo M8x35.par
+[320] [LASER][FILTER][EXCLUDE] file=Arandela M8 DIN 125.par
+[321] [LASER][FILTER][EXCLUDE] file=Tuerca M8_DIN 934.par
+[322] [LASER][FILTER][EXCLUDE] file=Arandela M12.par
+[323] [LASER][FILTER][EXCLUDE] file=Tornillo M12x40.par
+[324] [LASER][FILTER][EXCLUDE] file=Tuerca hexagonal M12.par
+[325] [LASER][FILTER][EXCLUDE] file=Arandela M14_DIN 125.par
+[326] [LASER][FILTER][EXCLUDE] file=Tornillo M14x50.par
+[327] [LASER][FILTER][EXCLUDE] file=Tuerca hexagonal M14.par
+[328] [LASER][FILTER][INCLUDE] file=Chapa cierre Cadena interior.psm
+[329] [LASER][PSM][FLAT] file=Chapa cierre Cadena interior.psm hasFlat=False
+[330] [LASER][QTY] file=Chapa cierre Cadena interior.psm occurrences=1
+[331] [LASER][FILTER][INCLUDE] file=Chapa contorno cieerre cadena.psm
+[332] [LASER][PSM][FLAT] file=Chapa contorno cieerre cadena.psm hasFlat=True
+[333] [LASER][QTY] file=Chapa contorno cieerre cadena.psm occurrences=1
+[334] [LASER][FILTER][INCLUDE] file=Chapa cierre Cadena.psm
+[335] [LASER][PSM][FLAT] file=Chapa cierre Cadena.psm hasFlat=False
+[336] [LASER][QTY] file=Chapa cierre Cadena.psm occurrences=1
+[337] [LASER][FILTER][EXCLUDE] file=Washer DIN 125-1 A 13 38153_120_001(High).par
+[338] [LASER][FILTER][EXCLUDE] file=Hexagon bolts  DIN933 M12x70 04110_120_070 (High).par
+[339] [LASER][FILTER][EXCLUDE] file=Hexagon nut DIN 934 M12 51080_120_001(High).par
+[340] [LASER][FILTER][INCLUDE] file=BN 419 1173340 threaded rod M12x1000.par
+[341] [LASER][QTY] file=BN 419 1173340 threaded rod M12x1000.par occurrences=4
+[342] [LASER][FILTER][INCLUDE] file=276701132.par
+[343] [LASER][QTY] file=276701132.par occurrences=1
+[344] [LASER][FILTER][INCLUDE] file=Chapa inferior bajo mtr.psm
+[345] [LASER][PSM][FLAT] file=Chapa inferior bajo mtr.psm hasFlat=False
+[346] [LASER][QTY] file=Chapa inferior bajo mtr.psm occurrences=1
+[347] [LASER][SUMMARY] par=17 psm=17 included=34 totalQty=86
+[348] [LASER][SUMMARY][BEND] count=0
+[349] [LASER][SUMMARY][THICKNESS] espesor=0 count=34 qty=86
+[350] [LASER][UI][TABLE_LOAD] count=34
+[351] [LASER][HARDWARE][INCLUDE] cat=Tuerca file=Tuerca M-24 DIN 934.par qty=2 spec=DIN 934
+[352] [LASER][HARDWARE][INCLUDE] cat=Tornillo file=Tornillo allen M8x30.par qty=4 spec=M8x30
+[353] [LASER][HARDWARE][INCLUDE] cat=Tornillo file=Tornillo M8x35.par qty=48 spec=M8x35
+[354] [LASER][HARDWARE][INCLUDE] cat=Arandela file=Arandela M8 DIN 125.par qty=96 spec=M8 | DIN 125
+[355] [LASER][HARDWARE][INCLUDE] cat=Tuerca file=Tuerca M8_DIN 934.par qty=48 spec=M8 | DIN 934
+[356] [LASER][HARDWARE][INCLUDE] cat=Arandela file=Arandela M12.par qty=66 spec=M12
+[357] [LASER][HARDWARE][INCLUDE] cat=Tornillo file=Tornillo M12x40.par qty=33 spec=M12x40
+[358] [LASER][HARDWARE][INCLUDE] cat=Tuerca file=Tuerca hexagonal M12.par qty=33 spec=M12
+[359] [LASER][HARDWARE][INCLUDE] cat=Arandela file=Arandela M14_DIN 125.par qty=12 spec=M14 | DIN 125
+[360] [LASER][HARDWARE][INCLUDE] cat=Tornillo file=Tornillo M14x50.par qty=6 spec=M14x50
+[361] [LASER][HARDWARE][INCLUDE] cat=Tuerca file=Tuerca hexagonal M14.par qty=6 spec=M14
+[362] [LASER][HARDWARE][INCLUDE] cat=Arandela file=Washer DIN 125-1 A 13 38153_120_001(High).par qty=8 spec=DIN 125
+[363] [LASER][HARDWARE][INCLUDE] cat=Tornillo file=Hexagon bolts  DIN933 M12x70 04110_120_070 (High).par qty=4 spec=M12x70 | DIN 933
+[364] [LASER][HARDWARE][INCLUDE] cat=Tuerca file=Hexagon nut DIN 934 M12 51080_120_001(High).par qty=12 spec=M12 | DIN 934
+[365] [LASER][HARDWARE][SUMMARY] refs=14 totalQty=378
+[366] [LASER][UI][FILL_MATERIAL] material=Acero S275JR rows=34
+[367] [LASER][HARDWARE][EXCEL][SAVE] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V03\Corte Laser\Tornilleria y elementos comerciales.xls
+[368] [LASER][HARDWARE][CSV][SAVE] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V03\Corte Laser\Tornilleria y elementos comerciales.csv
+[369] [LASER][UI][HARDWARE_LIST] Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V03\Corte Laser\Tornilleria y elementos comerciales.xls
+[370] [LASER][UI] Escaneo completado: 34 piezas únicas, 14 refs. tornillería/comercial
+[371] [LASER][CONFIRM][DFT_CREATED] user=YES
+[372] [LASER][DFT][CREATE]
+[373] [LASER][DFT][VIEWS_BEFORE] count=0
+[374] [LASER][COORD] row advance: nextRowTop = currentRowTop - maxRowHeight - LaserRowGapY (Y decrece hacia abajo en hoja)
+[375] [LASER][ROW][START] espesor=2
+[376] [LASER][TEXT][ADD] scale=5 "Espesor 2 mm" @ 0.0200,0.0200
+[377] [LASER][VIEW][TRY] name=25.9216.01.S0.2.005.01 Bandeja Sup Peq Door 7 m path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S0.2.005.01 Bandeja Sup Peq Door 7 m.psm mode=flat
+[378] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[379] [LASER][VIEW][RANGE] w=0.2655 h=0.4329
+[380] [LASER][VIEW][ADD] file=25.9216.01.S0.2.005.01 Bandeja Sup Peq Door 7 m.psm scale=1
+[381] [LASER][VIEW][RANGE] name=25.9216.01.S0.2.005.01 Bandeja Sup Peq Door 7 m x1=0.1400 y1=-0.4129 x2=0.4055 y2=0.0200
+[382] [LASER][ROW][PIECE] name=25.9216.01.S0.2.005.01 Bandeja Sup Peq Door 7 m x=0.1400 y=0.0200 rangeW=0.2655 rangeH=0.4329
+[383] [LASER][TEXT][ADD] scale=5 "25.9216.01.S0.2.005.01 Bandeja Sup Peq Door 7 m | Esp. 2 mm  |  1 ud.  |  Acero S275JR" @ 0.2727,-0.4729
+[384] [LASER][TEXT][NAME] text=25.9216.01.S0.2.005.01 Bandeja Sup Peq Door 7 m | Esp. 2 mm  |  1 ud.  |  Acero S275JR
+[385] [LASER][VIEW][ADD] name=25.9216.01.S0.2.005.01 Bandeja Sup Peq Door 7 m
+[386] [LASER][VIEW][TRY] name=25.9216.01.S02.002.01 Bandeja Sup Med path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.002.01 Bandeja Sup Med.psm mode=flat
+[387] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[388] [LASER][VIEW][RANGE] w=0.5509 h=0.4329
+[389] [LASER][VIEW][ADD] file=25.9216.01.S02.002.01 Bandeja Sup Med.psm scale=1
+[390] [LASER][VIEW][RANGE] name=25.9216.01.S02.002.01 Bandeja Sup Med x1=0.4555 y1=-0.4129 x2=1.0064 y2=0.0200
+[391] [LASER][ROW][PIECE] name=25.9216.01.S02.002.01 Bandeja Sup Med x=0.4555 y=0.0200 rangeW=0.5509 rangeH=0.4329
+[392] [LASER][TEXT][ADD] scale=5 "25.9216.01.S02.002.01 Bandeja Sup Med | Esp. 2 mm  |  1 ud.  |  Acero S275JR" @ 0.7309,-0.4729
+[393] [LASER][TEXT][NAME] text=25.9216.01.S02.002.01 Bandeja Sup Med | Esp. 2 mm  |  1 ud.  |  Acero S275JR
+[394] [LASER][VIEW][ADD] name=25.9216.01.S02.002.01 Bandeja Sup Med
+[395] [LASER][VIEW][TRY] name=25.9216.01.S02.003.01 Bandeja Sup Peq End 7 m path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.003.01 Bandeja Sup Peq End 7 m.psm mode=flat
+[396] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[397] [LASER][VIEW][RANGE] w=0.5527 h=0.4329
+[398] [LASER][VIEW][ADD] file=25.9216.01.S02.003.01 Bandeja Sup Peq End 7 m.psm scale=1
+[399] [LASER][VIEW][RANGE] name=25.9216.01.S02.003.01 Bandeja Sup Peq End 7 m x1=1.0564 y1=-0.4129 x2=1.6091 y2=0.0200
+[400] [LASER][ROW][PIECE] name=25.9216.01.S02.003.01 Bandeja Sup Peq End 7 m x=1.0564 y=0.0200 rangeW=0.5527 rangeH=0.4329
+[401] [LASER][TEXT][ADD] scale=5 "25.9216.01.S02.003.01 Bandeja Sup Peq End 7 m | Esp. 2 mm  |  1 ud.  |  Acero S275JR" @ 1.3328,-0.4729
+[402] [LASER][TEXT][NAME] text=25.9216.01.S02.003.01 Bandeja Sup Peq End 7 m | Esp. 2 mm  |  1 ud.  |  Acero S275JR
+[403] [LASER][VIEW][ADD] name=25.9216.01.S02.003.01 Bandeja Sup Peq End 7 m
+[404] [LASER][VIEW][TRY] name=25.9216.01.S02.004.01 Bandeja Sup Big path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.004.01 Bandeja Sup Big.psm mode=flat
+[405] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[406] [LASER][VIEW][RANGE] w=0.9207 h=0.4329
+[407] [LASER][VIEW][ADD] file=25.9216.01.S02.004.01 Bandeja Sup Big.psm scale=1
+[408] [LASER][VIEW][RANGE] name=25.9216.01.S02.004.01 Bandeja Sup Big x1=1.6591 y1=-0.4129 x2=2.5798 y2=0.0200
+[409] [LASER][ROW][PIECE] name=25.9216.01.S02.004.01 Bandeja Sup Big x=1.6591 y=0.0200 rangeW=0.9207 rangeH=0.4329
+[410] [LASER][TEXT][ADD] scale=5 "25.9216.01.S02.004.01 Bandeja Sup Big | Esp. 2 mm  |  6 ud.  |  Acero S275JR" @ 2.1195,-0.4729
+[411] [LASER][TEXT][NAME] text=25.9216.01.S02.004.01 Bandeja Sup Big | Esp. 2 mm  |  6 ud.  |  Acero S275JR
+[412] [LASER][VIEW][ADD] name=25.9216.01.S02.004.01 Bandeja Sup Big
+[413] [LASER][NO_FLAT] file=Chapa cierre Cadena.psm -> vista principal 1:1 (mayor Range, como DFT)
+[414] [LASER][VIEW][TRY] name=Chapa cierre Cadena path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa cierre Cadena.psm mode=principal
+[415] [LASER][VIEW][PROBE] PSM ori=igFrontView rangeW=0.3127 rangeH=0.6377 area=0.1994
+[416] [LASER][VIEW][PROBE] PSM ori=igTopView rangeW=0.3127 rangeH=0.0147 area=0.0046
+[417] [LASER][VIEW][PROBE] PSM ori=igRightView rangeW=0.0147 rangeH=0.6377 area=0.0094
+[418] [LASER][VIEW][PROBE] PSM ori=igLeftView rangeW=0.0147 rangeH=0.6377 area=0.0094
+[419] [LASER][VIEW][INSERT] PSM principal WIN ori=igFrontView area=0.1994
+[420] [LASER][VIEW][RANGE] w=0.3127 h=0.6377
+[421] [LASER][VIEW][ADD] file=Chapa cierre Cadena.psm scale=1
+[422] [LASER][VIEW][RANGE] name=Chapa cierre Cadena x1=2.6298 y1=-0.6177 x2=2.9425 y2=0.0200
+[423] [LASER][ROW][PIECE] name=Chapa cierre Cadena x=2.6298 y=0.0200 rangeW=0.3127 rangeH=0.6377
+[424] [LASER][TEXT][ADD] scale=5 "Chapa cierre Cadena | Esp. 2 mm  |  1 ud.  |  Acero S275JR" @ 2.7862,-0.6777
+[425] [LASER][TEXT][NAME] text=Chapa cierre Cadena | Esp. 2 mm  |  1 ud.  |  Acero S275JR
+[426] [LASER][VIEW][ADD] name=Chapa cierre Cadena
+[427] [LASER][NO_FLAT] file=Chapa cierre Cadena interior.psm -> vista principal 1:1 (mayor Range, como DFT)
+[428] [LASER][VIEW][TRY] name=Chapa cierre Cadena interior path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa cierre Cadena interior.psm mode=principal
+[429] [LASER][VIEW][PROBE] PSM ori=igFrontView rangeW=0.3087 rangeH=0.6387 area=0.1972
+[430] [LASER][VIEW][PROBE] PSM ori=igTopView rangeW=0.3087 rangeH=0.0147 area=0.0045
+[431] [LASER][VIEW][PROBE] PSM ori=igRightView rangeW=0.0147 rangeH=0.6387 area=0.0094
+[432] [LASER][VIEW][PROBE] PSM ori=igLeftView rangeW=0.0147 rangeH=0.6387 area=0.0094
+[433] [LASER][VIEW][INSERT] PSM principal WIN ori=igFrontView area=0.1972
+[434] [LASER][VIEW][RANGE] w=0.3087 h=0.6387
+[435] [LASER][VIEW][ADD] file=Chapa cierre Cadena interior.psm scale=1
+[436] [LASER][VIEW][RANGE] name=Chapa cierre Cadena interior x1=2.9925 y1=-0.6187 x2=3.3012 y2=0.0200
+[437] [LASER][ROW][PIECE] name=Chapa cierre Cadena interior x=2.9925 y=0.0200 rangeW=0.3087 rangeH=0.6387
+[438] [LASER][TEXT][ADD] scale=5 "Chapa cierre Cadena interior | Esp. 2 mm  |  1 ud.  |  Acero S275JR" @ 3.1469,-0.6787
+[439] [LASER][TEXT][NAME] text=Chapa cierre Cadena interior | Esp. 2 mm  |  1 ud.  |  Acero S275JR
+[440] [LASER][VIEW][ADD] name=Chapa cierre Cadena interior
+[441] [LASER][VIEW][TRY] name=Chapa contorno cieerre cadena path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa contorno cieerre cadena.psm mode=flat
+[442] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[443] [LASER][VIEW][RANGE] w=1.6058 h=0.1427
+[444] [LASER][VIEW][ADD] file=Chapa contorno cieerre cadena.psm scale=1
+[445] [LASER][VIEW][RANGE] name=Chapa contorno cieerre cadena x1=3.3512 y1=-0.1227 x2=4.9570 y2=0.0200
+[446] [LASER][ROW][PIECE] name=Chapa contorno cieerre cadena x=3.3512 y=0.0200 rangeW=1.6058 rangeH=0.1427
+[447] [LASER][TEXT][ADD] scale=5 "Chapa contorno cieerre cadena | Esp. 2 mm  |  1 ud.  |  Acero S275JR" @ 4.1541,-0.1827
+[448] [LASER][TEXT][NAME] text=Chapa contorno cieerre cadena | Esp. 2 mm  |  1 ud.  |  Acero S275JR
+[449] [LASER][VIEW][ADD] name=Chapa contorno cieerre cadena
+[450] [LASER][ROW][END] espesor=2 maxHeight=0.6387 nextY=-0.8187
+[451] [LASER][ROW][START] espesor=3
+[452] [LASER][TEXT][ADD] scale=5 "Espesor 3 mm" @ 0.0200,-0.8187
+[453] [LASER][VIEW][TRY] name=25.9216.01.S01.001 Canal Artesa L=3500x #3 path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.001 Canal Artesa L=3500x #3.psm mode=flat
+[454] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[455] [LASER][VIEW][RANGE] w=3.5127 h=0.8518
+[456] [LASER][VIEW][ADD] file=25.9216.01.S01.001 Canal Artesa L=3500x #3.psm scale=1
+[457] [LASER][VIEW][RANGE] name=25.9216.01.S01.001 Canal Artesa L=3500x #3 x1=0.1400 y1=-1.6705 x2=3.6527 y2=-0.8187
+[458] [LASER][ROW][PIECE] name=25.9216.01.S01.001 Canal Artesa L=3500x #3 x=0.1400 y=-0.8187 rangeW=3.5127 rangeH=0.8518
+[459] [LASER][TEXT][ADD] scale=5 "25.9216.01.S01.001 Canal Artesa L=3500x #3 | Esp. 3 mm  |  1 ud.  |  Acero S275JR" @ 1.8964,-1.7305
+[460] [LASER][TEXT][NAME] text=25.9216.01.S01.001 Canal Artesa L=3500x #3 | Esp. 3 mm  |  1 ud.  |  Acero S275JR
+[461] [LASER][VIEW][ADD] name=25.9216.01.S01.001 Canal Artesa L=3500x #3
+[462] [LASER][VIEW][TRY] name=25.9216.01.S01.002 Canal Artesa L=3500x #3 SIN CORTE path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.002 Canal Artesa L=3500x #3 SIN CORTE.psm mode=flat
+[463] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[464] [LASER][VIEW][RANGE] w=3.5127 h=0.8518
+[465] [LASER][VIEW][ADD] file=25.9216.01.S01.002 Canal Artesa L=3500x #3 SIN CORTE.psm scale=1
+[466] [LASER][VIEW][RANGE] name=25.9216.01.S01.002 Canal Artesa L=3500x #3 SIN CORTE x1=3.7027 y1=-1.6705 x2=7.2154 y2=-0.8187
+[467] [LASER][ROW][PIECE] name=25.9216.01.S01.002 Canal Artesa L=3500x #3 SIN CORTE x=3.7027 y=-0.8187 rangeW=3.5127 rangeH=0.8518
+[468] [LASER][TEXT][ADD] scale=5 "25.9216.01.S01.002 Canal Artesa L=3500x #3 SIN CORTE | Esp. 3 mm  |  1 ud.  |  Acero S275JR" @ 5.4591,-1.7305
+[469] [LASER][TEXT][NAME] text=25.9216.01.S01.002 Canal Artesa L=3500x #3 SIN CORTE | Esp. 3 mm  |  1 ud.  |  Acero S275JR
+[470] [LASER][VIEW][ADD] name=25.9216.01.S01.002 Canal Artesa L=3500x #3 SIN CORTE
+[471] [LASER][VIEW][TRY] name=25.9216.01.S01.006 Boca de Salida path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.006 Boca de Salida.psm mode=flat
+[472] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[473] [LASER][VIEW][RANGE] w=0.3627 h=1.0955
+[474] [LASER][VIEW][ADD] file=25.9216.01.S01.006 Boca de Salida.psm scale=1
+[475] [LASER][VIEW][RANGE] name=25.9216.01.S01.006 Boca de Salida x1=7.2654 y1=-1.9142 x2=7.6281 y2=-0.8187
+[476] [LASER][ROW][PIECE] name=25.9216.01.S01.006 Boca de Salida x=7.2654 y=-0.8187 rangeW=0.3627 rangeH=1.0955
+[477] [LASER][TEXT][ADD] scale=5 "25.9216.01.S01.006 Boca de Salida | Esp. 3 mm  |  1 ud.  |  Acero S275JR" @ 7.4468,-1.9742
+[478] [LASER][TEXT][NAME] text=25.9216.01.S01.006 Boca de Salida | Esp. 3 mm  |  1 ud.  |  Acero S275JR
+[479] [LASER][VIEW][ADD] name=25.9216.01.S01.006 Boca de Salida
+[480] [LASER][VIEW][TRY] name=25.9216.01.S06.006 Sop Interm path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.006 Sop Interm.psm mode=flat
+[481] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[482] [LASER][VIEW][RANGE] w=0.1307 h=0.3767
+[483] [LASER][VIEW][ADD] file=25.9216.01.S06.006 Sop Interm.psm scale=1
+[484] [LASER][VIEW][RANGE] name=25.9216.01.S06.006 Sop Interm x1=7.6781 y1=-1.1954 x2=7.8088 y2=-0.8187
+[485] [LASER][ROW][PIECE] name=25.9216.01.S06.006 Sop Interm x=7.6781 y=-0.8187 rangeW=0.1307 rangeH=0.3767
+[486] [LASER][TEXT][ADD] scale=5 "25.9216.01.S06.006 Sop Interm | Esp. 3 mm  |  1 ud.  |  Acero S275JR" @ 7.7434,-1.2554
+[487] [LASER][TEXT][NAME] text=25.9216.01.S06.006 Sop Interm | Esp. 3 mm  |  1 ud.  |  Acero S275JR
+[488] [LASER][VIEW][ADD] name=25.9216.01.S06.006 Sop Interm
+[489] [LASER][ROW][END] espesor=3 maxHeight=1.0955 nextY=-2.1142
+[490] [LASER][ROW][START] espesor=5
+[491] [LASER][TEXT][ADD] scale=5 "Espesor 5 mm" @ 0.0200,-2.1142
+[492] [LASER][VIEW][TRY] name=Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO.par mode=flat
+[493] [LASER][VIEW][PROBE] PAR ori=igFrontView rangeW=0.2000 rangeH=0.2627 area=0.0525
+[494] [LASER][VIEW][PROBE] PAR ori=igTopView rangeW=0.2000 rangeH=0.2640 area=0.0528
+[495] [LASER][VIEW][PROBE] PAR ori=igRightView rangeW=0.2627 rangeH=0.2626 area=0.0690
+[496] [LASER][VIEW][PROBE] PAR ori=igLeftView rangeW=0.2640 rangeH=0.2627 area=0.0693
+[497] [LASER][VIEW][INSERT] PAR principal WIN ori=igLeftView area=0.0693
+[498] [LASER][VIEW][RANGE] w=0.2640 h=0.2627
+[499] [LASER][VIEW][ADD] file=Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO.par scale=1
+[500] [LASER][VIEW][RANGE] name=Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO x1=0.1400 y1=-2.3769 x2=0.4040 y2=-2.1142
+[501] [LASER][ROW][PIECE] name=Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO x=0.1400 y=-2.1142 rangeW=0.2640 rangeH=0.2627
+[502] [LASER][TEXT][ADD] scale=5 "Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO | Esp. 5 mm  |  2 ud.  |  Acero S275JR" @ 0.2720,-2.4369
+[503] [LASER][TEXT][NAME] text=Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO | Esp. 5 mm  |  2 ud.  |  Acero S275JR
+[504] [LASER][VIEW][ADD] name=Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO
+[505] [LASER][ROW][END] espesor=5 maxHeight=0.2627 nextY=-2.5769
+[506] [LASER][ROW][START] espesor=6
+[507] [LASER][TEXT][ADD] scale=5 "Espesor 6 mm" @ 0.0200,-2.5769
+[508] [LASER][NO_FLAT] file=25.9216.01.S02.001 Asa Bandejas.psm -> vista principal 1:1 (mayor Range, como DFT)
+[509] [LASER][VIEW][TRY] name=25.9216.01.S02.001 Asa Bandejas path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.001 Asa Bandejas.psm mode=principal
+[510] [LASER][VIEW][PROBE] PSM ori=igFrontView rangeW=0.1827 rangeH=0.0627 area=0.0115
+[511] [LASER][VIEW][PROBE] PSM ori=igTopView rangeW=0.1827 rangeH=0.0187 area=0.0034
+[512] [LASER][VIEW][PROBE] PSM ori=igRightView rangeW=0.0187 rangeH=0.0627 area=0.0012
+[513] [LASER][VIEW][PROBE] PSM ori=igLeftView rangeW=0.0187 rangeH=0.0627 area=0.0012
+[514] [LASER][VIEW][INSERT] PSM principal WIN ori=igFrontView area=0.0115
+[515] [LASER][VIEW][RANGE] w=0.1827 h=0.0627
+[516] [LASER][VIEW][ADD] file=25.9216.01.S02.001 Asa Bandejas.psm scale=1
+[517] [LASER][VIEW][RANGE] name=25.9216.01.S02.001 Asa Bandejas x1=0.1400 y1=-2.6396 x2=0.3227 y2=-2.5769
+[518] [LASER][ROW][PIECE] name=25.9216.01.S02.001 Asa Bandejas x=0.1400 y=-2.5769 rangeW=0.1827 rangeH=0.0627
+[519] [LASER][TEXT][ADD] scale=5 "25.9216.01.S02.001 Asa Bandejas | Esp. 6 mm  |  14 ud.  |  Acero S275JR" @ 0.2313,-2.6996
+[520] [LASER][TEXT][NAME] text=25.9216.01.S02.001 Asa Bandejas | Esp. 6 mm  |  14 ud.  |  Acero S275JR
+[521] [LASER][VIEW][ADD] name=25.9216.01.S02.001 Asa Bandejas
+[522] [LASER][ROW][END] espesor=6 maxHeight=0.0627 nextY=-2.8396
+[523] [LASER][ROW][START] espesor=8
+[524] [LASER][TEXT][ADD] scale=5 "Espesor 8 mm" @ 0.0200,-2.8396
+[525] [LASER][NO_FLAT] file=25.9216.01.S01.003 Testero intermedios#8 .psm -> vista principal 1:1 (mayor Range, como DFT)
+[526] [LASER][VIEW][TRY] name=25.9216.01.S01.003 Testero intermedios#8  path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.003 Testero intermedios#8 .psm mode=principal
+[527] [LASER][VIEW][PROBE] PSM ori=igFrontView rangeW=0.3707 rangeH=0.3267 area=0.1211
+[528] [LASER][VIEW][PROBE] PSM ori=igTopView rangeW=0.3707 rangeH=0.0207 area=0.0077
+[529] [LASER][VIEW][PROBE] PSM ori=igRightView rangeW=0.0207 rangeH=0.3267 area=0.0068
+[530] [LASER][VIEW][PROBE] PSM ori=igLeftView rangeW=0.0207 rangeH=0.3267 area=0.0068
+[531] [LASER][VIEW][INSERT] PSM principal WIN ori=igFrontView area=0.1211
+[532] [LASER][VIEW][RANGE] w=0.3707 h=0.3267
+[533] [LASER][VIEW][ADD] file=25.9216.01.S01.003 Testero intermedios#8 .psm scale=1
+[534] [LASER][VIEW][RANGE] name=25.9216.01.S01.003 Testero intermedios#8  x1=0.1400 y1=-3.1663 x2=0.5107 y2=-2.8396
+[535] [LASER][ROW][PIECE] name=25.9216.01.S01.003 Testero intermedios#8  x=0.1400 y=-2.8396 rangeW=0.3707 rangeH=0.3267
+[536] [LASER][TEXT][ADD] scale=5 "25.9216.01.S01.003 Testero intermedios#8  | Esp. 8 mm  |  2 ud.  |  Acero S275JR" @ 0.3254,-3.2263
+[537] [LASER][TEXT][NAME] text=25.9216.01.S01.003 Testero intermedios#8  | Esp. 8 mm  |  2 ud.  |  Acero S275JR
+[538] [LASER][VIEW][ADD] name=25.9216.01.S01.003 Testero intermedios#8 
+[539] [LASER][NO_FLAT] file=25.9216.01.S01.004 Testero #8 .psm -> vista principal 1:1 (mayor Range, como DFT)
+[540] [LASER][VIEW][TRY] name=25.9216.01.S01.004 Testero #8  path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.004 Testero #8 .psm mode=principal
+[541] [LASER][VIEW][PROBE] PSM ori=igFrontView rangeW=0.3707 rangeH=0.3297 area=0.1222
+[542] [LASER][VIEW][PROBE] PSM ori=igTopView rangeW=0.3707 rangeH=0.0207 area=0.0077
+[543] [LASER][VIEW][PROBE] PSM ori=igRightView rangeW=0.0207 rangeH=0.3297 area=0.0068
+[544] [LASER][VIEW][PROBE] PSM ori=igLeftView rangeW=0.0207 rangeH=0.3297 area=0.0068
+[545] [LASER][VIEW][INSERT] PSM principal WIN ori=igFrontView area=0.1222
+[546] [LASER][VIEW][RANGE] w=0.3707 h=0.3297
+[547] [LASER][VIEW][ADD] file=25.9216.01.S01.004 Testero #8 .psm scale=1
+[548] [LASER][VIEW][RANGE] name=25.9216.01.S01.004 Testero #8  x1=0.5607 y1=-3.1693 x2=0.9314 y2=-2.8396
+[549] [LASER][ROW][PIECE] name=25.9216.01.S01.004 Testero #8  x=0.5607 y=-2.8396 rangeW=0.3707 rangeH=0.3297
+[550] [LASER][TEXT][ADD] scale=5 "25.9216.01.S01.004 Testero #8  | Esp. 8 mm  |  2 ud.  |  Acero S275JR" @ 0.7461,-3.2293
+[551] [LASER][TEXT][NAME] text=25.9216.01.S01.004 Testero #8  | Esp. 8 mm  |  2 ud.  |  Acero S275JR
+[552] [LASER][VIEW][ADD] name=25.9216.01.S01.004 Testero #8 
+[553] [LASER][ROW][END] espesor=8 maxHeight=0.3297 nextY=-3.3693
+[554] [LASER][ROW][START] espesor=10
+[555] [LASER][TEXT][ADD] scale=5 "Espesor 10 mm" @ 0.0200,-3.3693
+[556] [LASER][NO_FLAT] file=25.9216.01.S01.005 Placa Soporte Mtr.psm -> vista principal 1:1 (mayor Range, como DFT)
+[557] [LASER][VIEW][TRY] name=25.9216.01.S01.005 Placa Soporte Mtr path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.005 Placa Soporte Mtr.psm mode=principal
+[558] [LASER][VIEW][PROBE] PSM ori=igFrontView rangeW=0.2767 rangeH=0.0227 area=0.0063
+[559] [LASER][VIEW][PROBE] PSM ori=igTopView rangeW=0.2767 rangeH=0.2627 area=0.0727
+[560] [LASER][VIEW][PROBE] PSM ori=igRightView rangeW=0.2627 rangeH=0.0227 area=0.0060
+[561] [LASER][VIEW][PROBE] PSM ori=igLeftView rangeW=0.2627 rangeH=0.0227 area=0.0060
+[562] [LASER][VIEW][INSERT] PSM principal WIN ori=igTopView area=0.0727
+[563] [LASER][VIEW][RANGE] w=0.2767 h=0.2627
+[564] [LASER][VIEW][ADD] file=25.9216.01.S01.005 Placa Soporte Mtr.psm scale=1
+[565] [LASER][VIEW][RANGE] name=25.9216.01.S01.005 Placa Soporte Mtr x1=0.1400 y1=-3.6320 x2=0.4167 y2=-3.3693
+[566] [LASER][ROW][PIECE] name=25.9216.01.S01.005 Placa Soporte Mtr x=0.1400 y=-3.3693 rangeW=0.2767 rangeH=0.2627
+[567] [LASER][TEXT][ADD] scale=5 "25.9216.01.S01.005 Placa Soporte Mtr | Esp. 10 mm  |  1 ud.  |  Acero S275JR" @ 0.2784,-3.6920
+[568] [LASER][TEXT][NAME] text=25.9216.01.S01.005 Placa Soporte Mtr | Esp. 10 mm  |  1 ud.  |  Acero S275JR
+[569] [LASER][VIEW][ADD] name=25.9216.01.S01.005 Placa Soporte Mtr
+[570] [LASER][VIEW][TRY] name=Brida Accionado path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Contra\Brida Accionado.psm mode=flat
+[571] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[572] [LASER][VIEW][RANGE] w=0.3761 h=0.4375
+[573] [LASER][VIEW][ADD] file=Brida Accionado.psm scale=1
+[574] [LASER][VIEW][RANGE] name=Brida Accionado x1=0.4667 y1=-3.8068 x2=0.8428 y2=-3.3693
+[575] [LASER][ROW][PIECE] name=Brida Accionado x=0.4667 y=-3.3693 rangeW=0.3761 rangeH=0.4375
+[576] [LASER][TEXT][ADD] scale=5 "Brida Accionado | Esp. 10 mm  |  2 ud.  |  Acero S275JR" @ 0.6547,-3.8668
+[577] [LASER][TEXT][NAME] text=Brida Accionado | Esp. 10 mm  |  2 ud.  |  Acero S275JR
+[578] [LASER][VIEW][ADD] name=Brida Accionado
+[579] [LASER][ROW][END] espesor=10 maxHeight=0.4375 nextY=-4.0068
+[580] [LASER][ROW][START] espesor=12
+[581] [LASER][TEXT][ADD] scale=5 "Espesor 12 mm" @ 0.0200,-4.0068
+[582] [LASER][VIEW][TRY] name=25.9216.01.S06.005 Sop Interm path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.005 Sop Interm.par mode=flat
+[583] [LASER][VIEW][PROBE] PAR ori=igFrontView rangeW=0.2187 rangeH=0.0247 area=0.0054
+[584] [LASER][VIEW][PROBE] PAR ori=igTopView rangeW=0.2187 rangeH=0.0627 area=0.0137
+[585] [LASER][VIEW][PROBE] PAR ori=igRightView rangeW=0.0627 rangeH=0.0247 area=0.0015
+[586] [LASER][VIEW][PROBE] PAR ori=igLeftView rangeW=0.0627 rangeH=0.0247 area=0.0015
+[587] [LASER][VIEW][INSERT] PAR principal WIN ori=igTopView area=0.0137
+[588] [LASER][VIEW][RANGE] w=0.2187 h=0.0627
+[589] [LASER][VIEW][ADD] file=25.9216.01.S06.005 Sop Interm.par scale=1
+[590] [LASER][VIEW][RANGE] name=25.9216.01.S06.005 Sop Interm x1=0.1400 y1=-4.0695 x2=0.3587 y2=-4.0068
+[591] [LASER][ROW][PIECE] name=25.9216.01.S06.005 Sop Interm x=0.1400 y=-4.0068 rangeW=0.2187 rangeH=0.0627
+[592] [LASER][TEXT][ADD] scale=5 "25.9216.01.S06.005 Sop Interm | Esp. 12 mm  |  1 ud.  |  Acero S275JR" @ 0.2494,-4.1295
+[593] [LASER][TEXT][NAME] text=25.9216.01.S06.005 Sop Interm | Esp. 12 mm  |  1 ud.  |  Acero S275JR
+[594] [LASER][VIEW][ADD] name=25.9216.01.S06.005 Sop Interm
+[595] [LASER][NO_FLAT] file=Chapa inferior bajo mtr.psm -> vista principal 1:1 (mayor Range, como DFT)
+[596] [LASER][VIEW][TRY] name=Chapa inferior bajo mtr path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa inferior bajo mtr.psm mode=principal
+[597] [LASER][VIEW][PROBE] PSM ori=igFrontView rangeW=0.3027 rangeH=0.0277 area=0.0084
+[598] [LASER][VIEW][PROBE] PSM ori=igTopView rangeW=0.3027 rangeH=0.2877 area=0.0871
+[599] [LASER][VIEW][PROBE] PSM ori=igRightView rangeW=0.2877 rangeH=0.0277 area=0.0080
+[600] [LASER][VIEW][PROBE] PSM ori=igLeftView rangeW=0.2877 rangeH=0.0277 area=0.0080
+[601] [LASER][VIEW][INSERT] PSM principal WIN ori=igTopView area=0.0871
+[602] [LASER][VIEW][RANGE] w=0.3027 h=0.2877
+[603] [LASER][VIEW][ADD] file=Chapa inferior bajo mtr.psm scale=1
+[604] [LASER][VIEW][RANGE] name=Chapa inferior bajo mtr x1=0.4087 y1=-4.2945 x2=0.7114 y2=-4.0068
+[605] [LASER][ROW][PIECE] name=Chapa inferior bajo mtr x=0.4087 y=-4.0068 rangeW=0.3027 rangeH=0.2877
+[606] [LASER][TEXT][ADD] scale=5 "Chapa inferior bajo mtr | Esp. 12 mm  |  1 ud.  |  Acero S275JR" @ 0.5601,-4.3545
+[607] [LASER][TEXT][NAME] text=Chapa inferior bajo mtr | Esp. 12 mm  |  1 ud.  |  Acero S275JR
+[608] [LASER][VIEW][ADD] name=Chapa inferior bajo mtr
+[609] [LASER][ROW][END] espesor=12 maxHeight=0.2877 nextY=-4.4945
+[610] [LASER][SUMMARY] par=2 psm=17 included=19 totalQty=41
+[611] [LASER][SUMMARY][BEND] count=0
+[612] [LASER][SUMMARY][THICKNESS] espesor=2 count=7 qty=12
+[613] [LASER][SUMMARY][THICKNESS] espesor=3 count=4 qty=4
+[614] [LASER][SUMMARY][THICKNESS] espesor=8 count=2 qty=4
+[615] [LASER][SUMMARY][THICKNESS] espesor=10 count=2 qty=3
+[616] [LASER][SUMMARY][THICKNESS] espesor=6 count=1 qty=14
+[617] [LASER][SUMMARY][THICKNESS] espesor=12 count=2 qty=2
+[618] [LASER][SUMMARY][THICKNESS] espesor=5 count=1 qty=2
+[619] [LASER][DFT][VIEWS_AFTER] count=19
+[620] [LASER][DFT][SAVE] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\Piezas a pedir de Corte.dft
+[621] [LASER][DXF][EXPORT]
+[622] [LASER][DXF][OK] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\Piezas a pedir de Corte.dxf
+[623] [LASER][BEND_LIST][SAVE] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\Piezas a plegar.txt
+[624] [LASER][COPY][3D] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S0.2.005.01 Bandeja Sup Peq Door 7 m.psm -> Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d\25.9216.01.S0.2.005.01 Bandeja Sup Peq Door 7 m.psm
+[625] [LASER][COPY][DFT][SKIP] no encontrado file=25.9216.01.S0.2.005.01 Bandeja Sup Peq Door 7 m.psm
+[626] [LASER][COPY][3D] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.001 Canal Artesa L=3500x #3.psm -> Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d\25.9216.01.S01.001 Canal Artesa L=3500x #3.psm
+[627] [LASER][COPY][DFT][SKIP] no encontrado file=25.9216.01.S01.001 Canal Artesa L=3500x #3.psm
+[628] [LASER][COPY][3D] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.002 Canal Artesa L=3500x #3 SIN CORTE.psm -> Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d\25.9216.01.S01.002 Canal Artesa L=3500x #3 SIN CORTE.psm
+[629] [LASER][COPY][DFT][SKIP] no encontrado file=25.9216.01.S01.002 Canal Artesa L=3500x #3 SIN CORTE.psm
+[630] [LASER][COPY][3D] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.003 Testero intermedios#8 .psm -> Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d\25.9216.01.S01.003 Testero intermedios#8 .psm
+[631] [LASER][COPY][DFT][SKIP] no encontrado file=25.9216.01.S01.003 Testero intermedios#8 .psm
+[632] [LASER][COPY][3D] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.004 Testero #8 .psm -> Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d\25.9216.01.S01.004 Testero #8 .psm
+[633] [LASER][COPY][DFT][SKIP] no encontrado file=25.9216.01.S01.004 Testero #8 .psm
+[634] [LASER][COPY][3D] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.005 Placa Soporte Mtr.psm -> Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d\25.9216.01.S01.005 Placa Soporte Mtr.psm
+[635] [LASER][COPY][DFT][SKIP] no encontrado file=25.9216.01.S01.005 Placa Soporte Mtr.psm
+[636] [LASER][COPY][3D] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.006 Boca de Salida.psm -> Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d\25.9216.01.S01.006 Boca de Salida.psm
+[637] [LASER][COPY][DFT][SKIP] no encontrado file=25.9216.01.S01.006 Boca de Salida.psm
+[638] [LASER][COPY][3D] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.001 Asa Bandejas.psm -> Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d\25.9216.01.S02.001 Asa Bandejas.psm
+[639] [LASER][COPY][DFT][SKIP] no encontrado file=25.9216.01.S02.001 Asa Bandejas.psm
+[640] [LASER][COPY][3D] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.002.01 Bandeja Sup Med.psm -> Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d\25.9216.01.S02.002.01 Bandeja Sup Med.psm
+[641] [LASER][COPY][DFT][SKIP] no encontrado file=25.9216.01.S02.002.01 Bandeja Sup Med.psm
+[642] [LASER][COPY][3D] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.003.01 Bandeja Sup Peq End 7 m.psm -> Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d\25.9216.01.S02.003.01 Bandeja Sup Peq End 7 m.psm
+[643] [LASER][COPY][DFT][SKIP] no encontrado file=25.9216.01.S02.003.01 Bandeja Sup Peq End 7 m.psm
+[644] [LASER][COPY][3D] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.004.01 Bandeja Sup Big.psm -> Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d\25.9216.01.S02.004.01 Bandeja Sup Big.psm
+[645] [LASER][COPY][DFT][SKIP] no encontrado file=25.9216.01.S02.004.01 Bandeja Sup Big.psm
+[646] [LASER][COPY][3D] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.005 Sop Interm.par -> Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d\25.9216.01.S06.005 Sop Interm.par
+[647] [LASER][COPY][DFT][SKIP] no encontrado file=25.9216.01.S06.005 Sop Interm.par
+[648] [LASER][COPY][3D] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\25.9216.01.S06.006 Sop Interm.psm -> Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d\25.9216.01.S06.006 Sop Interm.psm
+[649] [LASER][COPY][DFT][SKIP] no encontrado file=25.9216.01.S06.006 Sop Interm.psm
+[650] [LASER][COPY][3D] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Contra\Brida Accionado.psm -> Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d\Brida Accionado.psm
+[651] [LASER][COPY][DFT][SKIP] no encontrado file=Brida Accionado.psm
+[652] [LASER][COPY][3D] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa cierre Cadena.psm -> Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d\Chapa cierre Cadena.psm
+[653] [LASER][COPY][DFT][SKIP] no encontrado file=Chapa cierre Cadena.psm
+[654] [LASER][COPY][3D] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa cierre Cadena interior.psm -> Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d\Chapa cierre Cadena interior.psm
+[655] [LASER][COPY][DFT][SKIP] no encontrado file=Chapa cierre Cadena interior.psm
+[656] [LASER][COPY][3D] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa contorno cieerre cadena.psm -> Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d\Chapa contorno cieerre cadena.psm
+[657] [LASER][COPY][DFT][SKIP] no encontrado file=Chapa contorno cieerre cadena.psm
+[658] [LASER][COPY][3D] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Chapa inferior bajo mtr.psm -> Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d\Chapa inferior bajo mtr.psm
+[659] [LASER][COPY][DFT][SKIP] no encontrado file=Chapa inferior bajo mtr.psm
+[660] [LASER][COPY][3D] \\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO.par -> Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d\Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO.par
+[661] [LASER][COPY][DFT][SKIP] no encontrado file=Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO.par
+[662] [LASER][COPY][3D][SUMMARY] copied=19 skipped=0 dir=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\piezas 3d
+[663] [LASER][COPY][DFT][SUMMARY] copied=0 skipped=19 dir=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\planos DFT
+[664] [LASER][EXCEL][SAVE] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\Piezas a pedir de Corte.xls
+[665] [LASER][CSV][SAVE] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\Piezas a pedir de Corte.csv
+[666] [LASER][HARDWARE][INCLUDE] cat=Tuerca file=Tuerca M-24 DIN 934.par qty=2 spec=DIN 934
+[667] [LASER][HARDWARE][INCLUDE] cat=Tornillo file=Tornillo allen M8x30.par qty=4 spec=M8x30
+[668] [LASER][HARDWARE][INCLUDE] cat=Tornillo file=Tornillo M8x35.par qty=48 spec=M8x35
+[669] [LASER][HARDWARE][INCLUDE] cat=Arandela file=Arandela M8 DIN 125.par qty=96 spec=M8 | DIN 125
+[670] [LASER][HARDWARE][INCLUDE] cat=Tuerca file=Tuerca M8_DIN 934.par qty=48 spec=M8 | DIN 934
+[671] [LASER][HARDWARE][INCLUDE] cat=Arandela file=Arandela M12.par qty=66 spec=M12
+[672] [LASER][HARDWARE][INCLUDE] cat=Tornillo file=Tornillo M12x40.par qty=33 spec=M12x40
+[673] [LASER][HARDWARE][INCLUDE] cat=Tuerca file=Tuerca hexagonal M12.par qty=33 spec=M12
+[674] [LASER][HARDWARE][INCLUDE] cat=Arandela file=Arandela M14_DIN 125.par qty=12 spec=M14 | DIN 125
+[675] [LASER][HARDWARE][INCLUDE] cat=Tornillo file=Tornillo M14x50.par qty=6 spec=M14x50
+[676] [LASER][HARDWARE][INCLUDE] cat=Tuerca file=Tuerca hexagonal M14.par qty=6 spec=M14
+[677] [LASER][HARDWARE][INCLUDE] cat=Arandela file=Washer DIN 125-1 A 13 38153_120_001(High).par qty=8 spec=DIN 125
+[678] [LASER][HARDWARE][INCLUDE] cat=Tornillo file=Hexagon bolts  DIN933 M12x70 04110_120_070 (High).par qty=4 spec=M12x70 | DIN 933
+[679] [LASER][HARDWARE][INCLUDE] cat=Tuerca file=Hexagon nut DIN 934 M12 51080_120_001(High).par qty=12 spec=M12 | DIN 934
+[680] [LASER][HARDWARE][SUMMARY] refs=14 totalQty=378
+[681] [LASER][HARDWARE][EXCEL][SAVE] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\Tornilleria y elementos comerciales.xls
+[682] [LASER][HARDWARE][CSV][SAVE] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\Tornilleria y elementos comerciales.csv
+[683] [LASER][EXIT]
+[684] [LASER] DFT: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\Piezas a pedir de Corte.dft
+[685] [LASER] DXF: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\Piezas a pedir de Corte.dxf
+[686] [LASER] Lista plegado: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\Piezas a plegar.txt
+[687] [LASER][UI][OPEN_DFT] Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\Piezas a pedir de Corte.dft
+[688] [LASER] Listado Excel: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\Piezas a pedir de Corte.xls
+[689] [LASER] Tornillería/comercial: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\Tornilleria y elementos comerciales.xls
+[690] [UI][METADATA][CLEAR_BEFORE_LOAD] scope=ALL
+[691] [UI][METADATA][STEP] Conectando a Solid Edge...
+[692] [UI][METADATA][STEP] Conexión lista (nueva_instancia=False), abriendo: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\CJTO SINFIN CADEBRO 12 MTS.asm
+[693] [UI][METADATA][STEP] Documents.Open terminado.
+[694] [UI][METADATA][LOAD_ASM] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\CJTO SINFIN CADEBRO 12 MTS.asm
+[695] [UI][TITLEBLOCK][LOAD] Origen=documento abierto fillPartList=False
+[696] [UI][METADATA][ASM_FIELD_EMPTY] field=Cliente
+[697] [UI][METADATA][ASM_FIELD_EMPTY] field=Proyecto
+[698] [UI][METADATA][ASM_FIELD_EMPTY] field=Pedido
+[699] [UI][METADATA][ASM_FIELD_EMPTY] field=Plano
+[700] [UI][METADATA][ASM_FIELD_EMPTY] field=Titulo
+[701] [UI][METADATA][ASM_FIELD_FOUND] field=Revision
+[702] [UI][METADATA][ASM_FIELD_FOUND] field=Autor
+[703] [UI][METADATA][ASM_FIELD_EMPTY] field=Fecha
+[704] [UI][METADATA][ASM_FIELD_EMPTY] field=Material
+[705] [UI][METADATA][ASM_FIELD_EMPTY] field=Espesor
+[706] [UI][METADATA][ASM_FIELD_EMPTY] field=Denominacion
+[707] [UI][METADATA][ASM_FIELD_EMPTY] field=NombreArchivo
+[708] [UI][METADATA][ASM_FIELD_EMPTY] field=Cantidad
+[709] [UI][METADATA][ASM_FIELD_EMPTY] field=Numero
+[710] [UI][METADATA][ASM_FIELD_EMPTY] field=L
+[711] [UI][METADATA][ASM_FIELD_EMPTY] field=H
+[712] [UI][METADATA][ASM_FIELD_EMPTY] field=D
+[713] [UI][METADATA][ASM_FIELD_EMPTY] field=Peso
+[714] [UI][METADATA] Metadatos aplicados desde modelo de entrada.
+[715] [ASM] Inicio lectura ensamblaje (subproceso STA COM)
+[716] [ASM] Inicio lectura ensamblaje
+[717] Solid Edge: instancia existente detectada para lectura de componentes ASM.
+[718] [ASM] Obteniendo ocurrencias
+[719] [ASM][STEP] Documents.Open ASM: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\CJTO SINFIN CADEBRO 12 MTS.asm
+[720] [ASM][STEP] Documents.Open ASM OK — recorriendo ocurrencias
+[721] [ASM] Recorriendo componentes
+[722] Componentes ASM detectados: 54
+[723] [ASM] Lectura finalizada
+[724] [UI][COMPONENT][STATUS] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\CJTO SINFIN CADEBRO 12 MTS.asm status=Pending
+[725] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S02 TORNILLO\Tubo ø60-3 eje espiras.par status=Pending
+[726] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S02 TORNILLO\Espira ø250-ø60.3 paso 250 CADEBRO.par status=Pending
+[727] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO.psm status=Pending
+[728] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.004 Testero #8 .psm status=Pending
+[729] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S03 BANDEJAS\Bandeja Superior Grande.psm status=Pending
+[730] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S02 TORNILLO\Mangon Accionamiento.par status=Pending
+[731] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Nueva carpeta\Brida Accionado.psm status=Pending
+[732] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.003 Testero intermedios#8 .psm status=Pending
+[733] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\25.----.----.S0-.00- Canal Artesa L=3000x #4.psm status=Pending
+[734] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Cjto Soporte Intermdio 7 mts.asm status=Pending
+[735] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\SOPORTE INTERMEDIO\1084.9034.S20.asm status=Pending
+[736] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\Tuerca M-24 DIN 934.par status=Pending
+[737] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\Tornillo allen M8x30.par status=Pending
+[738] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\engrasador 1-4 GAS.par status=Pending
+[739] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Arandela M8 DIN 125.par status=Pending
+[740] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tornillo M8x35.par status=Pending
+[741] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tuerca M8_DIN 934.par status=Pending
+[742] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Arandela M12.par status=Pending
+[743] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tornillo M12x40.par status=Pending
+[744] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tuerca hexagonal M12.par status=Pending
+[745] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Bandeja Superior grande con pliegue.psm status=Pending
+[746] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\Mangon Intermedio.par status=Pending
+[747] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S02 TORNILLO\Tubo ø60-3 eje espiras 2º tramo.par status=Pending
+[748] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S02 TORNILLO\Tubo ø60-3 eje espiras tercer tramo.par status=Pending
+[749] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO.par status=Pending
+[750] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S02 TORNILLO\Espira ø250-ø60.3 paso 250 - 156-7 CADEBRO.par status=Pending
+[751] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S02 TORNILLO\Espira ø250-ø60.3 paso 250 - 160-34 CADEBRO.par status=Pending
+[752] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\10340820.asm status=Pending
+[753] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\10340820_0.par status=Pending
+[754] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\10340820_1.par status=Pending
+[755] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\10340820_2.par status=Pending
+[756] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S03 BANDEJAS\Bandeja Superior Pequeña.psm status=Pending
+[757] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.001 Asa Bandejas.psm status=Pending
+[758] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\10340820_mir.asm status=Pending
+[759] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S03 BANDEJAS\Bandeja Superior Mediana.psm status=Pending
+[760] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\Boca de Salida 12 MTS.psm status=Pending
+[761] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S03 BANDEJAS\Tubo ø200.par status=Pending
+[762] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S07 ACCESORIOS\Motorreductor GR132B05.asm status=Pending
+[763] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\GR132B05.asm status=Pending
+[764] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P001121 PRESUPUESTO 2+2\3D_25.1453_Conrad\3D_25.1453_Conrad\GR132MB05\GR112B05.par status=Pending
+[765] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\H062-GR100.112.asm status=Pending
+[766] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P001121 PRESUPUESTO 2+2\3D_25.1453_Conrad\3D_25.1453_Conrad\H062-GR100.112\062 T.par status=Pending
+[767] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P001121 PRESUPUESTO 2+2\3D_25.1453_Conrad\3D_25.1453_Conrad\H062-GR100.112\062-H-250x28(100-112 B51).par status=Pending
+[768] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P001121 PRESUPUESTO 2+2\3D_25.1453_Conrad\3D_25.1453_Conrad\H062-GR100.112\062-250x28.par status=Pending
+[769] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P001121 PRESUPUESTO 2+2\3D_25.1453_Conrad\3D_25.1453_Conrad\H062-GR100.112\062T40-1.par status=Pending
+[770] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S03 BANDEJAS\Bandeja Superior Pequeña inicial d e12 mts.psm status=Pending
+[771] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S07 ACCESORIOS\ucf_209.par status=Pending
+[772] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Contra.par status=Pending
+[773] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S07 ACCESORIOS\22250-1100170201840.par status=Pending
+[774] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\Chapa Mtr 12  mts.psm status=Pending
+[775] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Arandela M14_DIN 125.par status=Pending
+[776] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tornillo M14x50.par status=Pending
+[777] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\Nervios bancada mtr.psm status=Pending
+[778] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tuerca hexagonal M14.par status=Pending
+[779] [ASM][COMPONENTS][LOADED] count=55 (incluye fila virtual del ASM raíz)
+[780] [LASER][ASM] Cargando componentes (AssemblyComponentService, STA)...
+[781] [ASM] Inicio lectura ensamblaje
+[782] Solid Edge: instancia existente detectada para lectura de componentes ASM.
+[783] [ASM] Obteniendo ocurrencias
+[784] [ASM][STEP] Documents.Open ASM: Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\CJTO SINFIN CADEBRO 12 MTS.asm
+[785] [ASM][STEP] Documents.Open ASM OK — recorriendo ocurrencias
+[786] [ASM] Recorriendo componentes
+[787] Componentes ASM detectados: 54
+[788] [ASM] Lectura finalizada
+[789] [UI][COMPONENT][STATUS] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\CJTO SINFIN CADEBRO 12 MTS.asm status=Pending
+[790] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S02 TORNILLO\Tubo ø60-3 eje espiras.par status=Pending
+[791] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S02 TORNILLO\Espira ø250-ø60.3 paso 250 CADEBRO.par status=Pending
+[792] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO.psm status=Pending
+[793] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.004 Testero #8 .psm status=Pending
+[794] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S03 BANDEJAS\Bandeja Superior Grande.psm status=Pending
+[795] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S02 TORNILLO\Mangon Accionamiento.par status=Pending
+[796] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Nueva carpeta\Brida Accionado.psm status=Pending
+[797] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.003 Testero intermedios#8 .psm status=Pending
+[798] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\25.----.----.S0-.00- Canal Artesa L=3000x #4.psm status=Pending
+[799] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Cjto Soporte Intermdio 7 mts.asm status=Pending
+[800] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\SOPORTE INTERMEDIO\1084.9034.S20.asm status=Pending
+[801] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\Tuerca M-24 DIN 934.par status=Pending
+[802] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\Tornillo allen M8x30.par status=Pending
+[803] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\engrasador 1-4 GAS.par status=Pending
+[804] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Arandela M8 DIN 125.par status=Pending
+[805] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tornillo M8x35.par status=Pending
+[806] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tuerca M8_DIN 934.par status=Pending
+[807] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Arandela M12.par status=Pending
+[808] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tornillo M12x40.par status=Pending
+[809] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tuerca hexagonal M12.par status=Pending
+[810] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Bandeja Superior grande con pliegue.psm status=Pending
+[811] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\Mangon Intermedio.par status=Pending
+[812] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S02 TORNILLO\Tubo ø60-3 eje espiras 2º tramo.par status=Pending
+[813] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S02 TORNILLO\Tubo ø60-3 eje espiras tercer tramo.par status=Pending
+[814] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S02 TORNILLO\Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO.par status=Pending
+[815] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S02 TORNILLO\Espira ø250-ø60.3 paso 250 - 156-7 CADEBRO.par status=Pending
+[816] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S02 TORNILLO\Espira ø250-ø60.3 paso 250 - 160-34 CADEBRO.par status=Pending
+[817] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\10340820.asm status=Pending
+[818] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\10340820_0.par status=Pending
+[819] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\10340820_1.par status=Pending
+[820] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\10340820_2.par status=Pending
+[821] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S03 BANDEJAS\Bandeja Superior Pequeña.psm status=Pending
+[822] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.001 Asa Bandejas.psm status=Pending
+[823] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\10340820_mir.asm status=Pending
+[824] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S03 BANDEJAS\Bandeja Superior Mediana.psm status=Pending
+[825] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\Boca de Salida 12 MTS.psm status=Pending
+[826] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S03 BANDEJAS\Tubo ø200.par status=Pending
+[827] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S07 ACCESORIOS\Motorreductor GR132B05.asm status=Pending
+[828] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\GR132B05.asm status=Pending
+[829] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P001121 PRESUPUESTO 2+2\3D_25.1453_Conrad\3D_25.1453_Conrad\GR132MB05\GR112B05.par status=Pending
+[830] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\H062-GR100.112.asm status=Pending
+[831] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P001121 PRESUPUESTO 2+2\3D_25.1453_Conrad\3D_25.1453_Conrad\H062-GR100.112\062 T.par status=Pending
+[832] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P001121 PRESUPUESTO 2+2\3D_25.1453_Conrad\3D_25.1453_Conrad\H062-GR100.112\062-H-250x28(100-112 B51).par status=Pending
+[833] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P001121 PRESUPUESTO 2+2\3D_25.1453_Conrad\3D_25.1453_Conrad\H062-GR100.112\062-250x28.par status=Pending
+[834] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P001121 PRESUPUESTO 2+2\3D_25.1453_Conrad\3D_25.1453_Conrad\H062-GR100.112\062T40-1.par status=Pending
+[835] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S03 BANDEJAS\Bandeja Superior Pequeña inicial d e12 mts.psm status=Pending
+[836] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S07 ACCESORIOS\ucf_209.par status=Pending
+[837] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\Mangon de Contra.par status=Pending
+[838] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S07 ACCESORIOS\22250-1100170201840.par status=Pending
+[839] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\Chapa Mtr 12  mts.psm status=Pending
+[840] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Arandela M14_DIN 125.par status=Pending
+[841] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tornillo M14x50.par status=Pending
+[842] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\Nervios bancada mtr.psm status=Pending
+[843] [UI][COMPONENT][STATUS] path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S04 ACCESORIOS\Tuerca hexagonal M14.par status=Pending
+[844] [ASM][COMPONENTS][LOADED] count=55 (incluye fila virtual del ASM raíz)
+[845] [LASER][FILTER][INCLUDE] file=Tubo ø60-3 eje espiras.par
+[846] [LASER][QTY] file=Tubo ø60-3 eje espiras.par occurrences=2
+[847] [LASER][FILTER][INCLUDE] file=Espira ø250-ø60.3 paso 250 CADEBRO.par
+[848] [LASER][QTY] file=Espira ø250-ø60.3 paso 250 CADEBRO.par occurrences=44
+[849] [LASER][FILTER][INCLUDE] file=25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO.psm
+[850] [LASER][PSM][FLAT] file=25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO.psm hasFlat=True
+[851] [LASER][QTY] file=25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO.psm occurrences=1
+[852] [LASER][FILTER][INCLUDE] file=25.9216.01.S01.004 Testero #8 .psm
+[853] [LASER][PSM][FLAT] file=25.9216.01.S01.004 Testero #8 .psm hasFlat=False
+[854] [LASER][QTY] file=25.9216.01.S01.004 Testero #8 .psm occurrences=2
+[855] [LASER][FILTER][INCLUDE] file=Bandeja Superior Grande.psm
+[856] [LASER][PSM][FLAT] file=Bandeja Superior Grande.psm hasFlat=True
+[857] [LASER][QTY] file=Bandeja Superior Grande.psm occurrences=8
+[858] [LASER][FILTER][INCLUDE] file=Mangon Accionamiento.par
+[859] [LASER][QTY] file=Mangon Accionamiento.par occurrences=1
+[860] [LASER][FILTER][INCLUDE] file=Brida Accionado.psm
+[861] [LASER][PSM][FLAT] file=Brida Accionado.psm hasFlat=False
+[862] [LASER][QTY] file=Brida Accionado.psm occurrences=2
+[863] [LASER][FILTER][INCLUDE] file=25.9216.01.S01.003 Testero intermedios#8 .psm
+[864] [LASER][PSM][FLAT] file=25.9216.01.S01.003 Testero intermedios#8 .psm hasFlat=False
+[865] [LASER][QTY] file=25.9216.01.S01.003 Testero intermedios#8 .psm occurrences=6
+[866] [LASER][FILTER][INCLUDE] file=25.----.----.S0-.00- Canal Artesa L=3000x #4.psm
+[867] [LASER][PSM][FLAT] file=25.----.----.S0-.00- Canal Artesa L=3000x #4.psm hasFlat=True
+[868] [LASER][QTY] file=25.----.----.S0-.00- Canal Artesa L=3000x #4.psm occurrences=3
+[869] [LASER][FILTER][EXCLUDE] file=Tuerca M-24 DIN 934.par
+[870] [LASER][FILTER][EXCLUDE] file=Tornillo allen M8x30.par
+[871] [LASER][FILTER][INCLUDE] file=engrasador 1-4 GAS.par
+[872] [LASER][QTY] file=engrasador 1-4 GAS.par occurrences=3
+[873] [LASER][FILTER][EXCLUDE] file=Arandela M8 DIN 125.par
+[874] [LASER][FILTER][EXCLUDE] file=Tornillo M8x35.par
+[875] [LASER][FILTER][EXCLUDE] file=Tuerca M8_DIN 934.par
+[876] [LASER][FILTER][EXCLUDE] file=Arandela M12.par
+[877] [LASER][FILTER][EXCLUDE] file=Tornillo M12x40.par
+[878] [LASER][FILTER][EXCLUDE] file=Tuerca hexagonal M12.par
+[879] [LASER][FILTER][INCLUDE] file=Bandeja Superior grande con pliegue.psm
+[880] [LASER][PSM][FLAT] file=Bandeja Superior grande con pliegue.psm hasFlat=True
+[881] [LASER][QTY] file=Bandeja Superior grande con pliegue.psm occurrences=3
+[882] [LASER][FILTER][INCLUDE] file=Mangon Intermedio.par
+[883] [LASER][QTY] file=Mangon Intermedio.par occurrences=3
+[884] [LASER][FILTER][INCLUDE] file=Tubo ø60-3 eje espiras 2º tramo.par
+[885] [LASER][QTY] file=Tubo ø60-3 eje espiras 2º tramo.par occurrences=1
+[886] [LASER][FILTER][INCLUDE] file=Tubo ø60-3 eje espiras tercer tramo.par
+[887] [LASER][QTY] file=Tubo ø60-3 eje espiras tercer tramo.par occurrences=1
+[888] [LASER][FILTER][INCLUDE] file=Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO.par
+[889] [LASER][QTY] file=Espira ø250-ø60.3 paso 250 - 187-33 CADEBRO.par occurrences=1
+[890] [LASER][FILTER][INCLUDE] file=Espira ø250-ø60.3 paso 250 - 156-7 CADEBRO.par
+[891] [LASER][QTY] file=Espira ø250-ø60.3 paso 250 - 156-7 CADEBRO.par occurrences=2
+[892] [LASER][FILTER][INCLUDE] file=Espira ø250-ø60.3 paso 250 - 160-34 CADEBRO.par
+[893] [LASER][QTY] file=Espira ø250-ø60.3 paso 250 - 160-34 CADEBRO.par occurrences=1
+[894] [LASER][FILTER][INCLUDE] file=10340820_0.par
+[895] [LASER][QTY] file=10340820_0.par occurrences=8
+[896] [LASER][FILTER][INCLUDE] file=10340820_1.par
+[897] [LASER][QTY] file=10340820_1.par occurrences=8
+[898] [LASER][FILTER][INCLUDE] file=10340820_2.par
+[899] [LASER][QTY] file=10340820_2.par occurrences=8
+[900] [LASER][FILTER][INCLUDE] file=Bandeja Superior Pequeña.psm
+[901] [LASER][PSM][FLAT] file=Bandeja Superior Pequeña.psm hasFlat=True
+[902] [LASER][QTY] file=Bandeja Superior Pequeña.psm occurrences=3
+[903] [LASER][FILTER][INCLUDE] file=25.9216.01.S02.001 Asa Bandejas.psm
+[904] [LASER][PSM][FLAT] file=25.9216.01.S02.001 Asa Bandejas.psm hasFlat=False
+[905] [LASER][QTY] file=25.9216.01.S02.001 Asa Bandejas.psm occurrences=28
+[906] [LASER][FILTER][INCLUDE] file=Bandeja Superior Mediana.psm
+[907] [LASER][PSM][FLAT] file=Bandeja Superior Mediana.psm hasFlat=True
+[908] [LASER][QTY] file=Bandeja Superior Mediana.psm occurrences=1
+[909] [LASER][FILTER][INCLUDE] file=Boca de Salida 12 MTS.psm
+[910] [LASER][PSM][FLAT] file=Boca de Salida 12 MTS.psm hasFlat=True
+[911] [LASER][QTY] file=Boca de Salida 12 MTS.psm occurrences=1
+[912] [LASER][FILTER][INCLUDE] file=Tubo ø200.par
+[913] [LASER][QTY] file=Tubo ø200.par occurrences=1
+[914] [LASER][FILTER][INCLUDE] file=GR112B05.par
+[915] [LASER][QTY] file=GR112B05.par occurrences=1
+[916] [LASER][FILTER][INCLUDE] file=062 T.par
+[917] [LASER][QTY] file=062 T.par occurrences=1
+[918] [LASER][FILTER][INCLUDE] file=062-H-250x28(100-112 B51).par
+[919] [LASER][QTY] file=062-H-250x28(100-112 B51).par occurrences=1
+[920] [LASER][FILTER][INCLUDE] file=062-250x28.par
+[921] [LASER][QTY] file=062-250x28.par occurrences=1
+[922] [LASER][FILTER][INCLUDE] file=062T40-1.par
+[923] [LASER][QTY] file=062T40-1.par occurrences=1
+[924] [LASER][FILTER][INCLUDE] file=Bandeja Superior Pequeña inicial d e12 mts.psm
+[925] [LASER][PSM][FLAT] file=Bandeja Superior Pequeña inicial d e12 mts.psm hasFlat=True
+[926] [LASER][QTY] file=Bandeja Superior Pequeña inicial d e12 mts.psm occurrences=1
+[927] [LASER][FILTER][INCLUDE] file=ucf_209.par
+[928] [LASER][QTY] file=ucf_209.par occurrences=2
+[929] [LASER][FILTER][INCLUDE] file=Mangon de Contra.par
+[930] [LASER][QTY] file=Mangon de Contra.par occurrences=1
+[931] [LASER][FILTER][INCLUDE] file=22250-1100170201840.par
+[932] [LASER][QTY] file=22250-1100170201840.par occurrences=2
+[933] [LASER][FILTER][INCLUDE] file=Chapa Mtr 12  mts.psm
+[934] [LASER][PSM][FLAT] file=Chapa Mtr 12  mts.psm hasFlat=False
+[935] [LASER][QTY] file=Chapa Mtr 12  mts.psm occurrences=1
+[936] [LASER][FILTER][EXCLUDE] file=Arandela M14_DIN 125.par
+[937] [LASER][FILTER][EXCLUDE] file=Tornillo M14x50.par
+[938] [LASER][FILTER][INCLUDE] file=Nervios bancada mtr.psm
+[939] [LASER][PSM][FLAT] file=Nervios bancada mtr.psm hasFlat=False
+[940] [LASER][QTY] file=Nervios bancada mtr.psm occurrences=2
+[941] [LASER][FILTER][EXCLUDE] file=Tuerca hexagonal M14.par
+[942] [LASER][SUMMARY] par=22 psm=14 included=36 totalQty=156
+[943] [LASER][SUMMARY][BEND] count=0
+[944] [LASER][SUMMARY][THICKNESS] espesor=0 count=36 qty=156
+[945] [LASER][UI][TABLE_LOAD] count=36
+[946] [LASER][HARDWARE][INCLUDE] cat=Tuerca file=Tuerca M-24 DIN 934.par qty=6 spec=DIN 934
+[947] [LASER][HARDWARE][INCLUDE] cat=Tornillo file=Tornillo allen M8x30.par qty=12 spec=M8x30
+[948] [LASER][HARDWARE][INCLUDE] cat=Arandela file=Arandela M8 DIN 125.par qty=184 spec=M8 | DIN 125
+[949] [LASER][HARDWARE][INCLUDE] cat=Tornillo file=Tornillo M8x35.par qty=98 spec=M8x35
+[950] [LASER][HARDWARE][INCLUDE] cat=Tuerca file=Tuerca M8_DIN 934.par qty=12 spec=M8 | DIN 934
+[951] [LASER][HARDWARE][INCLUDE] cat=Arandela file=Arandela M12.par qty=94 spec=M12
+[952] [LASER][HARDWARE][INCLUDE] cat=Tornillo file=Tornillo M12x40.par qty=47 spec=M12x40
+[953] [LASER][HARDWARE][INCLUDE] cat=Tuerca file=Tuerca hexagonal M12.par qty=47 spec=M12
+[954] [LASER][HARDWARE][INCLUDE] cat=Arandela file=Arandela M14_DIN 125.par qty=24 spec=M14 | DIN 125
+[955] [LASER][HARDWARE][INCLUDE] cat=Tornillo file=Tornillo M14x50.par qty=12 spec=M14x50
+[956] [LASER][HARDWARE][INCLUDE] cat=Tuerca file=Tuerca hexagonal M14.par qty=12 spec=M14
+[957] [LASER][HARDWARE][SUMMARY] refs=11 totalQty=548
+[958] [LASER][HARDWARE][EXCEL][SAVE] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\Tornilleria y elementos comerciales.xls
+[959] [LASER][HARDWARE][CSV][SAVE] path=Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\Tornilleria y elementos comerciales.csv
+[960] [LASER][UI][HARDWARE_LIST] Z:\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\PLANOS AUTOMATICOS V04\Corte Laser\Tornilleria y elementos comerciales.xls
+[961] [LASER][UI] Escaneo completado: 36 piezas únicas, 11 refs. tornillería/comercial
+[962] [LASER][UI][FILL_MATERIAL] material=Acero S275JR rows=36
+[963] [LASER][CONFIRM][DFT_CREATED] user=YES
+[964] [LASER][DFT][CREATE]
+[965] [LASER][DFT][VIEWS_BEFORE] count=0
+[966] [LASER][COORD] row advance: nextRowTop = currentRowTop - maxRowHeight - LaserRowGapY (Y decrece hacia abajo en hoja)
+[967] [LASER][ROW][START] espesor=2
+[968] [LASER][TEXT][ADD] scale=5 "Espesor 2 mm" @ 0.0200,0.0200
+[969] [LASER][VIEW][TRY] name=Bandeja Superior Grande path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S03 BANDEJAS\Bandeja Superior Grande.psm mode=flat
+[970] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[971] [LASER][VIEW][RANGE] w=0.9207 h=0.4329
+[972] [LASER][VIEW][ADD] file=Bandeja Superior Grande.psm scale=1
+[973] [LASER][VIEW][RANGE] name=Bandeja Superior Grande x1=0.1400 y1=-0.4129 x2=1.0607 y2=0.0200
+[974] [LASER][ROW][PIECE] name=Bandeja Superior Grande x=0.1400 y=0.0200 rangeW=0.9207 rangeH=0.4329
+[975] [LASER][TEXT][ADD] scale=5 "Bandeja Superior Grande | Esp. 2 mm  |  8 ud.  |  Acero S275JR" @ 0.6004,-0.4729
+[976] [LASER][TEXT][NAME] text=Bandeja Superior Grande | Esp. 2 mm  |  8 ud.  |  Acero S275JR
+[977] [LASER][VIEW][ADD] name=Bandeja Superior Grande
+[978] [LASER][VIEW][TRY] name=Bandeja Superior grande con pliegue path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Bandeja Superior grande con pliegue.psm mode=flat
+[979] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[980] [LASER][VIEW][RANGE] w=0.4329 h=0.9589
+[981] [LASER][VIEW][ADD] file=Bandeja Superior grande con pliegue.psm scale=1
+[982] [LASER][VIEW][RANGE] name=Bandeja Superior grande con pliegue x1=1.1107 y1=-0.9389 x2=1.5436 y2=0.0200
+[983] [LASER][ROW][PIECE] name=Bandeja Superior grande con pliegue x=1.1107 y=0.0200 rangeW=0.4329 rangeH=0.9589
+[984] [LASER][TEXT][ADD] scale=5 "Bandeja Superior grande con pliegue | Esp. 2 mm  |  3 ud.  |  Acero S275JR" @ 1.3272,-0.9989
+[985] [LASER][TEXT][NAME] text=Bandeja Superior grande con pliegue | Esp. 2 mm  |  3 ud.  |  Acero S275JR
+[986] [LASER][VIEW][ADD] name=Bandeja Superior grande con pliegue
+[987] [LASER][VIEW][TRY] name=Bandeja Superior Mediana path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S03 BANDEJAS\Bandeja Superior Mediana.psm mode=flat
+[988] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[989] [LASER][VIEW][RANGE] w=0.9607 h=0.4329
+[990] [LASER][VIEW][ADD] file=Bandeja Superior Mediana.psm scale=1
+[991] [LASER][VIEW][RANGE] name=Bandeja Superior Mediana x1=1.5936 y1=-0.4129 x2=2.5543 y2=0.0200
+[992] [LASER][ROW][PIECE] name=Bandeja Superior Mediana x=1.5936 y=0.0200 rangeW=0.9607 rangeH=0.4329
+[993] [LASER][TEXT][ADD] scale=5 "Bandeja Superior Mediana | Esp. 2 mm  |  1 ud.  |  Acero S275JR" @ 2.0740,-0.4729
+[994] [LASER][TEXT][NAME] text=Bandeja Superior Mediana | Esp. 2 mm  |  1 ud.  |  Acero S275JR
+[995] [LASER][VIEW][ADD] name=Bandeja Superior Mediana
+[996] [LASER][VIEW][TRY] name=Bandeja Superior Pequeña path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S03 BANDEJAS\Bandeja Superior Pequeña.psm mode=flat
+[997] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[998] [LASER][VIEW][RANGE] w=0.4329 h=0.2655
+[999] [LASER][VIEW][ADD] file=Bandeja Superior Pequeña.psm scale=1
+[1000] [LASER][VIEW][RANGE] name=Bandeja Superior Pequeña x1=2.6043 y1=-0.2455 x2=3.0372 y2=0.0200
+[1001] [LASER][ROW][PIECE] name=Bandeja Superior Pequeña x=2.6043 y=0.0200 rangeW=0.4329 rangeH=0.2655
+[1002] [LASER][TEXT][ADD] scale=5 "Bandeja Superior Pequeña | Esp. 2 mm  |  3 ud.  |  Acero S275JR" @ 2.8208,-0.3055
+[1003] [LASER][TEXT][NAME] text=Bandeja Superior Pequeña | Esp. 2 mm  |  3 ud.  |  Acero S275JR
+[1004] [LASER][VIEW][ADD] name=Bandeja Superior Pequeña
+[1005] [LASER][VIEW][TRY] name=Bandeja Superior Pequeña inicial d e12 mts path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S03 BANDEJAS\Bandeja Superior Pequeña inicial d e12 mts.psm mode=flat
+[1006] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[1007] [LASER][VIEW][RANGE] w=0.2787 h=0.4329
+[1008] [LASER][VIEW][ADD] file=Bandeja Superior Pequeña inicial d e12 mts.psm scale=1
+[1009] [LASER][VIEW][RANGE] name=Bandeja Superior Pequeña inicial d e12 mts x1=3.0872 y1=-0.4129 x2=3.3659 y2=0.0200
+[1010] [LASER][ROW][PIECE] name=Bandeja Superior Pequeña inicial d e12 mts x=3.0872 y=0.0200 rangeW=0.2787 rangeH=0.4329
+[1011] [LASER][TEXT][ADD] scale=5 "Bandeja Superior Pequeña inicial d e12 mts | Esp. 2 mm  |  1 ud.  |  Acero S275JR" @ 3.2266,-0.4729
+[1012] [LASER][TEXT][NAME] text=Bandeja Superior Pequeña inicial d e12 mts | Esp. 2 mm  |  1 ud.  |  Acero S275JR
+[1013] [LASER][VIEW][ADD] name=Bandeja Superior Pequeña inicial d e12 mts
+[1014] [LASER][ROW][END] espesor=2 maxHeight=0.9589 nextY=-1.1389
+[1015] [LASER][ROW][START] espesor=3
+[1016] [LASER][TEXT][ADD] scale=5 "Espesor 3 mm" @ 0.0200,-1.1389
+[1017] [LASER][VIEW][TRY] name=25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO.psm mode=flat
+[1018] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[1019] [LASER][VIEW][RANGE] w=3.0127 h=0.8518
+[1020] [LASER][VIEW][ADD] file=25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO.psm scale=1
+[1021] [LASER][VIEW][RANGE] name=25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO x1=0.1400 y1=-1.9907 x2=3.1527 y2=-1.1389
+[1022] [LASER][ROW][PIECE] name=25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO x=0.1400 y=-1.1389 rangeW=3.0127 rangeH=0.8518
+[1023] [LASER][TEXT][ADD] scale=5 "25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO | Esp. 3 mm  |  1 ud.  |  Acero S275JR" @ 1.6464,-2.0507
+[1024] [LASER][TEXT][NAME] text=25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO | Esp. 3 mm  |  1 ud.  |  Acero S275JR
+[1025] [LASER][VIEW][ADD] name=25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO
+[1026] [LASER][VIEW][TRY] name=25.----.----.S0-.00- Canal Artesa L=3000x #4 path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\25.----.----.S0-.00- Canal Artesa L=3000x #4.psm mode=flat
+[1027] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[1028] [LASER][VIEW][RANGE] w=3.0127 h=0.8518
+[1029] [LASER][VIEW][ADD] file=25.----.----.S0-.00- Canal Artesa L=3000x #4.psm scale=1
+[1030] [LASER][VIEW][RANGE] name=25.----.----.S0-.00- Canal Artesa L=3000x #4 x1=3.2027 y1=-1.9907 x2=6.2154 y2=-1.1389
+[1031] [LASER][ROW][PIECE] name=25.----.----.S0-.00- Canal Artesa L=3000x #4 x=3.2027 y=-1.1389 rangeW=3.0127 rangeH=0.8518
+[1032] [LASER][TEXT][ADD] scale=5 "25.----.----.S0-.00- Canal Artesa L=3000x #4 | Esp. 3 mm  |  3 ud.  |  Acero S275JR" @ 4.7091,-2.0507
+[1033] [LASER][TEXT][NAME] text=25.----.----.S0-.00- Canal Artesa L=3000x #4 | Esp. 3 mm  |  3 ud.  |  Acero S275JR
+[1034] [LASER][VIEW][ADD] name=25.----.----.S0-.00- Canal Artesa L=3000x #4
+[1035] [LASER][VIEW][TRY] name=Boca de Salida 12 MTS path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\Boca de Salida 12 MTS.psm mode=flat
+[1036] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[1037] [LASER][VIEW][RANGE] w=0.3127 h=1.0956
+[1038] [LASER][VIEW][ADD] file=Boca de Salida 12 MTS.psm scale=1
+[1039] [LASER][VIEW][RANGE] name=Boca de Salida 12 MTS x1=6.2654 y1=-2.2345 x2=6.5781 y2=-1.1389
+[1040] [LASER][ROW][PIECE] name=Boca de Salida 12 MTS x=6.2654 y=-1.1389 rangeW=0.3127 rangeH=1.0956
+[1041] [LASER][TEXT][ADD] scale=5 "Boca de Salida 12 MTS | Esp. 3 mm  |  1 ud.  |  Acero S275JR" @ 6.4218,-2.2945
+[1042] [LASER][TEXT][NAME] text=Boca de Salida 12 MTS | Esp. 3 mm  |  1 ud.  |  Acero S275JR
+[1043] [LASER][VIEW][ADD] name=Boca de Salida 12 MTS
+[1044] [LASER][ROW][END] espesor=3 maxHeight=1.0956 nextY=-2.4345
+[1045] [LASER][ROW][START] espesor=6
+[1046] [LASER][TEXT][ADD] scale=5 "Espesor 6 mm" @ 0.0200,-2.4345
+[1047] [LASER][NO_FLAT] file=25.9216.01.S02.001 Asa Bandejas.psm -> vista principal 1:1 (mayor Range, como DFT)
+[1048] [LASER][VIEW][TRY] name=25.9216.01.S02.001 Asa Bandejas path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.001 Asa Bandejas.psm mode=principal
+[1049] [LASER][VIEW][PROBE] PSM ori=igFrontView rangeW=0.1827 rangeH=0.0627 area=0.0115
+[1050] [LASER][VIEW][PROBE] PSM ori=igTopView rangeW=0.1827 rangeH=0.0187 area=0.0034
+[1051] [LASER][VIEW][PROBE] PSM ori=igRightView rangeW=0.0187 rangeH=0.0627 area=0.0012
+[1052] [LASER][VIEW][PROBE] PSM ori=igLeftView rangeW=0.0187 rangeH=0.0627 area=0.0012
+[1053] [LASER][VIEW][INSERT] PSM principal WIN ori=igFrontView area=0.0115
+[1054] [LASER][VIEW][RANGE] w=0.1827 h=0.0627
+[1055] [LASER][VIEW][ADD] file=25.9216.01.S02.001 Asa Bandejas.psm scale=1
+[1056] [LASER][VIEW][RANGE] name=25.9216.01.S02.001 Asa Bandejas x1=0.1400 y1=-2.4972 x2=0.3227 y2=-2.4345
+[1057] [LASER][ROW][PIECE] name=25.9216.01.S02.001 Asa Bandejas x=0.1400 y=-2.4345 rangeW=0.1827 rangeH=0.0627
+[1058] [LASER][TEXT][ADD] scale=5 "25.9216.01.S02.001 Asa Bandejas | Esp. 6 mm  |  28 ud.  |  Acero S275JR" @ 0.2313,-2.5572
+[1059] [LASER][TEXT][NAME] text=25.9216.01.S02.001 Asa Bandejas | Esp. 6 mm  |  28 ud.  |  Acero S275JR
+[1060] [LASER][VIEW][ADD] name=25.9216.01.S02.001 Asa Bandejas
+[1061] [LASER][ROW][END] espesor=6 maxHeight=0.0627 nextY=-2.6972
+[1062] [LASER][ROW][START] espesor=8
+[1063] [LASER][TEXT][ADD] scale=5 "Espesor 8 mm" @ 0.0200,-2.6972
+[1064] [LASER][NO_FLAT] file=25.9216.01.S01.003 Testero intermedios#8 .psm -> vista principal 1:1 (mayor Range, como DFT)
+[1065] [LASER][VIEW][TRY] name=25.9216.01.S01.003 Testero intermedios#8  path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.003 Testero intermedios#8 .psm mode=principal
+[1066] [LASER][VIEW][PROBE] PSM ori=igFrontView rangeW=0.3707 rangeH=0.3267 area=0.1211
+[1067] [LASER][VIEW][PROBE] PSM ori=igTopView rangeW=0.3707 rangeH=0.0207 area=0.0077
+[1068] [LASER][VIEW][PROBE] PSM ori=igRightView rangeW=0.0207 rangeH=0.3267 area=0.0068
+[1069] [LASER][VIEW][PROBE] PSM ori=igLeftView rangeW=0.0207 rangeH=0.3267 area=0.0068
+[1070] [LASER][VIEW][INSERT] PSM principal WIN ori=igFrontView area=0.1211
+[1071] [LASER][VIEW][RANGE] w=0.3707 h=0.3267
+[1072] [LASER][VIEW][ADD] file=25.9216.01.S01.003 Testero intermedios#8 .psm scale=1
+[1073] [LASER][VIEW][RANGE] name=25.9216.01.S01.003 Testero intermedios#8  x1=0.1400 y1=-3.0240 x2=0.5107 y2=-2.6972
+[1074] [LASER][ROW][PIECE] name=25.9216.01.S01.003 Testero intermedios#8  x=0.1400 y=-2.6972 rangeW=0.3707 rangeH=0.3267
+[1075] [LASER][TEXT][ADD] scale=5 "25.9216.01.S01.003 Testero intermedios#8  | Esp. 8 mm  |  6 ud.  |  Acero S275JR" @ 0.3254,-3.0840
+[1076] [LASER][TEXT][NAME] text=25.9216.01.S01.003 Testero intermedios#8  | Esp. 8 mm  |  6 ud.  |  Acero S275JR
+[1077] [LASER][VIEW][ADD] name=25.9216.01.S01.003 Testero intermedios#8 
+[1078] [LASER][NO_FLAT] file=25.9216.01.S01.004 Testero #8 .psm -> vista principal 1:1 (mayor Range, como DFT)
+[1079] [LASER][VIEW][TRY] name=25.9216.01.S01.004 Testero #8  path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.004 Testero #8 .psm mode=principal
+[1080] [LASER][VIEW][PROBE] PSM ori=igFrontView rangeW=0.3707 rangeH=0.3297 area=0.1222
+[1081] [LASER][VIEW][PROBE] PSM ori=igTopView rangeW=0.3707 rangeH=0.0207 area=0.0077
+[1082] [LASER][VIEW][PROBE] PSM ori=igRightView rangeW=0.0207 rangeH=0.3297 area=0.0068
+[1083] [LASER][VIEW][PROBE] PSM ori=igLeftView rangeW=0.0207 rangeH=0.3297 area=0.0068
+[1084] [LASER][VIEW][INSERT] PSM principal WIN ori=igFrontView area=0.1222
+[1085] [LASER][VIEW][RANGE] w=0.3707 h=0.3297
+[1086] [LASER][VIEW][ADD] file=25.9216.01.S01.004 Testero #8 .psm scale=1
+[1087] [LASER][VIEW][RANGE] name=25.9216.01.S01.004 Testero #8  x1=0.5607 y1=-3.0269 x2=0.9314 y2=-2.6972
+[1088] [LASER][ROW][PIECE] name=25.9216.01.S01.004 Testero #8  x=0.5607 y=-2.6972 rangeW=0.3707 rangeH=0.3297
+[1089] [LASER][TEXT][ADD] scale=5 "25.9216.01.S01.004 Testero #8  | Esp. 8 mm  |  2 ud.  |  Acero S275JR" @ 0.7461,-3.0869
+[1090] [LASER][TEXT][NAME] text=25.9216.01.S01.004 Testero #8  | Esp. 8 mm  |  2 ud.  |  Acero S275JR
+[1091] [LASER][VIEW][ADD] name=25.9216.01.S01.004 Testero #8 
+[1092] [LASER][ROW][END] espesor=8 maxHeight=0.3297 nextY=-3.2269
+[1093] [LASER][ROW][START] espesor=10
+[1094] [LASER][TEXT][ADD] scale=5 "Espesor 10 mm" @ 0.0200,-3.2269
+[1095] [LASER][NO_FLAT] file=Brida Accionado.psm -> vista principal 1:1 (mayor Range, como DFT)
+[1096] [LASER][VIEW][TRY] name=Brida Accionado path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Nueva carpeta\Brida Accionado.psm mode=principal
+[1097] [LASER][VIEW][PROBE] PSM ori=igFrontView rangeW=0.3761 rangeH=0.3324 area=0.1250
+[1098] [LASER][VIEW][PROBE] PSM ori=igTopView rangeW=0.3761 rangeH=0.0227 area=0.0085
+[1099] [LASER][VIEW][PROBE] PSM ori=igRightView rangeW=0.0227 rangeH=0.3324 area=0.0075
+[1100] [LASER][VIEW][PROBE] PSM ori=igLeftView rangeW=0.0227 rangeH=0.3324 area=0.0075
+[1101] [LASER][VIEW][INSERT] PSM principal WIN ori=igFrontView area=0.1250
+[1102] [LASER][VIEW][RANGE] w=0.3761 h=0.3324
+[1103] [LASER][VIEW][ADD] file=Brida Accionado.psm scale=1
+[1104] [LASER][VIEW][RANGE] name=Brida Accionado x1=0.1400 y1=-3.5593 x2=0.5161 y2=-3.2269
+[1105] [LASER][ROW][PIECE] name=Brida Accionado x=0.1400 y=-3.2269 rangeW=0.3761 rangeH=0.3324
+[1106] [LASER][TEXT][ADD] scale=5 "Brida Accionado | Esp. 10 mm  |  2 ud.  |  Acero S275JR" @ 0.3280,-3.6193
+[1107] [LASER][TEXT][NAME] text=Brida Accionado | Esp. 10 mm  |  2 ud.  |  Acero S275JR
+[1108] [LASER][VIEW][ADD] name=Brida Accionado
+[1109] [LASER][NO_FLAT] file=Nervios bancada mtr.psm -> vista principal 1:1 (mayor Range, como DFT)
+[1110] [LASER][VIEW][TRY] name=Nervios bancada mtr path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\Nervios bancada mtr.psm mode=principal
+[1111] [LASER][VIEW][PROBE] PSM ori=igFrontView rangeW=0.6789 rangeH=0.1297 area=0.0881
+[1112] [LASER][VIEW][PROBE] PSM ori=igTopView rangeW=0.6789 rangeH=0.0227 area=0.0154
+[1113] [LASER][VIEW][PROBE] PSM ori=igRightView rangeW=0.0227 rangeH=0.1297 area=0.0029
+[1114] [LASER][VIEW][PROBE] PSM ori=igLeftView rangeW=0.0227 rangeH=0.1297 area=0.0029
+[1115] [LASER][VIEW][INSERT] PSM principal WIN ori=igFrontView area=0.0881
+[1116] [LASER][VIEW][RANGE] w=0.6789 h=0.1297
+[1117] [LASER][VIEW][ADD] file=Nervios bancada mtr.psm scale=1
+[1118] [LASER][VIEW][RANGE] name=Nervios bancada mtr x1=0.5661 y1=-3.3566 x2=1.2450 y2=-3.2269
+[1119] [LASER][ROW][PIECE] name=Nervios bancada mtr x=0.5661 y=-3.2269 rangeW=0.6789 rangeH=0.1297
+[1120] [LASER][TEXT][ADD] scale=5 "Nervios bancada mtr | Esp. 10 mm  |  2 ud.  |  Acero S275JR" @ 0.9055,-3.4166
+[1121] [LASER][TEXT][NAME] text=Nervios bancada mtr | Esp. 10 mm  |  2 ud.  |  Acero S275JR
+[1122] [LASER][VIEW][ADD] name=Nervios bancada mtr
+[1123] [LASER][ROW][END] espesor=10 maxHeight=0.3324 nextY=-3.7593
+[1124] [LASER][ROW][START] espesor=12
+[1125] [LASER][TEXT][ADD] scale=5 "Espesor 12 mm" @ 0.0200,-3.7593
+[1126] [LASER][NO_FLAT] file=Chapa Mtr 12  mts.psm -> vista principal 1:1 (mayor Range, como DFT)
+[1127] [LASER][VIEW][TRY] name=Chapa Mtr 12  mts path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\Chapa Mtr 12  mts.psm mode=principal
+[1128] [LASER][VIEW][PROBE] PSM ori=igFrontView rangeW=0.3377 rangeH=0.0277 area=0.0094
+[1129] [LASER][VIEW][PROBE] PSM ori=igTopView rangeW=0.3377 rangeH=0.2927 area=0.0988
+[1130] [LASER][VIEW][PROBE] PSM ori=igRightView rangeW=0.2927 rangeH=0.0277 area=0.0081
+[1131] [LASER][VIEW][PROBE] PSM ori=igLeftView rangeW=0.2927 rangeH=0.0277 area=0.0081
+[1132] [LASER][VIEW][INSERT] PSM principal WIN ori=igTopView area=0.0988
+[1133] [LASER][VIEW][RANGE] w=0.3377 h=0.2927
+[1134] [LASER][VIEW][ADD] file=Chapa Mtr 12  mts.psm scale=1
+[1135] [LASER][VIEW][RANGE] name=Chapa Mtr 12  mts x1=0.1400 y1=-4.0520 x2=0.4777 y2=-3.7593
+[1136] [LASER][ROW][PIECE] name=Chapa Mtr 12  mts x=0.1400 y=-3.7593 rangeW=0.3377 rangeH=0.2927
+[1137] [LASER][TEXT][ADD] scale=5 "Chapa Mtr 12  mts | Esp. 12 mm  |  1 ud.  |  Acero S275JR" @ 0.3089,-4.1120
+[1138] [LASER][TEXT][NAME] text=Chapa Mtr 12  mts | Esp. 12 mm  |  1 ud.  |  Acero S275JR
+[1139] [LASER][VIEW][ADD] name=Chapa Mtr 12  mts
+[1140] [LASER][ROW][END] espesor=12 maxHeight=0.2927 nextY=-4.2520
+[1141] [LASER][SUMMARY] par=0 psm=14 included=14 totalQty=62
+[1142] [LASER][SUMMARY][BEND] count=0
+[1143] [LASER][SUMMARY][THICKNESS] espesor=3 count=3 qty=5
+[1144] [LASER][SUMMARY][THICKNESS] espesor=8 count=2 qty=8
+[1145] [LASER][SUMMARY][THICKNESS] espesor=6 count=1 qty=28
+[1146] [LASER][SUMMARY][THICKNESS] espesor=2 count=5 qty=16
+[1147] [LASER][SUMMARY][THICKNESS] espesor=10 count=2 qty=4
+[1148] [LASER][SUMMARY][THICKNESS] espesor=12 count=1 qty=1
+[1149] [LASER][DFT][VIEWS_AFTER] count=14
+[EX] GenerateLaserCutSheet: ArgumentException -> El parámetro no es correcto. (Excepción de HRESULT: 0x80070057 (E_INVALIDARG))
+[1150] [LASER][EXIT]
+[1151] [LASER][CONFIRM][DFT_CREATED] user=YES
+[1152] [LASER][DFT][CREATE]
+[1153] [LASER][DFT][VIEWS_BEFORE] count=0
+[1154] [LASER][COORD] row advance: nextRowTop = currentRowTop - maxRowHeight - LaserRowGapY (Y decrece hacia abajo en hoja)
+[1155] [LASER][ROW][START] espesor=2
+[1156] [LASER][TEXT][ADD] scale=5 "Espesor 2 mm" @ 0.0200,0.0200
+[1157] [LASER][VIEW][TRY] name=Bandeja Superior Grande path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S03 BANDEJAS\Bandeja Superior Grande.psm mode=flat
+[1158] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[1159] [LASER][VIEW][RANGE] w=0.9207 h=0.4329
+[1160] [LASER][VIEW][ADD] file=Bandeja Superior Grande.psm scale=1
+[1161] [LASER][VIEW][RANGE] name=Bandeja Superior Grande x1=0.1400 y1=-0.4129 x2=1.0607 y2=0.0200
+[1162] [LASER][ROW][PIECE] name=Bandeja Superior Grande x=0.1400 y=0.0200 rangeW=0.9207 rangeH=0.4329
+[1163] [LASER][TEXT][ADD] scale=5 "Bandeja Superior Grande | Esp. 2 mm  |  8 ud.  |  Acero S275JR" @ 0.6004,-0.4729
+[1164] [LASER][TEXT][NAME] text=Bandeja Superior Grande | Esp. 2 mm  |  8 ud.  |  Acero S275JR
+[1165] [LASER][VIEW][ADD] name=Bandeja Superior Grande
+[1166] [LASER][VIEW][TRY] name=Bandeja Superior grande con pliegue path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Bandeja Superior grande con pliegue.psm mode=flat
+[1167] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[1168] [LASER][VIEW][RANGE] w=0.4329 h=0.9589
+[1169] [LASER][VIEW][ADD] file=Bandeja Superior grande con pliegue.psm scale=1
+[1170] [LASER][VIEW][RANGE] name=Bandeja Superior grande con pliegue x1=1.1107 y1=-0.9389 x2=1.5436 y2=0.0200
+[1171] [LASER][ROW][PIECE] name=Bandeja Superior grande con pliegue x=1.1107 y=0.0200 rangeW=0.4329 rangeH=0.9589
+[1172] [LASER][TEXT][ADD] scale=5 "Bandeja Superior grande con pliegue | Esp. 2 mm  |  3 ud.  |  Acero S275JR" @ 1.3272,-0.9989
+[1173] [LASER][TEXT][NAME] text=Bandeja Superior grande con pliegue | Esp. 2 mm  |  3 ud.  |  Acero S275JR
+[1174] [LASER][VIEW][ADD] name=Bandeja Superior grande con pliegue
+[1175] [LASER][VIEW][TRY] name=Bandeja Superior Mediana path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S03 BANDEJAS\Bandeja Superior Mediana.psm mode=flat
+[1176] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[1177] [LASER][VIEW][RANGE] w=0.9607 h=0.4329
+[1178] [LASER][VIEW][ADD] file=Bandeja Superior Mediana.psm scale=1
+[1179] [LASER][VIEW][RANGE] name=Bandeja Superior Mediana x1=1.5936 y1=-0.4129 x2=2.5543 y2=0.0200
+[1180] [LASER][ROW][PIECE] name=Bandeja Superior Mediana x=1.5936 y=0.0200 rangeW=0.9607 rangeH=0.4329
+[1181] [LASER][TEXT][ADD] scale=5 "Bandeja Superior Mediana | Esp. 2 mm  |  1 ud.  |  Acero S275JR" @ 2.0740,-0.4729
+[1182] [LASER][TEXT][NAME] text=Bandeja Superior Mediana | Esp. 2 mm  |  1 ud.  |  Acero S275JR
+[1183] [LASER][VIEW][ADD] name=Bandeja Superior Mediana
+[1184] [LASER][VIEW][TRY] name=Bandeja Superior Pequeña path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S03 BANDEJAS\Bandeja Superior Pequeña.psm mode=flat
+[1185] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[1186] [LASER][VIEW][RANGE] w=0.4329 h=0.2655
+[1187] [LASER][VIEW][ADD] file=Bandeja Superior Pequeña.psm scale=1
+[1188] [LASER][VIEW][RANGE] name=Bandeja Superior Pequeña x1=2.6043 y1=-0.2455 x2=3.0372 y2=0.0200
+[1189] [LASER][ROW][PIECE] name=Bandeja Superior Pequeña x=2.6043 y=0.0200 rangeW=0.4329 rangeH=0.2655
+[1190] [LASER][TEXT][ADD] scale=5 "Bandeja Superior Pequeña | Esp. 2 mm  |  3 ud.  |  Acero S275JR" @ 2.8208,-0.3055
+[1191] [LASER][TEXT][NAME] text=Bandeja Superior Pequeña | Esp. 2 mm  |  3 ud.  |  Acero S275JR
+[1192] [LASER][VIEW][ADD] name=Bandeja Superior Pequeña
+[1193] [LASER][VIEW][TRY] name=Bandeja Superior Pequeña inicial d e12 mts path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S03 BANDEJAS\Bandeja Superior Pequeña inicial d e12 mts.psm mode=flat
+[1194] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[1195] [LASER][VIEW][RANGE] w=0.2787 h=0.4329
+[1196] [LASER][VIEW][ADD] file=Bandeja Superior Pequeña inicial d e12 mts.psm scale=1
+[1197] [LASER][VIEW][RANGE] name=Bandeja Superior Pequeña inicial d e12 mts x1=3.0872 y1=-0.4129 x2=3.3659 y2=0.0200
+[1198] [LASER][ROW][PIECE] name=Bandeja Superior Pequeña inicial d e12 mts x=3.0872 y=0.0200 rangeW=0.2787 rangeH=0.4329
+[1199] [LASER][TEXT][ADD] scale=5 "Bandeja Superior Pequeña inicial d e12 mts | Esp. 2 mm  |  1 ud.  |  Acero S275JR" @ 3.2266,-0.4729
+[1200] [LASER][TEXT][NAME] text=Bandeja Superior Pequeña inicial d e12 mts | Esp. 2 mm  |  1 ud.  |  Acero S275JR
+[1201] [LASER][VIEW][ADD] name=Bandeja Superior Pequeña inicial d e12 mts
+[1202] [LASER][ROW][END] espesor=2 maxHeight=0.9589 nextY=-1.1389
+[1203] [LASER][ROW][START] espesor=3
+[1204] [LASER][TEXT][ADD] scale=5 "Espesor 3 mm" @ 0.0200,-1.1389
+[1205] [LASER][VIEW][TRY] name=25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO.psm mode=flat
+[1206] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[1207] [LASER][VIEW][RANGE] w=3.0127 h=0.8518
+[1208] [LASER][VIEW][ADD] file=25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO.psm scale=1
+[1209] [LASER][VIEW][RANGE] name=25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO x1=0.1400 y1=-1.9907 x2=3.1527 y2=-1.1389
+[1210] [LASER][ROW][PIECE] name=25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO x=0.1400 y=-1.1389 rangeW=3.0127 rangeH=0.8518
+[1211] [LASER][TEXT][ADD] scale=5 "25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO | Esp. 3 mm  |  1 ud.  |  Acero S275JR" @ 1.6464,-2.0507
+[1212] [LASER][TEXT][NAME] text=25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO | Esp. 3 mm  |  1 ud.  |  Acero S275JR
+[1213] [LASER][VIEW][ADD] name=25.----.----.S0-.00- Canal Artesa L=3000x #3 CON AGUJERO
+[1214] [LASER][VIEW][TRY] name=25.----.----.S0-.00- Canal Artesa L=3000x #4 path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\25.----.----.S0-.00- Canal Artesa L=3000x #4.psm mode=flat
+[1215] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[1216] [LASER][VIEW][RANGE] w=3.0127 h=0.8518
+[1217] [LASER][VIEW][ADD] file=25.----.----.S0-.00- Canal Artesa L=3000x #4.psm scale=1
+[1218] [LASER][VIEW][RANGE] name=25.----.----.S0-.00- Canal Artesa L=3000x #4 x1=3.2027 y1=-1.9907 x2=6.2154 y2=-1.1389
+[1219] [LASER][ROW][PIECE] name=25.----.----.S0-.00- Canal Artesa L=3000x #4 x=3.2027 y=-1.1389 rangeW=3.0127 rangeH=0.8518
+[1220] [LASER][TEXT][ADD] scale=5 "25.----.----.S0-.00- Canal Artesa L=3000x #4 | Esp. 3 mm  |  3 ud.  |  Acero S275JR" @ 4.7091,-2.0507
+[1221] [LASER][TEXT][NAME] text=25.----.----.S0-.00- Canal Artesa L=3000x #4 | Esp. 3 mm  |  3 ud.  |  Acero S275JR
+[1222] [LASER][VIEW][ADD] name=25.----.----.S0-.00- Canal Artesa L=3000x #4
+[1223] [LASER][VIEW][TRY] name=Boca de Salida 12 MTS path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\Boca de Salida 12 MTS.psm mode=flat
+[1224] [LASER][VIEW][INSERT] PSM flat AddSheetMetalView
+[1225] [LASER][VIEW][RANGE] w=0.3127 h=1.0956
+[1226] [LASER][VIEW][ADD] file=Boca de Salida 12 MTS.psm scale=1
+[1227] [LASER][VIEW][RANGE] name=Boca de Salida 12 MTS x1=6.2654 y1=-2.2345 x2=6.5781 y2=-1.1389
+[1228] [LASER][ROW][PIECE] name=Boca de Salida 12 MTS x=6.2654 y=-1.1389 rangeW=0.3127 rangeH=1.0956
+[1229] [LASER][TEXT][ADD] scale=5 "Boca de Salida 12 MTS | Esp. 3 mm  |  1 ud.  |  Acero S275JR" @ 6.4218,-2.2945
+[1230] [LASER][TEXT][NAME] text=Boca de Salida 12 MTS | Esp. 3 mm  |  1 ud.  |  Acero S275JR
+[1231] [LASER][VIEW][ADD] name=Boca de Salida 12 MTS
+[1232] [LASER][ROW][END] espesor=3 maxHeight=1.0956 nextY=-2.4345
+[1233] [LASER][ROW][START] espesor=6
+[1234] [LASER][TEXT][ADD] scale=5 "Espesor 6 mm" @ 0.0200,-2.4345
+[1235] [LASER][NO_FLAT] file=25.9216.01.S02.001 Asa Bandejas.psm -> vista principal 1:1 (mayor Range, como DFT)
+[1236] [LASER][VIEW][TRY] name=25.9216.01.S02.001 Asa Bandejas path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S03 BANDEJAS\25.9216.01.S02.001 Asa Bandejas.psm mode=principal
+[1237] [LASER][VIEW][PROBE] PSM ori=igFrontView rangeW=0.1827 rangeH=0.0627 area=0.0115
+[1238] [LASER][VIEW][PROBE] PSM ori=igTopView rangeW=0.1827 rangeH=0.0187 area=0.0034
+[1239] [LASER][VIEW][PROBE] PSM ori=igRightView rangeW=0.0187 rangeH=0.0627 area=0.0012
+[1240] [LASER][VIEW][PROBE] PSM ori=igLeftView rangeW=0.0187 rangeH=0.0627 area=0.0012
+[1241] [LASER][VIEW][INSERT] PSM principal WIN ori=igFrontView area=0.0115
+[1242] [LASER][VIEW][RANGE] w=0.1827 h=0.0627
+[1243] [LASER][VIEW][ADD] file=25.9216.01.S02.001 Asa Bandejas.psm scale=1
+[1244] [LASER][VIEW][RANGE] name=25.9216.01.S02.001 Asa Bandejas x1=0.1400 y1=-2.4972 x2=0.3227 y2=-2.4345
+[1245] [LASER][ROW][PIECE] name=25.9216.01.S02.001 Asa Bandejas x=0.1400 y=-2.4345 rangeW=0.1827 rangeH=0.0627
+[1246] [LASER][TEXT][ADD] scale=5 "25.9216.01.S02.001 Asa Bandejas | Esp. 6 mm  |  28 ud.  |  Acero S275JR" @ 0.2313,-2.5572
+[1247] [LASER][TEXT][NAME] text=25.9216.01.S02.001 Asa Bandejas | Esp. 6 mm  |  28 ud.  |  Acero S275JR
+[1248] [LASER][VIEW][ADD] name=25.9216.01.S02.001 Asa Bandejas
+[1249] [LASER][ROW][END] espesor=6 maxHeight=0.0627 nextY=-2.6972
+[1250] [LASER][ROW][START] espesor=8
+[1251] [LASER][TEXT][ADD] scale=5 "Espesor 8 mm" @ 0.0200,-2.6972
+[1252] [LASER][NO_FLAT] file=25.9216.01.S01.003 Testero intermedios#8 .psm -> vista principal 1:1 (mayor Range, como DFT)
+[1253] [LASER][VIEW][TRY] name=25.9216.01.S01.003 Testero intermedios#8  path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.003 Testero intermedios#8 .psm mode=principal
+[1254] [LASER][VIEW][PROBE] PSM ori=igFrontView rangeW=0.3707 rangeH=0.3267 area=0.1211
+[1255] [LASER][VIEW][PROBE] PSM ori=igTopView rangeW=0.3707 rangeH=0.0207 area=0.0077
+[1256] [LASER][VIEW][PROBE] PSM ori=igRightView rangeW=0.0207 rangeH=0.3267 area=0.0068
+[1257] [LASER][VIEW][PROBE] PSM ori=igLeftView rangeW=0.0207 rangeH=0.3267 area=0.0068
+[1258] [LASER][VIEW][INSERT] PSM principal WIN ori=igFrontView area=0.1211
+[1259] [LASER][VIEW][RANGE] w=0.3707 h=0.3267
+[1260] [LASER][VIEW][ADD] file=25.9216.01.S01.003 Testero intermedios#8 .psm scale=1
+[1261] [LASER][VIEW][RANGE] name=25.9216.01.S01.003 Testero intermedios#8  x1=0.1400 y1=-3.0240 x2=0.5107 y2=-2.6972
+[1262] [LASER][ROW][PIECE] name=25.9216.01.S01.003 Testero intermedios#8  x=0.1400 y=-2.6972 rangeW=0.3707 rangeH=0.3267
+[1263] [LASER][TEXT][ADD] scale=5 "25.9216.01.S01.003 Testero intermedios#8  | Esp. 8 mm  |  6 ud.  |  Acero S275JR" @ 0.3254,-3.0840
+[1264] [LASER][TEXT][NAME] text=25.9216.01.S01.003 Testero intermedios#8  | Esp. 8 mm  |  6 ud.  |  Acero S275JR
+[1265] [LASER][VIEW][ADD] name=25.9216.01.S01.003 Testero intermedios#8 
+[1266] [LASER][NO_FLAT] file=25.9216.01.S01.004 Testero #8 .psm -> vista principal 1:1 (mayor Range, como DFT)
+[1267] [LASER][VIEW][TRY] name=25.9216.01.S01.004 Testero #8  path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_01 7 mts\P9216_01_CAD_3D\S01 CAMISA\25.9216.01.S01.004 Testero #8 .psm mode=principal
+[1268] [LASER][VIEW][PROBE] PSM ori=igFrontView rangeW=0.3707 rangeH=0.3297 area=0.1222
+[1269] [LASER][VIEW][PROBE] PSM ori=igTopView rangeW=0.3707 rangeH=0.0207 area=0.0077
+[1270] [LASER][VIEW][PROBE] PSM ori=igRightView rangeW=0.0207 rangeH=0.3297 area=0.0068
+[1271] [LASER][VIEW][PROBE] PSM ori=igLeftView rangeW=0.0207 rangeH=0.3297 area=0.0068
+[1272] [LASER][VIEW][INSERT] PSM principal WIN ori=igFrontView area=0.1222
+[1273] [LASER][VIEW][RANGE] w=0.3707 h=0.3297
+[1274] [LASER][VIEW][ADD] file=25.9216.01.S01.004 Testero #8 .psm scale=1
+[1275] [LASER][VIEW][RANGE] name=25.9216.01.S01.004 Testero #8  x1=0.5607 y1=-3.0269 x2=0.9314 y2=-2.6972
+[1276] [LASER][ROW][PIECE] name=25.9216.01.S01.004 Testero #8  x=0.5607 y=-2.6972 rangeW=0.3707 rangeH=0.3297
+[1277] [LASER][TEXT][ADD] scale=5 "25.9216.01.S01.004 Testero #8  | Esp. 8 mm  |  2 ud.  |  Acero S275JR" @ 0.7461,-3.0869
+[1278] [LASER][TEXT][NAME] text=25.9216.01.S01.004 Testero #8  | Esp. 8 mm  |  2 ud.  |  Acero S275JR
+[1279] [LASER][VIEW][ADD] name=25.9216.01.S01.004 Testero #8 
+[1280] [LASER][ROW][END] espesor=8 maxHeight=0.3297 nextY=-3.2269
+[1281] [LASER][ROW][START] espesor=10
+[1282] [LASER][TEXT][ADD] scale=5 "Espesor 10 mm" @ 0.0200,-3.2269
+[1283] [LASER][NO_FLAT] file=Brida Accionado.psm -> vista principal 1:1 (mayor Range, como DFT)
+[1284] [LASER][VIEW][TRY] name=Brida Accionado path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Nueva carpeta\Brida Accionado.psm mode=principal
+[1285] [LASER][VIEW][PROBE] PSM ori=igFrontView rangeW=0.3761 rangeH=0.3324 area=0.1250
+[1286] [LASER][VIEW][PROBE] PSM ori=igTopView rangeW=0.3761 rangeH=0.0227 area=0.0085
+[1287] [LASER][VIEW][PROBE] PSM ori=igRightView rangeW=0.0227 rangeH=0.3324 area=0.0075
+[1288] [LASER][VIEW][PROBE] PSM ori=igLeftView rangeW=0.0227 rangeH=0.3324 area=0.0075
+[1289] [LASER][VIEW][INSERT] PSM principal WIN ori=igFrontView area=0.1250
+[1290] [LASER][VIEW][RANGE] w=0.3761 h=0.3324
+[1291] [LASER][VIEW][ADD] file=Brida Accionado.psm scale=1
+[1292] [LASER][VIEW][RANGE] name=Brida Accionado x1=0.1400 y1=-3.5593 x2=0.5161 y2=-3.2269
+[1293] [LASER][ROW][PIECE] name=Brida Accionado x=0.1400 y=-3.2269 rangeW=0.3761 rangeH=0.3324
+[1294] [LASER][TEXT][ADD] scale=5 "Brida Accionado | Esp. 10 mm  |  2 ud.  |  Acero S275JR" @ 0.3280,-3.6193
+[1295] [LASER][TEXT][NAME] text=Brida Accionado | Esp. 10 mm  |  2 ud.  |  Acero S275JR
+[1296] [LASER][VIEW][ADD] name=Brida Accionado
+[1297] [LASER][NO_FLAT] file=Nervios bancada mtr.psm -> vista principal 1:1 (mayor Range, como DFT)
+[1298] [LASER][VIEW][TRY] name=Nervios bancada mtr path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\Sinfin 12 mts- 2 ud\Nervios bancada mtr.psm mode=principal
+[1299] [LASER][VIEW][PROBE] PSM ori=igFrontView rangeW=0.6789 rangeH=0.1297 area=0.0881
+[1300] [LASER][VIEW][PROBE] PSM ori=igTopView rangeW=0.6789 rangeH=0.0227 area=0.0154
+[1301] [LASER][VIEW][PROBE] PSM ori=igRightView rangeW=0.0227 rangeH=0.1297 area=0.0029
+[1302] [LASER][VIEW][PROBE] PSM ori=igLeftView rangeW=0.0227 rangeH=0.1297 area=0.0029
+[1303] [LASER][VIEW][INSERT] PSM principal WIN ori=igFrontView area=0.0881
+[1304] [LASER][VIEW][RANGE] w=0.6789 h=0.1297
+[1305] [LASER][VIEW][ADD] file=Nervios bancada mtr.psm scale=1
+[1306] [LASER][VIEW][RANGE] name=Nervios bancada mtr x1=0.5661 y1=-3.3566 x2=1.2450 y2=-3.2269
+[1307] [LASER][ROW][PIECE] name=Nervios bancada mtr x=0.5661 y=-3.2269 rangeW=0.6789 rangeH=0.1297
+[1308] [LASER][TEXT][ADD] scale=5 "Nervios bancada mtr | Esp. 10 mm  |  2 ud.  |  Acero S275JR" @ 0.9055,-3.4166
+[1309] [LASER][TEXT][NAME] text=Nervios bancada mtr | Esp. 10 mm  |  2 ud.  |  Acero S275JR
+[1310] [LASER][VIEW][ADD] name=Nervios bancada mtr
+[1311] [LASER][ROW][END] espesor=10 maxHeight=0.3324 nextY=-3.7593
+[1312] [LASER][ROW][START] espesor=12
+[1313] [LASER][TEXT][ADD] scale=5 "Espesor 12 mm" @ 0.0200,-3.7593
+[1314] [LASER][NO_FLAT] file=Chapa Mtr 12  mts.psm -> vista principal 1:1 (mayor Range, como DFT)
+[1315] [LASER][VIEW][TRY] name=Chapa Mtr 12  mts path=\\nas_conrad\MEGA\Conrad\3 - OFICINA TECNICA\1 PEDIDOS\CLIENTES\25-CADEBRO\AÑO 2025\P9216 4 Tornillos Sinfines 12 y 7 mts\P9216_02 12 mts\P9216_02_CAD_3D\S01 CAMISA\Chapa Mtr 12  mts.psm mode=principal
+[1316] [LASER][VIEW][PROBE] PSM ori=igFrontView rangeW=0.3377 rangeH=0.0277 area=0.0094
+[1317] [LASER][VIEW][PROBE] PSM ori=igTopView rangeW=0.3377 rangeH=0.2927 area=0.0988
+[1318] [LASER][VIEW][PROBE] PSM ori=igRightView rangeW=0.2927 rangeH=0.0277 area=0.0081
+[1319] [LASER][VIEW][PROBE] PSM ori=igLeftView rangeW=0.2927 rangeH=0.0277 area=0.0081
+[1320] [LASER][VIEW][INSERT] PSM principal WIN ori=igTopView area=0.0988
+[1321] [LASER][VIEW][RANGE] w=0.3377 h=0.2927
+[1322] [LASER][VIEW][ADD] file=Chapa Mtr 12  mts.psm scale=1
+[1323] [LASER][VIEW][RANGE] name=Chapa Mtr 12  mts x1=0.1400 y1=-4.0520 x2=0.4777 y2=-3.7593
+[1324] [LASER][ROW][PIECE] name=Chapa Mtr 12  mts x=0.1400 y=-3.7593 rangeW=0.3377 rangeH=0.2927
+[1325] [LASER][TEXT][ADD] scale=5 "Chapa Mtr 12  mts | Esp. 12 mm  |  1 ud.  |  Acero S275JR" @ 0.3089,-4.1120
+[1326] [LASER][TEXT][NAME] text=Chapa Mtr 12  mts | Esp. 12 mm  |  1 ud.  |  Acero S275JR
+[1327] [LASER][VIEW][ADD] name=Chapa Mtr 12  mts
+[1328] [LASER][ROW][END] espesor=12 maxHeight=0.2927 nextY=-4.2520
+[1329] [LASER][SUMMARY] par=0 psm=14 included=14 totalQty=62
+[1330] [LASER][SUMMARY][BEND] count=0
+[1331] [LASER][SUMMARY][THICKNESS] espesor=3 count=3 qty=5
+[1332] [LASER][SUMMARY][THICKNESS] espesor=8 count=2 qty=8
+[1333] [LASER][SUMMARY][THICKNESS] espesor=6 count=1 qty=28
+[1334] [LASER][SUMMARY][THICKNESS] espesor=2 count=5 qty=16
+[1335] [LASER][SUMMARY][THICKNESS] espesor=10 count=2 qty=4
+[1336] [LASER][SUMMARY][THICKNESS] espesor=12 count=1 qty=1
+[1337] [LASER][DFT][VIEWS_AFTER] count=14
+[EX] GenerateLaserCutSheet: ArgumentException -> El parámetro no es correcto. (Excepción de HRESULT: 0x80070057 (E_INVALIDARG))
+[1338] [LASER][EXIT]
+[1339] [UI][SOLIDEDGE][FOREGROUND] ok created=True
+[1340] Selección manual ASM (estricta): marcados=43 (ASM raíz=Sí, PAR/PSM=36, sub-ASM=6); desmarcados PAR/PSM=11, sub-ASM=1; total componentes=55. Las piezas desmarcadas NO se procesan.
+[1341] [ASM][SELECTION] ASM raíz marcado: se generará también el plano del ensamblaje completo con el motor de vistas (vista base + AddByFold + ISO).
+[1342] [DIM] Config desde UI: EnableAutoDimensioning=True (chkAutoDimensioning=True, RunUnitHorizontalExterior=False), AutoDimensioningMotor=LegacyV02IsolatedCopy, EnableSesdkPostDimensionIntrospection=True, PreferSweepAllDrawingDimensions=True, EnableDrawingViewDimensioningLab=False
+[1343] [PROPS][UI] Título modo=Manual, plantillas diagnóstico=False
