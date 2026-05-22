@@ -1,0 +1,31 @@
+---
+description: Cómo compilar el proyecto Extraer_dft_dxf_flatdxf
+alwaysApply: true
+---
+
+# Compilación del proyecto
+
+Este proyecto VB.NET 4.8 se compila con MSBuild de Visual Studio 18 Insiders ya instalado en la máquina del usuario.
+
+## Ruta de MSBuild
+
+```
+C:\Program Files\Microsoft Visual Studio\18\Insiders\MSBuild\Current\Bin\MSBuild.exe
+```
+
+No usar `dotnet build` (es un proyecto de .NET Framework con referencias COM de Solid Edge).
+
+## Comando estándar de build (Debug AnyCPU)
+
+```powershell
+& 'C:\Program Files\Microsoft Visual Studio\18\Insiders\MSBuild\Current\Bin\MSBuild.exe' Extraer_dft_dxf_flatdxf.vbproj /t:Build /p:Configuration=Debug /p:Platform=AnyCPU /nologo /v:minimal /m
+```
+
+Salida esperada: `bin\Debug\Extraer_dft_dxf_flatdxf.exe`.
+
+## Notas
+
+- Tras cualquier cambio en `*.vb` (UI, Services, DraftGenerator, etc.) compilar con este comando para verificar.
+- El warning `BC42309` sobre `Labs.DimLabMode` en `GenerationEngineRuntime.vb` es preexistente y se puede ignorar.
+- El comando requiere `required_permissions: ["all"]` (sale del sandbox por leer Program Files).
+- Usar `block_until_ms` ≥ 60000 (la primera compilación de la sesión puede tardar ~5–7 s; sucesivas ~2 s).

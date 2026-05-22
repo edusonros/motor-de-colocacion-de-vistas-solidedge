@@ -1,0 +1,24 @@
+---
+description: Documentación Solid Edge SDK local (COM, Draft, DVGeometry, cotas)
+globs: "**/*.vb"
+alwaysApply: false
+---
+
+# Solid Edge SDK (fuente prioritaria)
+
+Para API COM de Solid Edge (Draft, DrawingView, Dimensions, DVLine2d, PartsList, PropertySets, transformaciones Sheet/View, `AddDistanceBetweenObjects`, `AddLength`, etc.), la documentación **principal y obligatoria** está en la copia HTML del proyecto:
+
+`docs/SDK_HTML`
+
+**Índice de temas:** en el mismo directorio existe `Lista.txt`, inventario **completo** de entradas (HTML y recursos relacionados presentes ahí). Úsalo para localizar rápido la página correcta (`SolidEdgeDraft~PartsList~GetListOfSavedSettings.html`, etc.) antes de asumir nombres de fichero.
+
+## Reglas
+
+1. No inventar métodos, propiedades ni firmas COM no reflejados en esa documentación.
+2. No asumir tipos Variant/Object ni enumeraciones sin comprobarlo en el SDK HTML o en el código ya acoplado a tipos importados.
+3. Si algo no aparece en `docs/SDK_HTML`, indicarlo en comentarios o logs como: **NO CONFIRMADO EN SDK**.
+4. Ante `COMException`: registrar método u operación concreta, tipo de objeto COM implicado, HRESULT (`0x...`) y solicitar verificación contra el HTML del SDK cuando falte especificación exacta.
+
+## Logs de diagnóstico
+
+Las trazas de ejecución, auditoría DFT, geometría y errores COM se escriben en `docs/logs/` (ver `RunDiagnosticsContext`, `Logger`).

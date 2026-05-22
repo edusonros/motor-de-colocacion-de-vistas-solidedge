@@ -31,6 +31,7 @@ Partial Public Class MainForm
     Private _btnRunDimHoleV2 As Button
     Private _btnRunDimPatternV21 As Button
     Private _btnRunDimPatternV21Create As Button
+    Private _btnRunDimPatternV3ChooseCreate As Button
     Private _btnRunDimPatternV22Probe As Button
     Private _btnRunDimPatternV22AnchorProbe As Button
     Private _dimAuditLoadedPath As String = ""
@@ -78,10 +79,11 @@ Partial Public Class MainForm
         _btnRunDimCoreV1 = New Button With {.Name = "btnRunDimCoreV1", .Text = "Probar DIMCORE V1", .MinimumSize = New Size(170, 34), .AutoSize = True}
         _btnRunDimHoleV2 = New Button With {.Name = "btnRunDimHoleV2", .Text = "Probar agujeros DIMCORE V2", .MinimumSize = New Size(220, 34), .AutoSize = True}
         _btnRunDimPatternV21 = New Button With {.Name = "btnRunDimPatternV21", .Text = "Preview plan patrón agujeros V3.0", .MinimumSize = New Size(250, 34), .AutoSize = True}
-        _btnRunDimPatternV21Create = New Button With {.Name = "btnRunDimPatternV21Create", .Text = "Crear patrón agujeros V3.0", .MinimumSize = New Size(220, 34), .AutoSize = True}
+        _btnRunDimPatternV21Create = New Button With {.Name = "btnRunDimPatternV21Create", .Text = "Acotar DFT cargado V3.0", .MinimumSize = New Size(220, 34), .AutoSize = True}
+        _btnRunDimPatternV3ChooseCreate = New Button With {.Name = "btnRunDimPatternV3ChooseCreate", .Text = "Elegir DFT y acotar V3.0", .MinimumSize = New Size(230, 34), .AutoSize = True}
         _btnRunDimPatternV22Probe = New Button With {.Name = "btnRunDimPatternV22Probe", .Text = "Lab cota patrón V2.2", .MinimumSize = New Size(190, 34), .AutoSize = True}
         _btnRunDimPatternV22AnchorProbe = New Button With {.Name = "btnRunDimPatternV22AnchorProbe", .Text = "Lab anclaje centros V2.2", .MinimumSize = New Size(210, 34), .AutoSize = True}
-        buttons.Controls.AddRange({_btnDimAuditLoadDft, _btnDimAuditExtract, _btnDimAuditExportCsv, _btnDimAuditOpenLogs, _btnTestDvLine2dCoords, _btnExtractDvGeom2Lines, _btnRunDimCoreV1, _btnRunDimHoleV2, _btnRunDimPatternV21, _btnRunDimPatternV21Create, _btnRunDimPatternV22Probe, _btnRunDimPatternV22AnchorProbe})
+        buttons.Controls.AddRange({_btnDimAuditLoadDft, _btnDimAuditExtract, _btnDimAuditExportCsv, _btnDimAuditOpenLogs, _btnTestDvLine2dCoords, _btnExtractDvGeom2Lines, _btnRunDimCoreV1, _btnRunDimHoleV2, _btnRunDimPatternV21, _btnRunDimPatternV21Create, _btnRunDimPatternV3ChooseCreate, _btnRunDimPatternV22Probe, _btnRunDimPatternV22AnchorProbe})
 
         _lblDimAuditStatus = New Label With {.Text = "Estado: Sin DFT", .Dock = DockStyle.Fill, .AutoEllipsis = True, .TextAlign = ContentAlignment.MiddleLeft}
         _lblDimAuditPath = New Label With {.Text = "Ruta DFT: (sin cargar)", .Dock = DockStyle.Fill, .AutoEllipsis = True, .TextAlign = ContentAlignment.MiddleLeft}
@@ -127,6 +129,7 @@ Partial Public Class MainForm
         AddHandler _btnRunDimHoleV2.Click, AddressOf btnRunDimHoleV2_Click
         AddHandler _btnRunDimPatternV21.Click, AddressOf btnRunDimPatternV21_Click
         AddHandler _btnRunDimPatternV21Create.Click, AddressOf btnRunDimPatternV21Create_Click
+        AddHandler _btnRunDimPatternV3ChooseCreate.Click, AddressOf btnRunDimPatternV3ChooseCreate_Click
         AddHandler _btnRunDimPatternV22Probe.Click, AddressOf btnRunDimPatternV22Probe_Click
         AddHandler _btnRunDimPatternV22AnchorProbe.Click, AddressOf btnRunDimPatternV22AnchorProbe_Click
     End Sub
@@ -168,6 +171,32 @@ Partial Public Class MainForm
             MessageBox.Show(ex.Message, "Ensayos de Dimensioning", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
     End Sub
+
+    Private Function PromptDimPatternDftPath(title As String) As Boolean
+        Using ofd As New OpenFileDialog()
+            ofd.Title = title
+            ofd.Filter = "Solid Edge Draft (*.dft)|*.dft|Todos los archivos (*.*)|*.*"
+            If Not String.IsNullOrWhiteSpace(_dimAuditLoadedPath) Then
+                Try
+                    ofd.InitialDirectory = Path.GetDirectoryName(_dimAuditLoadedPath)
+                    ofd.FileName = Path.GetFileName(_dimAuditLoadedPath)
+                Catch
+                End Try
+            End If
+            If ofd.ShowDialog(Me) <> DialogResult.OK Then Return False
+            _dimAuditLoadedPath = ofd.FileName
+        End Using
+
+        _lblDimAuditPath.Text = "Ruta DFT: " & _dimAuditLoadedPath
+        _btnDimAuditExtract.Enabled = True
+        SetDimensionAuditStatus("DFT seleccionado para acotar")
+        Return True
+    End Function
+
+    Private Function EnsureDimPatternDftSelected() As Boolean
+        If Not String.IsNullOrWhiteSpace(_dimAuditLoadedPath) AndAlso File.Exists(_dimAuditLoadedPath) Then Return True
+        Return PromptDimPatternDftPath("Elegir DFT para acotar con DIMPATTERN V3.0")
+    End Function
 
     Private Async Sub btnDimAuditExtract_Click(sender As Object, e As EventArgs)
         If String.IsNullOrWhiteSpace(_dimAuditLoadedPath) Then
@@ -354,6 +383,7 @@ Partial Public Class MainForm
     End Function
 
     Private Async Sub btnRunDimPatternV21_Click(sender As Object, e As EventArgs)
+        If Not EnsureDimPatternDftSelected() Then Return
         _btnRunDimPatternV21.Enabled = False
         SetDimensionAuditStatus("DIMPATTERN V3.0 en modo PreviewPatternPlan...")
         Try
@@ -368,6 +398,7 @@ Partial Public Class MainForm
     End Sub
 
     Private Async Sub btnRunDimPatternV21Create_Click(sender As Object, e As EventArgs)
+        If Not EnsureDimPatternDftSelected() Then Return
         _btnRunDimPatternV21Create.Enabled = False
         SetDimensionAuditStatus("DIMPATTERN V3.0 en modo TestCreatePatternCurrentView...")
         Try
@@ -377,6 +408,23 @@ Partial Public Class MainForm
             SetDimensionAuditStatus("DIMPATTERN V3.0 creación terminada con error")
             MessageBox.Show(ex.Message, "DIMPATTERN V3.0 creación", MessageBoxButtons.OK, MessageBoxIcon.Error)
         Finally
+            _btnRunDimPatternV21Create.Enabled = True
+        End Try
+    End Sub
+
+    Private Async Sub btnRunDimPatternV3ChooseCreate_Click(sender As Object, e As EventArgs)
+        If Not PromptDimPatternDftPath("Elegir DFT y acotar con DIMPATTERN V3.0") Then Return
+        _btnRunDimPatternV3ChooseCreate.Enabled = False
+        _btnRunDimPatternV21Create.Enabled = False
+        SetDimensionAuditStatus("DIMPATTERN V3.0 acotando DFT elegido...")
+        Try
+            Dim result = Await StaComInvoker.Run(Function() RunDimPatternV21Lab(DimPatternMode.TestCreatePatternCurrentView)).ConfigureAwait(True)
+            SetDimensionAuditStatus("DIMPATTERN V3.0 DFT elegido finalizado: " & result.Reason)
+        Catch ex As Exception
+            SetDimensionAuditStatus("DIMPATTERN V3.0 DFT elegido terminado con error")
+            MessageBox.Show(ex.Message, "DIMPATTERN V3.0 elegir y acotar", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            _btnRunDimPatternV3ChooseCreate.Enabled = True
             _btnRunDimPatternV21Create.Enabled = True
         End Try
     End Sub
@@ -496,6 +544,12 @@ Partial Public Class MainForm
             _logger?.Log("[DIMPATTERN][MULTIVIEW][SUMMARY] tried=" & viewsTried.ToString(Globalization.CultureInfo.InvariantCulture) &
                          " ok=" & viewsOk.ToString(Globalization.CultureInfo.InvariantCulture) &
                          " failed=" & aggregate.FailedCount.ToString(Globalization.CultureInfo.InvariantCulture))
+            Try
+                draft.Save()
+                _logger?.Log("[DIMPATTERN][MULTIVIEW][SAVE] path=" & _dimAuditLoadedPath)
+            Catch exSave As Exception
+                _logger?.Log("[DIMPATTERN][MULTIVIEW][SAVE][WARN] " & exSave.Message)
+            End Try
             BindDimPatternV21Summary(lineSnapshot, lastCircleSnapshot, aggregate)
             Return aggregate
         Finally
