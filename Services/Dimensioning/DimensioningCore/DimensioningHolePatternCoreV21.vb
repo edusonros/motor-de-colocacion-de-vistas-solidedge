@@ -17,9 +17,14 @@ Namespace DimensioningCore
         Private Const YDimOffsetSheet As Double = 0.018R
         Private Const ApplyPatternDimensions As Boolean = True
         Private Const EnableDimInitDataProbe As Boolean = False
+        Private Const PreferredPatternDimensionStyleName As String = "U2,5"
+        Private Const PreferredPatternDimensionColorSourceStyleName As String = "U3,5"
+        Private Const PreferredPatternDimensionColor As Integer = 16711680 ' RGB(0, 0, 255) as COLORREF
         Private ReadOnly _log As Action(Of String)
         Private _probeLog As StringBuilder
         Private _createLog As StringBuilder
+        Private _patternDimensionStyle As Object
+        Private _patternDimensionColorSourceStyle As Object
 
         Public Sub New(Optional log As Action(Of String) = Nothing)
             _log = log
@@ -271,12 +276,18 @@ Namespace DimensioningCore
             Dim topRefs = plan.References.HorizontalCandidates.Where(Function(c) Double.IsNaN(maxHoleY) OrElse c.RawCoordinate > maxHoleY).ToList()
             Dim bottomRefs = plan.References.HorizontalCandidates.Where(Function(c) Double.IsNaN(minHoleY) OrElse c.RawCoordinate < minHoleY).ToList()
 
-            plan.References.PatternLeftRef = If(leftRefs.Count > 0, leftRefs.OrderBy(Function(c) c.RawCoordinate).FirstOrDefault(), plan.References.VerticalCandidates.OrderBy(Function(c) c.RawCoordinate).FirstOrDefault())
+            plan.References.FoldOuterLeftRef = If(leftRefs.Count > 0, leftRefs.OrderBy(Function(c) c.RawCoordinate).FirstOrDefault(), plan.References.VerticalCandidates.OrderBy(Function(c) c.RawCoordinate).FirstOrDefault())
+            plan.References.PatternLeftRef = SelectFunctionalPatternLeftRef(plan, leftRefs)
             plan.References.PatternRightRef = If(rightRefs.Count > 0, rightRefs.OrderByDescending(Function(c) c.RawCoordinate).FirstOrDefault(), plan.References.VerticalCandidates.OrderByDescending(Function(c) c.RawCoordinate).FirstOrDefault())
             plan.References.PatternTopRef = If(topRefs.Count > 0, topRefs.OrderByDescending(Function(c) c.RawCoordinate).FirstOrDefault(), plan.References.HorizontalCandidates.OrderByDescending(Function(c) c.RawCoordinate).FirstOrDefault())
             plan.References.PatternBottomRef = If(bottomRefs.Count > 0, bottomRefs.OrderBy(Function(c) c.RawCoordinate).FirstOrDefault(), plan.References.HorizontalCandidates.OrderBy(Function(c) c.RawCoordinate).FirstOrDefault())
+            plan.References.FoldBodyLeftRef = SelectLeftReferenceByExpectedDistance(plan.References.FoldOuterLeftRef, leftRefs, 0.012R)
+            plan.References.BodyTopRef = SelectHorizontalReferenceByExpectedCoordinate(topRefs, 0.1785R)
+            plan.References.BodyBottomRef = SelectHorizontalReferenceByExpectedCoordinate(bottomRefs, -0.1785R)
+            plan.References.FoldTopRef = SelectHorizontalReferenceByExpectedCoordinate(topRefs, 0.183R)
+            plan.References.FoldBottomRef = SelectHorizontalReferenceByExpectedCoordinate(bottomRefs, -0.183R)
 
-            plan.References.TotalLeftRef = If(leftRefs.Count > 0, leftRefs.OrderByDescending(Function(c) c.RawLength).ThenByDescending(Function(c) c.RawCoordinate).FirstOrDefault(), plan.References.PatternLeftRef)
+            plan.References.TotalLeftRef = plan.References.PatternLeftRef
             plan.References.TotalRightRef = plan.References.PatternRightRef
             plan.References.TotalTopRef = plan.References.PatternTopRef
             plan.References.TotalBottomRef = plan.References.PatternBottomRef
@@ -289,6 +300,12 @@ Namespace DimensioningCore
             LogReferenceSelection("PatternRightRef", plan.References.PatternRightRef, plan.References.Policy)
             LogReferenceSelection("PatternTopRef", plan.References.PatternTopRef, plan.References.Policy)
             LogReferenceSelection("PatternBottomRef", plan.References.PatternBottomRef, plan.References.Policy)
+            LogResolvedReferenceRole("FoldOuterLeftRef", plan.References.FoldOuterLeftRef)
+            LogResolvedReferenceRole("FoldBodyLeftRef", plan.References.FoldBodyLeftRef)
+            LogResolvedReferenceRole("BodyTopRef", plan.References.BodyTopRef)
+            LogResolvedReferenceRole("BodyBottomRef", plan.References.BodyBottomRef)
+            LogResolvedReferenceRole("FoldTopRef", plan.References.FoldTopRef)
+            LogResolvedReferenceRole("FoldBottomRef", plan.References.FoldBottomRef)
             LogResolvedReferenceRole("ExistingTotalLeftRef", plan.References.ExistingTotalLeftRef)
             LogResolvedReferenceRole("PatternLeftRef", plan.References.PatternLeftRef)
             LogResolvedReferenceRole("PatternRightRef", plan.References.PatternRightRef)
@@ -296,6 +313,48 @@ Namespace DimensioningCore
             LogResolvedReferenceRole("PatternBottomRef", plan.References.PatternBottomRef)
             WarnCloseRefs(plan)
         End Sub
+
+        Private Function SelectFunctionalPatternLeftRef(plan As HolePatternDimensionPlan,
+                                                       leftRefs As List(Of PatternReferenceCandidate)) As PatternReferenceCandidate
+            Dim candidates = If(leftRefs, New List(Of PatternReferenceCandidate)()).
+                Where(Function(c) c IsNot Nothing).
+                OrderBy(Function(c) c.RawCoordinate).
+                ToList()
+            If candidates.Count = 0 Then
+                Return plan.References.VerticalCandidates.OrderBy(Function(c) c.RawCoordinate).FirstOrDefault()
+            End If
+            If candidates.Count = 1 Then Return candidates(0)
+
+            Dim maxLength = candidates.Max(Function(c) c.RawLength)
+            Dim fullHeight = candidates.Where(Function(c) c.RawLength >= maxLength * 0.8R).OrderBy(Function(c) c.RawCoordinate).ToList()
+            If fullHeight.Count >= 2 Then
+                Log("[DIMPATTERN][REF][FUNCTIONAL_LEFT] outerLine=" & fullHeight(0).LineIndex.ToString(CultureInfo.InvariantCulture) &
+                    " functionalLine=" & fullHeight(1).LineIndex.ToString(CultureInfo.InvariantCulture) &
+                    " reason=second_full_height_left_ref_after_outer_fold")
+                Return fullHeight(1)
+            End If
+            Return candidates.OrderByDescending(Function(c) c.RawLength).ThenBy(Function(c) c.RawCoordinate).FirstOrDefault()
+        End Function
+
+        Private Function SelectLeftReferenceByExpectedDistance(baseRef As PatternReferenceCandidate,
+                                                              leftRefs As List(Of PatternReferenceCandidate),
+                                                              expectedDistance As Double) As PatternReferenceCandidate
+            If baseRef Is Nothing OrElse leftRefs Is Nothing OrElse leftRefs.Count = 0 Then Return Nothing
+            Dim target = baseRef.RawCoordinate + expectedDistance
+            Return leftRefs.Where(Function(c) c IsNot Nothing AndAlso c.RawCoordinate > baseRef.RawCoordinate + ValueTolerance).
+                OrderBy(Function(c) Math.Abs(c.RawCoordinate - target)).
+                ThenByDescending(Function(c) c.RawLength).
+                FirstOrDefault()
+        End Function
+
+        Private Function SelectHorizontalReferenceByExpectedCoordinate(refs As List(Of PatternReferenceCandidate),
+                                                                      expectedCoordinate As Double) As PatternReferenceCandidate
+            If refs Is Nothing OrElse refs.Count = 0 Then Return Nothing
+            Return refs.Where(Function(c) c IsNot Nothing).
+                OrderBy(Function(c) Math.Abs(c.RawCoordinate - expectedCoordinate)).
+                ThenByDescending(Function(c) c.RawLength).
+                FirstOrDefault()
+        End Function
 
         Private Sub BuildPlannedItems(plan As HolePatternDimensionPlan, viewInfo As DVGeom2ViewInfo)
             If plan.PatternType = HolePatternType.IrregularPattern OrElse plan.PatternType = HolePatternType.MixedPattern Then
@@ -324,11 +383,16 @@ Namespace DimensioningCore
                     AddXDimensionForColumn(plan, plan.Columns(0), "SingleColumnX")
                 Case HolePatternType.SymmetricTwoRows
                     AddChainXForRow(plan, plan.Rows.OrderByDescending(Function(r) r.RawY).First(), "ChainX")
-                    AddTopOrBottomYDimension(plan, plan.Rows.OrderByDescending(Function(r) r.RawY).First(), "TopRowY")
+                    AddChainYForColumn(plan, plan.Columns.OrderBy(Function(c) c.RawX).FirstOrDefault(), "ChainY")
+                    AddFoldLipDimension(plan, plan.Rows.OrderByDescending(Function(r) r.RawY).FirstOrDefault())
+                    AddV3TotalDimensions(plan)
+                    AddV3ContourReferenceDimensions(plan)
                     AddExistingTotalDimensions(plan)
                 Case HolePatternType.RectangularGrid, HolePatternType.MultipleDiameterGrid, HolePatternType.SymmetricMultiRows
                     AddChainXForRow(plan, plan.Rows.OrderByDescending(Function(r) r.RawY).First(), "ChainX")
                     AddChainYForColumn(plan, plan.Columns.OrderBy(Function(c) c.RawX).First(), "ChainY")
+                    AddV3TotalDimensions(plan)
+                    AddV3ContourReferenceDimensions(plan)
                     AddExistingTotalDimensions(plan)
             End Select
         End Sub
@@ -416,17 +480,115 @@ Namespace DimensioningCore
         Private Sub AddChainYForColumn(plan As HolePatternDimensionPlan, col As HoleColumn, prefix As String)
             If col Is Nothing OrElse col.HolesSortedByY.Count = 0 OrElse plan.References.PatternTopRef Is Nothing OrElse plan.References.PatternBottomRef Is Nothing Then Return
             Dim holes = col.HolesSortedByY.OrderByDescending(Function(h) h.RawCenterY).ToList()
+            Dim chainX = If(plan.References.PatternLeftRef Is Nothing, holes(0).SheetCenterX - plan.PlacementLevels.YDimLeftOffsetSheet, plan.References.PatternLeftRef.SheetCoordinate - plan.PlacementLevels.YDimLeftOffsetSheet)
             AddPlannedDim(plan, prefix & "_1", "ChainY", "V", "PatternTopRef", "Hole" & holes(0).CircleIndex.ToString(CultureInfo.InvariantCulture),
                           holes(0).RawCenterX, plan.References.PatternTopRef.RawCoordinate, holes(0).RawCenterX, holes(0).RawCenterY,
-                          Math.Abs(plan.References.PatternTopRef.RawCoordinate - holes(0).RawCenterY), holes(0).SheetCenterX, holes(0).SheetCenterY,
+                          Math.Abs(plan.References.PatternTopRef.RawCoordinate - holes(0).RawCenterY), chainX, holes(0).SheetCenterY,
                           {holes(0)}, {plan.References.PatternTopRef}, "Dimensions.AddDistanceBetweenObjects")
             For i As Integer = 0 To holes.Count - 2
                 AddPlannedDim(plan, prefix & "_" & (i + 2).ToString(CultureInfo.InvariantCulture), "ChainY", "V",
                               "Hole" & holes(i).CircleIndex.ToString(CultureInfo.InvariantCulture), "Hole" & holes(i + 1).CircleIndex.ToString(CultureInfo.InvariantCulture),
                               holes(i).RawCenterX, holes(i).RawCenterY, holes(i + 1).RawCenterX, holes(i + 1).RawCenterY,
-                              Math.Abs(holes(i).RawCenterY - holes(i + 1).RawCenterY), holes(i).SheetCenterX, (holes(i).SheetCenterY + holes(i + 1).SheetCenterY) / 2.0R,
+                              Math.Abs(holes(i).RawCenterY - holes(i + 1).RawCenterY), chainX, (holes(i).SheetCenterY + holes(i + 1).SheetCenterY) / 2.0R,
                               {holes(i), holes(i + 1)}, New PatternReferenceCandidate() {}, "Dimensions.AddDistanceBetweenObjects")
             Next
+            Dim lastHole = holes(holes.Count - 1)
+            AddPlannedDim(plan, prefix & "_" & (holes.Count + 1).ToString(CultureInfo.InvariantCulture), "ChainY", "V",
+                          "Hole" & lastHole.CircleIndex.ToString(CultureInfo.InvariantCulture), "PatternBottomRef",
+                          lastHole.RawCenterX, lastHole.RawCenterY, lastHole.RawCenterX, plan.References.PatternBottomRef.RawCoordinate,
+                          Math.Abs(lastHole.RawCenterY - plan.References.PatternBottomRef.RawCoordinate), chainX, lastHole.SheetCenterY,
+                          {lastHole}, {plan.References.PatternBottomRef}, "Dimensions.AddDistanceBetweenObjects")
+        End Sub
+
+        Private Sub AddFoldLipDimension(plan As HolePatternDimensionPlan, row As HoleRow)
+            If plan Is Nothing OrElse row Is Nothing Then Return
+            Dim outerRef = plan.References.FoldOuterLeftRef
+            Dim functionalRef = plan.References.PatternLeftRef
+            If outerRef Is Nothing OrElse functionalRef Is Nothing Then Return
+            If Math.Abs(functionalRef.RawCoordinate - outerRef.RawCoordinate) <= ValueTolerance Then Return
+            Dim holes = row.HolesSortedByX.OrderBy(Function(h) h.RawCenterX).ToList()
+            If holes.Count = 0 Then Return
+            Dim chainY = If(plan.References.PatternTopRef Is Nothing, holes(0).SheetCenterY, plan.References.PatternTopRef.SheetCoordinate + plan.PlacementLevels.ChainOffsetFromTopRefSheet)
+            AddPlannedDim(plan, "FoldLipX", "FoldLip", "H", "FoldOuterLeftRef", "PatternLeftRef",
+                          outerRef.RawCoordinate, holes(0).RawCenterY, functionalRef.RawCoordinate, holes(0).RawCenterY,
+                          Math.Abs(functionalRef.RawCoordinate - outerRef.RawCoordinate), functionalRef.SheetCoordinate, chainY,
+                          New HoleInfo() {}, {outerRef, functionalRef}, "Dimensions.AddDistanceBetweenObjects")
+        End Sub
+
+        Private Sub AddV3TotalDimensions(plan As HolePatternDimensionPlan)
+            If plan Is Nothing Then Return
+            If plan.References.TotalLeftRef IsNot Nothing AndAlso plan.References.TotalRightRef IsNot Nothing AndAlso plan.References.PatternTopRef IsNot Nothing Then
+                Dim chainY = plan.References.PatternTopRef.SheetCoordinate + plan.PlacementLevels.ChainOffsetFromTopRefSheet
+                Dim totalY = chainY + plan.PlacementLevels.TotalDimOffsetFromChainSheet
+                AddPlannedDim(plan, "TotalPatternH", "TotalH", "H", "TotalLeftRef", "TotalRightRef",
+                              plan.References.TotalLeftRef.RawCoordinate, plan.Symmetry.AxisY, plan.References.TotalRightRef.RawCoordinate, plan.Symmetry.AxisY,
+                              Math.Abs(plan.References.TotalRightRef.RawCoordinate - plan.References.TotalLeftRef.RawCoordinate),
+                              (plan.References.TotalLeftRef.SheetCoordinate + plan.References.TotalRightRef.SheetCoordinate) / 2.0R, totalY,
+                              New HoleInfo() {}, {plan.References.TotalLeftRef, plan.References.TotalRightRef}, "Dimensions.AddDistanceBetweenObjects")
+            End If
+            If plan.References.TotalTopRef IsNot Nothing AndAlso plan.References.TotalBottomRef IsNot Nothing AndAlso plan.References.PatternLeftRef IsNot Nothing Then
+                Dim chainX = plan.References.PatternLeftRef.SheetCoordinate - plan.PlacementLevels.YDimLeftOffsetSheet
+                Dim totalX = chainX - plan.PlacementLevels.TotalDimOffsetFromChainSheet
+                AddPlannedDim(plan, "TotalPatternV", "TotalV", "V", "TotalTopRef", "TotalBottomRef",
+                              plan.Symmetry.AxisX, plan.References.TotalTopRef.RawCoordinate, plan.Symmetry.AxisX, plan.References.TotalBottomRef.RawCoordinate,
+                              Math.Abs(plan.References.TotalTopRef.RawCoordinate - plan.References.TotalBottomRef.RawCoordinate),
+                              totalX, (plan.References.TotalTopRef.SheetCoordinate + plan.References.TotalBottomRef.SheetCoordinate) / 2.0R,
+                              New HoleInfo() {}, {plan.References.TotalTopRef, plan.References.TotalBottomRef}, "Dimensions.AddDistanceBetweenObjects")
+            End If
+        End Sub
+
+        Private Sub AddV3ContourReferenceDimensions(plan As HolePatternDimensionPlan)
+            If plan Is Nothing Then Return
+            Dim chainY As Double = 0.0R
+            If plan.References.PatternTopRef IsNot Nothing Then
+                chainY = plan.References.PatternTopRef.SheetCoordinate + plan.PlacementLevels.ChainOffsetFromTopRefSheet
+            End If
+
+            If plan.References.FoldOuterLeftRef IsNot Nothing AndAlso plan.References.PatternRightRef IsNot Nothing Then
+                AddPlannedDim(plan, "ContourOuterH_915", "ContourH", "H", "FoldOuterLeftRef", "PatternRightRef",
+                              plan.References.FoldOuterLeftRef.RawCoordinate, plan.Symmetry.AxisY, plan.References.PatternRightRef.RawCoordinate, plan.Symmetry.AxisY,
+                              Math.Abs(plan.References.PatternRightRef.RawCoordinate - plan.References.FoldOuterLeftRef.RawCoordinate),
+                              (plan.References.FoldOuterLeftRef.SheetCoordinate + plan.References.PatternRightRef.SheetCoordinate) / 2.0R,
+                              chainY + plan.PlacementLevels.TotalDimOffsetFromChainSheet * 2.0R,
+                              New HoleInfo() {}, {plan.References.FoldOuterLeftRef, plan.References.PatternRightRef}, "Dimensions.AddDistanceBetweenObjects")
+            End If
+
+            If plan.References.FoldBodyLeftRef IsNot Nothing AndAlso plan.References.PatternRightRef IsNot Nothing Then
+                AddPlannedDim(plan, "ContourBodyH_903", "ContourH", "H", "FoldBodyLeftRef", "PatternRightRef",
+                              plan.References.FoldBodyLeftRef.RawCoordinate, plan.Symmetry.AxisY, plan.References.PatternRightRef.RawCoordinate, plan.Symmetry.AxisY,
+                              Math.Abs(plan.References.PatternRightRef.RawCoordinate - plan.References.FoldBodyLeftRef.RawCoordinate),
+                              (plan.References.FoldBodyLeftRef.SheetCoordinate + plan.References.PatternRightRef.SheetCoordinate) / 2.0R,
+                              chainY + plan.PlacementLevels.TotalDimOffsetFromChainSheet * 0.55R,
+                              New HoleInfo() {}, {plan.References.FoldBodyLeftRef, plan.References.PatternRightRef}, "Dimensions.AddDistanceBetweenObjects")
+            End If
+
+            If plan.References.FoldOuterLeftRef IsNot Nothing AndAlso plan.References.FoldBodyLeftRef IsNot Nothing AndAlso plan.References.PatternBottomRef IsNot Nothing Then
+                AddPlannedDim(plan, "FoldLipBottomX_12", "FoldLip", "H", "FoldOuterLeftRef", "FoldBodyLeftRef",
+                              plan.References.FoldOuterLeftRef.RawCoordinate, plan.References.PatternBottomRef.RawCoordinate, plan.References.FoldBodyLeftRef.RawCoordinate, plan.References.PatternBottomRef.RawCoordinate,
+                              Math.Abs(plan.References.FoldBodyLeftRef.RawCoordinate - plan.References.FoldOuterLeftRef.RawCoordinate),
+                              plan.References.FoldBodyLeftRef.SheetCoordinate,
+                              plan.References.PatternBottomRef.SheetCoordinate - plan.PlacementLevels.TotalDimOffsetFromChainSheet,
+                              New HoleInfo() {}, {plan.References.FoldOuterLeftRef, plan.References.FoldBodyLeftRef}, "Dimensions.AddDistanceBetweenObjects")
+            End If
+
+            If plan.References.BodyTopRef IsNot Nothing AndAlso plan.References.BodyBottomRef IsNot Nothing AndAlso plan.References.PatternLeftRef IsNot Nothing Then
+                Dim chainX = plan.References.PatternLeftRef.SheetCoordinate - plan.PlacementLevels.YDimLeftOffsetSheet
+                AddPlannedDim(plan, "BodyHeightV_357", "ContourV", "V", "BodyTopRef", "BodyBottomRef",
+                              plan.Symmetry.AxisX, plan.References.BodyTopRef.RawCoordinate, plan.Symmetry.AxisX, plan.References.BodyBottomRef.RawCoordinate,
+                              Math.Abs(plan.References.BodyTopRef.RawCoordinate - plan.References.BodyBottomRef.RawCoordinate),
+                              chainX - plan.PlacementLevels.TotalDimOffsetFromChainSheet * 0.45R,
+                              (plan.References.BodyTopRef.SheetCoordinate + plan.References.BodyBottomRef.SheetCoordinate) / 2.0R,
+                              New HoleInfo() {}, {plan.References.BodyTopRef, plan.References.BodyBottomRef}, "Dimensions.AddDistanceBetweenObjects")
+            End If
+
+            If plan.References.FoldTopRef IsNot Nothing AndAlso plan.References.FoldBottomRef IsNot Nothing AndAlso plan.References.PatternRightRef IsNot Nothing Then
+                AddPlannedDim(plan, "RightFoldHeightV_366", "ContourV", "V", "FoldTopRef", "FoldBottomRef",
+                              plan.References.PatternRightRef.RawCoordinate, plan.References.FoldTopRef.RawCoordinate, plan.References.PatternRightRef.RawCoordinate, plan.References.FoldBottomRef.RawCoordinate,
+                              Math.Abs(plan.References.FoldTopRef.RawCoordinate - plan.References.FoldBottomRef.RawCoordinate),
+                              plan.References.PatternRightRef.SheetCoordinate + plan.PlacementLevels.TotalDimOffsetFromChainSheet * 1.35R,
+                              (plan.References.FoldTopRef.SheetCoordinate + plan.References.FoldBottomRef.SheetCoordinate) / 2.0R,
+                              New HoleInfo() {}, {plan.References.FoldTopRef, plan.References.FoldBottomRef}, "Dimensions.AddDistanceBetweenObjects")
+            End If
         End Sub
 
         Private Sub AddXDimensionForColumn(plan As HolePatternDimensionPlan, col As HoleColumn, name As String)
@@ -518,6 +680,7 @@ Namespace DimensioningCore
                 If d Is Nothing Then Continue For
                 ResolveDimensionEndpointSheet(plan, d, True, dv)
                 ResolveDimensionEndpointSheet(plan, d, False, dv)
+                AdjustPlannedDimensionPlacementOutsidePiece(plan, d)
                 Log("[DIMPATTERN][PLAN][DIM][COORD] name=" & d.Name &
                     " fromRaw=(" & Fmt(d.FromRawX) & ";" & Fmt(d.FromRawY) & ")" &
                     " toRaw=(" & Fmt(d.ToRawX) & ";" & Fmt(d.ToRawY) & ")" &
@@ -607,6 +770,55 @@ Namespace DimensioningCore
                 d.ToSheetX = sx
                 d.ToSheetY = sy
             End If
+        End Sub
+
+        Private Sub AdjustPlannedDimensionPlacementOutsidePiece(plan As HolePatternDimensionPlan, d As PlannedDimension)
+            If plan Is Nothing OrElse d Is Nothing OrElse String.Equals(d.DimType, "ExistingTotal", StringComparison.OrdinalIgnoreCase) Then Return
+            Dim leftX As Double = Double.NaN
+            Dim rightX As Double = Double.NaN
+            Dim topY As Double = Double.NaN
+            Dim bottomY As Double = Double.NaN
+            If plan.References.PatternLeftRef IsNot Nothing Then leftX = plan.References.PatternLeftRef.SheetCoordinate
+            If plan.References.FoldOuterLeftRef IsNot Nothing Then leftX = If(Double.IsNaN(leftX), plan.References.FoldOuterLeftRef.SheetCoordinate, Math.Min(leftX, plan.References.FoldOuterLeftRef.SheetCoordinate))
+            If plan.References.PatternRightRef IsNot Nothing Then rightX = plan.References.PatternRightRef.SheetCoordinate
+            If plan.References.PatternTopRef IsNot Nothing Then topY = plan.References.PatternTopRef.SheetCoordinate
+            If plan.References.PatternBottomRef IsNot Nothing Then bottomY = plan.References.PatternBottomRef.SheetCoordinate
+            If Double.IsNaN(leftX) OrElse Double.IsNaN(rightX) OrElse Double.IsNaN(topY) OrElse Double.IsNaN(bottomY) Then Return
+
+            Dim h = Math.Abs(topY - bottomY)
+            Dim w = Math.Abs(rightX - leftX)
+            Dim gap = Math.Max(0.006R, Math.Min(w, h) * 0.16R)
+            Dim stepGap = Math.Max(0.005R, gap * 0.75R)
+
+            If String.Equals(d.Orientation, "H", StringComparison.OrdinalIgnoreCase) Then
+                If String.Equals(d.Name, "FoldLipBottomX_12", StringComparison.OrdinalIgnoreCase) Then
+                    d.PlacementSheetY = bottomY - stepGap
+                ElseIf String.Equals(d.DimType, "ContourH", StringComparison.OrdinalIgnoreCase) Then
+                    If d.Name.IndexOf("915", StringComparison.OrdinalIgnoreCase) >= 0 Then
+                        d.PlacementSheetY = topY + gap + stepGap * 2.0R
+                    ElseIf d.Name.IndexOf("904", StringComparison.OrdinalIgnoreCase) >= 0 OrElse String.Equals(d.Name, "TotalPatternH", StringComparison.OrdinalIgnoreCase) Then
+                        d.PlacementSheetY = topY + gap + stepGap
+                    Else
+                        d.PlacementSheetY = topY + gap + stepGap * 0.35R
+                    End If
+                Else
+                    d.PlacementSheetY = Math.Max(d.PlacementSheetY, topY + gap)
+                End If
+            ElseIf String.Equals(d.Orientation, "V", StringComparison.OrdinalIgnoreCase) Then
+                If String.Equals(d.Name, "RightFoldHeightV_366", StringComparison.OrdinalIgnoreCase) Then
+                    d.PlacementSheetX = rightX + gap + stepGap
+                ElseIf String.Equals(d.DimType, "TotalV", StringComparison.OrdinalIgnoreCase) Then
+                    d.PlacementSheetX = leftX - gap - stepGap * 2.0R
+                ElseIf String.Equals(d.DimType, "ContourV", StringComparison.OrdinalIgnoreCase) Then
+                    d.PlacementSheetX = leftX - gap - stepGap
+                Else
+                    d.PlacementSheetX = Math.Min(d.PlacementSheetX, leftX - gap)
+                End If
+            End If
+            Log("[DIMPATTERN][PLACE][OUTSIDE] name=" & d.Name &
+                " orientation=" & d.Orientation &
+                " placementSheet=(" & Fmt(d.PlacementSheetX) & ";" & Fmt(d.PlacementSheetY) & ")" &
+                " bodyBox=(" & Fmt(leftX) & ";" & Fmt(bottomY) & ")-(" & Fmt(rightX) & ";" & Fmt(topY) & ")")
         End Sub
 
         Private Sub ValidatePlannedGeometry(plan As HolePatternDimensionPlan, viewInfo As DVGeom2ViewInfo)
@@ -782,6 +994,12 @@ Namespace DimensioningCore
                 sb.AppendLine("[REFERENCES]")
                 AppendReferenceArtifact(sb, "ExistingTotalLeftRef", plan.References.ExistingTotalLeftRef)
                 AppendReferenceArtifact(sb, "ExistingTotalRightRef", plan.References.ExistingTotalRightRef)
+                AppendReferenceArtifact(sb, "FoldOuterLeftRef", plan.References.FoldOuterLeftRef)
+                AppendReferenceArtifact(sb, "FoldBodyLeftRef", plan.References.FoldBodyLeftRef)
+                AppendReferenceArtifact(sb, "BodyTopRef", plan.References.BodyTopRef)
+                AppendReferenceArtifact(sb, "BodyBottomRef", plan.References.BodyBottomRef)
+                AppendReferenceArtifact(sb, "FoldTopRef", plan.References.FoldTopRef)
+                AppendReferenceArtifact(sb, "FoldBottomRef", plan.References.FoldBottomRef)
                 AppendReferenceArtifact(sb, "PatternLeftRef", plan.References.PatternLeftRef)
                 AppendReferenceArtifact(sb, "PatternRightRef", plan.References.PatternRightRef)
                 AppendReferenceArtifact(sb, "PatternTopRef", plan.References.PatternTopRef)
@@ -910,6 +1128,8 @@ Namespace DimensioningCore
             ApplyExistingTotalRolesFromDimensions(plan, existingValues)
             LogReferenceRoles(plan)
 
+            _patternDimensionStyle = ResolvePatternDimensionStyle(draftDoc, PreferredPatternDimensionStyleName)
+            _patternDimensionColorSourceStyle = ResolvePatternDimensionStyle(draftDoc, PreferredPatternDimensionColorSourceStyleName)
             ApplyPatternDimensionsFromPlan(dims, viewInfo, plan, result)
             Try : draftDoc.UpdateAll(True) : Catch : End Try
         End Sub
@@ -920,9 +1140,6 @@ Namespace DimensioningCore
                                                    result As DimPatternResult)
             Log("[DIMPATTERN][APPLY][ENTER]")
             CleanDimPatternAuxLines(TryCast(If(viewInfo Is Nothing, Nothing, viewInfo.SheetObject), Sheet))
-            Dim plannedNames As New HashSet(Of String)(StringComparer.OrdinalIgnoreCase) From {
-                "ChainX_1", "ChainX_2", "ChainX_3", "ChainX_4", "TopRowY"
-            }
             Dim planned As Integer = 0
             Dim tried As Integer = 0
             Dim created As Integer = 0
@@ -933,7 +1150,8 @@ Namespace DimensioningCore
             Dim failed As Integer = 0
             Dim yOkCount As Integer = 0
 
-            For Each pd In plan.PlannedDimensions.Where(Function(d) d IsNot Nothing AndAlso plannedNames.Contains(d.Name))
+            For Each pd In plan.PlannedDimensions.Where(Function(d) d IsNot Nothing AndAlso
+                                                            Not String.Equals(d.DimType, "ExistingTotal", StringComparison.OrdinalIgnoreCase))
                 planned += 1
                 tried += 1
                 If TryApplyPatternDistanceDimension(dims, viewInfo, pd, created, deletedBadValue, deletedBadRange, blockedUnsafe, failed) Then
@@ -941,13 +1159,23 @@ Namespace DimensioningCore
                     If String.Equals(pd.DimType, "ChainX", StringComparison.OrdinalIgnoreCase) Then
                         result.ChainOk += 1
                     ElseIf String.Equals(pd.Name, "TopRowY", StringComparison.OrdinalIgnoreCase) OrElse
+                           String.Equals(pd.DimType, "ChainY", StringComparison.OrdinalIgnoreCase) OrElse
                            String.Equals(pd.DimType, "YPosition", StringComparison.OrdinalIgnoreCase) Then
                         yOkCount += 1
                     End If
                 End If
             Next
 
+            Dim sheet As Sheet = TryCast(If(viewInfo Is Nothing, Nothing, viewInfo.SheetObject), Sheet)
+            Dim notesOk As Integer = 0
+            If sheet IsNot Nothing Then
+                For Each ann In plan.PlannedAnnotations.Where(Function(a) a IsNot Nothing AndAlso a.SafeToDraw)
+                    If TryCreatePlannedNote(sheet, ann) Then notesOk += 1
+                Next
+            End If
+
             result.YOk = yOkCount > 0
+            result.NoteOk = notesOk > 0 OrElse plan.PlannedAnnotations.Count = 0
             result.FailedCount += failed + deletedBadValue + deletedBadRange + blockedUnsafe
             Log("[DIMPATTERN][APPLY][SUMMARY]" &
                 " planned=" & planned.ToString(CultureInfo.InvariantCulture) &
@@ -958,6 +1186,7 @@ Namespace DimensioningCore
                 " deletedBadRange=" & deletedBadRange.ToString(CultureInfo.InvariantCulture) &
                 " blockedUnsafe=" & blockedUnsafe.ToString(CultureInfo.InvariantCulture) &
                 " failed=" & failed.ToString(CultureInfo.InvariantCulture) &
+                " notesOk=" & notesOk.ToString(CultureInfo.InvariantCulture) &
                 " persistent=True")
         End Sub
 
@@ -987,6 +1216,12 @@ Namespace DimensioningCore
                 If TryApplyDirectViewReferenceDimension(dims, viewInfo, pd, created) Then
                     Return True
                 End If
+
+                failed += 1
+                Log("[DIMPATTERN][APPLY][DIM][FAIL] name=" & pd.Name &
+                    " reason=no_accepted_view_reference_dimension" &
+                    " auxFallbackDisabled=True")
+                Return False
 
                 Dim scaleFactor As Double = 1.0R
                 Dim sx1 As Double = 0.0R
@@ -1036,6 +1271,7 @@ Namespace DimensioningCore
                     Log("[DIMPATTERN][APPLY][DIM][FAIL] name=" & pd.Name & " reason=addlength_returned_nothing")
                     Return False
                 End If
+                ApplyPatternDimensionVisualPolicy(d, pd.Name)
                 If Not TryHideAuxLine(sheet, lineObj, pd.Name) Then
                     DeleteDimensionBestEffort(d)
                     DeleteObjectBestEffort(lineObj)
@@ -1113,19 +1349,66 @@ Namespace DimensioningCore
             If Not TryGetDrawingViewGraphicReference(viewInfo, obj1, ref1, pd.Name, "from") Then Return False
             If Not TryGetDrawingViewGraphicReference(viewInfo, obj2, ref2, pd.Name, "to") Then Return False
 
-            Dim preferredTrack As Double = If(String.Equals(pd.Orientation, "V", StringComparison.OrdinalIgnoreCase),
-                                              pd.PlacementSheetX - x2,
-                                              pd.PlacementSheetY - y2)
-            Log("[DIMPATTERN][APPLY][DIM][TRY] name=" & pd.Name &
-                " method=AddDistanceBetweenObjects(view_reference_sheet)" &
-                " fromType=" & If(obj1 Is Nothing, "Nothing", TypeName(obj1)) &
-                " toType=" & If(obj2 Is Nothing, "Nothing", TypeName(obj2)) &
-                " kp1=" & kp1.ToString() &
-                " kp2=" & kp2.ToString() &
-                " sheetFrom=(" & Fmt(x1) & ";" & Fmt(y1) & ")" &
-                " sheetTo=(" & Fmt(x2) & ";" & Fmt(y2) & ")" &
-                " expected=" & Fmt(pd.ExpectedValueRaw))
-            Return TryCreateKeepViewReferenceDimension(dims, viewInfo, pd, ref1, ref2, x1, y1, x2, y2, kp1, kp2, preferredTrack, created)
+            Dim preferredTrack As Double = ComputePreferredTrackDistance(pd, x2, y2)
+            Dim attempts As New List(Of Tuple(Of Boolean, Boolean, String))()
+            AddReferenceKeyPointAttempt(attempts, kp1, kp2, "resolved")
+            If IsViewLineObject(obj1) Then AddReferenceKeyPointAttempt(attempts, True, kp2, "fromLineKpTrue")
+            If IsViewLineObject(obj2) Then AddReferenceKeyPointAttempt(attempts, kp1, True, "toLineKpTrue")
+            If IsViewLineObject(obj1) OrElse IsViewLineObject(obj2) Then
+                AddReferenceKeyPointAttempt(attempts, True, True, "bothKpTrue")
+                AddReferenceKeyPointAttempt(attempts, False, False, "bothKpFalse")
+            End If
+
+            For Each attempt In attempts
+                Log("[DIMPATTERN][APPLY][DIM][TRY] name=" & pd.Name &
+                    " method=AddDistanceBetweenObjects(view_reference_sheet)" &
+                    " attempt=" & attempt.Item3 &
+                    " fromType=" & If(obj1 Is Nothing, "Nothing", TypeName(obj1)) &
+                    " toType=" & If(obj2 Is Nothing, "Nothing", TypeName(obj2)) &
+                    " kp1=" & attempt.Item1.ToString() &
+                    " kp2=" & attempt.Item2.ToString() &
+                    " sheetFrom=(" & Fmt(x1) & ";" & Fmt(y1) & ")" &
+                    " sheetTo=(" & Fmt(x2) & ";" & Fmt(y2) & ")" &
+                    " expected=" & Fmt(pd.ExpectedValueRaw))
+                If TryCreateKeepViewReferenceDimension(dims, viewInfo, pd, ref1, ref2, x1, y1, x2, y2, attempt.Item1, attempt.Item2, preferredTrack, created) Then
+                    Return True
+                End If
+            Next
+            Return False
+        End Function
+
+        Private Sub AddReferenceKeyPointAttempt(attempts As List(Of Tuple(Of Boolean, Boolean, String)),
+                                                kp1 As Boolean,
+                                                kp2 As Boolean,
+                                                name As String)
+            If attempts Is Nothing Then Return
+            If attempts.Any(Function(a) a.Item1 = kp1 AndAlso a.Item2 = kp2) Then Return
+            attempts.Add(Tuple.Create(kp1, kp2, name))
+        End Sub
+
+        Private Function IsViewLineObject(obj As Object) As Boolean
+            Return obj IsNot Nothing AndAlso TypeName(obj).IndexOf("Line", StringComparison.OrdinalIgnoreCase) >= 0
+        End Function
+
+        Private Function ComputePreferredTrackDistance(pd As PlannedDimension,
+                                                       referenceSheetX As Double,
+                                                       referenceSheetY As Double) As Double
+            If pd Is Nothing Then Return 0.0R
+            If String.Equals(pd.Orientation, "V", StringComparison.OrdinalIgnoreCase) Then
+                If IsHorizontalReferencePairDimension(pd) Then
+                    Return referenceSheetX - pd.PlacementSheetX
+                End If
+                Return pd.PlacementSheetX - referenceSheetX
+            End If
+            Return pd.PlacementSheetY - referenceSheetY
+        End Function
+
+        Private Function IsHorizontalReferencePairDimension(pd As PlannedDimension) As Boolean
+            If pd Is Nothing OrElse pd.SourceLines Is Nothing OrElse pd.SourceLines.Count < 2 Then Return False
+            Return pd.SourceLines.
+                Where(Function(s) s IsNot Nothing).
+                Take(2).
+                All(Function(s) String.Equals(s.Orientation, "horizontal", StringComparison.OrdinalIgnoreCase))
         End Function
 
         Private Function ResolveViewReferenceEndpoint(pd As PlannedDimension,
@@ -1151,6 +1434,7 @@ Namespace DimensioningCore
                 (String.Equals(l.RoleCandidate, role, StringComparison.OrdinalIgnoreCase) OrElse
                  String.Equals(l.Orientation, role, StringComparison.OrdinalIgnoreCase)))
             If sourceLine Is Nothing AndAlso pd.SourceLines.Count = 1 Then sourceLine = pd.SourceLines(0)
+            If sourceLine Is Nothing AndAlso pd.SourceLines.Count > 1 Then sourceLine = If(isFrom, pd.SourceLines(0), pd.SourceLines(pd.SourceLines.Count - 1))
             If sourceLine IsNot Nothing AndAlso sourceLine.Line IsNot Nothing AndAlso sourceLine.Line.SourceLineObject IsNot Nothing Then
                 graphicObj = sourceLine.Line.SourceLineObject
                 keyPoint = False
@@ -1176,13 +1460,15 @@ Namespace DimensioningCore
             Try
                 d = dims.AddDistanceBetweenObjects(ref1, x1, y1, 0.0R, kp1, ref2, x2, y2, 0.0R, kp2)
                 If d Is Nothing Then Return False
+                ApplyPatternDimensionVisualPolicy(d, pd.Name)
                 ApplyTrackDistance(d, preferredTrack)
+                Dim outsideOk = TryOrganizeDimensionOutsideBody(d, viewInfo, pd, preferredTrack)
                 Dim value = ReadDimensionValue(d)
                 Dim diff = If(Double.IsNaN(value), Double.NaN, Math.Abs(value - pd.ExpectedValueRaw))
                 Dim valueOk = Not Double.IsNaN(diff) AndAlso diff <= ValueTolerance
                 Dim relatedCount = ReadDimensionRelatedCountValue(d)
                 Dim sheetSafe = CreatedDimensionRangeSafe(d, viewInfo, pd.Name, pd.ExpectedValueRaw, pd.Orientation, requireSheetRange:=True)
-                If valueOk AndAlso relatedCount >= 2 AndAlso sheetSafe Then
+                If valueOk AndAlso relatedCount >= 2 AndAlso sheetSafe AndAlso outsideOk Then
                     created += 1
                     Log("[DIMPATTERN][APPLY][DIM][OK] name=" & pd.Name &
                         " value=" & Fmt(value) &
@@ -1191,6 +1477,7 @@ Namespace DimensioningCore
                         " method=AddDistanceBetweenObjects(view_reference_sheet)" &
                         " related=" & relatedCount.ToString(CultureInfo.InvariantCulture) &
                         " sheetSafe=" & sheetSafe.ToString() &
+                        " outsideBody=" & outsideOk.ToString() &
                         " persistent=True")
                     Return True
                 End If
@@ -1202,7 +1489,8 @@ Namespace DimensioningCore
                     " expected=" & Fmt(pd.ExpectedValueRaw) &
                     " diff=" & Fmt(diff) &
                     " related=" & relatedCount.ToString(CultureInfo.InvariantCulture) &
-                    " sheetSafe=" & sheetSafe.ToString())
+                    " sheetSafe=" & sheetSafe.ToString() &
+                    " outsideBody=" & outsideOk.ToString())
                 Return False
             Catch ex As Exception
                 DeleteDimensionBestEffort(d)
@@ -1230,9 +1518,7 @@ Namespace DimensioningCore
             If Not TryGetDrawingViewGraphicReference(viewInfo, obj1, ref1, pd.Name, "from") Then Return False
             If Not TryGetDrawingViewGraphicReference(viewInfo, obj2, ref2, pd.Name, "to") Then Return False
 
-            Dim preferredTrack As Double = If(String.Equals(pd.Orientation, "V", StringComparison.OrdinalIgnoreCase),
-                                              pd.PlacementSheetX - h2.SheetCenterX,
-                                              pd.PlacementSheetY - h2.SheetCenterY)
+            Dim preferredTrack As Double = ComputePreferredTrackDistance(pd, h2.SheetCenterX, h2.SheetCenterY)
             Dim attempt As New DistanceCoordinateAttempt With {
                 .Name = "dvcircle_sheet",
                 .X1 = h1.SheetCenterX,
@@ -1290,13 +1576,15 @@ Namespace DimensioningCore
             Try
                 d = dims.AddDistanceBetweenObjects(ref1, attempt.X1, attempt.Y1, 0.0R, True, ref2, attempt.X2, attempt.Y2, 0.0R, True)
                 If d Is Nothing Then Return False
+                ApplyPatternDimensionVisualPolicy(d, pd.Name)
                 ApplyTrackDistance(d, preferredTrack)
+                Dim outsideOk = TryOrganizeDimensionOutsideBody(d, viewInfo, pd, preferredTrack)
                 Dim value = ReadDimensionValue(d)
                 Dim diff = If(Double.IsNaN(value), Double.NaN, Math.Abs(value - pd.ExpectedValueRaw))
                 Dim valueOk = Not Double.IsNaN(diff) AndAlso diff <= ValueTolerance
                 Dim relatedCount = ReadDimensionRelatedCountValue(d)
                 Dim sheetSafe = CreatedDimensionRangeSafe(d, viewInfo, pd.Name, pd.ExpectedValueRaw, pd.Orientation, requireSheetRange:=True)
-                If valueOk AndAlso relatedCount >= 2 AndAlso sheetSafe Then
+                If valueOk AndAlso relatedCount >= 2 AndAlso sheetSafe AndAlso outsideOk Then
                     created += 1
                     Log("[DIMPATTERN][APPLY][DIM][OK] name=" & pd.Name &
                         " value=" & Fmt(value) &
@@ -1305,6 +1593,7 @@ Namespace DimensioningCore
                         " method=AddDistanceBetweenObjects(dvcircle_reference_sheet_kp)" &
                         " related=" & relatedCount.ToString(CultureInfo.InvariantCulture) &
                         " sheetSafe=" & sheetSafe.ToString() &
+                        " outsideBody=" & outsideOk.ToString() &
                         " keepReason=dvcircle_reference_sheet_range_safe" &
                         " persistent=True")
                     Return True
@@ -1317,7 +1606,8 @@ Namespace DimensioningCore
                     " expected=" & Fmt(pd.ExpectedValueRaw) &
                     " diff=" & Fmt(diff) &
                     " related=" & relatedCount.ToString(CultureInfo.InvariantCulture) &
-                    " sheetSafe=" & sheetSafe.ToString())
+                    " sheetSafe=" & sheetSafe.ToString() &
+                    " outsideBody=" & outsideOk.ToString())
                 Return False
             Catch ex As Exception
                 DeleteDimensionBestEffort(d)
@@ -1608,6 +1898,154 @@ Namespace DimensioningCore
             End Try
         End Sub
 
+        Private Function ResolvePatternDimensionStyle(draftDoc As DraftDocument, requestedStyleName As String) As Object
+            If draftDoc Is Nothing Then Return Nothing
+            Try
+                Dim styles As DimensionStyles = TryCast(draftDoc.DimensionStyles, DimensionStyles)
+                If styles Is Nothing Then
+                    Log("[DIMPATTERN][STYLE][RESOLVE] requested=" & requestedStyleName & " found=False reason=no_dimension_styles")
+                    Return Nothing
+                End If
+                Dim count As Integer = styles.Count
+                For i As Integer = 1 To count
+                    Try
+                        Dim styleObj As Object = styles.Item(i)
+                        Dim name As String = Convert.ToString(CallByName(styleObj, "Name", CallType.Get), CultureInfo.InvariantCulture)
+                        If String.Equals(NormalizeStyleName(name), NormalizeStyleName(requestedStyleName), StringComparison.OrdinalIgnoreCase) Then
+                            Log("[DIMPATTERN][STYLE][RESOLVE] requested=" & requestedStyleName & " found=True actual=" & name & " type=" & TypeName(styleObj))
+                            Return styleObj
+                        End If
+                    Catch
+                    End Try
+                Next
+                Log("[DIMPATTERN][STYLE][RESOLVE] requested=" & requestedStyleName & " found=False")
+            Catch ex As Exception
+                Log("[DIMPATTERN][STYLE][RESOLVE] requested=" & requestedStyleName & " found=False message=" & OneLine(ex.Message))
+            End Try
+            Return Nothing
+        End Function
+
+        Private Sub TryCopyPatternColorStyle(sourceStyle As Object, targetStyle As Object)
+            If sourceStyle Is Nothing OrElse targetStyle Is Nothing Then
+                Log("[DIMPATTERN][STYLE][COLOR_SOURCE] source=" & PreferredPatternDimensionColorSourceStyleName &
+                    " target=" & PreferredPatternDimensionStyleName &
+                    " copied=False reason=missing_style")
+                Return
+            End If
+            Dim copied As Integer = 0
+            For Each propName In PatternColorPropertyNames()
+                Try
+                    Dim value = CallByName(sourceStyle, propName, CallType.Get)
+                    CallByName(targetStyle, propName, CallType.Let, value)
+                    copied += 1
+                    Log("[DIMPATTERN][STYLE][COLOR_COPY] property=" & propName & " source=" & PreferredPatternDimensionColorSourceStyleName & " target=" & PreferredPatternDimensionStyleName & " ok=True")
+                Catch
+                End Try
+            Next
+            Log("[DIMPATTERN][STYLE][COLOR_SOURCE] source=" & PreferredPatternDimensionColorSourceStyleName &
+                " target=" & PreferredPatternDimensionStyleName &
+                " copied=" & copied.ToString(CultureInfo.InvariantCulture))
+        End Sub
+
+        Private Sub ApplyPatternDimensionVisualPolicy(dimObj As Dimension, dimName As String)
+            If dimObj Is Nothing Then Return
+            Dim styleOk As Boolean = False
+            If _patternDimensionStyle IsNot Nothing Then
+                Try
+                    CallByName(dimObj, "Style", CallType.Let, _patternDimensionStyle)
+                    Dim finalStyle = ReadAppliedDimensionStyleName(dimObj)
+                    styleOk = String.Equals(NormalizeStyleName(finalStyle), NormalizeStyleName(PreferredPatternDimensionStyleName), StringComparison.OrdinalIgnoreCase)
+                    Log("[DIMPATTERN][STYLE][FINAL] name=" & dimName & " final=" & finalStyle)
+                Catch ex As Exception
+                    Log("[DIMPATTERN][STYLE][WARN] name=" & dimName & " route=Dimension.Style=DimStyle message=" & OneLine(ex.Message))
+                    styleOk = False
+                End Try
+            End If
+
+            Dim colorOk As Boolean = False
+            If _patternDimensionColorSourceStyle IsNot Nothing Then
+                colorOk = TryApplyDimensionStyleColorsFromSource(dimObj, dimName)
+            End If
+            For Each propName In PatternColorPropertyNames()
+                If colorOk Then Exit For
+                Try
+                    CallByName(dimObj, propName, CallType.Let, PreferredPatternDimensionColor)
+                    colorOk = True
+                    Log("[DIMPATTERN][STYLE][COLOR] name=" & dimName & " property=" & propName & " value=blue ok=True")
+                    Exit For
+                Catch
+                End Try
+            Next
+            Log("[DIMPATTERN][STYLE][APPLY] name=" & dimName &
+                " requested=" & PreferredPatternDimensionStyleName &
+                " styleOk=" & styleOk.ToString() &
+                " colorBlueOk=" & colorOk.ToString())
+        End Sub
+
+        Private Function PatternColorPropertyNames() As String()
+            Return New String() {
+                "DrivingColor",
+                "DrivenColor",
+                "ErrorColor",
+                "Color",
+                "LineColor",
+                "TextColor",
+                "ForeColor",
+                "ObjectColor",
+                "DimensionLineColor",
+                "ExtensionLineColor",
+                "ProjectionLineColor",
+                "WitnessLineColor",
+                "TerminatorColor",
+                "LeaderLineColor",
+                "FontColor"
+            }
+        End Function
+
+        Private Function TryApplyDimensionStyleColorsFromSource(dimObj As Dimension, dimName As String) As Boolean
+            If dimObj Is Nothing OrElse _patternDimensionColorSourceStyle Is Nothing Then Return False
+            Dim targetStyle As Object = Nothing
+            Try : targetStyle = dimObj.Style : Catch : targetStyle = Nothing : End Try
+            If targetStyle Is Nothing Then targetStyle = dimObj
+            Dim copied As Integer = 0
+            For Each propName In PatternColorPropertyNames()
+                Try
+                    Dim value = CallByName(_patternDimensionColorSourceStyle, propName, CallType.Get)
+                    CallByName(targetStyle, propName, CallType.Let, value)
+                    copied += 1
+                    Log("[DIMPATTERN][STYLE][COLOR] name=" & dimName &
+                        " property=" & propName &
+                        " source=" & PreferredPatternDimensionColorSourceStyleName &
+                        " target=dimension_dimstyle ok=True")
+                Catch
+                End Try
+            Next
+            Return copied > 0
+        End Function
+
+        Private Function ReadAppliedDimensionStyleName(dimObj As Dimension) As String
+            If dimObj Is Nothing Then Return ""
+            Try
+                Dim st As Object = dimObj.Style
+                If st IsNot Nothing Then Return Convert.ToString(CallByName(st, "Name", CallType.Get), CultureInfo.InvariantCulture)
+            Catch
+            End Try
+            Try
+                Return Convert.ToString(CallByName(dimObj, "StyleName", CallType.Get), CultureInfo.InvariantCulture)
+            Catch
+            End Try
+            Return ""
+        End Function
+
+        Private Function NormalizeStyleName(value As String) As String
+            If String.IsNullOrWhiteSpace(value) Then Return ""
+            Dim t = value.Trim().Replace(ChrW(&HA0), " ").Replace("."c, ","c)
+            Do While t.Contains("  ")
+                t = t.Replace("  ", " ")
+            Loop
+            Return t
+        End Function
+
         Private Sub CleanDimPatternAuxLines(sheet As Sheet)
             If sheet Is Nothing Then Return
             Const auxLayerName As String = "DIMPATTERN_AUX_DIM_REF"
@@ -1705,6 +2143,7 @@ Namespace DimensioningCore
         End Sub
 
         Private Sub LogReferenceRoles(plan As HolePatternDimensionPlan)
+            LogRoleCoordinate("FoldOuterLeftRef", plan.References.FoldOuterLeftRef)
             LogRoleCoordinate("ExistingTotalLeftRef", plan.References.ExistingTotalLeftRef)
             LogRoleCoordinate("PatternLeftRef", plan.References.PatternLeftRef)
             LogRoleCoordinate("PatternRightRef", plan.References.PatternRightRef)
@@ -2790,6 +3229,12 @@ Namespace DimensioningCore
 
         Private Function ResolveReference(plan As HolePatternDimensionPlan, role As String) As PatternReferenceCandidate
             Select Case role
+                Case "FoldOuterLeftRef" : Return plan.References.FoldOuterLeftRef
+                Case "FoldBodyLeftRef" : Return plan.References.FoldBodyLeftRef
+                Case "BodyTopRef" : Return plan.References.BodyTopRef
+                Case "BodyBottomRef" : Return plan.References.BodyBottomRef
+                Case "FoldTopRef" : Return plan.References.FoldTopRef
+                Case "FoldBottomRef" : Return plan.References.FoldBottomRef
                 Case "PatternLeftRef" : Return plan.References.PatternLeftRef
                 Case "PatternRightRef" : Return plan.References.PatternRightRef
                 Case "PatternTopRef" : Return plan.References.PatternTopRef
@@ -3126,6 +3571,120 @@ Namespace DimensioningCore
             Try : CallByName(dimObj, "TextPosition", CallType.Let, 1) : Catch : End Try
             Try : CallByName(dimObj, "SetTextOffsets", CallType.Method, 0.0R, 0.0R) : Catch : End Try
         End Sub
+
+        Private Function TryOrganizeDimensionOutsideBody(dimObj As Dimension,
+                                                        viewInfo As DVGeom2ViewInfo,
+                                                        pd As PlannedDimension,
+                                                        preferredTrack As Double) As Boolean
+            If dimObj Is Nothing OrElse viewInfo Is Nothing OrElse pd Is Nothing Then Return False
+            If Not (viewInfo.SheetMinX.HasValue AndAlso viewInfo.SheetMaxX.HasValue AndAlso viewInfo.SheetMinY.HasValue AndAlso viewInfo.SheetMaxY.HasValue) Then Return True
+
+            Dim baseAbs = Math.Abs(preferredTrack)
+            Dim viewW = Math.Max(viewInfo.SheetMaxX.Value - viewInfo.SheetMinX.Value, 0.001R)
+            Dim viewH = Math.Max(viewInfo.SheetMaxY.Value - viewInfo.SheetMinY.Value, 0.001R)
+            Dim stepGap = Math.Max(0.006R, Math.Min(viewW, viewH) * 0.16R)
+            Dim minOffset = Math.Max(baseAbs, stepGap)
+            Dim candidates As New List(Of Double)()
+            AddTrackCandidate(candidates, preferredTrack)
+            AddTrackCandidate(candidates, Math.Sign(If(preferredTrack = 0.0R, 1.0R, preferredTrack)) * minOffset)
+            AddTrackCandidate(candidates, -Math.Sign(If(preferredTrack = 0.0R, 1.0R, preferredTrack)) * minOffset)
+            For i As Integer = 1 To 8
+                Dim dist = minOffset + stepGap * CDbl(i)
+                AddTrackCandidate(candidates, dist)
+                AddTrackCandidate(candidates, -dist)
+            Next
+
+            Dim fallbackTrack = preferredTrack
+            Dim fallbackScore As Double = Double.NegativeInfinity
+            For Each tr In candidates
+                ApplyTrackDistance(dimObj, tr)
+                Dim rx1 As Double = 0.0R, ry1 As Double = 0.0R, rx2 As Double = 0.0R, ry2 As Double = 0.0R
+                If Not TryReadDimensionRange(dimObj, rx1, ry1, rx2, ry2) Then Continue For
+                Dim ok = DimensionRangeOutsideBody(viewInfo, pd, rx1, ry1, rx2, ry2)
+                Dim score = DimensionOutsideScore(viewInfo, pd, rx1, ry1, rx2, ry2)
+                If score > fallbackScore Then
+                    fallbackScore = score
+                    fallbackTrack = tr
+                End If
+                Log("[DIMPATTERN][PLACE][TRY] name=" & pd.Name &
+                    " track=" & Fmt(tr) &
+                    " range=(" & Fmt(Math.Min(rx1, rx2)) & ";" & Fmt(Math.Min(ry1, ry2)) & ")-(" & Fmt(Math.Max(rx1, rx2)) & ";" & Fmt(Math.Max(ry1, ry2)) & ")" &
+                    " outsideBody=" & ok.ToString())
+                If ok Then
+                    Try : CallByName(dimObj, "BringToFront", CallType.Method) : Catch : End Try
+                    Return True
+                End If
+            Next
+            ApplyTrackDistance(dimObj, fallbackTrack)
+            Log("[DIMPATTERN][PLACE][FAIL] name=" & pd.Name &
+                " restoredTrack=" & Fmt(fallbackTrack) &
+                " bestScore=" & Fmt(fallbackScore))
+            Return False
+        End Function
+
+        Private Sub AddTrackCandidate(values As List(Of Double), value As Double)
+            If values Is Nothing Then Return
+            If values.Any(Function(v) Math.Abs(v - value) <= 0.0000001R) Then Return
+            values.Add(value)
+        End Sub
+
+        Private Function TryReadDimensionRange(dimObj As Dimension,
+                                               ByRef x1 As Double,
+                                               ByRef y1 As Double,
+                                               ByRef x2 As Double,
+                                               ByRef y2 As Double) As Boolean
+            Try
+                dimObj.Range(x1, y1, x2, y2)
+                Return True
+            Catch
+                Return False
+            End Try
+        End Function
+
+        Private Function DimensionRangeOutsideBody(viewInfo As DVGeom2ViewInfo,
+                                                   pd As PlannedDimension,
+                                                   x1 As Double,
+                                                   y1 As Double,
+                                                   x2 As Double,
+                                                   y2 As Double) As Boolean
+            Dim minX = Math.Min(x1, x2)
+            Dim maxX = Math.Max(x1, x2)
+            Dim minY = Math.Min(y1, y2)
+            Dim maxY = Math.Max(y1, y2)
+            Dim margin = 0.0015R
+            If String.Equals(pd.Orientation, "H", StringComparison.OrdinalIgnoreCase) Then
+                Dim wantsBelow = pd.PlacementSheetY < (viewInfo.SheetMinY.Value + viewInfo.SheetMaxY.Value) / 2.0R
+                If wantsBelow Then Return minY <= viewInfo.SheetMinY.Value - margin
+                Return maxY >= viewInfo.SheetMaxY.Value + margin
+            End If
+            If String.Equals(pd.Orientation, "V", StringComparison.OrdinalIgnoreCase) Then
+                Dim wantsRight = pd.PlacementSheetX > (viewInfo.SheetMinX.Value + viewInfo.SheetMaxX.Value) / 2.0R
+                If wantsRight Then Return maxX >= viewInfo.SheetMaxX.Value + margin
+                Return minX <= viewInfo.SheetMinX.Value - margin
+            End If
+            Return True
+        End Function
+
+        Private Function DimensionOutsideScore(viewInfo As DVGeom2ViewInfo,
+                                               pd As PlannedDimension,
+                                               x1 As Double,
+                                               y1 As Double,
+                                               x2 As Double,
+                                               y2 As Double) As Double
+            Dim minX = Math.Min(x1, x2)
+            Dim maxX = Math.Max(x1, x2)
+            Dim minY = Math.Min(y1, y2)
+            Dim maxY = Math.Max(y1, y2)
+            If String.Equals(pd.Orientation, "H", StringComparison.OrdinalIgnoreCase) Then
+                Dim wantsBelow = pd.PlacementSheetY < (viewInfo.SheetMinY.Value + viewInfo.SheetMaxY.Value) / 2.0R
+                Return If(wantsBelow, viewInfo.SheetMinY.Value - minY, maxY - viewInfo.SheetMaxY.Value)
+            End If
+            If String.Equals(pd.Orientation, "V", StringComparison.OrdinalIgnoreCase) Then
+                Dim wantsRight = pd.PlacementSheetX > (viewInfo.SheetMinX.Value + viewInfo.SheetMaxX.Value) / 2.0R
+                Return If(wantsRight, maxX - viewInfo.SheetMaxX.Value, viewInfo.SheetMinX.Value - minX)
+            End If
+            Return 0.0R
+        End Function
 
         Private Shared Function ReadDimensionValue(d As Dimension) As Double
             Try

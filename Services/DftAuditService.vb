@@ -713,9 +713,10 @@ Public NotInheritable Class DftAuditService
                 Dim rangeTxt As String = TryGetRangeString(dimObj)
                 Dim layerName As String = ReadLayerName(dimObj)
                 Dim relatedTxt As String = TryGetRelatedText(dimObj)
+                Dim colorTxt As String = ReadColorText(dimObj)
                 sb.AppendLine(String.Format(CultureInfo.InvariantCulture,
-                    "  [DIM] idx={0} type={1} value={2} displayValue={3} style={4} parent={5} layer={6} status={7} track={8} range={9} related={10}",
-                    d, dimType, valueTxt, displayValueTxt, styleName, parentName, layerName, statusTxt, trackTxt, rangeTxt, relatedTxt))
+                    "  [DIM] idx={0} type={1} value={2} displayValue={3} style={4} parent={5} layer={6} color={7} status={8} track={9} range={10} related={11}",
+                    d, dimType, valueTxt, displayValueTxt, styleName, parentName, layerName, colorTxt, statusTxt, trackTxt, rangeTxt, relatedTxt))
             Catch
             End Try
         Next
@@ -780,6 +781,16 @@ Public NotInheritable Class DftAuditService
         Return FirstNonEmpty(
             SafeToString(CallByNameSafe(obj, "LayerName")),
             SafeToString(CallByNameSafe(obj, "Layer")))
+    End Function
+
+    Private Shared Function ReadColorText(obj As Object) As String
+        If obj Is Nothing Then Return ""
+        Dim parts As New List(Of String)()
+        For Each propName In New String() {"Color", "LineColor", "TextColor", "ForeColor", "ObjectColor"}
+            Dim value = SafeToString(CallByNameSafe(obj, propName))
+            If Not String.IsNullOrWhiteSpace(value) Then parts.Add(propName & "=" & value)
+        Next
+        Return String.Join("|", parts)
     End Function
 
     Private Shared Function TryGetRelatedText(dimObj As Object) As String

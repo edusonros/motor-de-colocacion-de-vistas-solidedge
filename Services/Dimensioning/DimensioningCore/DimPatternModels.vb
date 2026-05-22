@@ -137,6 +137,12 @@ Namespace DimensioningCore
         Public Property TotalRightRef As PatternReferenceCandidate
         Public Property TotalTopRef As PatternReferenceCandidate
         Public Property TotalBottomRef As PatternReferenceCandidate
+        Public Property FoldOuterLeftRef As PatternReferenceCandidate
+        Public Property FoldBodyLeftRef As PatternReferenceCandidate
+        Public Property BodyTopRef As PatternReferenceCandidate
+        Public Property BodyBottomRef As PatternReferenceCandidate
+        Public Property FoldTopRef As PatternReferenceCandidate
+        Public Property FoldBottomRef As PatternReferenceCandidate
         Public Property PatternLeftRef As PatternReferenceCandidate
         Public Property PatternRightRef As PatternReferenceCandidate
         Public Property PatternTopRef As PatternReferenceCandidate
@@ -161,9 +167,9 @@ Namespace DimensioningCore
         Public Property AxisLevel As Integer = 1
         Public Property PatternDimensionLevel As Integer = 2
         Public Property TotalDimensionLevel As Integer = 3
-        Public Property ChainOffsetFromTopRefSheet As Double = 0.008R
+        Public Property ChainOffsetFromTopRefSheet As Double = 0.014R
         Public Property TotalDimOffsetFromChainSheet As Double = 0.012R
-        Public Property YDimLeftOffsetSheet As Double = 0.012R
+        Public Property YDimLeftOffsetSheet As Double = 0.016R
         Public Property NoteOffsetXSheet As Double = -0.01R
         Public Property NoteOffsetYSheet As Double = 0.018R
         Public Property CenterlineExtensionRaw As Double = 0.02R

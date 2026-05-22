@@ -76,8 +76,8 @@ Partial Public Class MainForm
         _btnExtractDvGeom2Lines = New Button With {.Name = "btnExtractDvGeom2Lines", .Text = "Extraer líneas DVGEOM2", .MinimumSize = New Size(190, 34), .AutoSize = True}
         _btnRunDimCoreV1 = New Button With {.Name = "btnRunDimCoreV1", .Text = "Probar DIMCORE V1", .MinimumSize = New Size(170, 34), .AutoSize = True}
         _btnRunDimHoleV2 = New Button With {.Name = "btnRunDimHoleV2", .Text = "Probar agujeros DIMCORE V2", .MinimumSize = New Size(220, 34), .AutoSize = True}
-        _btnRunDimPatternV21 = New Button With {.Name = "btnRunDimPatternV21", .Text = "Preview plan patrón agujeros V2.2", .MinimumSize = New Size(250, 34), .AutoSize = True}
-        _btnRunDimPatternV21Create = New Button With {.Name = "btnRunDimPatternV21Create", .Text = "Crear patrón agujeros V2.2", .MinimumSize = New Size(220, 34), .AutoSize = True}
+        _btnRunDimPatternV21 = New Button With {.Name = "btnRunDimPatternV21", .Text = "Preview plan patrón agujeros V3.0", .MinimumSize = New Size(250, 34), .AutoSize = True}
+        _btnRunDimPatternV21Create = New Button With {.Name = "btnRunDimPatternV21Create", .Text = "Crear patrón agujeros V3.0", .MinimumSize = New Size(220, 34), .AutoSize = True}
         _btnRunDimPatternV22Probe = New Button With {.Name = "btnRunDimPatternV22Probe", .Text = "Lab cota patrón V2.2", .MinimumSize = New Size(190, 34), .AutoSize = True}
         _btnRunDimPatternV22AnchorProbe = New Button With {.Name = "btnRunDimPatternV22AnchorProbe", .Text = "Lab anclaje centros V2.2", .MinimumSize = New Size(210, 34), .AutoSize = True}
         buttons.Controls.AddRange({_btnDimAuditLoadDft, _btnDimAuditExtract, _btnDimAuditExportCsv, _btnDimAuditOpenLogs, _btnTestDvLine2dCoords, _btnExtractDvGeom2Lines, _btnRunDimCoreV1, _btnRunDimHoleV2, _btnRunDimPatternV21, _btnRunDimPatternV21Create, _btnRunDimPatternV22Probe, _btnRunDimPatternV22AnchorProbe})
@@ -339,13 +339,13 @@ Partial Public Class MainForm
 
     Private Async Sub btnRunDimPatternV21_Click(sender As Object, e As EventArgs)
         _btnRunDimPatternV21.Enabled = False
-        SetDimensionAuditStatus("DIMPATTERN V2.2 en modo PreviewPatternPlan...")
+        SetDimensionAuditStatus("DIMPATTERN V3.0 en modo PreviewPatternPlan...")
         Try
             Dim result = Await StaComInvoker.Run(Function() RunDimPatternV21Lab(DimPatternMode.PreviewPatternPlan)).ConfigureAwait(True)
-            SetDimensionAuditStatus("DIMPATTERN V2.2 plan finalizado: " & result.Reason)
+            SetDimensionAuditStatus("DIMPATTERN V3.0 plan finalizado: " & result.Reason)
         Catch ex As Exception
-            SetDimensionAuditStatus("DIMPATTERN V2.2 plan terminado con error")
-            MessageBox.Show(ex.Message, "DIMPATTERN V2.2 plan", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            SetDimensionAuditStatus("DIMPATTERN V3.0 plan terminado con error")
+            MessageBox.Show(ex.Message, "DIMPATTERN V3.0 plan", MessageBoxButtons.OK, MessageBoxIcon.Error)
         Finally
             _btnRunDimPatternV21.Enabled = True
         End Try
@@ -353,13 +353,13 @@ Partial Public Class MainForm
 
     Private Async Sub btnRunDimPatternV21Create_Click(sender As Object, e As EventArgs)
         _btnRunDimPatternV21Create.Enabled = False
-        SetDimensionAuditStatus("DIMPATTERN V2.2 en modo TestCreatePatternCurrentView...")
+        SetDimensionAuditStatus("DIMPATTERN V3.0 en modo TestCreatePatternCurrentView...")
         Try
             Dim result = Await StaComInvoker.Run(Function() RunDimPatternV21Lab(DimPatternMode.TestCreatePatternCurrentView)).ConfigureAwait(True)
-            SetDimensionAuditStatus("DIMPATTERN V2.2 creación finalizada: " & result.Reason)
+            SetDimensionAuditStatus("DIMPATTERN V3.0 creación finalizada: " & result.Reason)
         Catch ex As Exception
-            SetDimensionAuditStatus("DIMPATTERN V2.2 creación terminada con error")
-            MessageBox.Show(ex.Message, "DIMPATTERN V2.2 creación", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            SetDimensionAuditStatus("DIMPATTERN V3.0 creación terminada con error")
+            MessageBox.Show(ex.Message, "DIMPATTERN V3.0 creación", MessageBoxButtons.OK, MessageBoxIcon.Error)
         Finally
             _btnRunDimPatternV21Create.Enabled = True
         End Try
@@ -637,7 +637,7 @@ Partial Public Class MainForm
             Return
         End If
         Dim sb As New System.Text.StringBuilder()
-        sb.AppendLine("DIMPATTERN V2.2 - plan general de patrón de agujeros")
+        sb.AppendLine("DIMPATTERN V3.0 - plan general de patrón de agujeros")
         sb.AppendLine("DFT: " & If(lineSnapshot Is Nothing, "", lineSnapshot.DftPath))
         sb.AppendLine("Vista: " & If(circleSnapshot Is Nothing, "", circleSnapshot.ViewName))
         sb.AppendLine("Círculos: " & If(circleSnapshot Is Nothing, 0, circleSnapshot.TotalCircles).ToString(CultureInfo.InvariantCulture))

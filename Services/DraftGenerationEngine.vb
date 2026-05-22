@@ -1010,6 +1010,8 @@ AfterDimensionLabs:
 
                         If config.KeepSolidEdgeVisible Then FitDraftView(app, dftDoc)
 
+                    ViewAxisInsertionMiniMotor.Run(dftDoc, Sub(m) _logger.Log(m))
+
                     If Not viewMotorOnly Then
                         If Not ApplyDimensioningAndLabsBlock(app, dftDoc, modelPath, baseName, outDft, config, runLab, isAssemblyDraft, mainDrawingView, runResult) Then
                             Try

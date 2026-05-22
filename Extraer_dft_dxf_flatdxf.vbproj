@@ -202,6 +202,7 @@
     <Compile Include="Services\Dimensioning\DimensionStyleResolver.vb" />
     <Compile Include="Services\Dimensioning\GenerationEngineRuntime.vb" />
     <Compile Include="Services\Dimensioning\DimensionProductionDiagnostics.vb" />
+    <Compile Include="Services\Dimensioning\ViewAxisInsertionMiniMotor.vb" />
     <Compile Include="Services\Dimensioning\UniqueDvAutoDimensioningEngine.vb" />
     <Compile Include="Services\Dimensioning\DimensionKeypointRelinkLab.vb" />
     <Compile Include="Services\Dimensioning\Une129ArrangeExistingDimensions.vb" />
