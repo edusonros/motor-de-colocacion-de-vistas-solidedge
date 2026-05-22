@@ -1,0 +1,19 @@
+---
+description: Solid Edge dimension reference recipe for DIMPATTERN
+globs: Services/Dimensioning/**/*.vb
+alwaysApply: false
+---
+
+# DIMPATTERN Reference Recipe
+
+For Solid Edge Draft dimensions on `DrawingView` geometry, do not pass raw `DVCircle2d`/`DVLine2d` objects directly to `Dimensions.AddDistanceBetweenObjects`.
+
+Use this deterministic recipe:
+
+1. Resolve the `DrawingView` graphic member (`DVCircle2d` for holes, `DVLine2d` for edges).
+2. Get a view reference with `DrawingView.GetReferenceToGraphicMember2(graphicMember)`.
+3. Call `Dimensions.AddDistanceBetweenObjects(...)` with those `Reference` objects and sheet coordinates.
+4. Use `keyPoint=True` for hole centers (`DVCircle2d`) and `keyPoint=False` for edge lines (`DVLine2d`).
+5. Keep the dimension only if the value is correct, `GetRelatedCount >= 2`, and the created range is sheet-safe.
+
+Passing `DVCircle2d` directly can produce the right value but an invalid visual range.

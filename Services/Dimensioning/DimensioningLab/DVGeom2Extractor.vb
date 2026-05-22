@@ -87,6 +87,50 @@ Namespace DimensioningLab
             Return snapshot
         End Function
 
+        Public Function ExtractDVCirclesTypedFromView(viewInfo As DVGeom2ViewInfo,
+                                                      logsFolder As String) As DVGeom2CircleSnapshot
+            Dim snapshot As New DVGeom2CircleSnapshot()
+            snapshot.LogsFolder = If(logsFolder, "")
+            If String.IsNullOrWhiteSpace(snapshot.LogsFolder) Then snapshot.LogsFolder = DVGeometryAuditController.GetLogsFolder()
+            If Not Directory.Exists(snapshot.LogsFolder) Then Directory.CreateDirectory(snapshot.LogsFolder)
+            If viewInfo Is Nothing Then Return snapshot
+
+            snapshot.SheetName = viewInfo.SheetName
+            snapshot.ViewName = viewInfo.ViewName
+            Dim dv As DrawingView = TryCast(viewInfo.ViewObject, DrawingView)
+            If dv Is Nothing Then
+                snapshot.ErrorCount += 1
+                Log("[DVGEOM2][CIRCLE][SUMMARY] view=" & snapshot.ViewName & " total=0 usable=0 errors=1")
+                Return snapshot
+            End If
+
+            Dim count As Integer = 0
+            Try
+                If dv.DVCircles2d IsNot Nothing Then count = CInt(dv.DVCircles2d.Count)
+            Catch ex As Exception
+                snapshot.ErrorCount += 1
+                Log("[DVGEOM2][CIRCLE][ERROR] view=" & snapshot.ViewName & " member=DVCircles2d.Count message=" & OneLine(ex.Message))
+            End Try
+            snapshot.TotalCircles = count
+
+            For i As Integer = 1 To count
+                Dim circle = ExtractCircle(dv, snapshot.SheetName, snapshot.ViewName, i)
+                snapshot.Circles.Add(circle)
+                If circle.Usable Then
+                    snapshot.UsableCircles += 1
+                Else
+                    snapshot.ErrorCount += 1
+                End If
+            Next
+
+            WriteCircleArtifacts(snapshot)
+            Log("[DVGEOM2][CIRCLE][SUMMARY] view=" & snapshot.ViewName &
+                " total=" & snapshot.TotalCircles.ToString(CultureInfo.InvariantCulture) &
+                " usable=" & snapshot.UsableCircles.ToString(CultureInfo.InvariantCulture) &
+                " errors=" & snapshot.ErrorCount.ToString(CultureInfo.InvariantCulture))
+            Return snapshot
+        End Function
+
         Private Sub ProcessView(snapshot As DVGeom2Snapshot, sheetName As String, sheetObj As Sheet, views As DrawingViews, viewIndex As Integer, verboseLines As Boolean)
             Dim dv As DrawingView = Nothing
             Try
@@ -220,6 +264,54 @@ Namespace DimensioningLab
             Return info
         End Function
 
+        Private Function ExtractCircle(dv As DrawingView, sheetName As String, viewName As String, circleIndex As Integer) As DVGeom2CircleInfo
+            Dim info As New DVGeom2CircleInfo With {.SheetName = sheetName, .ViewName = viewName, .CircleIndex = circleIndex, .SourceViewObject = dv}
+            Log("[DVGEOM2][CIRCLE][TRY] view=" & viewName & " idx=" & circleIndex.ToString(CultureInfo.InvariantCulture))
+            Dim circleObj As Object = Nothing
+            Try
+                circleObj = dv.DVCircles2d.Item(circleIndex)
+                info.SourceCircleObject = circleObj
+            Catch ex As Exception
+                AppendCircleError(info, "DVCircles2d.Item: " & OneLine(ex.Message))
+                Return info
+            End Try
+
+            Dim err As String = ""
+            Dim okCenter = TryGetDvCircleCenterTyped(circleObj, info.RawCenterX, info.RawCenterY, err)
+            If Not okCenter Then AppendCircleError(info, "GetCenterPoint: " & err)
+
+            Dim okRange = TryGetDvCircleRangeTyped(circleObj, info.RawRangeMinX, info.RawRangeMinY, info.RawRangeMaxX, info.RawRangeMaxY, err)
+            If Not okRange Then AppendCircleError(info, "Range: " & err)
+
+            Dim okSheetCenter = TryViewToSheetTyped(dv, info.RawCenterX, info.RawCenterY, info.SheetCenterX, info.SheetCenterY, err)
+            If Not okSheetCenter Then AppendCircleError(info, "ViewToSheet(center): " & err)
+            Dim okSheetMin = TryViewToSheetTyped(dv, info.RawRangeMinX, info.RawRangeMinY, info.SheetRangeMinX, info.SheetRangeMinY, err)
+            If Not okSheetMin Then AppendCircleError(info, "ViewToSheet(rangeMin): " & err)
+            Dim okSheetMax = TryViewToSheetTyped(dv, info.RawRangeMaxX, info.RawRangeMaxY, info.SheetRangeMaxX, info.SheetRangeMaxY, err)
+            If Not okSheetMax Then AppendCircleError(info, "ViewToSheet(rangeMax): " & err)
+
+            Dim diaSource As String = ""
+            info.RawDiameter = ReadCircleDiameter(circleObj, info.RawRangeMinX, info.RawRangeMinY, info.RawRangeMaxX, info.RawRangeMaxY, info.RawRadius, diaSource)
+            info.DiameterSource = diaSource
+            info.SheetDiameter = Math.Max(Math.Abs(info.SheetRangeMaxX - info.SheetRangeMinX), Math.Abs(info.SheetRangeMaxY - info.SheetRangeMinY))
+            info.SheetRadius = info.SheetDiameter / 2.0R
+            info.Usable = okCenter AndAlso okRange AndAlso okSheetCenter AndAlso okSheetMin AndAlso okSheetMax AndAlso info.RawDiameter > RawTolerance
+
+            If info.Usable Then
+                Log("[DVGEOM2][CIRCLE][CENTER][OK] idx=" & circleIndex.ToString(CultureInfo.InvariantCulture) &
+                    " raw=(" & Fmt(info.RawCenterX) & ";" & Fmt(info.RawCenterY) & ")" &
+                    " sheet=(" & Fmt(info.SheetCenterX) & ";" & Fmt(info.SheetCenterY) & ")")
+                Log("[DVGEOM2][CIRCLE][RANGE][OK] idx=" & circleIndex.ToString(CultureInfo.InvariantCulture) &
+                    " rawMin=(" & Fmt(info.RawRangeMinX) & ";" & Fmt(info.RawRangeMinY) & ")" &
+                    " rawMax=(" & Fmt(info.RawRangeMaxX) & ";" & Fmt(info.RawRangeMaxY) & ")")
+                Log("[DVGEOM2][CIRCLE][DIAMETER][OK] idx=" & circleIndex.ToString(CultureInfo.InvariantCulture) &
+                    " diameterRaw=" & Fmt(info.RawDiameter) & " source=" & info.DiameterSource)
+            Else
+                Log("[DVGEOM2][CIRCLE][ERROR] view=" & viewName & " idx=" & circleIndex.ToString(CultureInfo.InvariantCulture) & " message=" & OneLine(info.ErrorMessage))
+            End If
+            Return info
+        End Function
+
         Private Sub UpdateViewSummary(viewInfo As DVGeom2ViewInfo, lineInfo As DVGeom2LineInfo)
             If lineInfo.Usable Then
                 viewInfo.UsableLines += 1
@@ -278,6 +370,46 @@ Namespace DimensioningLab
             Try
                 Dim line As DVLine2d = CType(lineObj, DVLine2d)
                 line.Range(xmin, ymin, xmax, ymax)
+                If IsInit(xmin) OrElse IsInit(ymin) OrElse IsInit(xmax) OrElse IsInit(ymax) Then
+                    err = "ByRef not modified"
+                    Return False
+                End If
+                Return True
+            Catch ex As Exception
+                err = OneLine(ex.Message)
+                Return False
+            End Try
+        End Function
+
+        Private Function TryGetDvCircleCenterTyped(circleObj As Object,
+                                                   ByRef cx As Double,
+                                                   ByRef cy As Double,
+                                                   ByRef err As String) As Boolean
+            cx = InitValue : cy = InitValue : err = ""
+            Try
+                Dim circle As DVCircle2d = CType(circleObj, DVCircle2d)
+                circle.GetCenterPoint(cx, cy)
+                If IsInit(cx) OrElse IsInit(cy) Then
+                    err = "ByRef not modified"
+                    Return False
+                End If
+                Return True
+            Catch ex As Exception
+                err = OneLine(ex.Message)
+                Return False
+            End Try
+        End Function
+
+        Private Function TryGetDvCircleRangeTyped(circleObj As Object,
+                                                  ByRef xmin As Double,
+                                                  ByRef ymin As Double,
+                                                  ByRef xmax As Double,
+                                                  ByRef ymax As Double,
+                                                  ByRef err As String) As Boolean
+            xmin = InitValue : ymin = InitValue : xmax = InitValue : ymax = InitValue : err = ""
+            Try
+                Dim circle As DVCircle2d = CType(circleObj, DVCircle2d)
+                circle.Range(xmin, ymin, xmax, ymax)
                 If IsInit(xmin) OrElse IsInit(ymin) OrElse IsInit(xmax) OrElse IsInit(ymax) Then
                     err = "ByRef not modified"
                     Return False
@@ -399,6 +531,40 @@ Namespace DimensioningLab
             Log("[DVGEOM2][ARTIFACT][SUMMARY] path=" & snapshot.SummaryPath)
         End Sub
 
+        Private Sub WriteCircleArtifacts(snapshot As DVGeom2CircleSnapshot)
+            Dim ts As String = DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)
+            snapshot.CirclesCsvPath = Path.Combine(snapshot.LogsFolder, "dvgeom2_circles_" & ts & ".csv")
+            Dim sb As New StringBuilder()
+            sb.AppendLine("SheetName;ViewName;CircleIndex;RawCenterX;RawCenterY;SheetCenterX;SheetCenterY;RawRadius;RawDiameter;SheetRadius;SheetDiameter;RawRangeMinX;RawRangeMinY;RawRangeMaxX;RawRangeMaxY;SheetRangeMinX;SheetRangeMinY;SheetRangeMaxX;SheetRangeMaxY;Usable;ErrorMessage")
+            For Each item As DVGeom2CircleInfo In snapshot.Circles
+                Dim fields As New System.Collections.Generic.List(Of String)()
+                fields.Add(Csv(item.SheetName))
+                fields.Add(Csv(item.ViewName))
+                fields.Add(item.CircleIndex.ToString(CultureInfo.InvariantCulture))
+                fields.Add(Fmt(item.RawCenterX))
+                fields.Add(Fmt(item.RawCenterY))
+                fields.Add(Fmt(item.SheetCenterX))
+                fields.Add(Fmt(item.SheetCenterY))
+                fields.Add(Fmt(item.RawRadius))
+                fields.Add(Fmt(item.RawDiameter))
+                fields.Add(Fmt(item.SheetRadius))
+                fields.Add(Fmt(item.SheetDiameter))
+                fields.Add(Fmt(item.RawRangeMinX))
+                fields.Add(Fmt(item.RawRangeMinY))
+                fields.Add(Fmt(item.RawRangeMaxX))
+                fields.Add(Fmt(item.RawRangeMaxY))
+                fields.Add(Fmt(item.SheetRangeMinX))
+                fields.Add(Fmt(item.SheetRangeMinY))
+                fields.Add(Fmt(item.SheetRangeMaxX))
+                fields.Add(Fmt(item.SheetRangeMaxY))
+                fields.Add(item.Usable.ToString())
+                fields.Add(Csv(item.ErrorMessage))
+                sb.AppendLine(String.Join(";", fields.ToArray()))
+            Next
+            File.WriteAllText(snapshot.CirclesCsvPath, sb.ToString(), Encoding.UTF8)
+            Log("[DVGEOM2][ARTIFACT][CIRCLES_CSV] path=" & snapshot.CirclesCsvPath)
+        End Sub
+
         Private Shared Function ReadScaleFactor(dv As DrawingView) As String
             Try
                 Return CDbl(dv.ScaleFactor).ToString("0.############", CultureInfo.InvariantCulture)
@@ -439,6 +605,53 @@ Namespace DimensioningLab
                 info.ErrorMessage &= " | " & msg
             End If
         End Sub
+
+        Private Shared Sub AppendCircleError(info As DVGeom2CircleInfo, msg As String)
+            If String.IsNullOrWhiteSpace(info.ErrorMessage) Then
+                info.ErrorMessage = msg
+            Else
+                info.ErrorMessage &= " | " & msg
+            End If
+        End Sub
+
+        Private Shared Function ReadCircleDiameter(circleObj As Object,
+                                                   rawMinX As Double,
+                                                   rawMinY As Double,
+                                                   rawMaxX As Double,
+                                                   rawMaxY As Double,
+                                                   ByRef rawRadius As Double,
+                                                   ByRef source As String) As Double
+            rawRadius = 0.0R
+            source = ""
+            Try
+                Dim circle As DVCircle2d = CType(circleObj, DVCircle2d)
+                Dim d = CDbl(circle.Diameter)
+                If d > RawTolerance Then
+                    rawRadius = d / 2.0R
+                    source = "Diameter"
+                    Return d
+                End If
+            Catch
+            End Try
+
+            Try
+                Dim circle As DVCircle2d = CType(circleObj, DVCircle2d)
+                Dim r = CDbl(circle.Radius)
+                If r > RawTolerance Then
+                    rawRadius = r
+                    source = "Radius"
+                    Return r * 2.0R
+                End If
+            Catch
+            End Try
+
+            Dim dx As Double = Math.Abs(rawMaxX - rawMinX)
+            Dim dy As Double = Math.Abs(rawMaxY - rawMinY)
+            Dim diameter As Double = Math.Max(dx, dy)
+            rawRadius = diameter / 2.0R
+            source = "Range"
+            Return diameter
+        End Function
 
         Private Shared Function BuildLineLog(line As DVGeom2LineInfo) As String
             Return "[DVGEOM2][LINE] view=" & line.ViewName &

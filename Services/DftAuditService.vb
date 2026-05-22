@@ -137,6 +137,7 @@ Public NotInheritable Class DftAuditService
             sb.AppendLine(String.Format(CultureInfo.InvariantCulture,
                 "  [SHEET][DROP_LAB] geometry={0} dimensions={1}",
                 dropLabGeomCount, dropLabDimCount))
+            AppendLines2dDetails(sb, lines2dObj)
             AppendDimensionDetails(sb, dimsObj)
 
             For v As Integer = 1 To viewCount
@@ -704,9 +705,17 @@ Public NotInheritable Class DftAuditService
                 Catch
                     parentName = ""
                 End Try
+                Dim displayValueTxt As String = SafeToString(CallByNameSafe(dimObj, "DisplayValue"))
+                Dim statusTxt As String = FirstNonEmpty(
+                    SafeToString(CallByNameSafe(dimObj, "StatusOfDimension")),
+                    SafeToString(CallByNameSafe(dimObj, "Status")))
+                Dim trackTxt As String = SafeToString(CallByNameSafe(dimObj, "TrackDistance"))
+                Dim rangeTxt As String = TryGetRangeString(dimObj)
+                Dim layerName As String = ReadLayerName(dimObj)
+                Dim relatedTxt As String = TryGetRelatedText(dimObj)
                 sb.AppendLine(String.Format(CultureInfo.InvariantCulture,
-                    "  [DIM] idx={0} type={1} value={2} style={3} parent={4}",
-                    d, dimType, valueTxt, styleName, parentName))
+                    "  [DIM] idx={0} type={1} value={2} displayValue={3} style={4} parent={5} layer={6} status={7} track={8} range={9} related={10}",
+                    d, dimType, valueTxt, displayValueTxt, styleName, parentName, layerName, statusTxt, trackTxt, rangeTxt, relatedTxt))
             Catch
             End Try
         Next
@@ -718,6 +727,151 @@ Public NotInheritable Class DftAuditService
             sb.AppendLine("  [DIM][SUMMARY] " & String.Join(", ", pairs))
         End If
     End Sub
+
+    Private Shared Sub AppendLines2dDetails(sb As StringBuilder, lines2dObj As Object)
+        If sb Is Nothing OrElse lines2dObj Is Nothing Then Return
+        Dim n As Integer = SafeCount(lines2dObj)
+        If n <= 0 OrElse n > 20 Then Return
+        For i As Integer = 1 To n
+            Try
+                Dim lineObj As Object = CallByName(lines2dObj, "Item", CallType.Method, i)
+                If lineObj Is Nothing Then Continue For
+                Dim layerName As String = ReadLayerName(lineObj)
+                Dim rangeTxt As String = TryGetRangeString(lineObj)
+                Dim showTxt As String = FirstNonEmpty(
+                    SafeToString(CallByNameSafe(lineObj, "Visible")),
+                    SafeToString(CallByNameSafe(lineObj, "Show")),
+                    SafeToString(CallByNameSafe(lineObj, "Displayed")))
+                sb.AppendLine(String.Format(CultureInfo.InvariantCulture,
+                    "  [LINE2D] idx={0} layer={1} show={2} range={3}",
+                    i, layerName, showTxt, rangeTxt))
+            Catch
+            End Try
+        Next
+    End Sub
+
+    Private Shared Function TryGetRangeString(obj As Object) As String
+        If obj Is Nothing Then Return ""
+        Try
+            Dim x1 As Double = 0R, y1 As Double = 0R, x2 As Double = 0R, y2 As Double = 0R
+            If TypeOf obj Is SolidEdgeFrameworkSupport.Dimension Then
+                CType(obj, SolidEdgeFrameworkSupport.Dimension).Range(x1, y1, x2, y2)
+            ElseIf TypeOf obj Is SolidEdgeFrameworkSupport.Line2d Then
+                CType(obj, SolidEdgeFrameworkSupport.Line2d).Range(x1, y1, x2, y2)
+            Else
+                CallByName(obj, "Range", CallType.Method, x1, y1, x2, y2)
+            End If
+            Return String.Format(CultureInfo.InvariantCulture,
+                "({0:0.############},{1:0.############})-({2:0.############},{3:0.############})",
+                x1, y1, x2, y2)
+        Catch
+            Return ""
+        End Try
+    End Function
+
+    Private Shared Function ReadLayerName(obj As Object) As String
+        If obj Is Nothing Then Return ""
+        Try
+            Dim layerObj As Object = CallByNameSafe(obj, "Layer")
+            Dim layerName As String = SafeToString(CallByNameSafe(layerObj, "Name"))
+            If Not String.IsNullOrWhiteSpace(layerName) Then Return layerName
+        Catch
+        End Try
+        Return FirstNonEmpty(
+            SafeToString(CallByNameSafe(obj, "LayerName")),
+            SafeToString(CallByNameSafe(obj, "Layer")))
+    End Function
+
+    Private Shared Function TryGetRelatedText(dimObj As Object) As String
+        If dimObj Is Nothing Then Return ""
+        Dim parts As New List(Of String)()
+        Dim relatedCount As Integer = 0
+        Try
+            If TypeOf dimObj Is SolidEdgeFrameworkSupport.Dimension Then
+                CType(dimObj, SolidEdgeFrameworkSupport.Dimension).GetRelatedCount(relatedCount)
+            Else
+                Dim args As Object() = {relatedCount}
+                dimObj.GetType().InvokeMember("GetRelatedCount", Reflection.BindingFlags.InvokeMethod, Nothing, dimObj, args)
+                relatedCount = Convert.ToInt32(args(0), CultureInfo.InvariantCulture)
+            End If
+            parts.Add("GetRelatedCount=" & relatedCount.ToString(CultureInfo.InvariantCulture))
+        Catch ex As Exception
+            parts.Add("GetRelatedCount=ERR:" & TruncateOneLine(ex.Message, 40))
+        End Try
+        For i As Integer = 0 To Math.Min(relatedCount, 8)
+            parts.Add(TryGetRelatedItemText(dimObj, i))
+        Next
+        Try
+            Dim related As Object = CallByName(dimObj, "GetRelatedObjects", CallType.Method)
+            parts.Add("GetRelatedObjectsType=" & If(related Is Nothing, "Nothing", TypeName(related)))
+            parts.Add("GetRelatedObjectsCount=" & SafeCount(related).ToString(CultureInfo.InvariantCulture))
+        Catch ex As Exception
+            parts.Add("GetRelatedObjects=ERR:" & TruncateOneLine(ex.Message, 40))
+        End Try
+        Return String.Join(";", parts)
+    End Function
+
+    Private Shared Function TryGetRelatedItemText(dimObj As Object, index As Integer) As String
+        If dimObj Is Nothing Then Return "related" & index.ToString(CultureInfo.InvariantCulture) & "=missing"
+        Try
+            Dim graphicObj As Object = Nothing
+            Dim x As Double = 0R
+            Dim y As Double = 0R
+            Dim z As Double = 0R
+            Dim keyPoint As Boolean = False
+            If TypeOf dimObj Is SolidEdgeFrameworkSupport.Dimension Then
+                CType(dimObj, SolidEdgeFrameworkSupport.Dimension).GetRelated(index, graphicObj, x, y, z, keyPoint)
+            Else
+                Dim args As Object() = {index, graphicObj, x, y, z, keyPoint}
+                dimObj.GetType().InvokeMember("GetRelated", Reflection.BindingFlags.InvokeMethod, Nothing, dimObj, args)
+                graphicObj = args(1)
+                x = Convert.ToDouble(args(2), CultureInfo.InvariantCulture)
+                y = Convert.ToDouble(args(3), CultureInfo.InvariantCulture)
+                z = Convert.ToDouble(args(4), CultureInfo.InvariantCulture)
+                keyPoint = Convert.ToBoolean(args(5), CultureInfo.InvariantCulture)
+            End If
+            Dim typeNameText As String = If(graphicObj Is Nothing, "Nothing", TypeName(graphicObj))
+            Dim idxText As String = FirstNonEmpty(
+                SafeToString(CallByNameSafe(graphicObj, "Index")),
+                SafeToString(CallByNameSafe(graphicObj, "SystemName")),
+                SafeToString(CallByNameSafe(graphicObj, "Name")))
+            Dim layerText As String = ReadLayerName(graphicObj)
+            Dim rangeText As String = TryGetRangeString(graphicObj)
+            Dim refDetails As String = TryGetReferenceDetails(graphicObj)
+            Return String.Format(CultureInfo.InvariantCulture,
+                "related{0}=type:{1},id:{2},kp:{3},pt:({4:0.############},{5:0.############},{6:0.############}),layer:{7},range:{8},ref:{9}",
+                index, typeNameText, idxText, keyPoint, x, y, z, layerText, rangeText, refDetails)
+        Catch ex As Exception
+            Return "related" & index.ToString(CultureInfo.InvariantCulture) & "=ERR:" & TruncateOneLine(ex.Message, 60)
+        End Try
+    End Function
+
+    Private Shared Function TryGetReferenceDetails(obj As Object) As String
+        If obj Is Nothing Then Return ""
+        Dim details As New List(Of String)()
+        Dim objectTypeText As String = SafeToString(CallByNameSafe(obj, "ObjectType"))
+        If Not String.IsNullOrWhiteSpace(objectTypeText) Then details.Add("ObjectType=" & objectTypeText)
+        For Each memberName In New String() {"Object", "Parent", "GraphicMember", "ReferenceObject", "ReferencedObject", "Geometry", "Source", "Target"}
+            Dim target = CallByNameSafe(obj, memberName)
+            If target Is Nothing Then Continue For
+            Dim targetType As String = TypeName(target)
+            Dim targetId As String = FirstNonEmpty(
+                SafeToString(CallByNameSafe(target, "Index")),
+                SafeToString(CallByNameSafe(target, "SystemName")),
+                SafeToString(CallByNameSafe(target, "Name")))
+            Dim targetRange As String = TryGetRangeString(target)
+            details.Add(memberName & "=" & targetType & "#" & targetId & "@" & targetRange)
+        Next
+        Return TruncateOneLine(String.Join("|", details), 220)
+    End Function
+
+    Private Shared Function FirstNonEmpty(ParamArray values() As String) As String
+        If values Is Nothing Then Return ""
+        For Each value In values
+            If Not String.IsNullOrWhiteSpace(value) Then Return value
+        Next
+        Return ""
+    End Function
 
     Private Shared Function CallByNameSafe(obj As Object, member As String) As Object
         If obj Is Nothing OrElse String.IsNullOrWhiteSpace(member) Then Return Nothing

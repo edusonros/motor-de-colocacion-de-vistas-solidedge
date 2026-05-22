@@ -27,6 +27,11 @@ Partial Public Class MainForm
     Private _btnTestDvLine2dCoords As Button
     Private _btnExtractDvGeom2Lines As Button
     Private _btnRunDimCoreV1 As Button
+    Private _btnRunDimHoleV2 As Button
+    Private _btnRunDimPatternV21 As Button
+    Private _btnRunDimPatternV21Create As Button
+    Private _btnRunDimPatternV22Probe As Button
+    Private _btnRunDimPatternV22AnchorProbe As Button
     Private _dimAuditLoadedPath As String = ""
 
     Private Sub InitDimensioningLabTabOnce()
@@ -70,7 +75,12 @@ Partial Public Class MainForm
         _btnTestDvLine2dCoords = New Button With {.Name = "btnTestDvLine2dCoords", .Text = "Probar coordenadas DVLine2d", .MinimumSize = New Size(220, 34), .AutoSize = True}
         _btnExtractDvGeom2Lines = New Button With {.Name = "btnExtractDvGeom2Lines", .Text = "Extraer líneas DVGEOM2", .MinimumSize = New Size(190, 34), .AutoSize = True}
         _btnRunDimCoreV1 = New Button With {.Name = "btnRunDimCoreV1", .Text = "Probar DIMCORE V1", .MinimumSize = New Size(170, 34), .AutoSize = True}
-        buttons.Controls.AddRange({_btnDimAuditLoadDft, _btnDimAuditExtract, _btnDimAuditExportCsv, _btnDimAuditOpenLogs, _btnTestDvLine2dCoords, _btnExtractDvGeom2Lines, _btnRunDimCoreV1})
+        _btnRunDimHoleV2 = New Button With {.Name = "btnRunDimHoleV2", .Text = "Probar agujeros DIMCORE V2", .MinimumSize = New Size(220, 34), .AutoSize = True}
+        _btnRunDimPatternV21 = New Button With {.Name = "btnRunDimPatternV21", .Text = "Preview plan patrón agujeros V2.2", .MinimumSize = New Size(250, 34), .AutoSize = True}
+        _btnRunDimPatternV21Create = New Button With {.Name = "btnRunDimPatternV21Create", .Text = "Crear patrón agujeros V2.2", .MinimumSize = New Size(220, 34), .AutoSize = True}
+        _btnRunDimPatternV22Probe = New Button With {.Name = "btnRunDimPatternV22Probe", .Text = "Lab cota patrón V2.2", .MinimumSize = New Size(190, 34), .AutoSize = True}
+        _btnRunDimPatternV22AnchorProbe = New Button With {.Name = "btnRunDimPatternV22AnchorProbe", .Text = "Lab anclaje centros V2.2", .MinimumSize = New Size(210, 34), .AutoSize = True}
+        buttons.Controls.AddRange({_btnDimAuditLoadDft, _btnDimAuditExtract, _btnDimAuditExportCsv, _btnDimAuditOpenLogs, _btnTestDvLine2dCoords, _btnExtractDvGeom2Lines, _btnRunDimCoreV1, _btnRunDimHoleV2, _btnRunDimPatternV21, _btnRunDimPatternV21Create, _btnRunDimPatternV22Probe, _btnRunDimPatternV22AnchorProbe})
 
         _lblDimAuditStatus = New Label With {.Text = "Estado: Sin DFT", .Dock = DockStyle.Fill, .AutoEllipsis = True, .TextAlign = ContentAlignment.MiddleLeft}
         _lblDimAuditPath = New Label With {.Text = "Ruta DFT: (sin cargar)", .Dock = DockStyle.Fill, .AutoEllipsis = True, .TextAlign = ContentAlignment.MiddleLeft}
@@ -113,6 +123,11 @@ Partial Public Class MainForm
         AddHandler _btnTestDvLine2dCoords.Click, AddressOf btnTestDvLine2dCoords_Click
         AddHandler _btnExtractDvGeom2Lines.Click, AddressOf btnExtractDvGeom2Lines_Click
         AddHandler _btnRunDimCoreV1.Click, AddressOf btnRunDimCoreV1_Click
+        AddHandler _btnRunDimHoleV2.Click, AddressOf btnRunDimHoleV2_Click
+        AddHandler _btnRunDimPatternV21.Click, AddressOf btnRunDimPatternV21_Click
+        AddHandler _btnRunDimPatternV21Create.Click, AddressOf btnRunDimPatternV21Create_Click
+        AddHandler _btnRunDimPatternV22Probe.Click, AddressOf btnRunDimPatternV22Probe_Click
+        AddHandler _btnRunDimPatternV22AnchorProbe.Click, AddressOf btnRunDimPatternV22AnchorProbe_Click
     End Sub
 
     Private Sub ConfigureDimensionAuditGrid()
@@ -237,6 +252,209 @@ Partial Public Class MainForm
             _btnRunDimCoreV1.Enabled = True
         End Try
     End Sub
+
+    Private Async Sub btnRunDimHoleV2_Click(sender As Object, e As EventArgs)
+        _btnRunDimHoleV2.Enabled = False
+        SetDimensionAuditStatus("DIMCORE V2 agujeros en modo Preview...")
+        Try
+            Dim result = Await StaComInvoker.Run(Function() RunDimHoleV2Lab(DimHoleMode.Preview)).ConfigureAwait(True)
+            SetDimensionAuditStatus("DIMCORE V2 agujeros finalizado: " & result.Reason)
+        Catch ex As Exception
+            SetDimensionAuditStatus("DIMCORE V2 agujeros terminado con error")
+            MessageBox.Show(ex.Message, "DIMCORE V2 agujeros", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            _btnRunDimHoleV2.Enabled = True
+        End Try
+    End Sub
+
+    Private Function RunDimHoleV2Lab(mode As DimHoleMode) As DimHoleResult
+        Dim app As SolidEdgeFramework.Application = Nothing
+        Dim draft As DraftDocument = Nothing
+        Dim openedForLab As Boolean = False
+        Dim createdApp As Boolean = False
+        Try
+            OleMessageFilter.Register()
+            Try
+                app = CType(Marshal.GetActiveObject("SolidEdge.Application"), SolidEdgeFramework.Application)
+            Catch
+                If Not String.IsNullOrWhiteSpace(_dimAuditLoadedPath) AndAlso File.Exists(_dimAuditLoadedPath) Then
+                    Dim t = Type.GetTypeFromProgID("SolidEdge.Application", throwOnError:=False)
+                    If t Is Nothing Then Throw New InvalidOperationException("Solid Edge no está registrado como SolidEdge.Application.")
+                    app = CType(Activator.CreateInstance(t), SolidEdgeFramework.Application)
+                    createdApp = True
+                Else
+                    Throw New InvalidOperationException("No hay Solid Edge activo ni DFT cargado en la pestaña.")
+                End If
+            End Try
+
+            If Not String.IsNullOrWhiteSpace(_dimAuditLoadedPath) AndAlso File.Exists(_dimAuditLoadedPath) Then
+                Dim openDoc As Object = FindOpenDraftForDvLab(app, _dimAuditLoadedPath)
+                If openDoc Is Nothing Then
+                    openDoc = app.Documents.Open(_dimAuditLoadedPath)
+                    openedForLab = True
+                End If
+                draft = TryCast(openDoc, DraftDocument)
+            Else
+                draft = TryCast(app.ActiveDocument, DraftDocument)
+            End If
+            If draft Is Nothing Then Throw New InvalidCastException("El documento activo/seleccionado no es DraftDocument.")
+
+            Dim logsFolder = DVGeometryAuditController.GetLogsFolder()
+            Dim extractor As New DVGeom2Extractor(Sub(msg) _logger?.Log(msg))
+            Dim lineSnapshot = extractor.ExtractDvLinesTypedFromDraft(draft, logsFolder, verboseLines:=False)
+            Dim viewInfo = SelectDimHoleCurrentView(lineSnapshot)
+            If viewInfo Is Nothing Then Throw New InvalidOperationException("DIMHOLE no encuentra la primera vista ortogonal aceptada por DVGEOM2.")
+            Dim circleSnapshot = extractor.ExtractDVCirclesTypedFromView(viewInfo, logsFolder)
+            Dim core As New DimensioningHoleCoreV2(Sub(msg) _logger?.Log(msg))
+            Dim result = core.Run(draft, lineSnapshot, circleSnapshot, mode)
+            BindDimHoleV2Summary(lineSnapshot, circleSnapshot, result)
+            Return result
+        Finally
+            Try
+                If openedForLab AndAlso draft IsNot Nothing Then draft.Close(False)
+            Catch
+            End Try
+            Try
+                If draft IsNot Nothing AndAlso Marshal.IsComObject(draft) Then Marshal.ReleaseComObject(draft)
+            Catch
+            End Try
+            Try
+                If createdApp AndAlso app IsNot Nothing Then app.Quit()
+            Catch
+            End Try
+            Try
+                If app IsNot Nothing AndAlso Marshal.IsComObject(app) Then Marshal.ReleaseComObject(app)
+            Catch
+            End Try
+            Try : OleMessageFilter.Revoke() : Catch : End Try
+        End Try
+    End Function
+
+    Private Function SelectDimHoleCurrentView(snapshot As DVGeom2Snapshot) As DVGeom2ViewInfo
+        If snapshot Is Nothing Then Return Nothing
+        Return snapshot.Views.
+            Where(Function(v) v IsNot Nothing AndAlso v.UsableLines > 0 AndAlso v.HorizontalLines > 0 AndAlso v.VerticalLines > 0 AndAlso v.SheetMinX.HasValue AndAlso v.SheetMaxX.HasValue AndAlso v.SheetMinY.HasValue AndAlso v.SheetMaxY.HasValue AndAlso (CDbl(v.InclinedLines) / CDbl(Math.Max(1, v.TotalLines))) <= 0.2R).
+            FirstOrDefault()
+    End Function
+
+    Private Async Sub btnRunDimPatternV21_Click(sender As Object, e As EventArgs)
+        _btnRunDimPatternV21.Enabled = False
+        SetDimensionAuditStatus("DIMPATTERN V2.2 en modo PreviewPatternPlan...")
+        Try
+            Dim result = Await StaComInvoker.Run(Function() RunDimPatternV21Lab(DimPatternMode.PreviewPatternPlan)).ConfigureAwait(True)
+            SetDimensionAuditStatus("DIMPATTERN V2.2 plan finalizado: " & result.Reason)
+        Catch ex As Exception
+            SetDimensionAuditStatus("DIMPATTERN V2.2 plan terminado con error")
+            MessageBox.Show(ex.Message, "DIMPATTERN V2.2 plan", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            _btnRunDimPatternV21.Enabled = True
+        End Try
+    End Sub
+
+    Private Async Sub btnRunDimPatternV21Create_Click(sender As Object, e As EventArgs)
+        _btnRunDimPatternV21Create.Enabled = False
+        SetDimensionAuditStatus("DIMPATTERN V2.2 en modo TestCreatePatternCurrentView...")
+        Try
+            Dim result = Await StaComInvoker.Run(Function() RunDimPatternV21Lab(DimPatternMode.TestCreatePatternCurrentView)).ConfigureAwait(True)
+            SetDimensionAuditStatus("DIMPATTERN V2.2 creación finalizada: " & result.Reason)
+        Catch ex As Exception
+            SetDimensionAuditStatus("DIMPATTERN V2.2 creación terminada con error")
+            MessageBox.Show(ex.Message, "DIMPATTERN V2.2 creación", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            _btnRunDimPatternV21Create.Enabled = True
+        End Try
+    End Sub
+
+    Private Async Sub btnRunDimPatternV22Probe_Click(sender As Object, e As EventArgs)
+        _btnRunDimPatternV22Probe.Enabled = False
+        SetDimensionAuditStatus("DIMPATTERN V2.2 laboratorio de una cota temporal...")
+        Try
+            Dim result = Await StaComInvoker.Run(Function() RunDimPatternV21Lab(DimPatternMode.ProbeCreateOneDistance)).ConfigureAwait(True)
+            SetDimensionAuditStatus("DIMPATTERN V2.2 lab finalizado: " & result.Reason)
+        Catch ex As Exception
+            SetDimensionAuditStatus("DIMPATTERN V2.2 lab terminado con error")
+            MessageBox.Show(ex.Message, "DIMPATTERN V2.2 lab", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            _btnRunDimPatternV22Probe.Enabled = True
+        End Try
+    End Sub
+
+    Private Async Sub btnRunDimPatternV22AnchorProbe_Click(sender As Object, e As EventArgs)
+        _btnRunDimPatternV22AnchorProbe.Enabled = False
+        SetDimensionAuditStatus("DIMPATTERN V2.2 laboratorio de anclajes de centro...")
+        Try
+            Dim result = Await StaComInvoker.Run(Function() RunDimPatternV21Lab(DimPatternMode.ProbeCenterAnchorCreation)).ConfigureAwait(True)
+            SetDimensionAuditStatus("DIMPATTERN V2.2 lab anclaje finalizado: " & result.Reason)
+        Catch ex As Exception
+            SetDimensionAuditStatus("DIMPATTERN V2.2 lab anclaje terminado con error")
+            MessageBox.Show(ex.Message, "DIMPATTERN V2.2 lab anclaje", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            _btnRunDimPatternV22AnchorProbe.Enabled = True
+        End Try
+    End Sub
+
+    Private Function RunDimPatternV21Lab(mode As DimPatternMode) As DimPatternResult
+        Dim app As SolidEdgeFramework.Application = Nothing
+        Dim draft As DraftDocument = Nothing
+        Dim openedForLab As Boolean = False
+        Dim createdApp As Boolean = False
+        Try
+            OleMessageFilter.Register()
+            Try
+                app = CType(Marshal.GetActiveObject("SolidEdge.Application"), SolidEdgeFramework.Application)
+            Catch
+                If Not String.IsNullOrWhiteSpace(_dimAuditLoadedPath) AndAlso File.Exists(_dimAuditLoadedPath) Then
+                    Dim t = Type.GetTypeFromProgID("SolidEdge.Application", throwOnError:=False)
+                    If t Is Nothing Then Throw New InvalidOperationException("Solid Edge no está registrado como SolidEdge.Application.")
+                    app = CType(Activator.CreateInstance(t), SolidEdgeFramework.Application)
+                    createdApp = True
+                Else
+                    Throw New InvalidOperationException("No hay Solid Edge activo ni DFT cargado en la pestaña.")
+                End If
+            End Try
+
+            If Not String.IsNullOrWhiteSpace(_dimAuditLoadedPath) AndAlso File.Exists(_dimAuditLoadedPath) Then
+                Dim openDoc As Object = FindOpenDraftForDvLab(app, _dimAuditLoadedPath)
+                If openDoc Is Nothing Then
+                    openDoc = app.Documents.Open(_dimAuditLoadedPath)
+                    openedForLab = True
+                End If
+                draft = TryCast(openDoc, DraftDocument)
+            Else
+                draft = TryCast(app.ActiveDocument, DraftDocument)
+            End If
+            If draft Is Nothing Then Throw New InvalidCastException("El documento activo/seleccionado no es DraftDocument.")
+
+            Dim logsFolder = DVGeometryAuditController.GetLogsFolder()
+            Dim extractor As New DVGeom2Extractor(Sub(msg) _logger?.Log(msg))
+            Dim lineSnapshot = extractor.ExtractDvLinesTypedFromDraft(draft, logsFolder, verboseLines:=False)
+            Dim viewInfo = SelectDimHoleCurrentView(lineSnapshot)
+            If viewInfo Is Nothing Then Throw New InvalidOperationException("DIMPATTERN no encuentra la primera vista ortogonal aceptada por DVGEOM2.")
+            Dim circleSnapshot = extractor.ExtractDVCirclesTypedFromView(viewInfo, logsFolder)
+            Dim core As New DimensioningHolePatternCoreV21(Sub(msg) _logger?.Log(msg))
+            Dim result = core.Run(draft, lineSnapshot, circleSnapshot, mode)
+            BindDimPatternV21Summary(lineSnapshot, circleSnapshot, result)
+            Return result
+        Finally
+            Try
+                If openedForLab AndAlso draft IsNot Nothing Then draft.Close(False)
+            Catch
+            End Try
+            Try
+                If draft IsNot Nothing AndAlso Marshal.IsComObject(draft) Then Marshal.ReleaseComObject(draft)
+            Catch
+            End Try
+            Try
+                If createdApp AndAlso app IsNot Nothing Then app.Quit()
+            Catch
+            End Try
+            Try
+                If app IsNot Nothing AndAlso Marshal.IsComObject(app) Then Marshal.ReleaseComObject(app)
+            Catch
+            End Try
+            Try : OleMessageFilter.Revoke() : Catch : End Try
+        End Try
+    End Function
 
     Private Function RunDimCoreV1Lab() As DimCoreResult
         Dim app As SolidEdgeFramework.Application = Nothing
@@ -378,6 +596,114 @@ Partial Public Class MainForm
                           " D=" & v.DegenerateLines.ToString(CultureInfo.InvariantCulture) &
                           " errors=" & v.ErrorCount.ToString(CultureInfo.InvariantCulture))
         Next
+        If _txtDimAuditSummary IsNot Nothing Then _txtDimAuditSummary.Text = sb.ToString()
+    End Sub
+
+    Private Sub BindDimHoleV2Summary(lineSnapshot As DVGeom2Snapshot, circleSnapshot As DVGeom2CircleSnapshot, result As DimHoleResult)
+        If InvokeRequired Then
+            BeginInvoke(New Action(Of DVGeom2Snapshot, DVGeom2CircleSnapshot, DimHoleResult)(AddressOf BindDimHoleV2Summary), lineSnapshot, circleSnapshot, result)
+            Return
+        End If
+        Dim sb As New System.Text.StringBuilder()
+        sb.AppendLine("DIMCORE V2 - agujeros (Preview)")
+        sb.AppendLine("DFT: " & If(lineSnapshot Is Nothing, "", lineSnapshot.DftPath))
+        sb.AppendLine("Vista: " & If(circleSnapshot Is Nothing, "", circleSnapshot.ViewName))
+        sb.AppendLine("Círculos: " & If(circleSnapshot Is Nothing, 0, circleSnapshot.TotalCircles).ToString(CultureInfo.InvariantCulture))
+        sb.AppendLine("Círculos usables: " & If(circleSnapshot Is Nothing, 0, circleSnapshot.UsableCircles).ToString(CultureInfo.InvariantCulture))
+        sb.AppendLine("CSV círculos: " & If(circleSnapshot Is Nothing, "", circleSnapshot.CirclesCsvPath))
+        If result IsNot Nothing Then
+            sb.AppendLine("Resultado: " & If(result.Success, "OK", "PARTIAL/FAIL") & " reason=" & result.Reason)
+            sb.AppendLine("Procesados: " & result.Processed.ToString(CultureInfo.InvariantCulture) &
+                          " | DiamOK=" & result.DiamOk.ToString(CultureInfo.InvariantCulture) &
+                          " | PosXOK=" & result.PosXOk.ToString(CultureInfo.InvariantCulture) &
+                          " | PosYOK=" & result.PosYOk.ToString(CultureInfo.InvariantCulture) &
+                          " | Fail=" & result.Fail.ToString(CultureInfo.InvariantCulture))
+        End If
+        If circleSnapshot IsNot Nothing Then
+            For Each c In circleSnapshot.Circles.Take(20)
+                sb.AppendLine("[CIRCLE] idx=" & c.CircleIndex.ToString(CultureInfo.InvariantCulture) &
+                              " centerRaw=(" & FmtDvLab(c.RawCenterX) & ";" & FmtDvLab(c.RawCenterY) & ")" &
+                              " centerSheet=(" & FmtDvLab(c.SheetCenterX) & ";" & FmtDvLab(c.SheetCenterY) & ")" &
+                              " diameterRaw=" & FmtDvLab(c.RawDiameter) &
+                              " usable=" & c.Usable.ToString())
+            Next
+        End If
+        If _txtDimAuditSummary IsNot Nothing Then _txtDimAuditSummary.Text = sb.ToString()
+    End Sub
+
+    Private Sub BindDimPatternV21Summary(lineSnapshot As DVGeom2Snapshot, circleSnapshot As DVGeom2CircleSnapshot, result As DimPatternResult)
+        If InvokeRequired Then
+            BeginInvoke(New Action(Of DVGeom2Snapshot, DVGeom2CircleSnapshot, DimPatternResult)(AddressOf BindDimPatternV21Summary), lineSnapshot, circleSnapshot, result)
+            Return
+        End If
+        Dim sb As New System.Text.StringBuilder()
+        sb.AppendLine("DIMPATTERN V2.2 - plan general de patrón de agujeros")
+        sb.AppendLine("DFT: " & If(lineSnapshot Is Nothing, "", lineSnapshot.DftPath))
+        sb.AppendLine("Vista: " & If(circleSnapshot Is Nothing, "", circleSnapshot.ViewName))
+        sb.AppendLine("Círculos: " & If(circleSnapshot Is Nothing, 0, circleSnapshot.TotalCircles).ToString(CultureInfo.InvariantCulture))
+        If result IsNot Nothing Then
+            sb.AppendLine("Resultado: " & If(result.Success, "OK", "PARTIAL/FAIL") & " reason=" & result.Reason)
+            sb.AppendLine("Simétrico: " & result.Symmetric.ToString() &
+                          " | AxisOK=" & result.AxisOk.ToString() &
+                          " | NoteOK=" & result.NoteOk.ToString() &
+                          " | ChainOK=" & result.ChainOk.ToString(CultureInfo.InvariantCulture) &
+                          " | YOK=" & result.YOk.ToString())
+            If result.Plan IsNot Nothing Then
+                Dim plan = result.Plan
+                sb.AppendLine("Plan TXT: " & plan.PlanArtifactPath)
+                If Not String.IsNullOrWhiteSpace(result.CreateArtifactPath) Then sb.AppendLine("Create TXT: " & result.CreateArtifactPath)
+                sb.AppendLine("PatternType: " & plan.PatternType.ToString())
+                sb.AppendLine("Holes: " & plan.HoleCount.ToString(CultureInfo.InvariantCulture) &
+                              " | Rows=" & plan.Rows.Count.ToString(CultureInfo.InvariantCulture) &
+                              " | Cols=" & plan.Columns.Count.ToString(CultureInfo.InvariantCulture) &
+                              " | DiamGroups=" & plan.DiameterGroups.Count.ToString(CultureInfo.InvariantCulture))
+                sb.AppendLine("Symmetry: " & plan.Symmetry.Mode.ToString() &
+                              " axisX=" & FmtDvLab(plan.Symmetry.AxisX) &
+                              " axisY=" & FmtDvLab(plan.Symmetry.AxisY))
+                sb.AppendLine("Planned dims=" & plan.PlannedDimensions.Count.ToString(CultureInfo.InvariantCulture) &
+                              " | notes=" & plan.PlannedAnnotations.Count.ToString(CultureInfo.InvariantCulture) &
+                              " | centerlines=" & plan.PlannedCenterlines.Count.ToString(CultureInfo.InvariantCulture))
+                For Each d In plan.PlannedDimensions.Take(20)
+                    sb.AppendLine("[PLAN_DIM] " & d.Name &
+                                  " type=" & d.DimType &
+                                  " expected=" & FmtDvLab(d.ExpectedValueRaw) &
+                                  " from=" & d.FromRole &
+                                  " to=" & d.ToRole)
+                Next
+                For Each a In plan.PlannedAnnotations.Take(10)
+                    sb.AppendLine("[PLAN_NOTE] " & a.Text &
+                                  " target=" & If(a.TargetHole Is Nothing, "", a.TargetHole.CircleIndex.ToString(CultureInfo.InvariantCulture)))
+                Next
+                For Each c In plan.PlannedCenterlines.Take(10)
+                    sb.AppendLine("[PLAN_CENTERLINE] " & c.Name &
+                                  " rawStart=(" & FmtDvLab(c.RawStartX) & ";" & FmtDvLab(c.RawStartY) & ")" &
+                                  " rawEnd=(" & FmtDvLab(c.RawEndX) & ";" & FmtDvLab(c.RawEndY) & ")")
+                Next
+            End If
+            If result.Pattern IsNot Nothing Then
+                Dim p = result.Pattern
+                sb.AppendLine("Diámetro patrón: Ø" & (p.DiameterRaw * 1000.0R).ToString("0.###", CultureInfo.InvariantCulture))
+                sb.AppendLine("Eje simetría raw Y: " & FmtDvLab(p.SymmetryY))
+                sb.AppendLine("Nota prevista: " & p.NoteText)
+                sb.AppendLine("Cadena X raw: " &
+                              FmtDvLab(p.ChainD1) & " | " &
+                              FmtDvLab(p.ChainD2) & " | " &
+                              FmtDvLab(p.ChainD3) & " | " &
+                              FmtDvLab(p.ChainD4))
+                sb.AppendLine("Cota Y fila superior raw: " & FmtDvLab(p.TopRowYDim))
+                sb.AppendLine("Fila superior:")
+                For Each c In p.TopRow
+                    sb.AppendLine("  idx=" & c.CircleIndex.ToString(CultureInfo.InvariantCulture) &
+                                  " centerRaw=(" & FmtDvLab(c.RawCenterX) & ";" & FmtDvLab(c.RawCenterY) & ")")
+                Next
+                sb.AppendLine("Fila inferior:")
+                For Each c In p.BottomRow
+                    sb.AppendLine("  idx=" & c.CircleIndex.ToString(CultureInfo.InvariantCulture) &
+                                  " centerRaw=(" & FmtDvLab(c.RawCenterX) & ";" & FmtDvLab(c.RawCenterY) & ")")
+                Next
+            End If
+        End If
+        sb.AppendLine("CSV círculos: " & If(circleSnapshot Is Nothing, "", circleSnapshot.CirclesCsvPath))
         If _txtDimAuditSummary IsNot Nothing Then _txtDimAuditSummary.Text = sb.ToString()
     End Sub
 

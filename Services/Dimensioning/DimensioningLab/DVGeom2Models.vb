@@ -78,4 +78,42 @@ Namespace DimensioningLab
         Public Property Usable As Boolean
         Public Property ErrorMessage As String = ""
     End Class
+
+    Public Class DVGeom2CircleSnapshot
+        Public Property SheetName As String = ""
+        Public Property ViewName As String = ""
+        Public Property TotalCircles As Integer
+        Public Property UsableCircles As Integer
+        Public Property ErrorCount As Integer
+        Public Property LogsFolder As String = ""
+        Public Property CirclesCsvPath As String = ""
+        Public Property Circles As New List(Of DVGeom2CircleInfo)()
+    End Class
+
+    Public Class DVGeom2CircleInfo
+        Public Property SheetName As String = ""
+        Public Property ViewName As String = ""
+        Public Property SourceCircleObject As Object
+        Public Property SourceViewObject As Object
+        Public Property CircleIndex As Integer
+        Public Property RawCenterX As Double
+        Public Property RawCenterY As Double
+        Public Property SheetCenterX As Double
+        Public Property SheetCenterY As Double
+        Public Property RawRadius As Double
+        Public Property RawDiameter As Double
+        Public Property SheetRadius As Double
+        Public Property SheetDiameter As Double
+        Public Property RawRangeMinX As Double
+        Public Property RawRangeMinY As Double
+        Public Property RawRangeMaxX As Double
+        Public Property RawRangeMaxY As Double
+        Public Property SheetRangeMinX As Double
+        Public Property SheetRangeMinY As Double
+        Public Property SheetRangeMaxX As Double
+        Public Property SheetRangeMaxY As Double
+        Public Property DiameterSource As String = ""
+        Public Property Usable As Boolean
+        Public Property ErrorMessage As String = ""
+    End Class
 End Namespace
