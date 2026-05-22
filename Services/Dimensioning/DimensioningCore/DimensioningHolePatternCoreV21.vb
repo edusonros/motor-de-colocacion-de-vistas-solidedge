@@ -142,6 +142,7 @@ Namespace DimensioningCore
             WritePlanArtifact(plan, logsFolder)
             Log("[DIMPATTERN][PLAN][RESULT] type=" & plan.PatternType.ToString() &
                 " dims=" & plan.PlannedDimensions.Count.ToString(CultureInfo.InvariantCulture) &
+                " diamDims=" & plan.PlannedDiameterDimensions.Count.ToString(CultureInfo.InvariantCulture) &
                 " notes=" & plan.PlannedAnnotations.Count.ToString(CultureInfo.InvariantCulture) &
                 " centerlines=" & plan.PlannedCenterlines.Count.ToString(CultureInfo.InvariantCulture))
             Return plan
@@ -369,7 +370,10 @@ Namespace DimensioningCore
             End If
 
             For Each dg In plan.DiameterGroups
-                If dg.Holes.Count > 0 Then AddDiameterAnnotation(plan, dg)
+                If dg.Holes.Count > 0 Then
+                    AddDiameterAnnotation(plan, dg)
+                    AddDiameterDimension(plan, dg)
+                End If
             Next
 
             Select Case plan.PatternType
@@ -438,6 +442,30 @@ Namespace DimensioningCore
             plan.PlannedAnnotations.Add(ann)
             Log("[DIMPATTERN][LAYOUT][NOTE] x=" & Fmt(ann.PlacementSheetX) & " y=" & Fmt(ann.PlacementSheetY))
             Log("[DIMPATTERN][PLAN][NOTE] text=" & ann.Text & " target=" & target.CircleIndex.ToString(CultureInfo.InvariantCulture))
+        End Sub
+
+        Private Sub AddDiameterDimension(plan As HolePatternDimensionPlan, dg As HoleDiameterGroup)
+            If plan Is Nothing OrElse dg Is Nothing OrElse dg.Holes.Count = 0 Then Return
+            Dim topY = dg.Holes.Max(Function(h) h.RawCenterY)
+            Dim target = dg.Holes.
+                Where(Function(h) Math.Abs(h.RawCenterY - topY) <= GroupTolerance).
+                OrderBy(Function(h) h.RawCenterX).
+                FirstOrDefault()
+            If target Is Nothing Then Return
+
+            Dim name = "Diameter_" & dg.GroupId.ToString(CultureInfo.InvariantCulture)
+            Dim dia As New PlannedDiameterDimension With {
+                .Name = name,
+                .TargetHole = target,
+                .ExpectedValueRaw = dg.RawDiameter,
+                .PlacementSheetX = target.SheetCenterX + plan.PlacementLevels.NoteOffsetXSheet,
+                .PlacementSheetY = target.SheetCenterY + plan.PlacementLevels.NoteOffsetYSheet
+            }
+            plan.PlannedDiameterDimensions.Add(dia)
+            Log("[DIMPATTERN][PLAN][DIAM] name=" & dia.Name &
+                " target=" & target.CircleIndex.ToString(CultureInfo.InvariantCulture) &
+                " expected=" & Fmt(dia.ExpectedValueRaw) &
+                " placeSheet=(" & Fmt(dia.PlacementSheetX) & ";" & Fmt(dia.PlacementSheetY) & ")")
         End Sub
 
         Private Sub AddChainXForRow(plan As HolePatternDimensionPlan, row As HoleRow, prefix As String)
@@ -701,6 +729,15 @@ Namespace DimensioningCore
                     " placeSheet=(" & Fmt(a.PlacementSheetX) & ";" & Fmt(a.PlacementSheetY) & ")")
             Next
 
+            For Each dia In plan.PlannedDiameterDimensions
+                If dia Is Nothing OrElse dia.TargetHole Is Nothing Then Continue For
+                Log("[DIMPATTERN][PLAN][DIAM][COORD] name=" & dia.Name &
+                    " target=" & dia.TargetHole.CircleIndex.ToString(CultureInfo.InvariantCulture) &
+                    " targetSheet=(" & Fmt(dia.TargetHole.SheetCenterX) & ";" & Fmt(dia.TargetHole.SheetCenterY) & ")" &
+                    " placeSheet=(" & Fmt(dia.PlacementSheetX) & ";" & Fmt(dia.PlacementSheetY) & ")" &
+                    " expected=" & Fmt(dia.ExpectedValueRaw))
+            Next
+
             For Each c In plan.PlannedCenterlines
                 If c Is Nothing Then Continue For
                 If dv IsNot Nothing AndAlso (c.SheetStartX = 0.0R AndAlso c.SheetStartY = 0.0R AndAlso c.SheetEndX = 0.0R AndAlso c.SheetEndY = 0.0R) Then
@@ -840,6 +877,23 @@ Namespace DimensioningCore
                 a.GuardMessage = If(a.SafeToDraw, "ok", "annotation_outside_safe_zone")
                 allSafe = allSafe AndAlso a.SafeToDraw
                 Log("[DIMPATTERN][GUARD][NOTE] text=""" & a.Text & """ insideSheet=" & a.InsideSheet.ToString() & " nearView=" & a.NearView.ToString() & " safe=" & a.SafeToDraw.ToString())
+            Next
+            For Each dia In plan.PlannedDiameterDimensions
+                If dia Is Nothing OrElse dia.TargetHole Is Nothing Then Continue For
+                dia.InsideSheet = PointsInsideSheet(viewInfo,
+                    New Double() {dia.TargetHole.SheetCenterX, dia.PlacementSheetX},
+                    New Double() {dia.TargetHole.SheetCenterY, dia.PlacementSheetY})
+                dia.NearView = PointsNearView(viewInfo,
+                    New Double() {dia.TargetHole.SheetCenterX, dia.PlacementSheetX},
+                    New Double() {dia.TargetHole.SheetCenterY, dia.PlacementSheetY})
+                dia.SafeToDraw = dia.InsideSheet AndAlso dia.NearView AndAlso dia.ExpectedValueRaw > ValueTolerance
+                dia.GuardMessage = If(dia.SafeToDraw, "ok", "diameter_dimension_outside_safe_zone")
+                allSafe = allSafe AndAlso dia.SafeToDraw
+                Log("[DIMPATTERN][GUARD][DIAM] name=" & dia.Name &
+                    " insideSheet=" & dia.InsideSheet.ToString() &
+                    " nearView=" & dia.NearView.ToString() &
+                    " expected=" & Fmt(dia.ExpectedValueRaw) &
+                    " safe=" & dia.SafeToDraw.ToString())
             Next
             For Each d In plan.PlannedDimensions
                 If d Is Nothing OrElse String.Equals(d.DimType, "ExistingTotal", StringComparison.OrdinalIgnoreCase) Then Continue For
@@ -1031,6 +1085,18 @@ Namespace DimensioningCore
                                   " method=" & d.CreationMethod)
                 Next
                 sb.AppendLine()
+                sb.AppendLine("[DIAMETER_DIMENSIONS]")
+                For Each dia In plan.PlannedDiameterDimensions
+                    sb.AppendLine(dia.Name &
+                                  " target=" & If(dia.TargetHole Is Nothing, "", dia.TargetHole.CircleIndex.ToString(CultureInfo.InvariantCulture)) &
+                                  " expected=" & Fmt(dia.ExpectedValueRaw) &
+                                  " placeSheet=(" & Fmt(dia.PlacementSheetX) & ";" & Fmt(dia.PlacementSheetY) & ")" &
+                                  " insideSheet=" & dia.InsideSheet.ToString() &
+                                  " nearView=" & dia.NearView.ToString() &
+                                  " safe=" & dia.SafeToDraw.ToString() &
+                                  " guard=" & dia.GuardMessage)
+                Next
+                sb.AppendLine()
                 sb.AppendLine("[ANNOTATIONS]")
                 For Each a In plan.PlannedAnnotations
                     sb.AppendLine("text=" & a.Text & " target=" & If(a.TargetHole Is Nothing, "", a.TargetHole.CircleIndex.ToString(CultureInfo.InvariantCulture)) &
@@ -1140,6 +1206,14 @@ Namespace DimensioningCore
                                                    result As DimPatternResult)
             Log("[DIMPATTERN][APPLY][ENTER]")
             CleanDimPatternAuxLines(TryCast(If(viewInfo Is Nothing, Nothing, viewInfo.SheetObject), Sheet))
+            Dim sheetForAxes As Sheet = TryCast(If(viewInfo Is Nothing, Nothing, viewInfo.SheetObject), Sheet)
+            Dim axesOk As Integer = 0
+            If sheetForAxes IsNot Nothing Then
+                For Each cl In plan.PlannedCenterlines.Where(Function(c) c IsNot Nothing AndAlso c.SafeToDraw)
+                    If TryCreatePlannedCenterline(sheetForAxes, cl) Then axesOk += 1
+                Next
+            End If
+            result.AxisOk = axesOk > 0 OrElse plan.PlannedCenterlines.Count = 0
             Dim planned As Integer = 0
             Dim tried As Integer = 0
             Dim created As Integer = 0
@@ -1149,6 +1223,7 @@ Namespace DimensioningCore
             Dim blockedUnsafe As Integer = 0
             Dim failed As Integer = 0
             Dim yOkCount As Integer = 0
+            Dim diameterOk As Integer = 0
 
             For Each pd In plan.PlannedDimensions.Where(Function(d) d IsNot Nothing AndAlso
                                                             Not String.Equals(d.DimType, "ExistingTotal", StringComparison.OrdinalIgnoreCase))
@@ -1163,6 +1238,15 @@ Namespace DimensioningCore
                            String.Equals(pd.DimType, "YPosition", StringComparison.OrdinalIgnoreCase) Then
                         yOkCount += 1
                     End If
+                End If
+            Next
+
+            For Each dia In plan.PlannedDiameterDimensions.Where(Function(d) d IsNot Nothing AndAlso d.SafeToDraw)
+                planned += 1
+                tried += 1
+                If TryApplyDiameterDimension(dims, viewInfo, dia, created, deletedBadValue, deletedBadRange, failed) Then
+                    kept += 1
+                    diameterOk += 1
                 End If
             Next
 
@@ -1186,9 +1270,116 @@ Namespace DimensioningCore
                 " deletedBadRange=" & deletedBadRange.ToString(CultureInfo.InvariantCulture) &
                 " blockedUnsafe=" & blockedUnsafe.ToString(CultureInfo.InvariantCulture) &
                 " failed=" & failed.ToString(CultureInfo.InvariantCulture) &
+                " diameterOk=" & diameterOk.ToString(CultureInfo.InvariantCulture) &
                 " notesOk=" & notesOk.ToString(CultureInfo.InvariantCulture) &
                 " persistent=True")
         End Sub
+
+        Private Function TryApplyDiameterDimension(dims As Dimensions,
+                                                  viewInfo As DVGeom2ViewInfo,
+                                                  dia As PlannedDiameterDimension,
+                                                  ByRef created As Integer,
+                                                  ByRef deletedBadValue As Integer,
+                                                  ByRef deletedBadRange As Integer,
+                                                  ByRef failed As Integer) As Boolean
+            Dim d As Dimension = Nothing
+            If dims Is Nothing OrElse viewInfo Is Nothing OrElse dia Is Nothing OrElse dia.TargetHole Is Nothing Then Return False
+            Try
+                Dim circleInfo = dia.TargetHole.SourceCircle
+                If circleInfo Is Nothing OrElse circleInfo.SourceCircleObject Is Nothing Then
+                    failed += 1
+                    Log("[DIMPATTERN][APPLY][DIAM][FAIL] name=" & dia.Name & " reason=missing_source_circle")
+                    Return False
+                End If
+
+                Dim refObj As Object = Nothing
+                If Not TryGetDrawingViewGraphicReference(viewInfo, circleInfo.SourceCircleObject, refObj, dia.Name, "circle") Then
+                    failed += 1
+                    Return False
+                End If
+
+                Dim methodNames As String() = {"AddCircularDiameter", "AddRadialDiameter", "AddDiameter"}
+                For Each methodName In methodNames
+                    Log("[DIMPATTERN][APPLY][DIAM][TRY] name=" & dia.Name &
+                        " method=" & methodName &
+                        " circle=" & dia.TargetHole.CircleIndex.ToString(CultureInfo.InvariantCulture) &
+                        " expected=" & Fmt(dia.ExpectedValueRaw))
+                    d = TryCreateDiameterByMethod(dims, methodName, refObj, dia)
+                    If d Is Nothing Then Continue For
+
+                    ApplyPatternDimensionVisualPolicy(d, dia.Name)
+                    ApplyTrackDistance(d, ComputeDiameterTrackDistance(dia))
+                    Dim value = ReadDimensionValue(d)
+                    Dim diff = If(Double.IsNaN(value), Double.NaN, Math.Abs(value - dia.ExpectedValueRaw))
+                    Dim valueOk = Not Double.IsNaN(diff) AndAlso diff <= ValueTolerance
+                    Dim relatedCount = ReadDimensionRelatedCountValue(d)
+                    Dim sheetSafe = CreatedDimensionRangeSafe(d, viewInfo, dia.Name, dia.ExpectedValueRaw, "", requireSheetRange:=True)
+                    If valueOk AndAlso relatedCount >= 1 AndAlso sheetSafe Then
+                        created += 1
+                        Log("[DIMPATTERN][APPLY][DIAM][OK] name=" & dia.Name &
+                            " value=" & Fmt(value) &
+                            " expected=" & Fmt(dia.ExpectedValueRaw) &
+                            " diff=" & Fmt(diff) &
+                            " method=" & methodName &
+                            " related=" & relatedCount.ToString(CultureInfo.InvariantCulture) &
+                            " sheetSafe=" & sheetSafe.ToString() &
+                            " persistent=True")
+                        Return True
+                    End If
+
+                    DeleteDimensionBestEffort(d)
+                    d = Nothing
+                    If Not valueOk Then
+                        deletedBadValue += 1
+                    Else
+                        deletedBadRange += 1
+                    End If
+                    Log("[DIMPATTERN][APPLY][DIAM][REJECT] name=" & dia.Name &
+                        " value=" & Fmt(value) &
+                        " expected=" & Fmt(dia.ExpectedValueRaw) &
+                        " diff=" & Fmt(diff) &
+                        " method=" & methodName &
+                        " related=" & relatedCount.ToString(CultureInfo.InvariantCulture) &
+                        " sheetSafe=" & sheetSafe.ToString())
+                Next
+
+                failed += 1
+                Log("[DIMPATTERN][APPLY][DIAM][FAIL] name=" & dia.Name & " reason=no_accepted_diameter_method")
+                Return False
+            Catch ex As Exception
+                DeleteDimensionBestEffort(d)
+                failed += 1
+                Log("[DIMPATTERN][APPLY][DIAM][FAIL] name=" & If(dia Is Nothing, "", dia.Name) &
+                    " message=" & OneLine(ex.Message))
+                Return False
+            End Try
+        End Function
+
+        Private Function TryCreateDiameterByMethod(dims As Dimensions,
+                                                   methodName As String,
+                                                   refObj As Object,
+                                                   dia As PlannedDiameterDimension) As Dimension
+            Try
+                If String.Equals(methodName, "AddDiameter", StringComparison.OrdinalIgnoreCase) Then
+                    Return TryCast(CallByName(dims, methodName, CallType.Method,
+                                             refObj, dia.PlacementSheetX, dia.PlacementSheetY, 0.0R, False), Dimension)
+                End If
+                Return TryCast(CallByName(dims, methodName, CallType.Method, refObj), Dimension)
+            Catch ex As Exception
+                Log("[DIMPATTERN][APPLY][DIAM][METHOD_FAIL] name=" & If(dia Is Nothing, "", dia.Name) &
+                    " method=" & methodName &
+                    " message=" & OneLine(ex.Message))
+                Return Nothing
+            End Try
+        End Function
+
+        Private Function ComputeDiameterTrackDistance(dia As PlannedDiameterDimension) As Double
+            If dia Is Nothing OrElse dia.TargetHole Is Nothing Then Return 0.012R
+            Dim dx = dia.PlacementSheetX - dia.TargetHole.SheetCenterX
+            Dim dy = dia.PlacementSheetY - dia.TargetHole.SheetCenterY
+            Dim dist = Math.Sqrt(dx * dx + dy * dy)
+            Return If(dist > 0.000001R, dist, 0.012R)
+        End Function
 
         Private Function TryApplyPatternDistanceDimension(dims As Dimensions,
                                                           viewInfo As DVGeom2ViewInfo,
@@ -2166,9 +2357,31 @@ Namespace DimensioningCore
         End Sub
 
         Private Function TryCreatePlannedCenterline(sheet As Sheet, cl As PlannedCenterline) As Boolean
-            Log("[DIMPATTERN][AXISLINE][TRY] method=Sheet.CenterLines.Add")
-            Log("[DIMPATTERN][AXISLINE][BLOCKED] reason=centerline_api_not_validated_after_visual_escape")
-            Return False
+            If sheet Is Nothing OrElse cl Is Nothing OrElse Not cl.SafeToDraw Then Return False
+            Dim lineObj As Object = Nothing
+            Try
+                Log("[DIMPATTERN][AXISLINE][TRY] name=" & cl.Name & " method=Sheet.Lines2d.AddBy2Points")
+                lineObj = CallByName(sheet.Lines2d, "AddBy2Points", CallType.Method,
+                                     cl.SheetStartX, cl.SheetStartY, cl.SheetEndX, cl.SheetEndY)
+                If lineObj Is Nothing Then
+                    Log("[DIMPATTERN][AXISLINE][FAIL] name=" & cl.Name & " reason=returned_nothing")
+                    Return False
+                End If
+                Try : CallByName(lineObj, "StyleName", CallType.Let, cl.Style) : Catch : End Try
+                Try : CallByName(lineObj, "Style", CallType.Let, cl.Style) : Catch : End Try
+                Try : CallByName(lineObj, "Color", CallType.Let, PreferredPatternDimensionColor) : Catch : End Try
+                Try : CallByName(lineObj, "LineColor", CallType.Let, PreferredPatternDimensionColor) : Catch : End Try
+                Log("[DIMPATTERN][AXISLINE][OK] name=" & cl.Name &
+                    " sheetStart=(" & Fmt(cl.SheetStartX) & ";" & Fmt(cl.SheetStartY) & ")" &
+                    " sheetEnd=(" & Fmt(cl.SheetEndX) & ";" & Fmt(cl.SheetEndY) & ")" &
+                    " persistent=True")
+                Return True
+            Catch ex As Exception
+                DeleteObjectBestEffort(lineObj)
+                Log("[DIMPATTERN][AXISLINE][FAIL] name=" & If(cl Is Nothing, "", cl.Name) &
+                    " message=" & OneLine(ex.Message))
+                Return False
+            End Try
         End Function
 
         Private Function TryCreatePlannedNote(sheet As Sheet, ann As PlannedAnnotation) As Boolean
@@ -3725,6 +3938,7 @@ Namespace DimensioningCore
                     " diameterGroups=" & result.Plan.DiameterGroups.Count.ToString(CultureInfo.InvariantCulture) &
                     " chainDims=" & result.Plan.ChainDimensionCount.ToString(CultureInfo.InvariantCulture) &
                     " yDims=" & result.Plan.YDimensionCount.ToString(CultureInfo.InvariantCulture) &
+                    " diamDims=" & result.Plan.PlannedDiameterDimensions.Count.ToString(CultureInfo.InvariantCulture) &
                     " notes=" & result.Plan.PlannedAnnotations.Count.ToString(CultureInfo.InvariantCulture) &
                     " centerlines=" & result.Plan.PlannedCenterlines.Count.ToString(CultureInfo.InvariantCulture))
             Else

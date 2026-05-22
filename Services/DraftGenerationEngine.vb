@@ -786,6 +786,8 @@ AfterDimensionLabs:
             Dim mainDrawingView As DrawingView = Nothing
             If config.KeepSolidEdgeVisible Then FitDraftView(app, dftDoc)
 
+            ViewAxisInsertionMiniMotor.Run(dftDoc, Sub(m) _logger.Log(m))
+
             If Not ApplyDimensioningAndLabsBlock(app, dftDoc, modelPath, baseName, outDft, config, runLab, isAssemblyDraft, mainDrawingView, runResult) Then
                 Try
                     If dftDoc IsNot Nothing Then dftDoc.Close(False)

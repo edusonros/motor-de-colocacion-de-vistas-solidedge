@@ -2,6 +2,7 @@ Option Strict Off
 
 Imports System.Diagnostics
 Imports System.Drawing
+Imports System.Collections.Generic
 Imports System.Globalization
 Imports System.IO
 Imports System.Linq
@@ -337,6 +338,21 @@ Partial Public Class MainForm
             FirstOrDefault()
     End Function
 
+    Private Function SelectDimPatternCandidateViews(snapshot As DVGeom2Snapshot) As List(Of DVGeom2ViewInfo)
+        If snapshot Is Nothing Then Return New List(Of DVGeom2ViewInfo)()
+        Return snapshot.Views.
+            Where(Function(v) v IsNot Nothing AndAlso
+                              v.UsableLines > 0 AndAlso
+                              v.HorizontalLines > 0 AndAlso
+                              v.VerticalLines > 0 AndAlso
+                              v.SheetMinX.HasValue AndAlso v.SheetMaxX.HasValue AndAlso
+                              v.SheetMinY.HasValue AndAlso v.SheetMaxY.HasValue AndAlso
+                              (CDbl(v.InclinedLines) / CDbl(Math.Max(1, v.TotalLines))) <= 0.2R).
+            OrderBy(Function(v) v.SheetName).
+            ThenBy(Function(v) v.ViewName).
+            ToList()
+    End Function
+
     Private Async Sub btnRunDimPatternV21_Click(sender As Object, e As EventArgs)
         _btnRunDimPatternV21.Enabled = False
         SetDimensionAuditStatus("DIMPATTERN V3.0 en modo PreviewPatternPlan...")
@@ -428,13 +444,60 @@ Partial Public Class MainForm
             Dim logsFolder = DVGeometryAuditController.GetLogsFolder()
             Dim extractor As New DVGeom2Extractor(Sub(msg) _logger?.Log(msg))
             Dim lineSnapshot = extractor.ExtractDvLinesTypedFromDraft(draft, logsFolder, verboseLines:=False)
-            Dim viewInfo = SelectDimHoleCurrentView(lineSnapshot)
-            If viewInfo Is Nothing Then Throw New InvalidOperationException("DIMPATTERN no encuentra la primera vista ortogonal aceptada por DVGEOM2.")
-            Dim circleSnapshot = extractor.ExtractDVCirclesTypedFromView(viewInfo, logsFolder)
             Dim core As New DimensioningHolePatternCoreV21(Sub(msg) _logger?.Log(msg))
-            Dim result = core.Run(draft, lineSnapshot, circleSnapshot, mode)
-            BindDimPatternV21Summary(lineSnapshot, circleSnapshot, result)
-            Return result
+            Dim candidateViews = SelectDimPatternCandidateViews(lineSnapshot)
+            If candidateViews.Count = 0 Then Throw New InvalidOperationException("DIMPATTERN no encuentra vistas ortogonales aceptadas por DVGEOM2.")
+
+            If mode = DimPatternMode.PreviewPatternPlan OrElse mode = DimPatternMode.PreviewSymmetryPattern OrElse
+               mode = DimPatternMode.ProbeCreateOneDistance OrElse mode = DimPatternMode.ProbeCenterAnchorCreation Then
+                Dim viewInfo = candidateViews.First()
+                Dim circleSnapshot = extractor.ExtractDVCirclesTypedFromView(viewInfo, logsFolder)
+                Dim result = core.Run(draft, lineSnapshot, circleSnapshot, mode)
+                BindDimPatternV21Summary(lineSnapshot, circleSnapshot, result)
+                Return result
+            End If
+
+            Dim aggregate As New DimPatternResult With {.Success = True, .Reason = "pattern_all_orthogonal_views_created"}
+            Dim lastCircleSnapshot As DVGeom2CircleSnapshot = Nothing
+            Dim viewsTried As Integer = 0
+            Dim viewsOk As Integer = 0
+            For Each viewInfo In candidateViews
+                Dim circleSnapshot = extractor.ExtractDVCirclesTypedFromView(viewInfo, logsFolder)
+                lastCircleSnapshot = circleSnapshot
+                If circleSnapshot Is Nothing OrElse circleSnapshot.UsableCircles <= 0 Then
+                    _logger?.Log("[DIMPATTERN][MULTIVIEW][SKIP] view=" & viewInfo.ViewName & " reason=no_usable_circles")
+                    Continue For
+                End If
+                viewsTried += 1
+                _logger?.Log("[DIMPATTERN][MULTIVIEW][RUN] view=" & viewInfo.ViewName & " sheet=" & viewInfo.SheetName)
+                Dim result = core.Run(draft, lineSnapshot, circleSnapshot, mode)
+                aggregate.ChainOk += result.ChainOk
+                aggregate.FailedCount += result.FailedCount
+                aggregate.NoteOk = aggregate.NoteOk OrElse result.NoteOk
+                aggregate.AxisOk = aggregate.AxisOk OrElse result.AxisOk
+                aggregate.YOk = aggregate.YOk OrElse result.YOk
+                aggregate.Symmetric = aggregate.Symmetric OrElse result.Symmetric
+                If result.Plan IsNot Nothing Then aggregate.Plan = result.Plan
+                If Not String.IsNullOrWhiteSpace(result.PlanArtifactPath) Then aggregate.PlanArtifactPath = result.PlanArtifactPath
+                If Not String.IsNullOrWhiteSpace(result.CreateArtifactPath) Then aggregate.CreateArtifactPath = result.CreateArtifactPath
+                If result.Success Then
+                    viewsOk += 1
+                Else
+                    aggregate.Success = False
+                End If
+            Next
+
+            aggregate.Reason = "pattern_multiview tried=" & viewsTried.ToString(Globalization.CultureInfo.InvariantCulture) &
+                " ok=" & viewsOk.ToString(Globalization.CultureInfo.InvariantCulture)
+            If viewsTried = 0 Then
+                aggregate.Success = False
+                aggregate.Reason = "pattern_multiview_no_views_with_holes"
+            End If
+            _logger?.Log("[DIMPATTERN][MULTIVIEW][SUMMARY] tried=" & viewsTried.ToString(Globalization.CultureInfo.InvariantCulture) &
+                         " ok=" & viewsOk.ToString(Globalization.CultureInfo.InvariantCulture) &
+                         " failed=" & aggregate.FailedCount.ToString(Globalization.CultureInfo.InvariantCulture))
+            BindDimPatternV21Summary(lineSnapshot, lastCircleSnapshot, aggregate)
+            Return aggregate
         Finally
             Try
                 If openedForLab AndAlso draft IsNot Nothing Then draft.Close(False)

@@ -67,6 +67,7 @@ Namespace DimensioningCore
         Public Property Symmetry As New HolePatternSymmetryInfo()
         Public Property References As New PatternReferenceSet()
         Public Property PlannedDimensions As New List(Of PlannedDimension)()
+        Public Property PlannedDiameterDimensions As New List(Of PlannedDiameterDimension)()
         Public Property PlannedAnnotations As New List(Of PlannedAnnotation)()
         Public Property PlannedCenterlines As New List(Of PlannedCenterline)()
         Public Property PlacementLevels As New PatternPlacementLevels()
@@ -211,6 +212,18 @@ Namespace DimensioningCore
         Public Property PlacementSheetY As Double
         Public Property LeaderTargetSheetX As Double
         Public Property LeaderTargetSheetY As Double
+        Public Property InsideSheet As Boolean
+        Public Property NearView As Boolean
+        Public Property SafeToDraw As Boolean
+        Public Property GuardMessage As String = ""
+    End Class
+
+    Public Class PlannedDiameterDimension
+        Public Property Name As String = ""
+        Public Property TargetHole As HoleInfo
+        Public Property ExpectedValueRaw As Double
+        Public Property PlacementSheetX As Double
+        Public Property PlacementSheetY As Double
         Public Property InsideSheet As Boolean
         Public Property NearView As Boolean
         Public Property SafeToDraw As Boolean
