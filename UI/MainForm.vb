@@ -1622,6 +1622,7 @@ Partial Public Class MainForm
                 "No se pudieron aplicar propiedades al DFT."))
 
             If ok Then
+                SaveMetadataMemoryFromUi("apply_traceability_dft")
                 MessageBox.Show(
                     "Cajetín (SummaryInfo) y lista de piezas (Custom + Update) aplicados." & Environment.NewLine & Environment.NewLine &
                     "En el log busque:" & Environment.NewLine &
@@ -2401,6 +2402,9 @@ Partial Public Class MainForm
         Finally
             _loadingMetadataProgrammatically = False
         End Try
+
+        ApplyMetadataMemoryToEmptyUi(applyCajetin:=True, applyPartList:=True)
+        SaveMetadataMemoryFromUi("load_assembly_component")
 
         _loadedAsmComponentPath = pathSnap
         _componentDirtyPaths.Remove(pathSnap)
@@ -3888,6 +3892,8 @@ Partial Public Class MainForm
             End If
 
             DrawingMetadataService.ApplyToUi(Me, tup.Item2, applyCajetin:=True, applyPartList:=True)
+            ApplyMetadataMemoryToEmptyUi(applyCajetin:=True, applyPartList:=True)
+            SaveMetadataMemoryFromUi("load_source_model")
             _logger.Log("[UI][METADATA] Metadatos aplicados desde modelo de entrada.")
 
             Dim kindNow As SourceFileKind = (New JobConfiguration With {.InputFile = pathNow}).DetectInputKind()

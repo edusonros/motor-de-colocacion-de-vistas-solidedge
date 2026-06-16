@@ -76,6 +76,25 @@ Public Class PersistedAppSettings
     <DataMember> Public Property Notes As String = ""
     <DataMember> Public Property StrictMetadataValidation As Boolean = False
 
+    <DataMember> Public Property LastMetadataCliente As String = ""
+    <DataMember> Public Property LastMetadataProyecto As String = ""
+    <DataMember> Public Property LastMetadataPedido As String = ""
+    <DataMember> Public Property LastMetadataPlano As String = ""
+    <DataMember> Public Property LastMetadataTitulo As String = ""
+    <DataMember> Public Property LastMetadataRevision As String = ""
+    <DataMember> Public Property LastMetadataAutor As String = ""
+    <DataMember> Public Property LastMetadataFechaIso As String = ""
+    <DataMember> Public Property LastMetadataNumero As String = ""
+    <DataMember> Public Property LastMetadataCantidad As String = ""
+    <DataMember> Public Property LastMetadataNombreArchivo As String = ""
+    <DataMember> Public Property LastMetadataDenominacion As String = ""
+    <DataMember> Public Property LastMetadataMaterial As String = ""
+    <DataMember> Public Property LastMetadataEspesor As String = ""
+    <DataMember> Public Property LastMetadataLargoL As String = ""
+    <DataMember> Public Property LastMetadataAltoH As String = ""
+    <DataMember> Public Property LastMetadataDatoD As String = ""
+    <DataMember> Public Property LastMetadataPeso As String = ""
+
     <DataMember> Public Property WindowLeft As Integer = -1
     <DataMember> Public Property WindowTop As Integer = -1
     <DataMember> Public Property WindowWidth As Integer = 1400

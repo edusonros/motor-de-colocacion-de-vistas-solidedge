@@ -21,6 +21,8 @@ Partial Public Class MainForm
     Private Const MetaLabelColWidthPx As Integer = 122
 
     Private dtpFechaPlano As DateTimePicker
+    Private _metadataMemoryLiveHooksRegistered As Boolean
+    Private _metadataMemorySaveTimer As Timer
     Private lblOriginFecha As Label
     Private txtPartNum As TextBox
     Private lblOriNum As Label
@@ -305,6 +307,59 @@ Partial Public Class MainForm
         End Try
 
         ' Campo "Denominación" eliminado de la UI por solicitud.
+            EnsureMetadataMemoryLiveHooks()
+    End Sub
+
+    Private Sub EnsureMetadataMemoryLiveHooks()
+        If _metadataMemoryLiveHooksRegistered Then Return
+        _metadataMemoryLiveHooksRegistered = True
+
+        Dim onTextChanged As EventHandler =
+            Sub(sender As Object, e As EventArgs)
+                QueueMetadataMemorySaveFromManualEdit()
+            End Sub
+
+        For Each tb In New TextBox() {
+            txtClient,
+            txtProject,
+            txtPedido,
+            txtDrawingNumber,
+            txtTitle,
+            txtRevision,
+            txtAuthor,
+            txtPartNum,
+            txtPartCant,
+            txtPartNombreArchivo,
+            txtPartL,
+            txtPartH,
+            txtPartD,
+            txtPartPeso,
+            txtMaterial,
+            txtThickness
+        }
+            If tb IsNot Nothing Then AddHandler tb.TextChanged, onTextChanged
+        Next
+
+        If dtpFechaPlano IsNot Nothing Then
+            AddHandler dtpFechaPlano.ValueChanged,
+                Sub(sender As Object, e As EventArgs)
+                    QueueMetadataMemorySaveFromManualEdit()
+                End Sub
+        End If
+    End Sub
+
+    Private Sub QueueMetadataMemorySaveFromManualEdit()
+        If _loadingMetadataProgrammatically Then Return
+        If _metadataMemorySaveTimer Is Nothing Then
+            _metadataMemorySaveTimer = New Timer With {.Interval = 500}
+            AddHandler _metadataMemorySaveTimer.Tick,
+                Sub(sender As Object, e As EventArgs)
+                    _metadataMemorySaveTimer.Stop()
+                    SaveMetadataMemoryFromUi("manual_edit_live")
+                End Sub
+        End If
+        _metadataMemorySaveTimer.Stop()
+        _metadataMemorySaveTimer.Start()
     End Sub
 
     Private Sub ApplyCompactEditorsInTable(t As TableLayoutPanel)
@@ -741,6 +796,7 @@ Partial Public Class MainForm
         Finally
             _loadingMetadataProgrammatically = False
         End Try
+        ApplyMetadataMemoryToEmptyUi(applyCajetin:=True, applyPartList:=True)
         If Not String.IsNullOrWhiteSpace(logLine) AndAlso _logger IsNot Nothing Then _logger.Log(logLine)
     End Sub
 
@@ -769,7 +825,101 @@ Partial Public Class MainForm
         Finally
             _loadingMetadataProgrammatically = False
         End Try
+        ApplyMetadataMemoryToEmptyUi(applyCajetin:=False, applyPartList:=True)
         If _logger IsNot Nothing Then _logger.Log("[UI][METADATA][CLEAR_BEFORE_LOAD] scope=PART_LIST")
+    End Sub
+
+    Private Sub SaveMetadataMemoryFromUi(context As String)
+        Try
+            Dim settings As PersistedAppSettings = BuildSettingsFromUi()
+            Dim data = DrawingMetadataService.BuildFromUi(Me)
+            settings.LastMetadataCliente = data.Cliente
+            settings.LastMetadataProyecto = data.Proyecto
+            settings.LastMetadataPedido = data.Pedido
+            settings.LastMetadataPlano = data.Plano
+            settings.LastMetadataTitulo = data.Titulo
+            settings.LastMetadataRevision = data.Revision
+            settings.LastMetadataAutor = data.Autor
+            settings.LastMetadataFechaIso = data.Fecha.ToString("yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture)
+            settings.LastMetadataNumero = data.Numero
+            settings.LastMetadataCantidad = data.Cantidad
+            settings.LastMetadataNombreArchivo = data.NombreArchivo
+            settings.LastMetadataDenominacion = data.Denominacion
+            settings.LastMetadataMaterial = data.Material
+            settings.LastMetadataEspesor = data.Espesor
+            settings.LastMetadataLargoL = data.LargoL
+            settings.LastMetadataAltoH = data.AltoH
+            settings.LastMetadataDatoD = data.DatoD
+            settings.LastMetadataPeso = data.Peso
+
+            Dim err As String = Nothing
+            If AppSettingsManager.TrySaveSettings(settings, err) Then
+                _loadedSettings = settings
+                _logger?.Log("[UI][METADATA][MEMORY_SAVE] context=" & If(context, ""))
+            Else
+                _logger?.Log("[UI][METADATA][MEMORY_SAVE_FAIL] context=" & If(context, "") & " error=" & If(err, ""))
+            End If
+        Catch ex As Exception
+            _logger?.LogException("SaveMetadataMemoryFromUi", ex)
+        End Try
+    End Sub
+
+    Private Sub ApplyMetadataMemoryToEmptyUi(applyCajetin As Boolean, applyPartList As Boolean)
+        Try
+            Dim settings = If(_loadedSettings, AppSettingsManager.LoadSettings())
+            If settings Is Nothing Then Return
+            Dim applied As Integer = 0
+            _loadingMetadataProgrammatically = True
+            Try
+                If applyCajetin Then
+                    ApplyMemoryTextIfEmpty(MetadataCliente, settings.LastMetadataCliente, Sub(v) MetadataCliente = v, Sub() MetadataClienteSourceLabel = "memoria último cargado", applied)
+                    ApplyMemoryTextIfEmpty(MetadataProyecto, settings.LastMetadataProyecto, Sub(v) MetadataProyecto = v, Sub() MetadataProyectoSourceLabel = "memoria último cargado", applied)
+                    ApplyMemoryTextIfEmpty(MetadataPedido, settings.LastMetadataPedido, Sub(v) MetadataPedido = v, Sub() MetadataPedidoSourceLabel = "memoria último cargado", applied)
+                    ApplyMemoryTextIfEmpty(MetadataPlano, settings.LastMetadataPlano, Sub(v) MetadataPlano = v, Sub() MetadataPlanoSourceLabel = "memoria último cargado", applied)
+                    ApplyMemoryTextIfEmpty(MetadataTitulo, settings.LastMetadataTitulo, Sub(v) MetadataTitulo = v, Sub() MetadataTituloSourceLabel = "memoria último cargado", applied)
+                    ApplyMemoryTextIfEmpty(MetadataRevision, settings.LastMetadataRevision, Sub(v) MetadataRevision = v, Sub() MetadataRevisionSourceLabel = "memoria último cargado", applied)
+                    ApplyMemoryTextIfEmpty(MetadataAutor, settings.LastMetadataAutor, Sub(v) MetadataAutor = v, Sub() MetadataAutorSourceLabel = "memoria último cargado", applied)
+                    If String.IsNullOrWhiteSpace(MetadataFechaSourceLabel) OrElse String.Equals(MetadataFechaSourceLabel, "vacío", StringComparison.OrdinalIgnoreCase) Then
+                        Dim rememberedDate As Date
+                        If Date.TryParseExact(settings.LastMetadataFechaIso, "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture, Globalization.DateTimeStyles.None, rememberedDate) Then
+                            MetadataFecha = rememberedDate
+                            MetadataFechaSourceLabel = "memoria último cargado"
+                            applied += 1
+                        End If
+                    End If
+                End If
+
+                If applyPartList Then
+                    ApplyMemoryTextIfEmpty(MetadataNumeroPartList, settings.LastMetadataNumero, Sub(v) MetadataNumeroPartList = v, Sub() MetadataNumeroSourceLabel = "memoria último cargado", applied)
+                    ApplyMemoryTextIfEmpty(MetadataCantidad, settings.LastMetadataCantidad, Sub(v) MetadataCantidad = v, Sub() MetadataCantidadSourceLabel = "memoria último cargado", applied)
+                    ApplyMemoryTextIfEmpty(MetadataNombreArchivo, settings.LastMetadataNombreArchivo, Sub(v) MetadataNombreArchivo = v, Sub() MetadataNombreArchivoSourceLabel = "memoria último cargado", applied)
+                    ApplyMemoryTextIfEmpty(MetadataDenominacion, settings.LastMetadataDenominacion, Sub(v) MetadataDenominacion = v, Sub() MetadataDenominacionSourceLabel = "memoria último cargado", applied)
+                    ApplyMemoryTextIfEmpty(MetadataMaterial, settings.LastMetadataMaterial, Sub(v) MetadataMaterial = v, Sub() MetadataMaterialSourceLabel = "memoria último cargado", applied)
+                    ApplyMemoryTextIfEmpty(MetadataEspesor, settings.LastMetadataEspesor, Sub(v) MetadataEspesor = v, Sub() MetadataEspesorSourceLabel = "memoria último cargado", applied)
+                    ApplyMemoryTextIfEmpty(MetadataL, settings.LastMetadataLargoL, Sub(v) MetadataL = v, Sub() MetadataLhdSourceLabel = "memoria último cargado", applied)
+                    ApplyMemoryTextIfEmpty(MetadataH, settings.LastMetadataAltoH, Sub(v) MetadataH = v, Sub() MetadataLhdSourceLabel = "memoria último cargado", applied)
+                    ApplyMemoryTextIfEmpty(MetadataD, settings.LastMetadataDatoD, Sub(v) MetadataD = v, Sub() MetadataLhdSourceLabel = "memoria último cargado", applied)
+                    ApplyMemoryTextIfEmpty(MetadataPeso, settings.LastMetadataPeso, Sub(v) MetadataPeso = v, Sub() MetadataPesoSourceLabel = "memoria último cargado", applied)
+                End If
+            Finally
+                _loadingMetadataProgrammatically = False
+            End Try
+            If applied > 0 Then _logger?.Log("[UI][METADATA][MEMORY_APPLY_EMPTY] count=" & applied.ToString(Globalization.CultureInfo.InvariantCulture))
+        Catch ex As Exception
+            _logger?.LogException("ApplyMetadataMemoryToEmptyUi", ex)
+        End Try
+    End Sub
+
+    Private Shared Sub ApplyMemoryTextIfEmpty(currentValue As String,
+                                              rememberedValue As String,
+                                              assignValue As Action(Of String),
+                                              assignSource As Action,
+                                              ByRef applied As Integer)
+        If Not String.IsNullOrWhiteSpace(currentValue) Then Return
+        If String.IsNullOrWhiteSpace(rememberedValue) Then Return
+        assignValue(rememberedValue)
+        assignSource()
+        applied += 1
     End Sub
 
     Private Sub btnMetaReadModel_Click(sender As Object, e As EventArgs)
@@ -789,6 +939,8 @@ Partial Public Class MainForm
                 Return
             End If
             DrawingMetadataService.ApplyToUi(Me, dataAsm, applyCajetin:=True, applyPartList:=False)
+            ApplyMetadataMemoryToEmptyUi(applyCajetin:=True, applyPartList:=False)
+            SaveMetadataMemoryFromUi("read_model_assembly")
             _logger.Log("[UI][METADATA] Cajetín ASM releído (PART_LIST no modificado).")
             Return
         End If
@@ -798,6 +950,8 @@ Partial Public Class MainForm
             If Not String.IsNullOrWhiteSpace(_loadedAsmComponentPath) AndAlso File.Exists(_loadedAsmComponentPath) Then
                 If DrawingMetadataService.TryLoadMetadataFromModelFile(_loadedAsmComponentPath, chkKeepSolidEdgeVisible.Checked, _logger, data) Then
                     DrawingMetadataService.ApplyToUi(Me, data, applyCajetin:=False, applyPartList:=True)
+                    ApplyMetadataMemoryToEmptyUi(applyCajetin:=False, applyPartList:=True)
+                    SaveMetadataMemoryFromUi("read_model_component_partlist")
                     _logger.Log("[UI][METADATA] PART_LIST releído desde pieza en contexto.")
                 Else
                     MessageBox.Show("No se pudieron leer metadatos del modelo.", "Metadatos", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -805,6 +959,8 @@ Partial Public Class MainForm
             Else
                 If DrawingMetadataService.TryLoadMetadataFromModelFile(path, chkKeepSolidEdgeVisible.Checked, _logger, data) Then
                     DrawingMetadataService.ApplyToUi(Me, data, applyCajetin:=True, applyPartList:=True)
+                    ApplyMetadataMemoryToEmptyUi(applyCajetin:=True, applyPartList:=True)
+                    SaveMetadataMemoryFromUi("read_model_part")
                     _logger.Log("[UI][METADATA] Metadatos PAR/PSM aplicados (cajetín + PART_LIST).")
                 Else
                     MessageBox.Show("No se pudieron leer metadatos del modelo.", "Metadatos", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -921,6 +1077,7 @@ Partial Public Class MainForm
         Else
             _logger.Log("[UI][METADATA][SKIP_NOT_EMPTY] field=NombreArchivo")
         End If
+        SaveMetadataMemoryFromUi("fill_empty")
         _logger.Log("[UI][METADATA] Rellenar vacíos completado.")
     End Sub
 
@@ -994,6 +1151,7 @@ Partial Public Class MainForm
                 End Try
                 MessageBox.Show("Propiedades aplicadas al modelo (si existe), al DFT (PropertySets estándar + Custom con alias proy/plan/nom/…) " &
                     "y fuentes PART_LIST (incluye Nº y Nombre cuando proceda). Revise el log.", "Aplicar", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                SaveMetadataMemoryFromUi("apply_model_dft")
             Finally
                 If openedModelByUs Then SolidEdgePropertyService.TryCloseComDocument(modelDoc, True)
                 If openedDftByUs Then SolidEdgePropertyService.TryCloseComDocument(dftDoc, False)
@@ -1026,9 +1184,11 @@ Partial Public Class MainForm
             _loadingMetadataProgrammatically = True
             Try
                 DrawingMetadataService.ApplyToUi(Me, data, applyCajetin:=True, applyPartList:=True)
+                ApplyMetadataMemoryToEmptyUi(applyCajetin:=True, applyPartList:=True)
             Finally
                 _loadingMetadataProgrammatically = False
             End Try
+            SaveMetadataMemoryFromUi("load_dft")
             _logger.Log("[UI][METADATA][DFT_LOAD] path=" & p)
             MessageBox.Show(
                 "Metadatos cargados desde:" & Environment.NewLine & p & Environment.NewLine & Environment.NewLine &

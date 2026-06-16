@@ -23,6 +23,9 @@ Public Class LaserCutSheetService
     Public Const LaserLabelTextScale As Double = 5.0
     ''' <summary>Separación vertical entre vista y texto de pieza (m), proporcional a <see cref="LaserLabelTextScale"/>.</summary>
     Private Const LaserLabelGapBelowViewBase As Double = 0.012
+    Private Const LaserTextCharWidthBase As Double = 0.00125
+    Private Const LaserTextLineHeightBase As Double = 0.0045
+    Private Const LaserTextMinWidth As Double = 0.12
 
     Private Const ScaleOne As Double = 1.0
     Private Const LaserDftFileName As String = "Piezas a pedir de Corte"
@@ -319,6 +322,7 @@ Public Class LaserCutSheetService
         Dim dftPath As String = IOPath.Combine(outDir, LaserDftFileName & ".dft")
         Dim dxfPath As String = IOPath.Combine(outDir, LaserDftFileName & ".dxf")
         Dim draftDoc As DraftDocument = Nothing
+        Dim dftSaved As Boolean = False
 
         Try
             app.Visible = showSolidEdge
@@ -342,6 +346,7 @@ Public Class LaserCutSheetService
                 Dim thicknessKey As Double = grp.Key
                 LogLaser("[LASER][ROW][START] espesor=" & thicknessKey.ToString("0.###", CultureInfo.InvariantCulture))
                 Dim rowLeftX As Double = LaserStartX + LaserThicknessLabelWidth
+                Dim rowNextX As Double = rowLeftX
                 Dim rowMaxHeight As Double = 0
 
                 InsertSheetText(sheet, LaserStartX, rowTopY,
@@ -379,7 +384,7 @@ Public Class LaserCutSheetService
                             piece.PlacedViewMode = If(useFlat, "Flat 1:1", "Principal 1:1")
                         End If
 
-                        MoveViewTopLeft(app, dv, rowLeftX, rowTopY)
+                        MoveViewTopLeft(app, dv, rowNextX, rowTopY)
                         SafeUpdateView(dv)
                         DoIdle(app)
 
@@ -391,31 +396,50 @@ Public Class LaserCutSheetService
                         End If
                         Dim w As Double = Math.Abs(xmax - xmin)
                         Dim h As Double = Math.Abs(ymax - ymin)
-                        rowMaxHeight = Math.Max(rowMaxHeight, h)
                         LogLaser("[LASER][VIEW][RANGE] name=" & piece.FileNameNoExt &
                                  " x1=" & xmin.ToString("0.0000", CultureInfo.InvariantCulture) &
                                  " y1=" & ymin.ToString("0.0000", CultureInfo.InvariantCulture) &
                                  " x2=" & xmax.ToString("0.0000", CultureInfo.InvariantCulture) &
                                  " y2=" & ymax.ToString("0.0000", CultureInfo.InvariantCulture))
                         LogLaser("[LASER][ROW][PIECE] name=" & piece.FileNameNoExt &
-                                 " x=" & rowLeftX.ToString("0.0000", CultureInfo.InvariantCulture) &
+                                 " x=" & rowNextX.ToString("0.0000", CultureInfo.InvariantCulture) &
                                  " y=" & rowTopY.ToString("0.0000", CultureInfo.InvariantCulture) &
                                  " rangeW=" & w.ToString("0.0000", CultureInfo.InvariantCulture) &
                                  " rangeH=" & h.ToString("0.0000", CultureInfo.InvariantCulture))
 
                         Dim labelGapY As Double = LaserLabelGapBelowViewBase * LaserLabelTextScale
-                        Dim labelY As Double = Math.Min(ymin, ymax) - labelGapY
-                        Dim centerX As Double = (Math.Min(xmin, xmax) + Math.Max(xmin, xmax)) / 2.0
                         Dim labelText As String = FormatLaserPieceLabel(piece)
-                        InsertSheetText(sheet, centerX, labelY, labelText, LaserLabelTextScale)
-                        LogLaser("[LASER][TEXT][NAME] text=" & labelText.Replace(System.Environment.NewLine, " | "))
-
-                        If piece.IsSheetMetal AndAlso piece.IsBent.GetValueOrDefault(False) Then
-                            InsertSheetText(sheet, centerX, labelY - labelGapY * 0.85, "LLEVA PLIEGUE", LaserLabelTextScale)
-                            LogLaser("[LASER][TEXT][BEND] name=" & piece.FileNameNoExt)
+                        Dim labelLineCount As Integer = Math.Max(1, labelText.Split(New String() {System.Environment.NewLine}, StringSplitOptions.None).Length)
+                        Dim labelWidth As Double = EstimateLaserLabelWidth(labelText, LaserLabelTextScale, w)
+                        Dim centerX As Double = (Math.Min(xmin, xmax) + Math.Max(xmin, xmax)) / 2.0
+                        Dim labelLeft As Double = centerX - (labelWidth / 2.0R)
+                        If labelLeft < rowNextX Then
+                            Dim shiftX As Double = rowNextX - labelLeft
+                            MoveViewTopLeft(app, dv, Math.Min(xmin, xmax) + shiftX, rowTopY)
+                            SafeUpdateView(dv)
+                            DoIdle(app)
+                            If CojonudoBestFit_Bueno.TryGetViewRangePublic(dv, xmin, ymin, xmax, ymax) Then
+                                w = Math.Abs(xmax - xmin)
+                                h = Math.Abs(ymax - ymin)
+                                centerX = (Math.Min(xmin, xmax) + Math.Max(xmin, xmax)) / 2.0
+                                labelLeft = centerX - (labelWidth / 2.0R)
+                                LogLaser("[LASER][TEXT][SHIFT_VIEW] name=" & piece.FileNameNoExt &
+                                         " shiftX=" & shiftX.ToString("0.0000", CultureInfo.InvariantCulture))
+                            End If
                         End If
 
-                        rowLeftX = Math.Max(xmin, xmax) + LaserPieceGapX
+                        Dim labelY As Double = Math.Min(ymin, ymax) - labelGapY
+                        Dim labelBlockHeight As Double = EstimateLaserLabelHeight(labelLineCount, LaserLabelTextScale)
+                        Dim labelRight As Double = labelLeft + labelWidth
+                        Dim labelBottomY As Double = labelY - labelBlockHeight
+                        InsertCenteredSheetText(sheet, centerX, labelY, labelText, labelWidth, LaserLabelTextScale)
+                        LogLaser("[LASER][TEXT][NAME] width=" & labelWidth.ToString("0.0000", CultureInfo.InvariantCulture) &
+                                 " lines=" & labelLineCount.ToString(CultureInfo.InvariantCulture) &
+                                 " text=" & labelText.Replace(System.Environment.NewLine, " | "))
+
+                        rowMaxHeight = Math.Max(rowMaxHeight, Math.Abs(rowTopY - labelBottomY))
+
+                        rowNextX = Math.Max(Math.Max(xmin, xmax), labelRight) + LaserPieceGapX
                         piece.Status = "Colocada"
                         LogLaser("[LASER][VIEW][ADD] name=" & piece.FileNameNoExt)
                     Catch ex As Exception
@@ -440,11 +464,14 @@ Public Class LaserCutSheetService
             LogLaser("[LASER][DFT][VIEWS_AFTER] count=" & viewsAfter.ToString(CultureInfo.InvariantCulture))
 
             SaveDraftDocumentSafe(draftDoc, dftPath, "DFT")
+            dftSaved = True
             LogLaser("[LASER][DFT][SAVE] path=" & dftPath)
             result.DftPath = dftPath
 
             LogLaser("[LASER][DXF][EXPORT]")
             Try
+                Dim hiddenForDxf = HideDottedAndBendLinesForLaserDxf(draftDoc)
+                LogLaser("[LASER][DXF][CLEAN_DOTTED] hidden=" & hiddenForDxf.ToString(CultureInfo.InvariantCulture))
                 SaveDraftCopySafe(draftDoc, dxfPath, "DXF")
                 LogLaser("[LASER][DXF][OK] path=" & dxfPath)
                 result.DxfPath = dxfPath
@@ -473,7 +500,7 @@ Public Class LaserCutSheetService
             If _logger IsNot Nothing Then _logger.LogException("GenerateLaserCutSheet", ex)
         Finally
             Try
-                If draftDoc IsNot Nothing Then draftDoc.Close(True)
+                If draftDoc IsNot Nothing Then draftDoc.Close(Not dftSaved)
             Catch
             End Try
             Try
@@ -602,11 +629,38 @@ Public Class LaserCutSheetService
             thickTxt = piece.ThicknessText.Trim()
         End If
         Dim matTxt As String = If(String.IsNullOrWhiteSpace(piece.Material), "—", piece.Material.Trim())
-        Return piece.FileNameNoExt & "  |  Esp. " & thickTxt & "  |  " &
-               qty.ToString(CultureInfo.InvariantCulture) & " ud.  |  " & matTxt
+        Dim line1 As String = If(piece.FileNameNoExt, "").Trim()
+        Dim line2 As String = "Esp. " & thickTxt & "  |  " &
+                              qty.ToString(CultureInfo.InvariantCulture) & " ud.  |  " & matTxt
+        If piece.IsSheetMetal AndAlso piece.IsBent.GetValueOrDefault(False) Then
+            line2 &= "  |  LLEVA PLIEGUE"
+        End If
+        Return line1 & System.Environment.NewLine & line2
     End Function
 
+    Private Shared Function EstimateLaserLabelWidth(text As String, textScale As Double, viewWidth As Double) As Double
+        Dim maxChars As Integer = 0
+        For Each line In If(text, "").Split(New String() {System.Environment.NewLine}, StringSplitOptions.None)
+            maxChars = Math.Max(maxChars, If(line, "").Length)
+        Next
+        Dim estimated = CDbl(maxChars) * LaserTextCharWidthBase * Math.Max(0.5R, textScale)
+        Return Math.Max(Math.Max(LaserTextMinWidth, Math.Abs(viewWidth)), estimated)
+    End Function
+
+    Private Shared Function EstimateLaserLabelHeight(lineCount As Integer, textScale As Double) As Double
+        Return Math.Max(1, lineCount) * LaserTextLineHeightBase * Math.Max(0.5R, textScale)
+    End Function
+
+    Private Sub InsertCenteredSheetText(sheet As Sheet, centerX As Double, y As Double, text As String, width As Double, Optional textScale As Double = LaserLabelTextScale)
+        Dim x As Double = centerX - (Math.Max(LaserTextMinWidth, width) / 2.0R)
+        InsertSheetText(sheet, x, y, text, textScale, centerAlign:=True)
+    End Sub
+
     Private Sub InsertSheetText(sheet As Sheet, x As Double, y As Double, text As String, Optional textScale As Double = LaserLabelTextScale)
+        InsertSheetText(sheet, x, y, text, textScale, centerAlign:=False)
+    End Sub
+
+    Private Sub InsertSheetText(sheet As Sheet, x As Double, y As Double, text As String, textScale As Double, centerAlign As Boolean)
         If sheet Is Nothing OrElse String.IsNullOrWhiteSpace(text) Then Return
         If Not IsFiniteCoord(x) OrElse Not IsFiniteCoord(y) Then
             LogLaser("[LASER][TEXT][SKIP] coordenadas no válidas x=" & x.ToString(CultureInfo.InvariantCulture) &
@@ -614,22 +668,40 @@ Public Class LaserCutSheetService
             Return
         End If
 
-        Dim singleLine As String = text.Replace(System.Environment.NewLine, " | ").Replace(ControlChars.Cr, " ").Replace(ControlChars.Lf, " ").Trim()
-        If singleLine.Length = 0 Then Return
+        Dim cleanText As String = text.Replace(ControlChars.CrLf, System.Environment.NewLine).Replace(ControlChars.Cr, System.Environment.NewLine).Replace(ControlChars.Lf, System.Environment.NewLine).Trim()
+        If cleanText.Length = 0 Then Return
 
         Try
             Dim boxes As TextBoxes = sheet.TextBoxes
             Dim tb As TextBox = boxes.Add(x, y, 0)
-            tb.Text = singleLine
+            tb.Text = cleanText
             ApplyTextBoxScale(tb, textScale)
+            If centerAlign Then TryCenterTextBox(tb)
             LogLaser("[LASER][TEXT][ADD] scale=" & tb.TextScale.ToString("0.##", CultureInfo.InvariantCulture) &
-                     " """ & singleLine & """ @ " &
+                     " center=" & centerAlign.ToString() &
+                     " """ & cleanText.Replace(System.Environment.NewLine, " | ") & """ @ " &
                      x.ToString("0.0000", CultureInfo.InvariantCulture) &
                      "," & y.ToString("0.0000", CultureInfo.InvariantCulture))
         Catch ex As Exception
             LogLaser("[LASER][TEXT][ERR] " & ex.Message)
             If _logger IsNot Nothing Then _logger.LogException("InsertSheetText", ex)
         End Try
+    End Sub
+
+    Private Shared Sub TryCenterTextBox(tb As TextBox)
+        If tb Is Nothing Then Return
+        For Each prop In New String() {"HorizontalAlignment", "Justification", "Alignment", "TextJustification"}
+            Try
+                CallByName(tb, prop, CallType.Let, 2)
+                Return
+            Catch
+            End Try
+            Try
+                CallByName(tb, prop, CallType.Let, "Center")
+                Return
+            Catch
+            End Try
+        Next
     End Sub
 
     Private Shared Sub ApplyTextBoxScale(tb As TextBox, preferredScale As Double)
@@ -647,6 +719,150 @@ Public Class LaserCutSheetService
 
     Private Shared Function IsFiniteCoord(v As Double) As Boolean
         Return Not Double.IsNaN(v) AndAlso Not Double.IsInfinity(v)
+    End Function
+
+    Private Function HideDottedAndBendLinesForLaserDxf(draftDoc As DraftDocument) As Integer
+        If draftDoc Is Nothing Then Return 0
+        Dim hidden As Integer = 0
+        Try
+            Dim sheets As Object = draftDoc.Sheets
+            For si As Integer = 1 To CInt(sheets.Count)
+                Dim sh As Sheet = Nothing
+                Try : sh = CType(sheets.Item(si), Sheet) : Catch : sh = Nothing : End Try
+                If sh Is Nothing Then Continue For
+                Dim views As Object = Nothing
+                Try : views = sh.DrawingViews : Catch : views = Nothing : End Try
+                If views Is Nothing Then Continue For
+
+                For vi As Integer = 1 To CInt(views.Count)
+                    Dim dv As DrawingView = Nothing
+                    Try : dv = CType(views.Item(vi), DrawingView) : Catch : dv = Nothing : End Try
+                    If dv Is Nothing Then Continue For
+                    Dim lines As Object = Nothing
+                    Try : lines = dv.DVLines2d : Catch : lines = Nothing : End Try
+                    If lines Is Nothing Then Continue For
+
+                    For li As Integer = 1 To CInt(lines.Count)
+                        Dim ln As Object = Nothing
+                        Try : ln = lines.Item(li) : Catch : ln = Nothing : End Try
+                        If ln Is Nothing Then Continue For
+                        If ShouldSuppressLaserDxfLine(ln) Then
+                            If TryHideDraftViewLine(ln) Then
+                                hidden += 1
+                                LogLaser("[LASER][DXF][HIDE_DOTTED] sheet=" & SafeLaserName(sh, "Sheet") &
+                                         " view=" & SafeLaserName(dv, "DrawingView") &
+                                         " line=" & li.ToString(CultureInfo.InvariantCulture) &
+                                         " meta=" & BuildLaserLineMeta(ln))
+                            End If
+                        End If
+                    Next
+                Next
+            Next
+        Catch ex As Exception
+            LogLaser("[LASER][DXF][HIDE_DOTTED][WARN] " & ex.Message)
+        End Try
+        Return hidden
+    End Function
+
+    Private Function ShouldSuppressLaserDxfLine(line As Object) As Boolean
+        If line Is Nothing Then Return False
+        Dim edgeType As Integer = ReadComInt(line, "EdgeType", Integer.MinValue)
+        If edgeType <> Integer.MinValue AndAlso edgeType <> 1 Then Return True
+
+        Dim styleText = BuildLaserLineMeta(line).ToLowerInvariant()
+        Dim tokens As String() = {"dash", "dott", "hidden", "phantom", "center", "centre", "punte", "trazo", "pleg", "bend", "fold", "dobl"}
+        For Each token In tokens
+            If styleText.Contains(token) Then Return True
+        Next
+
+        Dim segmentedCount = ReadComInt(line, "SegmentedStyleCount", 0)
+        If segmentedCount > 0 Then
+            Dim segmentedStyle = TryReadSegmentedStyleText(line)
+            Dim segLower = segmentedStyle.ToLowerInvariant()
+            For Each token In tokens
+                If segLower.Contains(token) Then Return True
+            Next
+        End If
+
+        Return False
+    End Function
+
+    Private Function TryHideDraftViewLine(line As Object) As Boolean
+        Try
+            CallByName(line, "ShowHideEdgeOverride", CallType.Let, False)
+            Return True
+        Catch
+        End Try
+        Try
+            CallByName(line, "Visible", CallType.Let, False)
+            Return True
+        Catch
+        End Try
+        Try
+            CallByName(line, "Delete", CallType.Method)
+            Return True
+        Catch
+        End Try
+        Return False
+    End Function
+
+    Private Function BuildLaserLineMeta(line As Object) As String
+        If line Is Nothing Then Return ""
+        Dim parts As New List(Of String)()
+        For Each prop In New String() {"EdgeType", "LineType", "Style", "StyleName", "LineStyle", "LineStyleName", "EdgeStyleName", "LinearStyleName", "Layer", "LayerName"}
+            Dim value = ReadComText(line, prop)
+            If Not String.IsNullOrWhiteSpace(value) Then parts.Add(prop & "=" & value)
+        Next
+        Dim seg = TryReadSegmentedStyleText(line)
+        If Not String.IsNullOrWhiteSpace(seg) Then parts.Add("Segmented=" & seg)
+        Return String.Join(";", parts)
+    End Function
+
+    Private Function TryReadSegmentedStyleText(line As Object) As String
+        Try
+            Dim count = ReadComInt(line, "SegmentedStyleCount", 0)
+            If count <= 0 Then Return ""
+            Dim parts As New List(Of String)()
+            For i As Integer = 1 To Math.Min(count, 8)
+                Dim x1 As Double = 0.0R, y1 As Double = 0.0R, x2 As Double = 0.0R, y2 As Double = 0.0R
+                Dim style As Object = Nothing
+                Try
+                    CallByName(line, "GetSegmentedStyle", CallType.Method, i, x1, y1, x2, y2, style)
+                    parts.Add(If(style Is Nothing, "", style.ToString()))
+                Catch
+                End Try
+            Next
+            Return String.Join(",", parts.Where(Function(s) Not String.IsNullOrWhiteSpace(s)))
+        Catch
+            Return ""
+        End Try
+    End Function
+
+    Private Shared Function ReadComInt(obj As Object, prop As String, fallback As Integer) As Integer
+        Try
+            Return CInt(CallByName(obj, prop, CallType.Get))
+        Catch
+            Return fallback
+        End Try
+    End Function
+
+    Private Shared Function ReadComText(obj As Object, prop As String) As String
+        Try
+            Dim value = CallByName(obj, prop, CallType.Get)
+            If value Is Nothing Then Return ""
+            Return value.ToString()
+        Catch
+            Return ""
+        End Try
+    End Function
+
+    Private Shared Function SafeLaserName(obj As Object, fallback As String) As String
+        Try
+            Dim s = CStr(CallByName(obj, "Name", CallType.Get))
+            If Not String.IsNullOrWhiteSpace(s) Then Return s
+        Catch
+        End Try
+        Return fallback
     End Function
 
     Private Function SaveBendList(outDir As String, pieces As IList(Of LaserCutPieceInfo)) As String

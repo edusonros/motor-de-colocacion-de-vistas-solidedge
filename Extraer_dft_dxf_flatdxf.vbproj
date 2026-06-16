@@ -143,6 +143,10 @@
     <Compile Include="Services\Dimensioning\DimensioningCore\DimensioningHoleCoreV2.vb" />
     <Compile Include="Services\Dimensioning\DimensioningCore\DimPatternModels.vb" />
     <Compile Include="Services\Dimensioning\DimensioningCore\DimensioningHolePatternCoreV21.vb" />
+    <Compile Include="Services\Dimensioning\CleanDimensioning\CleanDimensioningModels.vb" />
+    <Compile Include="Services\Dimensioning\CleanDimensioning\CleanDimensioningReportWriter.vb" />
+    <Compile Include="Services\Dimensioning\CleanDimensioning\CleanDimensioningSdkStudy.vb" />
+    <Compile Include="Services\Dimensioning\CleanDimensioning\CleanDimensioningEngineV1.vb" />
     <Compile Include="Services\Dimensioning\IntentDimensioningV3Engine.vb" />
     <Compile Include="Services\Dimensioning\DimensionCandidate.vb" />
     <Compile Include="Services\Dimensioning\DimensionGeometryReader.vb" />

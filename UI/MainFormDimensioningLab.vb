@@ -9,6 +9,7 @@ Imports System.Linq
 Imports System.Runtime.InteropServices
 Imports System.Threading.Tasks
 Imports System.Windows.Forms
+Imports Extraer_dft_dxf_flatdxf.CleanDimensioning
 Imports Extraer_dft_dxf_flatdxf.DimensioningCore
 Imports Extraer_dft_dxf_flatdxf.DimensioningLab
 Imports SolidEdgeDraft
@@ -34,7 +35,12 @@ Partial Public Class MainForm
     Private _btnRunDimPatternV3ChooseCreate As Button
     Private _btnRunDimPatternV22Probe As Button
     Private _btnRunDimPatternV22AnchorProbe As Button
+    Private _btnRunCleanDimensioningV1 As Button
+    Private _btnCleanDimDeleteAllDimensions As Button
+    Private _lblCleanDimSmallSideMm As Label
+    Private _numCleanDimSmallSideMm As NumericUpDown
     Private _dimAuditLoadedPath As String = ""
+    Private _cleanDimSmallSideMinimumMmSnapshot As Double = 1.0R
 
     Private Sub InitDimensioningLabTabOnce()
         Static done As Boolean = False
@@ -83,7 +89,20 @@ Partial Public Class MainForm
         _btnRunDimPatternV3ChooseCreate = New Button With {.Name = "btnRunDimPatternV3ChooseCreate", .Text = "Elegir DFT y acotar V3.0", .MinimumSize = New Size(230, 34), .AutoSize = True}
         _btnRunDimPatternV22Probe = New Button With {.Name = "btnRunDimPatternV22Probe", .Text = "Lab cota patrón V2.2", .MinimumSize = New Size(190, 34), .AutoSize = True}
         _btnRunDimPatternV22AnchorProbe = New Button With {.Name = "btnRunDimPatternV22AnchorProbe", .Text = "Lab anclaje centros V2.2", .MinimumSize = New Size(210, 34), .AutoSize = True}
-        buttons.Controls.AddRange({_btnDimAuditLoadDft, _btnDimAuditExtract, _btnDimAuditExportCsv, _btnDimAuditOpenLogs, _btnTestDvLine2dCoords, _btnExtractDvGeom2Lines, _btnRunDimCoreV1, _btnRunDimHoleV2, _btnRunDimPatternV21, _btnRunDimPatternV21Create, _btnRunDimPatternV3ChooseCreate, _btnRunDimPatternV22Probe, _btnRunDimPatternV22AnchorProbe})
+        _btnRunCleanDimensioningV1 = New Button With {.Name = "btnRunCleanDimensioningV1", .Text = "Clean DIM V1 confirmar", .MinimumSize = New Size(210, 34), .AutoSize = True}
+        _btnCleanDimDeleteAllDimensions = New Button With {.Name = "btnCleanDimDeleteAllDimensions", .Text = "Borrar cotas DFT", .MinimumSize = New Size(150, 34), .AutoSize = True}
+        _lblCleanDimSmallSideMm = New Label With {.Text = "Mín. cota corta (mm)", .AutoSize = True, .TextAlign = ContentAlignment.MiddleLeft, .Margin = New Padding(12, 9, 4, 0)}
+        _numCleanDimSmallSideMm = New NumericUpDown With {
+            .Name = "numCleanDimSmallSideMm",
+            .Minimum = 0.1D,
+            .Maximum = 500D,
+            .DecimalPlaces = 1,
+            .Increment = 5D,
+            .Value = 1D,
+            .Width = 64,
+            .Margin = New Padding(0, 5, 8, 0)
+        }
+        buttons.Controls.AddRange({_btnDimAuditLoadDft, _btnDimAuditExtract, _btnDimAuditExportCsv, _btnDimAuditOpenLogs, _btnTestDvLine2dCoords, _btnExtractDvGeom2Lines, _btnRunDimCoreV1, _btnRunDimHoleV2, _btnRunDimPatternV21, _btnRunDimPatternV21Create, _btnRunDimPatternV3ChooseCreate, _btnRunDimPatternV22Probe, _btnRunDimPatternV22AnchorProbe, _btnRunCleanDimensioningV1, _btnCleanDimDeleteAllDimensions, _lblCleanDimSmallSideMm, _numCleanDimSmallSideMm})
 
         _lblDimAuditStatus = New Label With {.Text = "Estado: Sin DFT", .Dock = DockStyle.Fill, .AutoEllipsis = True, .TextAlign = ContentAlignment.MiddleLeft}
         _lblDimAuditPath = New Label With {.Text = "Ruta DFT: (sin cargar)", .Dock = DockStyle.Fill, .AutoEllipsis = True, .TextAlign = ContentAlignment.MiddleLeft}
@@ -132,6 +151,8 @@ Partial Public Class MainForm
         AddHandler _btnRunDimPatternV3ChooseCreate.Click, AddressOf btnRunDimPatternV3ChooseCreate_Click
         AddHandler _btnRunDimPatternV22Probe.Click, AddressOf btnRunDimPatternV22Probe_Click
         AddHandler _btnRunDimPatternV22AnchorProbe.Click, AddressOf btnRunDimPatternV22AnchorProbe_Click
+        AddHandler _btnRunCleanDimensioningV1.Click, AddressOf btnRunCleanDimensioningV1_Click
+        AddHandler _btnCleanDimDeleteAllDimensions.Click, AddressOf btnCleanDimDeleteAllDimensions_Click
     End Sub
 
     Private Sub ConfigureDimensionAuditGrid()
@@ -455,6 +476,266 @@ Partial Public Class MainForm
         Finally
             _btnRunDimPatternV22AnchorProbe.Enabled = True
         End Try
+    End Sub
+
+    Private Async Sub btnRunCleanDimensioningV1_Click(sender As Object, e As EventArgs)
+        If Not EnsureCleanDimDftSelected() Then Return
+        CaptureCleanDimCalibrationFromUi()
+        _btnRunCleanDimensioningV1.Enabled = False
+        SetDimensionAuditStatus("Clean DIM V1 escaneando DrawingViews...")
+        Try
+            Dim inspectResult = Await StaComInvoker.Run(Function() RunCleanDimV1Inspect()).ConfigureAwait(True)
+            BindCleanDimV1Summary(inspectResult, "Inspección Clean DIM V1")
+
+            _logger?.Log("[CLEAN_DIM][USER_SELECTION_PROMPT]")
+            Dim rawSelection As String = Microsoft.VisualBasic.Interaction.InputBox(inspectResult.PromptText, "Clean DIM V1 - seleccionar vistas", "all-no-iso")
+            If String.IsNullOrWhiteSpace(rawSelection) Then
+                SetDimensionAuditStatus("Clean DIM V1 cancelado por selección vacía")
+                _logger?.Log("[CLEAN_DIM][USER_SELECTION_INVALID] reason=empty_or_cancelled")
+                Return
+            End If
+
+            SetDimensionAuditStatus("Clean DIM V1 generando estudio...")
+            Dim studyResult = Await StaComInvoker.Run(Function() RunCleanDimV1Study(rawSelection)).ConfigureAwait(True)
+            BindCleanDimV1Summary(studyResult, "Estudio Clean DIM V1")
+            _logger?.Log("[CLEAN_DIM][CONFIRMATION_REQUIRED] studyPath=" & studyResult.StudyPath)
+
+            Dim msg As String = "Estudio generado:" & Environment.NewLine &
+                                studyResult.StudyPath & Environment.NewLine & Environment.NewLine &
+                                "Vistas seleccionadas: " & studyResult.SelectedViewCount.ToString(CultureInfo.InvariantCulture) & Environment.NewLine &
+                                "Cotas candidatas: " & studyResult.CandidateCount.ToString(CultureInfo.InvariantCulture) & Environment.NewLine & Environment.NewLine &
+                                "¿Deseas ejecutar el dimensionamiento de estas vistas?"
+            Dim confirm = MessageBox.Show(Me, msg, "Clean DIM V1 - confirmar creación de cotas", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2)
+            Dim accepted = (confirm = DialogResult.Yes)
+            _logger?.Log("[CLEAN_DIM][CONFIRMATION_RESULT] accepted=" & accepted.ToString())
+            If Not accepted Then
+                _logger?.Log("[CLEAN_DIM][EXECUTION_ABORTED_BY_USER]")
+                SetDimensionAuditStatus("Clean DIM V1: estudio generado, ejecución cancelada")
+                Return
+            End If
+
+            SetDimensionAuditStatus("Clean DIM V1 creando cotas confirmadas...")
+            Dim execResult = Await StaComInvoker.Run(Function() RunCleanDimV1Execute(rawSelection)).ConfigureAwait(True)
+            BindCleanDimV1Summary(execResult, "Ejecución Clean DIM V1")
+            SetDimensionAuditStatus("Clean DIM V1 finalizado: creadas=" & execResult.CreatedCount.ToString(CultureInfo.InvariantCulture) &
+                                    " fallidas=" & execResult.FailedCount.ToString(CultureInfo.InvariantCulture))
+            MessageBox.Show(Me,
+                            "Clean DIM V1 finalizado." & Environment.NewLine &
+                            "Cotas creadas: " & execResult.CreatedCount.ToString(CultureInfo.InvariantCulture) & Environment.NewLine &
+                            "Fallos: " & execResult.FailedCount.ToString(CultureInfo.InvariantCulture) & Environment.NewLine &
+                            "Informe: " & execResult.ExecutionPath,
+                            "Clean DIM V1",
+                            MessageBoxButtons.OK,
+                            If(execResult.FailedCount = 0, MessageBoxIcon.Information, MessageBoxIcon.Warning))
+        Catch ex As Exception
+            SetDimensionAuditStatus("Clean DIM V1 terminado con error")
+            MessageBox.Show(ex.Message, "Clean DIM V1", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            _btnRunCleanDimensioningV1.Enabled = True
+        End Try
+    End Sub
+
+    Private Async Sub btnCleanDimDeleteAllDimensions_Click(sender As Object, e As EventArgs)
+        If Not EnsureCleanDimDftSelected() Then Return
+        CaptureCleanDimCalibrationFromUi()
+
+        Dim msg As String = "Se borrarán TODAS las cotas del DFT:" & Environment.NewLine &
+                            _dimAuditLoadedPath & Environment.NewLine & Environment.NewLine &
+                            "Esta acción guarda el DFT si borra cotas." & Environment.NewLine &
+                            "¿Continuar?"
+        If MessageBox.Show(Me, msg, "Borrar cotas DFT", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) <> DialogResult.Yes Then Return
+
+        _btnCleanDimDeleteAllDimensions.Enabled = False
+        SetDimensionAuditStatus("Borrando todas las cotas del DFT...")
+        Try
+            Dim result = Await StaComInvoker.Run(Function() RunCleanDimV1DeleteAllDimensions()).ConfigureAwait(True)
+            SetDimensionAuditStatus("Borrado de cotas finalizado: borradas=" & result.DeletedCount.ToString(CultureInfo.InvariantCulture) &
+                                    " fallos=" & result.FailedCount.ToString(CultureInfo.InvariantCulture))
+            MessageBox.Show(Me,
+                            "Borrado de cotas finalizado." & Environment.NewLine &
+                            "Cotas borradas: " & result.DeletedCount.ToString(CultureInfo.InvariantCulture) & Environment.NewLine &
+                            "Fallos: " & result.FailedCount.ToString(CultureInfo.InvariantCulture),
+                            "Borrar cotas DFT",
+                            MessageBoxButtons.OK,
+                            If(result.FailedCount = 0, MessageBoxIcon.Information, MessageBoxIcon.Warning))
+        Catch ex As Exception
+            SetDimensionAuditStatus("Borrado de cotas terminado con error")
+            MessageBox.Show(ex.Message, "Borrar cotas DFT", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            _btnCleanDimDeleteAllDimensions.Enabled = True
+        End Try
+    End Sub
+
+    Private Function EnsureCleanDimDftSelected() As Boolean
+        If Not String.IsNullOrWhiteSpace(_dimAuditLoadedPath) AndAlso File.Exists(_dimAuditLoadedPath) Then Return True
+        Return PromptDimPatternDftPath("Elegir DFT para Clean DIM V1")
+    End Function
+
+    Private Function CreateCleanDimV1Engine() As CleanDimensioningEngineV1
+        Dim engine As New CleanDimensioningEngineV1(Sub(msg) _logger?.Log(msg))
+        engine.SmallSideMinimumRaw = GetCleanDimSmallSideMinimumRawFromSnapshot()
+        _logger?.Log("[CLEAN_DIM][UI_CALIBRATION] smallSideMinimumRaw=" & engine.SmallSideMinimumRaw.ToString("0.############", CultureInfo.InvariantCulture) &
+                     " smallSideMinimumMm=" & _cleanDimSmallSideMinimumMmSnapshot.ToString("0.###", CultureInfo.InvariantCulture))
+        Return engine
+    End Function
+
+    Private Sub CaptureCleanDimCalibrationFromUi()
+        If _numCleanDimSmallSideMm Is Nothing Then
+            _cleanDimSmallSideMinimumMmSnapshot = 1.0R
+        Else
+            _cleanDimSmallSideMinimumMmSnapshot = CDbl(_numCleanDimSmallSideMm.Value)
+        End If
+        _logger?.Log("[CLEAN_DIM][UI_CALIBRATION_CAPTURE] smallSideMinimumMm=" &
+                     _cleanDimSmallSideMinimumMmSnapshot.ToString("0.###", CultureInfo.InvariantCulture))
+    End Sub
+
+    Private Function GetCleanDimSmallSideMinimumRawFromSnapshot() As Double
+        Return Math.Max(0.0000005R, _cleanDimSmallSideMinimumMmSnapshot / 1000.0R)
+    End Function
+
+    Private Function RunCleanDimV1Inspect() As CleanDimensioningRunResult
+        Return RunCleanDimV1WithDraft(Function(draft)
+                                          Dim engine = CreateCleanDimV1Engine()
+                                          Dim views = engine.InspectDrawingViewsForDimensioning(draft)
+                                          Return New CleanDimensioningRunResult With {
+                                              .Success = True,
+                                              .Reason = "inspect_completed",
+                                              .ViewCount = views.Count,
+                                              .Views = views,
+                                              .PromptText = engine.BuildPromptText(views)
+                                          }
+                                      End Function)
+    End Function
+
+    Private Function RunCleanDimV1Study(rawSelection As String) As CleanDimensioningRunResult
+        Return RunCleanDimV1WithDraft(Function(draft)
+                                          Dim engine = CreateCleanDimV1Engine()
+                                          Return engine.BuildDimensioningGeometryStudy(draft, rawSelection, GetCleanDimV1OutputFolder())
+                                      End Function)
+    End Function
+
+    Private Function RunCleanDimV1Execute(rawSelection As String) As CleanDimensioningRunResult
+        Return RunCleanDimV1WithDraft(Function(draft)
+                                          Dim engine = CreateCleanDimV1Engine()
+                                          Return engine.ExecuteConfirmedDimensioningPlan(draft, rawSelection, GetCleanDimV1OutputFolder())
+                                      End Function)
+    End Function
+
+    Private Function RunCleanDimV1DeleteAllDimensions() As CleanDimensionDeleteResult
+        Dim deleteResult As CleanDimensionDeleteResult = Nothing
+        RunCleanDimV1WithDraft(Function(draft)
+                                   Dim engine = CreateCleanDimV1Engine()
+                                   deleteResult = engine.DeleteAllDraftDimensions(draft, saveAfterDelete:=True)
+                                   Return New CleanDimensioningRunResult With {
+                                       .Success = deleteResult.Success,
+                                       .Reason = deleteResult.Reason,
+                                       .CreatedCount = deleteResult.DeletedCount,
+                                       .FailedCount = deleteResult.FailedCount
+                                   }
+                               End Function)
+        If deleteResult Is Nothing Then
+            deleteResult = New CleanDimensionDeleteResult With {.Success = False, .Reason = "delete_no_result", .FailedCount = 1}
+        End If
+        Return deleteResult
+    End Function
+
+    Private Function RunCleanDimV1WithDraft(work As Func(Of DraftDocument, CleanDimensioningRunResult)) As CleanDimensioningRunResult
+        Dim app As SolidEdgeFramework.Application = Nothing
+        Dim draft As DraftDocument = Nothing
+        Dim openedForLab As Boolean = False
+        Dim createdApp As Boolean = False
+        Try
+            OleMessageFilter.Register()
+            Try
+                app = CType(Marshal.GetActiveObject("SolidEdge.Application"), SolidEdgeFramework.Application)
+            Catch
+                If Not String.IsNullOrWhiteSpace(_dimAuditLoadedPath) AndAlso File.Exists(_dimAuditLoadedPath) Then
+                    Dim t = Type.GetTypeFromProgID("SolidEdge.Application", throwOnError:=False)
+                    If t Is Nothing Then Throw New InvalidOperationException("Solid Edge no está registrado como SolidEdge.Application.")
+                    app = CType(Activator.CreateInstance(t), SolidEdgeFramework.Application)
+                    createdApp = True
+                Else
+                    Throw New InvalidOperationException("No hay Solid Edge activo ni DFT cargado en la pestaña.")
+                End If
+            End Try
+
+            If Not String.IsNullOrWhiteSpace(_dimAuditLoadedPath) AndAlso File.Exists(_dimAuditLoadedPath) Then
+                Dim openDoc As Object = FindOpenDraftForDvLab(app, _dimAuditLoadedPath)
+                If openDoc Is Nothing Then
+                    openDoc = app.Documents.Open(_dimAuditLoadedPath)
+                    openedForLab = True
+                End If
+                draft = TryCast(openDoc, DraftDocument)
+            Else
+                draft = TryCast(app.ActiveDocument, DraftDocument)
+            End If
+            If draft Is Nothing Then Throw New InvalidCastException("El documento activo/seleccionado no es DraftDocument.")
+            Return work(draft)
+        Finally
+            Try
+                If openedForLab AndAlso draft IsNot Nothing Then draft.Close(False)
+            Catch
+            End Try
+            Try
+                If draft IsNot Nothing AndAlso Marshal.IsComObject(draft) Then Marshal.ReleaseComObject(draft)
+            Catch
+            End Try
+            Try
+                If createdApp AndAlso app IsNot Nothing Then app.Quit()
+            Catch
+            End Try
+            Try
+                If app IsNot Nothing AndAlso Marshal.IsComObject(app) Then Marshal.ReleaseComObject(app)
+            Catch
+            End Try
+            Try : OleMessageFilter.Revoke() : Catch : End Try
+        End Try
+    End Function
+
+    Private Function GetCleanDimV1OutputFolder() As String
+        If Not String.IsNullOrWhiteSpace(_dimAuditLoadedPath) Then
+            Try
+                Dim folder = Path.GetDirectoryName(_dimAuditLoadedPath)
+                If Not String.IsNullOrWhiteSpace(folder) Then Return folder
+            Catch
+            End Try
+        End If
+        Return DVGeometryAuditController.GetLogsFolder()
+    End Function
+
+    Private Sub BindCleanDimV1Summary(result As CleanDimensioningRunResult, title As String)
+        If InvokeRequired Then
+            BeginInvoke(New Action(Of CleanDimensioningRunResult, String)(AddressOf BindCleanDimV1Summary), result, title)
+            Return
+        End If
+        If result Is Nothing Then Return
+        Dim lines As New List(Of String)()
+        lines.Add(title)
+        lines.Add("Reason=" & result.Reason)
+        lines.Add("Views=" & result.ViewCount.ToString(CultureInfo.InvariantCulture))
+        lines.Add("SelectedViews=" & result.SelectedViewCount.ToString(CultureInfo.InvariantCulture))
+        lines.Add("Candidates=" & result.CandidateCount.ToString(CultureInfo.InvariantCulture))
+        lines.Add("Created=" & result.CreatedCount.ToString(CultureInfo.InvariantCulture))
+        lines.Add("Failed=" & result.FailedCount.ToString(CultureInfo.InvariantCulture))
+        If Not String.IsNullOrWhiteSpace(result.StudyPath) Then lines.Add("Study=" & result.StudyPath)
+        If Not String.IsNullOrWhiteSpace(result.SdkMatrixPath) Then lines.Add("SDKMatrix=" & result.SdkMatrixPath)
+        If Not String.IsNullOrWhiteSpace(result.ExecutionPath) Then lines.Add("Execution=" & result.ExecutionPath)
+        lines.Add("")
+        If Not String.IsNullOrWhiteSpace(result.PromptText) Then
+            lines.Add(result.PromptText)
+        ElseIf result.Plan IsNot Nothing Then
+            For Each st In result.Plan.ViewStudies
+                If st Is Nothing OrElse st.View Is Nothing Then Continue For
+                lines.Add("VIEW " & st.View.ViewIndex.ToString(CultureInfo.InvariantCulture) & " - " & st.View.ViewName & " - " & st.View.RoleCandidate.ToString())
+                lines.Add("  líneas H/V/I=" & st.View.HorizontalLinesCount.ToString(CultureInfo.InvariantCulture) &
+                          "/" & st.View.VerticalLinesCount.ToString(CultureInfo.InvariantCulture) &
+                          "/" & st.View.InclinedLinesCount.ToString(CultureInfo.InvariantCulture) &
+                          " círculos=" & st.View.CirclesCount.ToString(CultureInfo.InvariantCulture) &
+                          " arcos=" & st.View.ArcsCount.ToString(CultureInfo.InvariantCulture))
+                lines.Add("  cotas candidatas=" & st.Candidates.Count.ToString(CultureInfo.InvariantCulture))
+            Next
+        End If
+        If _txtDimAuditSummary IsNot Nothing Then _txtDimAuditSummary.Text = String.Join(Environment.NewLine, lines)
     End Sub
 
     Private Function RunDimPatternV21Lab(mode As DimPatternMode) As DimPatternResult

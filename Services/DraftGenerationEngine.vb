@@ -590,14 +590,19 @@ AfterDimensionLabs:
 
         If runLab OrElse dftDoc Is Nothing Then Return
         Dim extLc As String = IOPath.GetExtension(modelPath).ToLowerInvariant()
-        If extLc <> ".par" AndAlso extLc <> ".psm" Then Return
+        Dim isPartOrSheetMetal As Boolean = (extLc = ".par" OrElse extLc = ".psm")
+        Dim isAssembly As Boolean = (extLc = ".asm")
+        If Not isPartOrSheetMetal AndAlso Not isAssembly Then Return
 
-        Dim partSnap As DrawingMetadataInput = DrawingMetadataService.BuildFromJobConfiguration(config)
+        Dim effectiveConfig As JobConfiguration = BuildMetadataConfigForModel(config, modelPath)
+        Dim partSnap As DrawingMetadataInput = DrawingMetadataService.BuildFromJobConfiguration(effectiveConfig)
         Dim modelDoc As Object = Nothing
         Try
-            modelDoc = ExecuteComWithRetry(Function() app.Documents.Open(modelPath), "[ENGINE][PARTLIST] Open modelo")
-            SolidEdgeSessionVisibility.SuppressForegroundIfConfigured(app, config, _logger)
-            If String.IsNullOrWhiteSpace(partSnap.LargoL) OrElse String.IsNullOrWhiteSpace(partSnap.AltoH) OrElse String.IsNullOrWhiteSpace(partSnap.DatoD) Then
+            If isPartOrSheetMetal Then
+                modelDoc = ExecuteComWithRetry(Function() app.Documents.Open(modelPath), "[ENGINE][PARTLIST] Open modelo")
+                SolidEdgeSessionVisibility.SuppressForegroundIfConfigured(app, config, _logger)
+            End If
+            If isPartOrSheetMetal AndAlso (String.IsNullOrWhiteSpace(partSnap.LargoL) OrElse String.IsNullOrWhiteSpace(partSnap.AltoH) OrElse String.IsNullOrWhiteSpace(partSnap.DatoD)) Then
                 Dim lV As String = "", hV As String = "", dV As String = "", lhdSrc As String = ""
                 If DrawingMetadataService.TryComputeLhdSameAsCalcButton(dftDoc, modelDoc, _logger, lV, hV, dV, lhdSrc) Then
                     If String.IsNullOrWhiteSpace(partSnap.LargoL) Then partSnap.LargoL = lV
@@ -606,8 +611,13 @@ AfterDimensionLabs:
                     _logger.Log("[ENGINE][PARTLIST][LHD] " & lhdSrc & " → L=" & lV & " H=" & hV & " D=" & dV)
                 End If
             End If
-            _logger.Log("[ENGINE][PARTLIST] Actualizando PART_LIST desde configuración del job (no depende de Insertar propiedades en cajetín).")
-            DrawingMetadataService.ApplyPartListSourceProperties(modelDoc, dftDoc, partSnap, _logger)
+            ApplyGenerationMetadataToOpenDraft(dftDoc, effectiveConfig, modelPath, "ENGINE")
+            If isPartOrSheetMetal Then
+                _logger.Log("[ENGINE][PARTLIST] Actualizando PART_LIST desde configuración efectiva por pieza (no depende de Insertar propiedades en cajetín).")
+                DrawingMetadataService.ApplyPartListSourceProperties(modelDoc, dftDoc, partSnap, _logger)
+            Else
+                _logger.Log("[ENGINE][METADATA] DFT de ensamblaje/subconjunto: cajetín mínimo aplicado; PART_LIST de pieza omitido.")
+            End If
         Catch ex As Exception
             _logger.LogException("[ENGINE][PARTLIST]", ex)
         Finally
@@ -616,6 +626,56 @@ AfterDimensionLabs:
                 TryReleaseComObject(modelDoc)
             End If
             SolidEdgeSessionVisibility.SuppressForegroundIfConfigured(app, config, _logger)
+        End Try
+    End Sub
+
+    Private Function BuildMetadataConfigForModel(config As JobConfiguration, modelPath As String) As JobConfiguration
+        Dim effective = If(config Is Nothing, New JobConfiguration(), config.CloneForExecution())
+        If Not String.IsNullOrWhiteSpace(modelPath) Then
+            effective.InputFile = modelPath
+            Dim fileName = IOPath.GetFileName(modelPath)
+            Dim stem = IOPath.GetFileNameWithoutExtension(modelPath)
+            Dim originalInputFileName As String = If(config Is Nothing OrElse String.IsNullOrWhiteSpace(config.InputFile), "", IOPath.GetFileName(config.InputFile))
+            Dim originalInputExt As String = If(config Is Nothing OrElse String.IsNullOrWhiteSpace(config.InputFile), "", IOPath.GetExtension(config.InputFile).ToLowerInvariant())
+            effective.PartListNombreArchivo = fileName
+            effective.PartListL = ""
+            effective.PartListH = ""
+            effective.PartListD = ""
+            If String.IsNullOrWhiteSpace(effective.DrawingNumber) OrElse
+               originalInputExt = ".asm" OrElse
+               String.Equals(effective.DrawingNumber, originalInputFileName, StringComparison.OrdinalIgnoreCase) Then
+                effective.DrawingNumber = DrawingMetadataService.InferPlanoFromFileName(modelPath)
+            End If
+            If String.IsNullOrWhiteSpace(effective.DrawingNumber) Then effective.DrawingNumber = stem
+            If String.IsNullOrWhiteSpace(effective.PartListCantidad) Then effective.PartListCantidad = "1"
+        End If
+        Return effective
+    End Function
+
+    Private Sub ApplyGenerationMetadataToOpenDraft(dftDoc As DraftDocument,
+                                                   effectiveConfig As JobConfiguration,
+                                                   modelPath As String,
+                                                   context As String)
+        If dftDoc Is Nothing OrElse effectiveConfig Is Nothing Then Return
+        Try
+            _logger.Log("[ENGINE][METADATA][" & context & "] Aplicando cajetín mínimo a DFT abierto: cliente=" &
+                        If(effectiveConfig.ClientName, "") & " proyecto=" & If(effectiveConfig.ProjectName, "") &
+                        " autor=" & If(effectiveConfig.AuthorName, "") &
+                        " fecha=" & If(effectiveConfig.FechaPlano, "") &
+                        " nombreArchivo=" & If(effectiveConfig.PartListNombreArchivo, ""))
+
+            Dim draftConfig = effectiveConfig.CloneForExecution()
+            draftConfig.InsertPropertiesInTitleBlock = True
+            draftConfig.TitleBlockPropertySourceMode = TitleBlockPropertySource.FromDraft
+            SolidEdgePropertyService.ApplyPropertiesToDraftDocument(dftDoc, draftConfig, _logger)
+            SolidEdgePropertyService.TrySetCustomProperty(dftDoc, "NombreArchivo", draftConfig.PartListNombreArchivo, _logger)
+            SolidEdgePropertyService.TrySetCustomProperty(dftDoc, "FechaPlano", draftConfig.FechaPlano, _logger)
+            SolidEdgePropertyService.TrySetCustomProperty(dftDoc, "Cliente", draftConfig.ClientName, _logger)
+            SolidEdgePropertyService.TrySetCustomProperty(dftDoc, "Proyecto", draftConfig.ProjectName, _logger)
+            SolidEdgePropertyService.TrySetCustomProperty(dftDoc, "Autor", draftConfig.AuthorName, _logger)
+            SolidEdgePropertyService.RefreshDraftPropertyTextOnly(dftDoc, _logger)
+        Catch ex As Exception
+            _logger.LogException("[ENGINE][METADATA][" & context & "]", ex)
         End Try
     End Sub
 
@@ -648,17 +708,19 @@ AfterDimensionLabs:
             _logger.Log("[MOTOR][GESTOR_META][SKIP_CAJETIN] InsertPropertiesInTitleBlock=False (cajetín y ApplyPropertiesToSavedDraft omitidos; PART_LIST sí se actualiza si aplica).")
         End If
 
-        If config.InsertPropertiesInTitleBlock AndAlso config.TitleBlockPropertySourceMode = TitleBlockPropertySource.FromModelLink Then
+        Dim effectiveConfig As JobConfiguration = BuildMetadataConfigForModel(config, modelPath)
+
+        If effectiveConfig.InsertPropertiesInTitleBlock AndAlso effectiveConfig.TitleBlockPropertySourceMode = TitleBlockPropertySource.FromModelLink Then
             Dim extIn As String = IOPath.GetExtension(modelPath).ToLowerInvariant()
             If extIn = ".dft" Then
                 _logger.Log("[MOTOR][GESTOR_META][SKIP] Entrada .dft: no se abre ""modelo"" por ruta de entrada (solo DFT).")
             Else
-                Dim modelPreUpdates As Integer = SolidEdgePropertyService.ApplyPropertiesToOpenModelDocument(app, modelPath, config, _logger)
+                Dim modelPreUpdates As Integer = SolidEdgePropertyService.ApplyPropertiesToOpenModelDocument(app, modelPath, effectiveConfig, _logger)
                 _logger.Log($"[PROPS][MODEL] Escritura previa al draft completada (motor metadatos). Campos={modelPreUpdates}")
             End If
         End If
 
-        Dim partListSnap As DrawingMetadataInput = DrawingMetadataService.BuildFromJobConfiguration(config)
+        Dim partListSnap As DrawingMetadataInput = DrawingMetadataService.BuildFromJobConfiguration(effectiveConfig)
 
         Dim dftDoc As DraftDocument = Nothing
         Dim modelDoc As Object = Nothing
@@ -694,6 +756,7 @@ AfterDimensionLabs:
                 End If
             End If
 
+            ApplyGenerationMetadataToOpenDraft(dftDoc, effectiveConfig, modelPath, "GESTOR_META")
             _logger.Log("[MOTOR][GESTOR_META][PARTSLIST] Actualizando fuentes PART_LIST + Refresh Native PartsLists (misma ruta que la UI).")
             DrawingMetadataService.ApplyPartListSourceProperties(modelDoc, dftDoc, partListSnap, _logger)
 
@@ -708,8 +771,8 @@ AfterDimensionLabs:
                 modelDoc = Nothing
             End If
 
-            If config.InsertPropertiesInTitleBlock Then
-                Dim syncCount As Integer = SolidEdgePropertyService.ApplyTitleBlockPropertyStrategy(dftDoc, modelPath, config, _logger)
+            If effectiveConfig.InsertPropertiesInTitleBlock Then
+                Dim syncCount As Integer = SolidEdgePropertyService.ApplyTitleBlockPropertyStrategy(dftDoc, modelPath, effectiveConfig, _logger)
                 _logger.Log($"[MOTOR][GESTOR_META] Sincronización cajetín aplicada. Campos escritos~={syncCount}")
             Else
                 _logger.Log("[MOTOR][GESTOR_META][SKIP_CAJETIN] Sin ApplyTitleBlockPropertyStrategy.")
@@ -718,8 +781,8 @@ AfterDimensionLabs:
             Try : dftDoc.Close(False) : Catch : End Try
             TryReleaseComObject(dftDoc)
             dftDoc = Nothing
-            If config.InsertPropertiesInTitleBlock Then
-                ExecuteComWithRetry(Sub() SolidEdgePropertyService.ApplyPropertiesToSavedDraft(app, outDft, config, _logger), "[GESTOR_META] Apply props saved DFT")
+            If effectiveConfig.InsertPropertiesInTitleBlock Then
+                ExecuteComWithRetry(Sub() SolidEdgePropertyService.ApplyPropertiesToSavedDraft(app, outDft, effectiveConfig, _logger), "[GESTOR_META] Apply props saved DFT")
             End If
         Catch ex As Exception
             _logger.LogException("[MOTOR][GESTOR_META]", ex)
@@ -765,6 +828,7 @@ AfterDimensionLabs:
             Return
         End If
 
+        Dim effectiveMetadataConfig As JobConfiguration = BuildMetadataConfigForModel(config, modelPath)
         Dim dftDoc As DraftDocument = Nothing
         Try
             If Not runLab Then DimensionProductionRunSummary.Reset()
@@ -813,11 +877,11 @@ AfterDimensionLabs:
                 End Try
             End If
 
-            If config.InsertPropertiesInTitleBlock AndAlso savedDraftReady AndAlso Not runLab Then
+            If effectiveMetadataConfig.InsertPropertiesInTitleBlock AndAlso savedDraftReady AndAlso Not runLab Then
                 Try : dftDoc.Close(False) : Catch : End Try
                 TryReleaseComObject(dftDoc)
                 dftDoc = Nothing
-                ExecuteComWithRetry(Sub() SolidEdgePropertyService.ApplyPropertiesToSavedDraft(app, outDft, config, _logger), "[ACOTACION] Apply props saved DFT")
+                ExecuteComWithRetry(Sub() SolidEdgePropertyService.ApplyPropertiesToSavedDraft(app, outDft, effectiveMetadataConfig, _logger), "[ACOTACION] Apply props saved DFT")
             End If
 
             If savedDraftReady Then runResult.DraftCreatedCount += 1
@@ -844,7 +908,7 @@ AfterDimensionLabs:
                 End If
 
                 If Not runLab AndAlso config.CreatePdf Then
-                    SolidEdgePropertyService.ApplyDirectSummaryInfoToDraft(exportDoc, config, _logger)
+                    SolidEdgePropertyService.ApplyDirectSummaryInfoToDraft(exportDoc, effectiveMetadataConfig, _logger)
                     Dim outPdf As String = GetOutputPath(outPdfDir, baseName, ".pdf", config.OverwriteExisting)
                     _logger.Log("Exportando PDF...")
                     ExecuteComWithRetry(Sub() ExportDraftToPdf(app, exportDoc, outPdf, config.KeepSolidEdgeVisible), "Export PDF")
@@ -947,6 +1011,7 @@ AfterDimensionLabs:
         _logger.Log($"[{itemIndex}/{totalItems}] Procesando: {IOPath.GetFileName(modelPath)}")
         _logger.Log($"[MOTOR][PHASE] {config.MotorPhase}")
         Dim viewMotorOnly As Boolean = (config.MotorPhase = DraftMotorPhase.ViewGeneration)
+        Dim effectiveMetadataConfig As JobConfiguration = BuildMetadataConfigForModel(config, modelPath)
 
         If config.MotorPhase = DraftMotorPhase.MetadataManagement Then
             ProcessMetadataMotorOnly(app, modelPath, config, baseName, runLab, outDftDir, runResult, itemIndex, totalItems)
@@ -958,8 +1023,8 @@ AfterDimensionLabs:
             Return
         End If
 
-        If config.InsertPropertiesInTitleBlock AndAlso config.TitleBlockPropertySourceMode = TitleBlockPropertySource.FromModelLink Then
-            Dim modelPreUpdates As Integer = SolidEdgePropertyService.ApplyPropertiesToOpenModelDocument(app, modelPath, config, _logger)
+        If effectiveMetadataConfig.InsertPropertiesInTitleBlock AndAlso effectiveMetadataConfig.TitleBlockPropertySourceMode = TitleBlockPropertySource.FromModelLink Then
+            Dim modelPreUpdates As Integer = SolidEdgePropertyService.ApplyPropertiesToOpenModelDocument(app, modelPath, effectiveMetadataConfig, _logger)
             _logger.Log($"[PROPS][MODEL] Escritura previa al draft completada. Campos={modelPreUpdates}")
         End If
 
@@ -994,13 +1059,13 @@ AfterDimensionLabs:
                     End If
                     Dim savedDraftReady As Boolean = False
                     Dim diagCapturedForOpenDft As Boolean = False
-                    If config.InsertPropertiesInTitleBlock Then
+                    If effectiveMetadataConfig.InsertPropertiesInTitleBlock Then
                         If Not viewMotorOnly Then
                             Dim needPreSaveSync As Boolean =
-                                (config.TitleBlockPropertySourceMode = TitleBlockPropertySource.FromModelLink) OrElse
-                                (config.TitleBlockPropertySourceMode = TitleBlockPropertySource.FromDraft AndAlso Not config.CreateDraft)
+                                (effectiveMetadataConfig.TitleBlockPropertySourceMode = TitleBlockPropertySource.FromModelLink) OrElse
+                                (effectiveMetadataConfig.TitleBlockPropertySourceMode = TitleBlockPropertySource.FromDraft AndAlso Not effectiveMetadataConfig.CreateDraft)
                             If needPreSaveSync Then
-                                Dim syncCount As Integer = SolidEdgePropertyService.ApplyTitleBlockPropertyStrategy(dftDoc, modelPath, config, _logger)
+                                Dim syncCount As Integer = SolidEdgePropertyService.ApplyTitleBlockPropertyStrategy(dftDoc, modelPath, effectiveMetadataConfig, _logger)
                                 _logger.Log($"[PROPS] Sincronización pre-guardado completada. Campos escritos={syncCount}")
                             Else
                                 _logger.Log("[PROPS] Modo FromDraft: se aplicará sobre DFT guardado (FileProperties) y fallback a documento abierto.")
@@ -1045,14 +1110,14 @@ AfterDimensionLabs:
                         End If
 
                         ' Asegurar persistencia/refresco de propiedades en el DFT ya guardado cuando aplica.
-                        If Not viewMotorOnly AndAlso config.InsertPropertiesInTitleBlock AndAlso savedDraftReady AndAlso Not runLab Then
+                        If Not viewMotorOnly AndAlso effectiveMetadataConfig.InsertPropertiesInTitleBlock AndAlso savedDraftReady AndAlso Not runLab Then
                             Try
                                 dftDoc.Close(False)
                             Catch
                             End Try
                             TryReleaseComObject(dftDoc)
                             dftDoc = Nothing
-                            ExecuteComWithRetry(Sub() SolidEdgePropertyService.ApplyPropertiesToSavedDraft(app, outDft, config, _logger), "Apply props saved DFT")
+                            ExecuteComWithRetry(Sub() SolidEdgePropertyService.ApplyPropertiesToSavedDraft(app, outDft, effectiveMetadataConfig, _logger), "Apply props saved DFT")
                         End If
                         _logger.Log($"DFT: {IOPath.GetFileName(outDft)}")
                         runResult.DraftCreatedCount += 1
@@ -1086,7 +1151,7 @@ AfterDimensionLabs:
                         End If
 
                         If Not runLab AndAlso config.CreatePdf Then
-                            SolidEdgePropertyService.ApplyDirectSummaryInfoToDraft(exportDoc, config, _logger)
+                            SolidEdgePropertyService.ApplyDirectSummaryInfoToDraft(exportDoc, effectiveMetadataConfig, _logger)
                             Dim outPdf As String = GetOutputPath(outPdfDir, baseName, ".pdf", config.OverwriteExisting)
                             _logger.Log("Exportando PDF...")
                             ExecuteComWithRetry(Sub() ExportDraftToPdf(app, exportDoc, outPdf, config.KeepSolidEdgeVisible), "Export PDF")
